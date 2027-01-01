@@ -1,7 +1,7 @@
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations'
 import * as i18nextConfig from '../../next-i18next.config'
 
-export const getI18nPaths = params =>
+export const getI18nPaths = (params = {}) =>
 	i18nextConfig.i18n.locales.map(lng => ({
 		params: {
 			...params,
@@ -12,7 +12,8 @@ export const getI18nPaths = params =>
 export function makeStaticPaths(params = {}) {
 	return async function getStaticPaths() {
 		return {
-			fallback: 'blocking',
+			// Static export cannot use fallback: 'blocking'.
+			fallback: false,
 			paths: getI18nPaths(params),
 		}
 	}

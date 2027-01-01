@@ -11,19 +11,19 @@ import {
 	OverflowTip,
 	Button,
 } from 'components/ui'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 
 import { Flex } from 'theme-ui'
 
-import { Raffle, RaffleParticipant } from 'services/api/rafflesService'
+import { Raffle } from 'services/api/rafflesService'
 import { AvatarIcon, ConfettiIcon } from 'assets/icons/mixed'
 import moment from 'moment'
-import { firstBy } from 'thenby'
 import useAddress from 'hooks/useAddress'
 import useNameService from 'hooks/useNameService'
 import { fromIPFSImageURLtoImageURL } from 'utils/blockchain/ipfs'
 import { ImagePlaceholder, NameLabel, NameServiceImage } from './styled'
+import { asStringArray } from 'utils/js/asStringArray'
 
 const Container = styled(Flex)`
 	flex-direction: column;
@@ -39,12 +39,12 @@ function RaffleParticipantsTable({
 	excludeTopBorder,
 }: RaffleParticipantsTableProps) {
 	const { t } = useTranslation(['common', 'raffle-listings'])
-	const columns: Array<string> = t(
+	const columns: Array<string> = asStringArray(t(
 		'raffle-listings:participants.table.columns',
 		{
 			returnObjects: true,
 		}
-	)
+	))
 
 	const myAddress = useAddress()
 
@@ -53,11 +53,19 @@ function RaffleParticipantsTable({
 			isWinner: raffleParticipant?.user === raffle?.raffleInfo?.winner,
 			...raffleParticipant,
 		}))
-		.sort(
-			firstBy('isWinner', 'desc')
-				.thenBy((a: RaffleParticipant) => (a.user === myAddress ? -1 : 1))
-				.thenBy('ticketNumber', 'desc')
-		)
+		.sort((a, b) => {
+			if (a.isWinner !== b.isWinner) {
+				return a.isWinner ? -1 : 1
+			}
+
+			const aIsMine = a.user === myAddress
+			const bIsMine = b.user === myAddress
+			if (aIsMine !== bIsMine) {
+				return aIsMine ? -1 : 1
+			}
+
+			return (b.ticketNumber ?? 0) - (a.ticketNumber ?? 0)
+		})
 
 	const nameServiceResolutions = useNameService(participants.map(p => p.user))
 

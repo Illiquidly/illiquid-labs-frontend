@@ -1,5 +1,5 @@
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
-import { Redirect } from 'lib'
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations'
+import { Redirect } from 'lib/redirect'
 import * as ROUTES from 'constants/routes'
 
 export async function getStaticProps({ locale = 'en' }) {

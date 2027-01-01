@@ -1,4 +1,4 @@
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import { useFormContext } from 'react-hook-form'
 import { Box, Flex } from 'theme-ui'
 import moment from 'moment'
@@ -20,6 +20,7 @@ import {
 	ContentCardWrapper,
 	FormWrapper,
 } from './RaffleDetails.styled'
+import { asStringArray } from 'utils/js/asStringArray'
 
 interface Props {
 	goNextStep: () => void
@@ -29,9 +30,9 @@ interface Props {
 export const RaffleDetails = ({ goNextStep, goBackStep }: Props) => {
 	const { t } = useTranslation(['common', 'raffle'])
 
-	const terms: Array<string> = t('raffle:raffle-details.terms', {
+	const terms: Array<string> = asStringArray(t('raffle:raffle-details.terms', {
 		returnObjects: true,
-	})
+	}))
 
 	const {
 		getValues,

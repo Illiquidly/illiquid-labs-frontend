@@ -4,7 +4,7 @@ import ImagePlaceholder from 'assets/images/ImagePlaceholder'
 import { Link } from 'components/link'
 import { Badge } from 'components/ui'
 import { clamp } from 'lodash'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { LOAN_STATE } from 'services/api/loansService'
 import { NFT } from 'services/api/walletNFTsService'
@@ -73,8 +73,7 @@ function ListingCard({
 
 	return (
 		<Box sx={{ overflow: 'hidden' }}>
-			<Link passHref href={href} disabled={disabled}>
-				<a>
+			<Link href={href} disabled={disabled}>
 					<CardContainer>
 						<ImageSection>
 							{imageUrl?.every(img => img === '') ? (
@@ -207,7 +206,6 @@ function ListingCard({
 							</AttributeCard>
 						</Flex>
 					</CardContainer>
-				</a>
 			</Link>
 		</Box>
 	)

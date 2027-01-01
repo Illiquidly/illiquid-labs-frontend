@@ -45,7 +45,7 @@ export const useBroadcastingTx = (
 						// eslint-disable-next-line no-unused-expressions
 						scrollAfterTx && scrollToBottom()
 					}
-				} catch (error) {
+				} catch {
 					setBroadcasted(true)
 					setLoading(initialLoading)
 					// eslint-disable-next-line no-unused-expressions

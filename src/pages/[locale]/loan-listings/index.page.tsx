@@ -1,11 +1,11 @@
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import NiceModal from '@ebay/nice-modal-react'
 import useHeaderActions from 'hooks/useHeaderActions'
 import { useQuery } from '@tanstack/react-query'
 import { Box, Flex } from 'theme-ui'
 
-import { makeStaticPaths, makeStaticProps } from 'lib'
+import { makeStaticPaths, makeStaticProps } from 'lib/getStatic'
 
 import useAddress from 'hooks/useAddress'
 import { GRID_TYPE } from 'components/shared/loan/GridController'
@@ -60,6 +60,7 @@ import {
 	Tabs,
 } from 'components/ui'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
+import { asStringArray } from 'utils/js/asStringArray'
 
 const getStaticProps = makeStaticProps(['common', 'loan-listings'])
 const getStaticPaths = makeStaticPaths()
@@ -90,9 +91,9 @@ export default function LoanListings() {
 		defaultedStatusLabel,
 		endedStatusLabel,
 		withdrawnLabel,
-	]: Array<string> = t('loan-listings:statuses', {
+	]: Array<string> = asStringArray(t('loan-listings:statuses', {
 		returnObjects: true,
-	})
+	}))
 
 	const statusOptions = [
 		{

@@ -1,5 +1,5 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import { uniqBy } from 'lodash'
 import { Box, Flex, IconButton } from 'theme-ui'
 import { useQuery } from '@tanstack/react-query'

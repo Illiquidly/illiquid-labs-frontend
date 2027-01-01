@@ -1,8 +1,8 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import { Flex } from 'theme-ui'
-import { queryTypes, useQueryState } from 'next-usequerystate'
-import { makeStaticPaths, makeStaticProps } from 'lib'
+import { parseAsStringEnum, useQueryState } from 'nuqs'
+import { makeStaticPaths, makeStaticProps } from 'lib/getStatic'
 import {
 	Title,
 	SectionTitle,
@@ -48,16 +48,16 @@ export default function Dashboard() {
 	const { t } = useTranslation(['common', 'dashboard'])
 	const [activityType, setActivityType] = useQueryState(
 		'activityType',
-		queryTypes
-			.stringEnum<ACTIVITY_TYPE>(Object.values(ACTIVITY_TYPE))
-			.withDefault(ACTIVITY_TYPE.incomingActivity)
+		parseAsStringEnum<ACTIVITY_TYPE>(Object.values(ACTIVITY_TYPE)).withDefault(
+			ACTIVITY_TYPE.incomingActivity
+		)
 	)
 
 	const [feature, setFeature] = useQueryState(
 		'featureType',
-		queryTypes
-			.stringEnum<FEATURE_TYPE>(Object.values(FEATURE_TYPE))
-			.withDefault(FEATURE_TYPE.trade)
+		parseAsStringEnum<FEATURE_TYPE>(Object.values(FEATURE_TYPE)).withDefault(
+			FEATURE_TYPE.trade
+		)
 	)
 
 	return (

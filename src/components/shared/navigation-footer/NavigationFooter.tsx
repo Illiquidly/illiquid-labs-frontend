@@ -1,5 +1,5 @@
 import { Flex } from 'theme-ui'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 
 import { Button } from 'components/ui'
 

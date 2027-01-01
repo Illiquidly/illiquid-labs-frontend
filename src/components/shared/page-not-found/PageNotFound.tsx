@@ -1,6 +1,6 @@
 import React from 'react'
 import { Flex } from 'theme-ui'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import NotFoundImg from 'assets/images/NotFoundImg'
 import styled from '@emotion/styled'
 

@@ -1,6 +1,6 @@
 import React from 'react'
 import { Box, Flex, IconButton } from 'theme-ui'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 import { useTheme } from '@emotion/react'

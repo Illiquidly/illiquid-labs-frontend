@@ -1,6 +1,6 @@
 import { TextAreaField, TextInputField, TokenInputField } from 'components/form'
 import { NavigationFooter } from 'components/shared/navigation-footer'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { useFormContext } from 'react-hook-form'
 import { Flex } from 'theme-ui'

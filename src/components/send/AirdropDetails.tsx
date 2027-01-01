@@ -1,8 +1,8 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import { useFormContext } from 'react-hook-form'
 import { Box, Flex } from 'theme-ui'
-import pMap from 'p-map'
+import { mapWithConcurrency } from 'utils/js/mapWithConcurrency'
 import {
 	FileDropZone,
 	RadioCard as RadioCardSelector,
@@ -118,7 +118,7 @@ const AirdropDetailsForm = () => {
 			? input.target.files
 			: input.map(fi => fi.getFile())
 
-		return pMap(
+		return mapWithConcurrency(
 			fileList,
 			async (file: File & { parsedNFTs: (NFT & { recipient?: string })[] }) => {
 				const result = await readCSVFile(file)
@@ -132,7 +132,7 @@ const AirdropDetailsForm = () => {
 
 				return file
 			},
-			{ concurrency: 1 }
+			1
 		)
 	}
 

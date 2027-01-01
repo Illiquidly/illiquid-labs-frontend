@@ -1,5 +1,5 @@
 import { CopyIcon } from 'assets/icons/action'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import { useState } from 'react'
 import { ActionButton, CopyFieldContainer } from './CopyField.styled'
 

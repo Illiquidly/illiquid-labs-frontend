@@ -1,7 +1,7 @@
 import { useRouter } from 'next/router'
 import { Box, Flex } from 'theme-ui'
 import { useFieldArray, useFormContext } from 'react-hook-form'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import { TextAreaField, TextInputField } from 'components/form'
 
 import { NavigationFooter } from 'components/shared/navigation-footer'

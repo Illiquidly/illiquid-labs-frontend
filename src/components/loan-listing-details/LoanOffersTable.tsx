@@ -11,7 +11,7 @@ import {
 	OverflowTip,
 	Button,
 } from 'components/ui'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 
 import { Box, Flex } from 'theme-ui'
@@ -40,6 +40,7 @@ import {
 	NameServiceImagePlaceholder,
 	TokenChip,
 } from './styled'
+import { asStringArray } from 'utils/js/asStringArray'
 
 const Container = styled(Flex)`
 	flex-direction: column;
@@ -60,9 +61,9 @@ function LoanOffersTable({
 	const networkName = getNetworkName()
 	const myAddress = useAddress()
 
-	const columns: Array<string> = t('loan-listings:loan-offers.table.columns', {
+	const columns: Array<string> = asStringArray(t('loan-listings:loan-offers.table.columns', {
 		returnObjects: true,
-	})
+	}))
 
 	const { loanId, borrower } = loan ?? {}
 

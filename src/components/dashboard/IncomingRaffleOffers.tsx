@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import useAddress from 'hooks/useAddress'
 import { OUTGOING_RAFFLES, RAFFLES } from 'constants/useQueryKeys'
@@ -8,6 +8,7 @@ import { MultiSelectAccordionInputOption } from 'components/ui/multi-select-acco
 import { RafflesService, RAFFLE_STATE } from 'services/api/rafflesService'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 import RaffleOffers from './RafflesOffers'
+import { asStringArray } from 'utils/js/asStringArray'
 
 function IncomingRaffleOffers() {
 	const [page, setPage] = React.useState(1)
@@ -22,9 +23,9 @@ function IncomingRaffleOffers() {
 		finishedStatusLabel,
 		cancelledStatusLabel,
 		claimedStatusLabel,
-	]: Array<string> = t('raffle-listings:statuses', {
+	]: Array<string> = asStringArray(t('raffle-listings:statuses', {
 		returnObjects: true,
-	})
+	}))
 
 	const statusOptions = [
 		{

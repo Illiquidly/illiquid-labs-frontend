@@ -4,7 +4,7 @@ import { Img } from 'react-image'
 import { Box, Flex } from 'theme-ui'
 import styled from '@emotion/styled'
 import { useWallet, WalletStatus } from '@terra-money/wallet-kit'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 
 import {
 	ChevronDownSmallIcon,

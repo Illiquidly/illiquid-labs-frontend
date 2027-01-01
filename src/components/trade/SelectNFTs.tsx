@@ -1,6 +1,6 @@
 import NiceModal from '@ebay/nice-modal-react'
 import { Box, Flex, Text } from 'theme-ui'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import { useFormContext } from 'react-hook-form'
 
 import TradeAssetImage from 'assets/images/TradeAsset'

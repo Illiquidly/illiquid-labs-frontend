@@ -6,7 +6,7 @@ import { LoanOffersTable } from 'components/loan-listing-details'
 import { LoanStateBadge } from 'components/shared/loan/listing-card'
 import { Badge, Button, OverflowTip } from 'components/ui'
 import { clamp } from 'lodash'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { Loan, LOAN_STATE } from 'services/api/loansService'
 import { NFT } from 'services/api/walletNFTsService'
@@ -73,8 +73,7 @@ function LoanOfferCard({
 
 	return (
 		<Flex sx={{ flexDirection: 'column' }}>
-			<Link passHref href={href} disabled={disabled}>
-				<a>
+			<Link href={href} disabled={disabled}>
 					<CardContainer>
 						<ImageSection>
 							{imageUrl?.every(img => img === '') ? (
@@ -240,7 +239,6 @@ function LoanOfferCard({
 							</Flex>
 						</Flex>
 					</CardContainer>
-				</a>
 			</Link>
 
 			<Flex sx={{ flex: 1, maxHeight: '40px' }}>

@@ -1,6 +1,6 @@
 import React from 'react'
 import { Box, Flex } from 'theme-ui'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import NiceModal from '@ebay/nice-modal-react'
 import { useQuery } from '@tanstack/react-query'
 import { useDebounce } from 'react-use'
@@ -26,7 +26,7 @@ import {
 
 import { MultiSelectAccordionInputOption } from 'components/ui/multi-select-accordion-input/MultiSelectAccordionInput'
 import useIsTablet from 'hooks/react/useIsTablet'
-import { makeStaticPaths, makeStaticProps } from 'lib'
+import { makeStaticPaths, makeStaticProps } from 'lib/getStatic'
 import { SupportedCollectionsService } from 'services/api'
 import { Trade, TradesService, TRADE_STATE } from 'services/api/tradesService'
 
@@ -60,6 +60,7 @@ import { TRADE_LISTINGS_TYPE } from 'constants/listings'
 import { GRID_TYPE, TradeGridController } from 'components/shared/trade'
 import { LayoutContainer, Page } from 'components/layout'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
+import { asStringArray } from 'utils/js/asStringArray'
 
 const getStaticProps = makeStaticProps(['common', 'trade-listings'])
 const getStaticPaths = makeStaticPaths()
@@ -82,9 +83,9 @@ export default function TradeListings() {
 			}
 		)
 
-	const statusesLabels: Array<string> = t('trade-listings:statuses', {
+	const statusesLabels: Array<string> = asStringArray(t('trade-listings:statuses', {
 		returnObjects: true,
-	})
+	}))
 	const statusOptions = [
 		{
 			label: statusesLabels[0],

@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import TradeIcon from 'assets/icons/mixed/components/TradeIcon'
 import useAddress from 'hooks/useAddress'
 import moment from 'moment'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import { useRouter } from 'next/router'
 import React from 'react'
 import {

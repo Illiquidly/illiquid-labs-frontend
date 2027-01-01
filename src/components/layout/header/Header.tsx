@@ -3,7 +3,7 @@ import { Box, Flex, IconButton } from 'theme-ui'
 import { Link } from 'components/link'
 import * as ROUTES from 'constants/routes'
 import useHeaderActions from 'hooks/useHeaderActions'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import {
 	ArrowShapeRightOutlineIcon,
 	DoorArrowRightOutlineIcon,
@@ -98,10 +98,8 @@ function Header() {
 							maxHeight: ['38.63px', '42px'],
 						}}
 					>
-						<Link passHref href={ROUTES.DASHBOARD}>
-							<a>
-								<IlliquidlyFooterLogo width='100%' height='100%' />
-							</a>
+						<Link href={ROUTES.DASHBOARD}>
+							<IlliquidlyFooterLogo width='100%' height='100%' />
 						</Link>
 					</Box>
 					<LinksContainer>

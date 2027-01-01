@@ -21,7 +21,6 @@ export const formatDecimal = (num: BigSource) => {
 
 	const [integer, decimal] = decimalNum.split('.')
 
-	// eslint-disable-next-line sonarjs/no-nested-template-literals
 	return `${numeral(integer).format('0,0')}${decimal ? `.${decimal}` : ''}`
 }
 

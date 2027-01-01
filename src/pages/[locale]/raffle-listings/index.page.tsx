@@ -1,11 +1,11 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import { useDebounce } from 'react-use'
 import NiceModal from '@ebay/nice-modal-react'
 import { useQuery } from '@tanstack/react-query'
 import { Box, Flex } from 'theme-ui'
 
-import { makeStaticPaths, makeStaticProps } from 'lib'
+import { makeStaticPaths, makeStaticProps } from 'lib/getStatic'
 import useHeaderActions from 'hooks/useHeaderActions'
 import CreateRaffleListing from 'components/shared/header-actions/create-raffle-listing/CreateRaffleListing'
 import {
@@ -62,6 +62,7 @@ import {
 	Tabs,
 } from 'components/ui'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
+import { asStringArray } from 'utils/js/asStringArray'
 
 const getStaticProps = makeStaticProps(['common', 'raffle-listings'])
 const getStaticPaths = makeStaticPaths()
@@ -90,9 +91,9 @@ export default function RaffleListings() {
 		finishedStatusLabel,
 		cancelledStatusLabel,
 		claimedStatusLabel,
-	]: Array<string> = t('raffle-listings:statuses', {
+	]: Array<string> = asStringArray(t('raffle-listings:statuses', {
 		returnObjects: true,
-	})
+	}))
 
 	const statusOptions = [
 		{
@@ -227,7 +228,6 @@ export default function RaffleListings() {
 	)
 
 	React.useEffect(() => {
-		// eslint-disable-next-line security/detect-object-injection
 		const fnc = {
 			[RAFFLE_LISTINGS_TYPE.MY_LISTINGS]: () => {
 				setSort('ASC')

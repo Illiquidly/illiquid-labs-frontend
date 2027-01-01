@@ -1,5 +1,5 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import NiceModal from '@ebay/nice-modal-react'
 import { Box, Flex } from 'theme-ui'
 import moment from 'moment'
@@ -16,7 +16,7 @@ import {
 	Loader,
 } from 'components/ui'
 
-import { makeStaticPaths, makeStaticProps } from 'lib'
+import { makeStaticPaths, makeStaticProps } from 'lib/getStatic'
 
 import {
 	Row,

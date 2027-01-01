@@ -14,7 +14,7 @@ import {
 	OverflowTip,
 } from 'components/ui'
 import moment from 'moment'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import {
 	CounterTrade,
@@ -60,6 +60,7 @@ import {
 	ViewCounterOfferModalProps,
 } from './modals/view-counter-offer-modal'
 import WithdrawCancelledCounterModal from './modals/withdraw-cancelled-counter-modal/WithdrawCancelledCounterModal'
+import { asStringArray } from 'utils/js/asStringArray'
 
 const Container = styled(Flex)`
 	flex-direction: column;
@@ -265,12 +266,12 @@ function CounterOffersTable({
 	}
 
 	const { t } = useTranslation(['common', 'trade-listings'])
-	const columns: Array<string> = t(
+	const columns: Array<string> = asStringArray(t(
 		'trade-listings:counter-offers.table.columns',
 		{
 			returnObjects: true,
 		}
-	)
+	))
 
 	const myAddress = useAddress()
 	const isMyTrade = trade?.tradeInfo?.owner === myAddress

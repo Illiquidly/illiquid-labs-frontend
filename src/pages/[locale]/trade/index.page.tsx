@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { FormProvider, SubmitHandler, useForm } from 'react-hook-form'
 import { DevTool } from '@hookform/devtools'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import { Text } from 'theme-ui'
 import NiceModal from '@ebay/nice-modal-react'
 import { yupResolver } from '@hookform/resolvers/yup'
@@ -28,7 +28,7 @@ import {
 
 import { CREATE_TRADE_LISTING_FORM_STEPS } from 'constants/steps'
 import { useStep } from 'hooks/react/useStep'
-import { makeStaticPaths, makeStaticProps } from 'lib'
+import { makeStaticPaths, makeStaticProps } from 'lib/getStatic'
 
 import * as ROUTES from 'constants/routes'
 import useHeaderActions from 'hooks/useHeaderActions'
@@ -47,6 +47,7 @@ import { TxBroadcastingModal } from 'components/shared'
 import { LayoutContainer, Page } from 'components/layout'
 import { MobileSteps, Steps } from 'components/ui'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
+import { asStringArray } from 'utils/js/asStringArray'
 
 const getStaticProps = makeStaticProps(['common', 'trade'])
 const getStaticPaths = makeStaticPaths()
@@ -61,9 +62,9 @@ export default function Trade() {
 		tradeDetailsLabel,
 		chooseVisibilityLabel,
 		confirmListingLabel,
-	]: Array<string> = t('trade:steps', {
+	]: Array<string> = asStringArray(t('trade:steps', {
 		returnObjects: true,
-	})
+	}))
 	const [step, { setStep, goToNextStep, goToPrevStep, canGoToNextStep }] =
 		useStep(4)
 	const [steps] = useState([

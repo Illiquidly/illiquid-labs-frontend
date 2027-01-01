@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import useAddress from 'hooks/useAddress'
 import { TradesService } from 'services/api'
@@ -9,6 +9,7 @@ import { TRADE_STATE } from 'services/api/tradesService'
 import { MultiSelectAccordionInputOption } from 'components/ui/multi-select-accordion-input/MultiSelectAccordionInput'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 import TradeOffers from './TradeOffers'
+import { asStringArray } from 'utils/js/asStringArray'
 
 function OutgoingTradeOffers() {
 	const networkName = getNetworkName()
@@ -23,9 +24,9 @@ function OutgoingTradeOffers() {
 		publishedStatusLabel,
 		counteredStatusLabel,
 		acceptedStatusLabel,
-	]: Array<string> = t('dashboard:trades:statuses', {
+	]: Array<string> = asStringArray(t('dashboard:trades:statuses', {
 		returnObjects: true,
-	})
+	}))
 	const statusOptions = [
 		{
 			label: activeStatusLabel,

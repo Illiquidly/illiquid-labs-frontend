@@ -1,5 +1,5 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 
 import { Box, Flex } from 'theme-ui'
 import NiceModal from '@ebay/nice-modal-react'

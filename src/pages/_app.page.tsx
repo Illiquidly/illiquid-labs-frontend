@@ -10,11 +10,12 @@ import {
 } from '@terra-money/wallet-kit'
 import TerraStationMobileWallet from '@terra-money/terra-station-mobile'
 
-import { appWithTranslation } from 'next-i18next'
+import { appWithTranslation } from 'next-i18next/pages'
 import { AppProps } from 'next/app'
 import { NextComponentType, NextPageContext } from 'next/types'
-import { ThemeProvider } from 'theme-ui'
+import { ThemeUIProvider } from 'theme-ui'
 import { GoogleAnalytics } from 'nextjs-google-analytics'
+import { NuqsAdapter } from 'nuqs/adapters/next/pages'
 
 import { theme } from 'constants/theme'
 import blockchain from 'utils/blockchain/terraUtils'
@@ -40,7 +41,7 @@ const Main = ({
 	Component,
 	pageProps,
 }: {
-	Component: NextComponentType<NextPageContext, any, {}>
+	Component: NextComponentType<NextPageContext, any, object>
 	pageProps: any
 }) => {
 	const wallet = useWallet()
@@ -52,20 +53,22 @@ const Main = ({
 	blockchain.setLcdClient(lcdClient)
 
 	return (
-		<QueryClientProvider client={queryClient}>
-			<ThemeProvider theme={theme}>
-				<NiceModal.Provider>
-					<GoogleAnalytics trackPageViews />
-					<Component {...pageProps} />
-				</NiceModal.Provider>
-			</ThemeProvider>
-		</QueryClientProvider>
+		<NuqsAdapter>
+			<QueryClientProvider client={queryClient}>
+				<ThemeUIProvider theme={theme}>
+					<NiceModal.Provider>
+						<GoogleAnalytics trackPageViews />
+						<Component {...pageProps} />
+					</NiceModal.Provider>
+				</ThemeUIProvider>
+			</QueryClientProvider>
+		</NuqsAdapter>
 	)
 }
 
 const App = (props: AppProps) => {
 	const [defaultNetworks, setDefaultNetworks] = useState<InfoResponse | null>(
-		null
+		null,
 	)
 
 	useEffect(() => {

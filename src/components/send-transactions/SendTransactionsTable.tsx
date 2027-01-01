@@ -13,7 +13,7 @@ import {
 	Tabs,
 	Tab,
 } from 'components/ui'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 
 import { Box, Flex } from 'theme-ui'
@@ -53,6 +53,7 @@ import {
 	PreviewNFTsSection,
 	TabsSection,
 } from './styled'
+import { asStringArray } from 'utils/js/asStringArray'
 
 const Container = styled(Flex)`
 	flex-direction: column;
@@ -90,12 +91,12 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 		SEND_TYPE_TABS.ALL
 	)
 	const { t } = useTranslation(['common', 'send-transactions'])
-	const columns: Array<string> = t(
+	const columns: Array<string> = asStringArray(t(
 		'send-transactions:transactions.table.columns',
 		{
 			returnObjects: true,
 		}
-	)
+	))
 
 	const [page, setPage] = React.useState(1)
 	const [infiniteData, setInfiniteData] = React.useState<SendTransaction[]>([])

@@ -1,8 +1,4 @@
-import pMemoize from 'p-memoize'
 import { axios } from 'services/axios'
-
-// TODO: remove memo, react query can handle that
-const memoizedAxiosGet = pMemoize(axios.get)
 
 export type SupportedCollectionGetResponse = {
 	collectionName: string
@@ -13,7 +9,7 @@ export class SupportedCollectionsService {
 	static async getSupportedCollections(
 		networkName: string
 	): Promise<SupportedCollectionGetResponse[]> {
-		const response = (await memoizedAxiosGet(
+		const response = (await axios.get(
 			`/collections/registered-nfts/${networkName}/`
 		)) as { data: { [key: string]: { name: string; contract: string } } }
 

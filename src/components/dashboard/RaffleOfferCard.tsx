@@ -6,7 +6,7 @@ import { RaffleParticipantsTable } from 'components/raffle-listing-details'
 import RaffleStateBadge from 'components/shared/raffle/listing-card/RaffleStateBadge'
 import { Badge, Button, OverflowTip } from 'components/ui'
 import moment from 'moment'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { Raffle, RAFFLE_STATE } from 'services/api/rafflesService'
 import { NFT } from 'services/api/walletNFTsService'
@@ -68,8 +68,7 @@ function RaffleOfferCard({
 
 	return (
 		<Flex sx={{ flexDirection: 'column' }}>
-			<Link passHref href={href} disabled={disabled}>
-				<a>
+			<Link href={href} disabled={disabled}>
 					<CardContainer>
 						<ImageSection>
 							{imageUrl?.every(img => img === '') ? (
@@ -193,7 +192,6 @@ function RaffleOfferCard({
 							</Flex>
 						</Flex>
 					</CardContainer>
-				</a>
 			</Link>
 
 			<Flex sx={{ flex: 1, maxHeight: '40px' }}>

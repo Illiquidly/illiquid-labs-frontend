@@ -2,7 +2,7 @@ import React from 'react'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { useRouter } from 'next/router'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import NiceModal from '@ebay/nice-modal-react'
 
 import {
@@ -14,7 +14,7 @@ import {
 	AttributeCard as PrimaryAttributeCard,
 } from 'components/ui'
 
-import { makeStaticPaths, makeStaticProps } from 'lib'
+import { makeStaticPaths, makeStaticProps } from 'lib/getStatic'
 import { Box, Flex } from 'theme-ui'
 import moment from 'moment'
 

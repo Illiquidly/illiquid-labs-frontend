@@ -1,5 +1,5 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import { Box, Flex } from 'theme-ui'
 
 import AirdropperImg from 'assets/images/AirdropperImg'
@@ -10,7 +10,7 @@ import {
 	SendTransactionsTable,
 	Title,
 } from 'components/send-transactions'
-import { makeStaticPaths, makeStaticProps } from 'lib'
+import { makeStaticPaths, makeStaticProps } from 'lib/getStatic'
 import * as ROUTES from 'constants/routes'
 import { SEND_TYPE } from 'constants/sendTypes'
 import { LinkButton } from 'components/link'

@@ -4,7 +4,7 @@ import { Box, Flex, IconButton } from 'theme-ui'
 import { useTheme } from '@emotion/react'
 import { useQuery } from '@tanstack/react-query'
 import { isEmpty } from 'lodash'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 
 import { ModalCloseIcon } from 'assets/icons/modal'
 import {

@@ -4,7 +4,7 @@ import {
 	CollectionsBoxesIcon,
 } from 'assets/icons/mixed'
 import { Checkbox } from 'components/ui/checkbox'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { Box, IconButton } from 'theme-ui'
 

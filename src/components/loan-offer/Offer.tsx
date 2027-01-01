@@ -1,5 +1,5 @@
 import { Button, Card } from 'components/ui'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { Flex } from 'theme-ui'
 import { useFormContext } from 'react-hook-form'

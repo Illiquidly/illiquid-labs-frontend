@@ -1,7 +1,7 @@
 import React from 'react'
 import { Box, Flex, IconButton } from 'theme-ui'
 import { useQuery } from '@tanstack/react-query'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 import { useTheme } from '@emotion/react'
 import { uniqBy } from 'lodash'
@@ -134,7 +134,7 @@ export const ViewCounterOfferModal = NiceModal.create(
 								</ModalContentHeader>
 								<ModalContentHeader>
 									{coins.map(({ amount, currency }) => (
-										<CoinText>{`${amount} ${currency}`}</CoinText>
+										<CoinText key={`${currency}-${amount}`}>{`${amount} ${currency}`}</CoinText>
 									))}
 								</ModalContentHeader>
 							</Flex>

@@ -3,7 +3,7 @@ import moment from 'moment'
 import NiceModal from '@ebay/nice-modal-react'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { DevTool } from '@hookform/devtools'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import { Text } from 'theme-ui'
 import { FormProvider, SubmitHandler, useForm } from 'react-hook-form'
 
@@ -28,7 +28,7 @@ import {
 
 import { CREATE_RAFFLE_LISTING_FORM_STEPS } from 'constants/steps'
 import { useStep } from 'hooks/react/useStep'
-import { makeStaticPaths, makeStaticProps } from 'lib'
+import { makeStaticPaths, makeStaticProps } from 'lib/getStatic'
 
 import * as ROUTES from 'constants/routes'
 import useHeaderActions from 'hooks/useHeaderActions'
@@ -45,6 +45,7 @@ import { TxBroadcastingModal } from 'components/shared'
 import { LayoutContainer, Page } from 'components/layout'
 import { MobileSteps, Steps } from 'components/ui'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
+import { asStringArray } from 'utils/js/asStringArray'
 
 const getStaticProps = makeStaticProps(['common', 'raffle'])
 const getStaticPaths = makeStaticPaths()
@@ -59,7 +60,7 @@ export default function Raffle() {
 		selectNFTsLabel,
 		raffleDetailsLabel,
 		confirmRaffleLabel,
-	]: Array<string> = t('raffle:steps', { returnObjects: true })
+	]: Array<string> = asStringArray(t('raffle:steps', { returnObjects: true }))
 	const [step, { setStep, goToNextStep, goToPrevStep, canGoToNextStep }] =
 		useStep(3)
 	const [steps] = useState([

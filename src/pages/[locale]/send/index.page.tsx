@@ -3,7 +3,7 @@ import { useStep } from 'hooks/react/useStep'
 import { useRouter } from 'next/router'
 import { FormProvider, SubmitHandler, useForm } from 'react-hook-form'
 import { DevTool } from '@hookform/devtools'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import NiceModal from '@ebay/nice-modal-react'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { Text } from 'theme-ui'
@@ -30,7 +30,7 @@ import {
 	CREATE_AIRDROP_FROM_STEPS,
 	CREATE_SEND_FORM_STEPS,
 } from 'constants/steps'
-import { makeStaticPaths, makeStaticProps } from 'lib'
+import { makeStaticPaths, makeStaticProps } from 'lib/getStatic'
 
 import useHeaderActions from 'hooks/useHeaderActions'
 import { TxReceipt } from 'services/blockchain/blockchain.interface'
@@ -52,6 +52,7 @@ import { LayoutContainer, Page } from 'components/layout'
 import { MobileSteps, Steps } from 'components/ui'
 import { ExitSend } from 'components/shared/header-actions/exit-send'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
+import { asStringArray } from 'utils/js/asStringArray'
 
 const getStaticProps = makeStaticProps(['common', 'send'])
 const getStaticPaths = makeStaticPaths()
@@ -73,7 +74,7 @@ export default function Send() {
 		recipientDetailsLabel,
 		confirmSendLabel,
 		airdropDetails,
-	]: Array<string> = t('send:steps', { returnObjects: true })
+	]: Array<string> = asStringArray(t('send:steps', { returnObjects: true }))
 	const [step, { setStep, goToNextStep, goToPrevStep, canGoToNextStep }] =
 		useStep(3)
 

@@ -1,7 +1,7 @@
 import React from 'react'
 import * as ROUTES from 'constants/routes'
 
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import { LinkButton } from 'components/link'
 
 export default function ExitCreateRaffleListing() {

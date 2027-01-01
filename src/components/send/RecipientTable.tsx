@@ -10,12 +10,13 @@ import {
 	TableHeadRow,
 	TableHeadRowCell,
 } from 'components/ui'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { NFT } from 'services/api/walletNFTsService'
 import { Flex } from 'theme-ui'
 import getShortText from 'utils/js/getShortText'
 import useInfiniteData from 'utils/react/useInfiniteData'
+import { asStringArray } from 'utils/js/asStringArray'
 
 interface RecipientTableProps {
 	nfts: (NFT & { recipient: string })[]
@@ -30,9 +31,9 @@ const Container = styled(Flex)`
 export default function RecipientTable({ nfts }: RecipientTableProps) {
 	const { t } = useTranslation(['send'])
 
-	const columns: Array<string> = t('send:recipients.table.columns', {
+	const columns: Array<string> = asStringArray(t('send:recipients.table.columns', {
 		returnObjects: true,
-	})
+	}))
 
 	const { data, loadMore, hasMore } = useInfiniteData<
 		NFT & { recipient: string }

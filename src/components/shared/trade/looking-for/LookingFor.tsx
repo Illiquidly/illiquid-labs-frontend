@@ -1,6 +1,6 @@
 import Tooltip from 'rc-tooltip'
 import { Box, Flex } from 'theme-ui'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 
 import { Collection } from 'services/api/walletNFTsService'
 import { LunaIcon } from 'assets/icons/mixed'

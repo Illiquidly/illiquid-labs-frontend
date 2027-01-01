@@ -4,7 +4,7 @@ import TradeIcon from 'assets/icons/mixed/components/TradeIcon'
 import ImagePlaceholder from 'assets/images/ImagePlaceholder'
 import { Link } from 'components/link'
 import { Badge } from 'components/ui'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { TRADE_STATE } from 'services/api/tradesService'
 import { Collection, NFT } from 'services/api/walletNFTsService'
@@ -72,8 +72,7 @@ function ListingCard({
 	const { t } = useTranslation('common')
 
 	return (
-		<Link passHref href={href} disabled={disabled}>
-			<a>
+		<Link href={href} disabled={disabled}>
 				<CardContainer unavailable={unavailable}>
 					{unavailable && <ListingOverlay>{unavailableText}</ListingOverlay>}
 					<ImageSection>
@@ -165,7 +164,6 @@ function ListingCard({
 						hasLookingFor={hasLookingFor}
 					/>
 				</CardContainer>
-			</a>
 		</Link>
 	)
 }

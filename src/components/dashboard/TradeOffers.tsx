@@ -16,7 +16,7 @@ import {
 import { CollectionsBoxesIcon, TargetIcon } from 'assets/icons/mixed'
 import { NFT } from 'services/api/walletNFTsService'
 import { TradesResponse } from 'services/api/tradesService'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import { VERIFIED_COLLECTIONS } from 'constants/useQueryKeys'
 import { WalletStatus, useWallet } from '@terra-money/wallet-kit'
 import { SupportedCollectionsService } from 'services/api'

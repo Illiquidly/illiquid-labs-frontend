@@ -1,5 +1,5 @@
 import { Badge, OverflowTip } from 'components/ui'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { LOAN_STATE } from 'services/api/loansService'
 import { Flex } from 'theme-ui'

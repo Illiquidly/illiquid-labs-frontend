@@ -1,6 +1,6 @@
 import { ArrowLeftIcon } from 'assets/icons/mixed'
 import { Flex } from 'theme-ui'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 
 import NotFoundImg from 'assets/images/NotFoundImg'
 import React from 'react'

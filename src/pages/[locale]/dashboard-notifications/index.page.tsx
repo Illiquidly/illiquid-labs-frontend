@@ -1,8 +1,8 @@
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { Flex } from 'theme-ui'
 
-import { makeStaticPaths, makeStaticProps } from 'lib'
+import { makeStaticPaths, makeStaticProps } from 'lib/getStatic'
 import { LayoutContainer, Page } from 'components/layout'
 import { Notifications } from 'components/shared'
 

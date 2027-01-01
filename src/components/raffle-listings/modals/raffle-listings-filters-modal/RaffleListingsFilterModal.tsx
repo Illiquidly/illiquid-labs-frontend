@@ -6,7 +6,7 @@ import Modal from 'components/ui/modal/Modal'
 import MultiSelectAccordionInput, {
 	MultiSelectAccordionInputOption,
 } from 'components/ui/multi-select-accordion-input/MultiSelectAccordionInput'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { SupportedCollectionGetResponse } from 'services/api/supportedCollectionsService'
 import { Flex, IconButton } from 'theme-ui'

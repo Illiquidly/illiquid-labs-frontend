@@ -5,7 +5,7 @@ import { Link } from 'components/link'
 import { LookingFor, TradeStateBadge } from 'components/shared/trade'
 import { CounterOffersTable } from 'components/trade-listing-details'
 import { Badge, Button, OverflowTip } from 'components/ui'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { Trade, TRADE_STATE } from 'services/api/tradesService'
 import { Collection, NFT } from 'services/api/walletNFTsService'
@@ -65,8 +65,7 @@ function TradeOfferCard({
 
 	return (
 		<Flex sx={{ flexDirection: 'column' }}>
-			<Link passHref href={href} disabled={disabled}>
-				<a>
+			<Link href={href} disabled={disabled}>
 					<CardContainer>
 						<ImageSection>
 							{imageUrl?.every(img => img === '') ? (
@@ -144,7 +143,6 @@ function TradeOfferCard({
 							/>
 						</Box>
 					</CardContainer>
-				</a>
 			</Link>
 			<Flex sx={{ flex: 1, maxHeight: '40px' }}>
 				<Button

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Text } from 'theme-ui'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import NiceModal from '@ebay/nice-modal-react'
 import { yupResolver } from '@hookform/resolvers/yup'
 
@@ -24,7 +24,7 @@ import {
 
 import { CREATE_LOAN_LISTING_FORM_STEPS } from 'constants/steps'
 import { useStep } from 'hooks/react/useStep'
-import { makeStaticPaths, makeStaticProps } from 'lib'
+import { makeStaticPaths, makeStaticProps } from 'lib/getStatic'
 import { FormProvider, SubmitHandler, useForm } from 'react-hook-form'
 
 import * as ROUTES from 'constants/routes'
@@ -44,6 +44,7 @@ import { LayoutContainer, Page } from 'components/layout'
 import { MobileSteps, Steps } from 'components/ui'
 import { ExitCreateLoanListing } from 'components/shared/header-actions/exit-create-loan-listing'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
+import { asStringArray } from 'utils/js/asStringArray'
 
 const getStaticProps = makeStaticProps(['common', 'loan'])
 const getStaticPaths = makeStaticPaths()
@@ -53,9 +54,9 @@ export default function Loan() {
 	const { t } = useTranslation(['common', 'loan'])
 	useHeaderActions(<ExitCreateLoanListing />)
 	const [selectNFTsLabel, loanDetailsLabel, confirmListingLabel]: Array<string> =
-		t('loan:steps', {
+		asStringArray(t('loan:steps', {
 			returnObjects: true,
-		})
+		}))
 	const [step, { goToNextStep, goToPrevStep, canGoToNextStep, setStep }] =
 		useStep(3)
 	const [steps] = useState([

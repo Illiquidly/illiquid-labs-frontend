@@ -1,4 +1,4 @@
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import IlliquidlyFooterLogo from 'assets/images/IlliquidLabsLogo'
 import * as ROUTES from 'constants/routes'
 import { Box, Flex, IconButton } from 'theme-ui'
@@ -35,10 +35,8 @@ function Footer() {
 								maxHeight: ['38.63px', '42px'],
 							}}
 						>
-							<Link passHref href={ROUTES.DASHBOARD}>
-								<a>
-									<IlliquidlyFooterLogo width='100%' height='100%' />
-								</a>
+							<Link href={ROUTES.DASHBOARD}>
+								<IlliquidlyFooterLogo width='100%' height='100%' />
 							</Link>
 						</Box>
 						<LightText sx={{ margin: '16px 0 40px' }}>{t('description')}</LightText>

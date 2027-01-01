@@ -5,7 +5,7 @@ import { IconButton } from 'theme-ui'
 import { ModalCloseIcon } from 'assets/icons/modal'
 import { ModalLayoutContainer } from 'components/layout'
 import { useTheme } from '@emotion/react'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import {
 	ModalBody,
 	ModalContainer,

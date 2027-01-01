@@ -1,7 +1,7 @@
 import React from 'react'
 import styled from '@emotion/styled'
 import { Box, Flex } from 'theme-ui'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import { useQuery } from '@tanstack/react-query'
 
 import { GRID_TYPE, TradeGridController } from 'components/shared/trade'

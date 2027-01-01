@@ -1,5 +1,5 @@
 import { Loader } from 'components/ui'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { SupportedCollectionGetResponse } from 'services/api/supportedCollectionsService'
 import { NFT } from 'services/api/walletNFTsService'

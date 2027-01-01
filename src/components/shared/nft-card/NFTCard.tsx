@@ -3,7 +3,7 @@ import CheckedOutlineIcon from 'assets/icons/32pt/CheckedOutlineIcon'
 import ImagePlaceholder from 'assets/images/ImagePlaceholder'
 import { OverflowTip } from 'components/ui'
 import { noop } from 'lodash'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { Box, Flex } from 'theme-ui'
 

@@ -1,6 +1,6 @@
 import React from 'react'
 import { Flex, IconButton } from 'theme-ui'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 import { useTheme } from '@emotion/react'
@@ -43,12 +43,7 @@ import {
 	ModalActions,
 } from './EditModal.styled'
 
-type LookingFor = {
-	amount?: string
-	currency?: 'LUNA'
-	collectionName?: string
-	collectionAddress?: string
-}
+import { LookingFor } from 'types/trade'
 
 export interface EditModalProps {
 	initialLookingFor?: LookingFor[]

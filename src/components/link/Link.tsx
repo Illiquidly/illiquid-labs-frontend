@@ -1,6 +1,6 @@
 import React from 'react'
 import { useRouter } from 'next/router'
-import Link from 'next/link'
+import NextLink from 'next/link'
 import { withForwardRef } from 'hoc'
 
 const LinkComponent = ({
@@ -14,7 +14,9 @@ const LinkComponent = ({
 	const locale = rest?.locale || router?.query.locale || ''
 	let href = rest.href || router.asPath
 	let skip = skipLocaleHandling
-	if (href.indexOf('http') === 0) skip = true
+	if (typeof href === 'string' && href.indexOf('http') === 0) {
+		skip = true
+	}
 	if (locale && !skip) {
 		href = href
 			? `/${locale}${href}`
@@ -26,9 +28,9 @@ const LinkComponent = ({
 	}
 
 	return (
-		<Link ref={forwardedRef} href={href}>
+		<NextLink ref={forwardedRef} href={href}>
 			{children}
-		</Link>
+		</NextLink>
 	)
 }
 

@@ -10,7 +10,7 @@ import { Link } from 'components/link'
 import { Badge } from 'components/ui'
 import useNameService from 'hooks/useNameService'
 import moment from 'moment'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { RAFFLE_STATE } from 'services/api/rafflesService'
 import { NFT } from 'services/api/walletNFTsService'
@@ -96,8 +96,7 @@ function ListingCard({
 
 	return (
 		<Box sx={{ overflow: 'hidden' }}>
-			<Link passHref href={href} disabled={disabled}>
-				<a>
+			<Link href={href} disabled={disabled}>
 					<CardContainer hasNoBottomRadius={!!winner}>
 						<ImageSection>
 							{imageUrl?.every(img => img === '') ? (
@@ -263,7 +262,6 @@ function ListingCard({
 							</Flex>
 						</RaffleWinnerSection>
 					)}
-				</a>
 			</Link>
 		</Box>
 	)

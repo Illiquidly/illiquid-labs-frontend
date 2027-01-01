@@ -1,18 +1,17 @@
-/* eslint-disable no-param-reassign */
-module.exports = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+	output: 'export',
 	trailingSlash: true,
 	pageExtensions: ['page.tsx', 'page.ts', 'page.jsx', 'page.js'],
-	webpack(config) {
-		config.module.rules.push({
-			test: /\.svg$/,
-			use: ['@svgr/webpack'],
-		})
-
-		config.resolve.fallback = {
-			...config.resolve.fallback,
-			fs: false,
-		}
-
-		return config
+	images: {
+		unoptimized: true,
+	},
+	agentRules: false,
+	turbopack: {
+		resolveAlias: {
+			fs: './src/lib/empty.ts',
+		},
 	},
 }
+
+module.exports = nextConfig
