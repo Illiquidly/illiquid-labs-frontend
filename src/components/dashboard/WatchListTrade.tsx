@@ -1,4 +1,5 @@
-import WatchListTradeAsset from 'assets/images/WatchListTradeAsset'
+import Image from 'next/image'
+import watchListTradesImage from 'assets/images/watch-list-trades.webp'
 import * as ROUTES from 'constants/routes'
 import WatchListEmptyState from './WatchListEmptyState'
 
@@ -6,7 +7,15 @@ function WatchListTrade() {
 	return (
 		<WatchListEmptyState
 			listingsHref={ROUTES.TRADE_LISTINGS}
-			asset={<WatchListTradeAsset />}
+			asset={
+				<Image
+					src={watchListTradesImage}
+					width={280}
+					height={205}
+					alt=''
+					className='h-full w-full object-contain'
+				/>
+			}
 		/>
 	)
 }

@@ -1,3 +1,4 @@
+import { UserAvatar } from 'components/shared/user-avatar'
 import React from 'react'
 import NiceModal from '@ebay/nice-modal-react'
 import { useRouter } from 'next/router'
@@ -18,12 +19,7 @@ import {
 	LoanOffersTable,
 } from 'components/loan-listing-details'
 
-import {
-	AvatarIcon,
-	CalendarIcon,
-	LunaIcon,
-	WalletIcon,
-} from 'assets/icons/mixed'
+import { CalendarIcon, LunaIcon, WalletIcon } from 'assets/icons/mixed'
 import useHeaderActions from 'hooks/useHeaderActions'
 import { NFT } from 'services/api/walletNFTsService'
 import { asyncAction } from 'utils/js/asyncAction'
@@ -38,7 +34,6 @@ import { LOAN_OFFERS } from 'constants/useQueryKeys'
 import useNameService from 'hooks/useNameService'
 import { CreateListingHeader } from 'components/shared/header-actions/CreateListingHeader'
 import { LOAN_STATE } from 'services/api/loansService'
-import { fromIPFSImageURLtoImageURL } from 'utils/blockchain/ipfs'
 import { BLOCKS_PER_DAY } from 'constants/core'
 import { amountConverter } from 'utils/blockchain/terraUtils'
 
@@ -66,7 +61,6 @@ import {
 	AttributeValue,
 	AttributesCard,
 	OwnerName,
-	OwnerAvatarImg,
 	ParticipantsTitle,
 } from 'components/listing-details'
 
@@ -283,13 +277,7 @@ export default function LoanListingDetails() {
 										<DescriptionCardItem>
 											<div className='flex items-center'>
 												<div className='h-6 w-6 overflow-hidden rounded'>
-													{ownerInfo?.extension?.image ? (
-														<OwnerAvatarImg
-															src={fromIPFSImageURLtoImageURL(ownerInfo?.extension?.image)}
-														/>
-													) : (
-														<AvatarIcon width='100%' height='100%' />
-													)}
+													<UserAvatar imageUrl={ownerInfo?.extension?.image} />
 												</div>
 												{ownerName && (
 													<div className='ml-1'>

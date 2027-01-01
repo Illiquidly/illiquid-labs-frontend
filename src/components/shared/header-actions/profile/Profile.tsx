@@ -1,13 +1,12 @@
+import { UserAvatar } from 'components/shared/user-avatar'
 import NiceModal from '@ebay/nice-modal-react'
 import React from 'react'
-import { FallbackImage as Img } from 'components/ui/fallback-image'
 import { useWallet, WalletStatus } from '@terra-money/wallet-kit'
 
 import {
 	ChevronDownSmallIcon,
 	ChevronUpSmallIcon,
 } from 'assets/icons/24ptOutline'
-import { AvatarIcon } from 'assets/icons/mixed'
 import ViewUserProfileModal, {
 	ViewUserProfileModalProps,
 	ViewUserProfileResultProps,
@@ -16,7 +15,6 @@ import { Button, OverflowTip } from 'components/ui'
 import { HEADER_HEIGHT } from 'constants/components'
 import useAddress, { NO_WALLET } from 'hooks/useAddress'
 import useNameService from 'hooks/useNameService'
-import { fromIPFSImageURLtoImageURL } from 'utils/blockchain/ipfs'
 import { asyncAction } from 'utils/js/asyncAction'
 import getShortText from 'utils/js/getShortText'
 import { MyNFTsModal } from 'components/shared/modals'
@@ -78,14 +76,7 @@ export default function Profile() {
 			>
 				<div className='flex gap-0.5 sm:gap-2'>
 					<div className='h-7 w-7'>
-						{nameServiceInfo?.extension?.image ? (
-							<Img
-								src={fromIPFSImageURLtoImageURL(nameServiceInfo?.extension?.image)}
-								className='h-full w-full rounded-lg'
-							/>
-						) : (
-							<AvatarIcon width='100%' height='100%' />
-						)}
+						<UserAvatar imageUrl={nameServiceInfo?.extension?.image} />
 					</div>
 
 					<div className='hidden flex-col items-start gap-0.5 overflow-hidden sm:flex sm:w-[107px]'>

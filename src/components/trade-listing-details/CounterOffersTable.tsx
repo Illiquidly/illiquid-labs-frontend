@@ -1,3 +1,4 @@
+import { UserAvatar } from 'components/shared/user-avatar'
 import ImagePlaceholder from 'assets/images/ImagePlaceholder'
 import NiceModal from '@ebay/nice-modal-react'
 import {
@@ -32,10 +33,9 @@ import { asyncAction } from 'utils/js/asyncAction'
 import { TxBroadcastingModal } from 'components/shared'
 import useAddress from 'hooks/useAddress'
 import useCounterTradesQuery from 'hooks/query/useCounterTradesQuery'
-import { AvatarIcon, LunaIcon } from 'assets/icons/mixed'
+import { LunaIcon } from 'assets/icons/mixed'
 import { P2PTradingContract } from 'services/blockchain'
 import { HumanCoin } from 'types'
-import { fromIPFSImageURLtoImageURL } from 'utils/blockchain/ipfs'
 import useNameService from 'hooks/useNameService'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 import {
@@ -46,7 +46,6 @@ import WithdrawCancelledCounterModal from './modals/withdraw-cancelled-counter-m
 import { fromNow } from 'utils/js/date'
 import {
 	NameLabel,
-	NameServiceImage,
 	NameServiceImagePlaceholder,
 	PreviewImage,
 	PreviewImageContainer,
@@ -275,11 +274,7 @@ function CounterOffersTable({
 								<TableBodyRowCell style={{ verticalAlign: 'top' }}>
 									<div className='flex gap-3 flex-1'>
 										<NameServiceImagePlaceholder>
-											{profileImage ? (
-												<NameServiceImage src={fromIPFSImageURLtoImageURL(profileImage)} />
-											) : (
-												<AvatarIcon width='100%' height='100%' />
-											)}
+											<UserAvatar imageUrl={profileImage} />
 										</NameServiceImagePlaceholder>
 										<div>
 											<OverflowTip>

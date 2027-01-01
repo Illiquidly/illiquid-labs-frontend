@@ -1,6 +1,7 @@
+import Image from 'next/image'
+import selectNftsImage from 'assets/images/select-nfts.webp'
 import { AttributeCardName } from 'components/ui'
 import { WalletIcon } from 'assets/icons/mixed'
-import TradeAssetImage from 'assets/images/TradeAsset'
 import {
 	Button,
 	AttributeCardContainer,
@@ -102,7 +103,13 @@ export default function SelectNFTs() {
 					</div>
 				) : (
 					<>
-						<TradeAssetImage height='99.84px' width='91.59px' />
+						<Image
+							src={selectNftsImage}
+							width={92}
+							height={100}
+							alt=''
+							className='h-[99.84px] w-[91.59px] object-contain'
+						/>
 						<div className='text-center'>
 							<div className='font-body font-semibold text-xl leading-8 text-gray1000'>
 								Select at least one item

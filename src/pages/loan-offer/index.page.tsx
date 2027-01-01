@@ -1,3 +1,4 @@
+import { UserAvatar } from 'components/shared/user-avatar'
 import React from 'react'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { useRouter } from 'next/router'
@@ -12,12 +13,7 @@ import {
 	AttributeCard as PrimaryAttributeCard,
 } from 'components/ui'
 
-import {
-	ArrowLeftIcon,
-	AvatarIcon,
-	CalendarIcon,
-	WalletIcon,
-} from 'assets/icons/mixed'
+import { ArrowLeftIcon, CalendarIcon, WalletIcon } from 'assets/icons/mixed'
 import useHeaderActions from 'hooks/useHeaderActions'
 import * as ROUTES from 'constants/routes'
 import { NFT } from 'services/api/walletNFTsService'
@@ -245,7 +241,9 @@ export default function LoanCounter() {
 													<DescriptionCard>
 														<DescriptionCardItem style={{ background: '#012539' }}>
 															<div className='flex items-center'>
-																<AvatarIcon />
+																<div className='h-[25px] w-6'>
+																	<UserAvatar />
+																</div>
 																<div className='ml-1 flex-1'>
 																	{`''${loanInfo?.comment ?? ''}''`}
 																</div>

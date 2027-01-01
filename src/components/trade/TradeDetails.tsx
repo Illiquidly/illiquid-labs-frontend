@@ -1,7 +1,8 @@
+import Image from 'next/image'
+import openToOffersImage from 'assets/images/open-to-offers.webp'
+import specifiedCollectionImage from 'assets/images/specified-collection.webp'
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form'
 
-import TradeDetailsOpenToOffers from 'assets/images/TradeDetailsOpenToOffers'
-import TradeDetailsSpecifiedCollection from 'assets/images/TradeDetailsSpecifiedCollection'
 import {
 	MultiSelectInput,
 	RadioCard as RadioCardSelector,
@@ -59,13 +60,29 @@ const TradeDetailsCollectionSelector = () => {
 					<RadioCardSelector
 						value={LOOKING_FOR_TYPE.SPECIFIC}
 						title={'Specify collections & tokens'}
-						Image={<TradeDetailsSpecifiedCollection />}
+						Image={
+							<Image
+								src={specifiedCollectionImage}
+								width={122}
+								height={122}
+								alt=''
+								className='size-[122px] object-contain'
+							/>
+						}
 						{...register('lookingForType')}
 					/>
 					<RadioCardSelector
 						value={LOOKING_FOR_TYPE.ANY}
 						title='Open to any offers'
-						Image={<TradeDetailsOpenToOffers />}
+						Image={
+							<Image
+								src={openToOffersImage}
+								width={122}
+								height={122}
+								alt=''
+								className='size-[122px] object-contain'
+							/>
+						}
 						{...register('lookingForType')}
 					/>
 				</If.Else>

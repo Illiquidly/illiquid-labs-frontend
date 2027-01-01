@@ -1,12 +1,11 @@
-import { AvatarIcon, LunaIcon } from 'assets/icons/mixed'
+import { UserAvatar } from 'components/shared/user-avatar'
+import { LunaIcon } from 'assets/icons/mixed'
 import { Link } from 'components/link'
 import { Badge } from 'components/ui'
 import useNameService from 'hooks/useNameService'
 import React from 'react'
-import { FallbackImage as Img } from 'components/ui/fallback-image'
 import { RAFFLE_STATE } from 'services/api/rafflesService'
 import { NFT } from 'services/api/walletNFTsService'
-import { fromIPFSImageURLtoImageURL } from 'utils/blockchain/ipfs'
 import getShortText from 'utils/js/getShortText'
 import { OverflowTip } from '../../../ui/overflow-tip'
 import {
@@ -167,16 +166,7 @@ function ListingCard({
 						</div>
 						<div className='flex items-center gap-2.5'>
 							<div className='flex h-[34px] w-[34px] flex-col items-center justify-center overflow-hidden rounded-lg p-0'>
-								{nameServiceResolution?.extension?.image ? (
-									<Img
-										src={fromIPFSImageURLtoImageURL(
-											nameServiceResolution?.extension?.image,
-										)}
-										className='min-h-full min-w-full'
-									/>
-								) : (
-									<AvatarIcon width='100%' height='100%' />
-								)}
+								<UserAvatar imageUrl={nameServiceResolution?.extension?.image} />
 							</div>
 							<div className='flex flex-col justify-center'>
 								<div className='font-body text-sm font-semibold leading-[17px] text-gray1000'>

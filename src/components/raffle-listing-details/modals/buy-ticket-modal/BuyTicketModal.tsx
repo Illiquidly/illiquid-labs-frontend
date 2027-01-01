@@ -1,3 +1,5 @@
+import Image from 'next/image'
+import ticketImage from 'assets/images/ticket.webp'
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
 import { ModalCloseIcon } from 'assets/icons/modal'
@@ -11,7 +13,6 @@ import { ModalLayoutContainer } from 'components/layout'
 import { RaffleBuyTicketSchema } from 'constants/validation-schemas/raffle'
 
 import { TextInputField } from 'components/form'
-import TicketImage from 'assets/images/TicketImage'
 import {
 	ModalCloseButton,
 	ModalBody,
@@ -75,7 +76,13 @@ const BuyTicketModal = NiceModal.create(() => {
 								<ModalBody>
 									<div className='flex gap-2'>
 										<div>
-											<TicketImage />
+											<Image
+												src={ticketImage}
+												width={56}
+												height={57}
+												alt=''
+												className='h-[57px] w-[56px] object-contain'
+											/>
 										</div>
 										<div>
 											<p className='font-semibold text-base leading-7 m-0 mb-1'>

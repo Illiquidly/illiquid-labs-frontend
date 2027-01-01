@@ -1,3 +1,4 @@
+import { UserAvatar } from 'components/shared/user-avatar'
 import {
 	Table,
 	TableHead,
@@ -11,7 +12,7 @@ import {
 } from 'components/ui'
 
 import NiceModal from '@ebay/nice-modal-react'
-import { AvatarIcon, LunaIcon } from 'assets/icons/mixed'
+import { LunaIcon } from 'assets/icons/mixed'
 import { Loan, LOAN_STATE } from 'services/api/loansService'
 import {
 	LoanOffer,
@@ -24,12 +25,10 @@ import { TxBroadcastingModal } from 'components/shared'
 import { LoansContract } from 'services/blockchain'
 import { BLOCKS_PER_DAY } from 'constants/core'
 import useNameService from 'hooks/useNameService'
-import { fromIPFSImageURLtoImageURL } from 'utils/blockchain/ipfs'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 import { fromNow } from 'utils/js/date'
 import {
 	NameLabel,
-	NameServiceImage,
 	NameServiceImagePlaceholder,
 	TokenChip,
 } from 'components/listing-details'
@@ -150,11 +149,7 @@ function LoanOffersTable({
 								<TableBodyRowCell style={{ verticalAlign: 'top' }}>
 									<div className='flex gap-3 flex-1'>
 										<NameServiceImagePlaceholder>
-											{profileImage ? (
-												<NameServiceImage src={fromIPFSImageURLtoImageURL(profileImage)} />
-											) : (
-												<AvatarIcon width='100%' height='100%' />
-											)}
+											<UserAvatar imageUrl={profileImage} />
 										</NameServiceImagePlaceholder>
 										<div>
 											<OverflowTip>

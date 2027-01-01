@@ -1,4 +1,5 @@
-import IlliquidlyFooterLogo from 'assets/images/IlliquidLabsLogo'
+import Image from 'next/image'
+import logoImage from 'assets/images/logo.webp'
 import { Link } from 'components/link'
 import * as ROUTES from 'constants/routes'
 import useHeaderActions from 'hooks/useHeaderActions'
@@ -110,7 +111,13 @@ function Header() {
 				<div className='flex'>
 					<div className='max-h-[38.63px] max-w-[127px] cursor-pointer sm:max-h-control sm:max-w-[161px]'>
 						<Link href={ROUTES.DASHBOARD}>
-							<IlliquidlyFooterLogo width='100%' height='100%' />
+							<Image
+								src={logoImage}
+								width={161}
+								height={36}
+								alt='Illiquid Labs'
+								className='h-full w-full object-contain'
+							/>
 						</Link>
 					</div>
 					<div className='ml-6 hidden items-center justify-start gap-2 md:flex'>

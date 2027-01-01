@@ -1,3 +1,4 @@
+import { UserAvatar } from 'components/shared/user-avatar'
 import React from 'react'
 import NiceModal from '@ebay/nice-modal-react'
 import { useQuery } from '@tanstack/react-query'
@@ -18,7 +19,7 @@ import {
 	TradeListingsYouMightLike,
 } from 'components/trade-listing-details'
 
-import { AvatarIcon, CalendarIcon, WalletIcon } from 'assets/icons/mixed'
+import { CalendarIcon, WalletIcon } from 'assets/icons/mixed'
 import useHeaderActions from 'hooks/useHeaderActions'
 import * as ROUTES from 'constants/routes'
 import { TRADE_STATE } from 'services/api/tradesService'
@@ -39,7 +40,6 @@ import { Coin, Cw1155Coin } from 'types'
 import { LookingFor } from 'components/shared/trade/looking-for'
 import { P2PTradingContract } from 'services/blockchain'
 import useNameService from 'hooks/useNameService'
-import { fromIPFSImageURLtoImageURL } from 'utils/blockchain/ipfs'
 import {
 	TxBroadcastingModal,
 	ViewNFTsModal,
@@ -57,7 +57,6 @@ import {
 	Row,
 	CounterOffersTableTitle,
 	OwnerName,
-	OwnerAvatarImg,
 } from 'components/listing-details'
 
 export default function ListingDetails() {
@@ -238,13 +237,7 @@ export default function ListingDetails() {
 										<DescriptionCardItem>
 											<div className='flex items-center'>
 												<div className='h-6 w-6 overflow-hidden rounded'>
-													{ownerInfo?.extension?.image ? (
-														<OwnerAvatarImg
-															src={fromIPFSImageURLtoImageURL(ownerInfo?.extension?.image)}
-														/>
-													) : (
-														<AvatarIcon width='100%' height='100%' />
-													)}
+													<UserAvatar imageUrl={ownerInfo?.extension?.image} />
 												</div>
 												{ownerName && (
 													<div className='ml-1'>

@@ -1,3 +1,4 @@
+import { UserAvatar } from 'components/shared/user-avatar'
 import {
 	Table,
 	TableHead,
@@ -11,15 +12,13 @@ import {
 } from 'components/ui'
 
 import { Raffle } from 'services/api/rafflesService'
-import { AvatarIcon, ConfettiIcon } from 'assets/icons/mixed'
+import { ConfettiIcon } from 'assets/icons/mixed'
 import useAddress from 'hooks/useAddress'
 import useNameService from 'hooks/useNameService'
-import { fromIPFSImageURLtoImageURL } from 'utils/blockchain/ipfs'
 import { fromNow } from 'utils/js/date'
 import {
 	NameServiceImagePlaceholder,
 	NameLabel,
-	NameServiceImage,
 } from 'components/listing-details'
 
 interface RaffleParticipantsTableProps {
@@ -80,11 +79,7 @@ function RaffleParticipantsTable({
 								<TableBodyRowCell style={{ verticalAlign: 'top' }}>
 									<div className='flex gap-3'>
 										<NameServiceImagePlaceholder>
-											{profileImage ? (
-												<NameServiceImage src={fromIPFSImageURLtoImageURL(profileImage)} />
-											) : (
-												<AvatarIcon width='100%' height='100%' />
-											)}
+											<UserAvatar imageUrl={profileImage} />
 										</NameServiceImagePlaceholder>
 										<div>
 											<OverflowTip>

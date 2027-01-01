@@ -1,3 +1,4 @@
+import { UserAvatar } from 'components/shared/user-avatar'
 import React from 'react'
 import { useRouter } from 'next/router'
 import NiceModal from '@ebay/nice-modal-react'
@@ -17,12 +18,7 @@ import {
 	RaffleListingsYouMightLike,
 } from 'components/raffle-listing-details'
 
-import {
-	AvatarIcon,
-	CalendarIcon,
-	LunaIcon,
-	WalletIcon,
-} from 'assets/icons/mixed'
+import { CalendarIcon, LunaIcon, WalletIcon } from 'assets/icons/mixed'
 import useHeaderActions from 'hooks/useHeaderActions'
 import { NFT } from 'services/api/walletNFTsService'
 import { asyncAction } from 'utils/js/asyncAction'
@@ -41,7 +37,6 @@ import BuyTicketModal, {
 	BuyTicketModalResult,
 } from 'components/raffle-listing-details/modals/buy-ticket-modal/BuyTicketModal'
 import useNameService from 'hooks/useNameService'
-import { fromIPFSImageURLtoImageURL } from 'utils/blockchain/ipfs'
 import BuyRaffleReviewModal from 'components/raffle-listing-details/modals/buy-raffle-review-modal/BuyRaffleReviewModal'
 import { DrandService } from 'services/api/drandService'
 import {
@@ -61,7 +56,6 @@ import {
 	AttributeValue,
 	AttributesCard,
 	OwnerName,
-	OwnerAvatarImg,
 	ParticipantsTitle,
 } from 'components/listing-details'
 
@@ -299,13 +293,7 @@ export default function ListingDetails() {
 										<DescriptionCardItem>
 											<div className='flex items-center'>
 												<div className='h-6 w-6 overflow-hidden rounded'>
-													{ownerInfo?.extension?.image ? (
-														<OwnerAvatarImg
-															src={fromIPFSImageURLtoImageURL(ownerInfo?.extension?.image)}
-														/>
-													) : (
-														<AvatarIcon width='100%' height='100%' />
-													)}
+													<UserAvatar imageUrl={ownerInfo?.extension?.image} />
 												</div>
 												{ownerName && (
 													<div className='ml-1'>

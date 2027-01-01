@@ -1,3 +1,6 @@
+import Image from 'next/image'
+import airdropFolderImage from 'assets/images/airdrop-folder.webp'
+import selectNftsImage from 'assets/images/select-nfts.webp'
 import React from 'react'
 import { useFormContext } from 'react-hook-form'
 import { mapWithConcurrency } from 'utils/js/mapWithConcurrency'
@@ -20,8 +23,6 @@ import { readCSVFile } from 'utils/js/readCSVFile'
 import { NFT } from 'services/api/walletNFTsService'
 import { isValidTerraAddress } from 'utils/blockchain/isValidAddress'
 import * as ROUTES from 'constants/routes'
-import AirdropFolderImg from 'assets/images/AirdropFolderImg'
-import AirdropRecipientsImage from 'assets/images/AirdropRecipientsImage'
 import { LinkButton } from 'components/link'
 import { SelectedNFTs, SelectNFTsEmpty } from './SelectNFTs'
 import {
@@ -62,13 +63,29 @@ const AirdropDetailsSelector = () => {
 					<RadioCardSelector
 						value={AIRDROP_TYPE.CSV}
 						title='Upload a CSV file'
-						Image={<AirdropFolderImg />}
+						Image={
+							<Image
+								src={airdropFolderImage}
+								width={122}
+								height={122}
+								alt=''
+								className='size-[122px] object-contain'
+							/>
+						}
 						{...register('airdropType')}
 					/>
 					<RadioCardSelector
 						value={AIRDROP_TYPE.PARTICIPANTS}
 						title='Choose NFT’s and recipients'
-						Image={<AirdropRecipientsImage />}
+						Image={
+							<Image
+								src={selectNftsImage}
+								width={122}
+								height={122}
+								alt=''
+								className='size-[122px] object-contain'
+							/>
+						}
 						{...register('airdropType')}
 					/>
 				</If.Else>

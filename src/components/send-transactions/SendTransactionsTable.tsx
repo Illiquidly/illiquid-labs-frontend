@@ -1,3 +1,4 @@
+import { UserAvatar } from 'components/shared/user-avatar'
 import {
 	Table,
 	TableHead,
@@ -33,15 +34,12 @@ import { asyncAction } from 'utils/js/asyncAction'
 
 import EmptyBox from 'assets/images/EmptyBox'
 import { SEND_TYPE } from 'constants/sendTypes'
-import { AvatarIcon } from 'assets/icons/mixed'
-import { fromIPFSImageURLtoImageURL } from 'utils/blockchain/ipfs'
 import useNameService from 'hooks/useNameService'
 import ImagePlaceholder from 'assets/images/ImagePlaceholder'
 import { first, groupBy, last, omit } from 'utils/js/collections'
 import { fromNow } from 'utils/js/date'
 import {
 	NameLabel,
-	NameServiceImage,
 	NameServiceImagePlaceholder,
 	PreviewImage,
 	PreviewImageContainer,
@@ -174,11 +172,7 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 									<TableBodyRowCell>
 										<div className='flex gap-3 flex-1'>
 											<NameServiceImagePlaceholder>
-												{profileImage ? (
-													<NameServiceImage src={fromIPFSImageURLtoImageURL(profileImage)} />
-												) : (
-													<AvatarIcon width='100%' height='100%' />
-												)}
+												<UserAvatar imageUrl={profileImage} />
 											</NameServiceImagePlaceholder>
 											<div>
 												<OverflowTip>

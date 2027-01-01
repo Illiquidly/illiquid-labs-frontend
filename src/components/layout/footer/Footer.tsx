@@ -1,4 +1,5 @@
-import IlliquidlyFooterLogo from 'assets/images/IlliquidLabsLogo'
+import Image from 'next/image'
+import logoImage from 'assets/images/logo.webp'
 import * as ROUTES from 'constants/routes'
 import { DiscordIcon, TwitterIcon } from 'assets/icons/mixed'
 import { Link } from '../../link'
@@ -20,7 +21,13 @@ function Footer() {
 					<div className='flex max-w-[414px] flex-col'>
 						<div className='max-h-[38.63px] max-w-[127px] cursor-pointer sm:max-h-control sm:max-w-[161px]'>
 							<Link href={ROUTES.DASHBOARD}>
-								<IlliquidlyFooterLogo width='100%' height='100%' />
+								<Image
+									src={logoImage}
+									width={161}
+									height={36}
+									alt='Illiquid Labs'
+									className='h-full w-full object-contain'
+								/>
 							</Link>
 						</div>
 						<div className={cn(lightTextClassName, 'mt-4 mb-10')}>

@@ -1,5 +1,6 @@
+import Image from 'next/image'
+import listingSuccessImage from 'assets/images/listing-success.webp'
 import { LunaIcon, TwitterIcon } from 'assets/icons/mixed'
-import ConfirmListingSuccessImage from 'assets/images/ConfirmListingSuccessImage'
 import If from 'components/core/if-statement'
 import { Button } from 'components/ui/button'
 import { Chip } from 'components/ui/chip'
@@ -60,7 +61,13 @@ const SuccessScreen = ({ setStep }: SuccessScreenProps) => {
 		<div className='flex flex-col gap-4'>
 			<ContentCard className='px-3 pt-4 pb-8 sm:pt-6 sm:pb-10'>
 				<div className='m-auto flex items-center flex-col max-w-[314px]'>
-					<ConfirmListingSuccessImage />
+					<Image
+						src={listingSuccessImage}
+						width={192}
+						height={210}
+						alt=''
+						className='h-[210px] w-[192px] object-contain'
+					/>
 					<SuccessTitle>Congratulations!</SuccessTitle>
 					<SuccessMessage>Your Raffle has been successfully created!</SuccessMessage>
 					<div className='flex justify-center gap-3'>

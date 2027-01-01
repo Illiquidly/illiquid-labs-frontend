@@ -1,5 +1,6 @@
-import AirdropperImg from 'assets/images/AirdropperImg'
-import MultisenderImg from 'assets/images/MultisenderImg'
+import Image from 'next/image'
+import airdropperImage from 'assets/images/airdropper.webp'
+import multisenderImage from 'assets/images/multisender.webp'
 import { SendTransactionsTable } from 'components/send-transactions'
 import * as ROUTES from 'constants/routes'
 import { SEND_TYPE } from 'constants/sendTypes'
@@ -17,7 +18,13 @@ export default function SendTransactions() {
 				</div>
 				<div className='mt-2 flex flex-col gap-4 sm:gap-6 md:flex-row'>
 					<div className='flex flex-1 flex-col bg-dark200 border border-solid border-dark500 shadow-small rounded-modal items-center justify-center text-center min-h-[412px] px-3 sm:px-6 md:px-16'>
-						<MultisenderImg width={263} height={182} />
+						<Image
+							src={multisenderImage}
+							width={263}
+							height={182}
+							alt=''
+							className='h-[182px] w-[263px] object-contain'
+						/>
 						<div className='mt-2'>
 							<div className='font-body font-semibold text-2xl leading-7 tracking-[-0.02em] text-gray1000'>
 								NFT Multisender
@@ -40,7 +47,13 @@ export default function SendTransactions() {
 						</div>
 					</div>
 					<div className='flex flex-1 flex-col bg-dark200 border border-solid border-dark500 shadow-small rounded-modal items-center justify-center text-center min-h-[412px] px-3 sm:px-6 md:px-16'>
-						<AirdropperImg width={263} height={182} />
+						<Image
+							src={airdropperImage}
+							width={263}
+							height={182}
+							alt=''
+							className='h-[182px] w-[263px] object-contain'
+						/>
 						<div className='mt-2'>
 							<div className='font-body font-semibold text-2xl leading-7 tracking-[-0.02em] text-gray1000'>
 								NFT Airdropper

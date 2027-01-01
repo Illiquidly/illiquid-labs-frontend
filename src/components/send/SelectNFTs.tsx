@@ -1,6 +1,7 @@
+import Image from 'next/image'
+import selectNftsImage from 'assets/images/select-nfts.webp'
 import { useFormContext } from 'react-hook-form'
 import NiceModal from '@ebay/nice-modal-react'
-import SendAssetImage from 'assets/images/TradeAsset'
 import { Button } from 'components/ui'
 import { MyNFTsModal } from 'components/shared/modals/my-nfts-modal'
 import { NFT } from 'services/api/walletNFTsService'
@@ -114,7 +115,13 @@ export const SelectNFTsEmpty = () => {
 	return (
 		<>
 			<AssetImageContainer>
-				<SendAssetImage />
+				<Image
+					src={selectNftsImage}
+					width={175}
+					height={189}
+					alt=''
+					className='h-[189px] w-[175px] object-contain'
+				/>
 			</AssetImageContainer>
 
 			<div className='mb-0.5'>

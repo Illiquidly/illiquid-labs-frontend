@@ -1,3 +1,6 @@
+import Image from 'next/image'
+import privateTradeImage from 'assets/images/private-trade.webp'
+import publicTradeImage from 'assets/images/public-trade.webp'
 import { useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
 
@@ -9,8 +12,6 @@ import {
 import { TextInputField } from 'components/form/fields/text-input-field'
 import RadioCard, { RadioCardText } from 'components/ui/radio/RadioCardInput'
 import useIsMobile from 'hooks/react/useIsMobile'
-import PublicTradeListing from 'assets/images/PublicTradeListing'
-import PrivateTradeListing from 'assets/images/PrivateTradeListing'
 import { TradeFormStepsProps } from 'types'
 import { NavigationFooter } from 'components/shared/navigation-footer'
 import { VISIBILITY_TYPE } from 'constants/trade'
@@ -32,14 +33,30 @@ const ChooseVisibilityCollectionSelector = () => {
 				value={VISIBILITY_TYPE.PUBLIC}
 				title='Public'
 				subtitle='Listing visible to all users'
-				Image={<PublicTradeListing />}
+				Image={
+					<Image
+						src={publicTradeImage}
+						width={122}
+						height={122}
+						alt=''
+						className='size-[122px] object-contain'
+					/>
+				}
 				{...register('visibilityType')}
 			/>
 			<RadioCardSelector
 				value={VISIBILITY_TYPE.PRIVATE}
 				title='Private'
 				subtitle='Trade privately, whitelist a wallet'
-				Image={<PrivateTradeListing />}
+				Image={
+					<Image
+						src={privateTradeImage}
+						width={122}
+						height={122}
+						alt=''
+						className='size-[122px] object-contain'
+					/>
+				}
 				{...register('visibilityType')}
 			/>
 		</div>
