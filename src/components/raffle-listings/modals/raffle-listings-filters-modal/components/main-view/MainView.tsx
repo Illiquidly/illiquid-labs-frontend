@@ -44,7 +44,7 @@ function MainView({
 					<TargetIcon />
 					<FilterText>{"Status"}</FilterText>
 					<FilterAction>
-						<FilterIconButton className='py-[5.59px] px-[8.30px]'>
+						<FilterIconButton className='py-1.5 px-2'>
 							<FilterArrowRightIcon width='100%' height='100%' />
 						</FilterIconButton>
 					</FilterAction>
@@ -53,7 +53,7 @@ function MainView({
 					<CollectionsBoxesIcon />
 					<FilterText>{"Collections"}</FilterText>
 					<FilterAction>
-						<FilterIconButton className='py-[5.59px] px-[8.30px]'>
+						<FilterIconButton className='py-1.5 px-2'>
 							<FilterArrowRightIcon width='100%' height='100%' />
 						</FilterIconButton>
 					</FilterAction>

@@ -26,8 +26,8 @@ export function ListingCardContainer({
 			className={cn(
 				'relative w-full cursor-pointer p-3',
 				unavailable
-					? 'rounded-none border-[1.34px] border-transparent bg-transparent shadow-none'
-					: 'rounded-[10px] border-[1.34px] border-dark500 bg-secondary500',
+					? 'rounded-none border-[1.5px] border-transparent bg-transparent shadow-none'
+					: 'rounded-card border-[1.5px] border-dark500 bg-secondary500',
 				hasShadow &&
 					!unavailable &&
 					'shadow-[0px_1px_3px_rgba(16,24,40,0.1),0px_1px_2px_rgba(16,24,40,0.06)]',
@@ -69,7 +69,7 @@ export function ListingCardImageChrome({
 				/>
 			)}
 			<div
-				className='absolute -right-1.5 -top-1.5 z-listing-overlay p-[22px]'
+				className='absolute -right-1.5 -top-1.5 z-listing-overlay p-5.5'
 				onClick={onLikeClick}
 			>
 				<div className='flex h-[30px] w-[30px] items-center justify-center rounded bg-[rgba(0,0,0,0.3)] backdrop-blur-[24px]'>
@@ -214,7 +214,7 @@ export function ListingAttributeName({
 	return (
 		<p
 			className={cn(
-				'm-0 mb-[3px] flex text-left font-semibold not-italic leading-[17px] tracking-[-0.02em] text-gray600',
+				'm-0 mb-1 flex text-left font-semibold not-italic leading-[17px] tracking-[-0.02em] text-gray600',
 				isSmall ? 'text-xs' : 'text-sm',
 				alignEnd && 'self-end'
 			)}

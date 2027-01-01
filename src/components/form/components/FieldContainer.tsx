@@ -6,7 +6,7 @@ const FieldContainer = ({
 	...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn('flex flex-col relative pb-[26px] flex-1', className)}
+		className={cn('flex flex-col relative pb-6.5 flex-1', className)}
 		{...props}
 	/>
 )

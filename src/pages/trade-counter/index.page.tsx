@@ -230,10 +230,10 @@ export default function TradeCounter() {
 						<div className='mb-12 flex flex-col overflow-auto'>
 							{!isLoading ? (
 								<>
-									<div className='flex justify-start py-[22px]'>
+									<div className='flex justify-start py-5.5'>
 										<LinkButton
 											href={`${ROUTES.TRADE_LISTING_DETAILS}?tradeId=${tradeId}`}
-											className='h-10 p-[13px]'
+											className='h-10 p-3'
 											variant='secondary'
 											startIcon={<ArrowLeftIcon />}
 										>
@@ -300,7 +300,7 @@ export default function TradeCounter() {
 												</Row>
 												{Boolean(tradePreview?.cw721Coin?.attributes?.length) && (
 													<Row>
-														<div className='flex flex-wrap gap-[4.3px]'>
+														<div className='flex flex-wrap gap-1'>
 															{(tradePreview?.cw721Coin?.attributes ?? []).map(attribute => (
 																<PrimaryAttributeCard
 																	key={JSON.stringify(attribute)}
@@ -316,7 +316,7 @@ export default function TradeCounter() {
 														<DescriptionCardItem style={{ background: '#012539' }}>
 															<div className='flex items-center'>
 																<AvatarIcon />
-																<div className='ml-[3px] flex-1'>
+																<div className='ml-1 flex-1'>
 																	{`''${
 																		tradeInfo?.additionalInfo?.ownerComment?.comment ?? ''
 																	}''`}
@@ -325,11 +325,11 @@ export default function TradeCounter() {
 														</DescriptionCardItem>
 														<DescriptionCardItem style={{ background: '#012539' }}>
 															<WalletIcon width='20px' height='20px' color='#FFFFFF' />
-															<div className='ml-[9px] flex-1'>{tradeInfo?.owner ?? ''}</div>
+															<div className='ml-2 flex-1'>{tradeInfo?.owner ?? ''}</div>
 														</DescriptionCardItem>
 														<DescriptionCardItem style={{ background: '#012539' }}>
 															<CalendarIcon width='20px' height='20px' color='#FFFFFF' />
-															<div className='ml-[9px] flex-1'>
+															<div className='ml-2 flex-1'>
 																{`Listed ${fromNow(
 																		tradeInfo?.additionalInfo?.time ?? ''
 																	)}`}

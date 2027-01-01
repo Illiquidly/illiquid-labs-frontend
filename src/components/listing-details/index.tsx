@@ -27,7 +27,7 @@ export const IconButton = ({
 	fullWidth?: boolean
 }) => (
 	<Button
-		className={cn('min-w-[44px] h-10 p-[13px]', className)}
+		className={cn('min-w-[44px] h-10 p-3', className)}
 		variant='secondary'
 		{...props}
 	>
@@ -84,7 +84,7 @@ export const ImageSection = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			'flex items-center justify-center relative overflow-hidden rounded-[12px] aspect-square bg-dark400',
+			'flex items-center justify-center relative overflow-hidden rounded-modal aspect-square bg-dark400',
 			className
 		)}
 		{...props}
@@ -108,7 +108,7 @@ export const LookingForSection = ({
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn('flex flex-col mt-3 h-[88.6px]', className)}
+		className={cn('flex flex-col mt-3 h-22', className)}
 		{...props}
 	/>
 )
@@ -134,7 +134,7 @@ export const RightTopImageArea = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			'z-listing-overlay absolute -right-1.5 -top-1.5 p-[22px] hover:cursor-pointer',
+			'z-listing-overlay absolute -right-1.5 -top-1.5 p-5.5 hover:cursor-pointer',
 			className
 		)}
 		{...props}
@@ -240,7 +240,7 @@ export const Chip = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			'flex items-center justify-center bg-dark400 rounded-md h-6 py-1 px-[12.8px] not-italic font-semibold text-base leading-6 text-center tracking-[-0.02em] text-gray600',
+			'flex items-center justify-center bg-dark400 rounded-md h-6 py-1 px-3 not-italic font-semibold text-base leading-6 text-center tracking-[-0.02em] text-gray600',
 			className
 		)}
 		{...props}

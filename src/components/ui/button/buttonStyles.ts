@@ -16,9 +16,9 @@ export const BUTTON_BASE_CLASS =
 /** Size classes matching theme.buttons.sizes. */
 export const BUTTON_SIZE_CLASS: Record<ButtonSizeVariants, string> = {
 	small: 'px-4 py-2 font-semibold text-sm leading-5',
-	medium: 'px-4 py-[10px] font-semibold text-sm leading-5',
-	large: 'px-5 py-[7px] font-medium text-lg leading-[30px]',
-	extraLarge: 'px-6 py-[13px] font-semibold text-lg leading-[30px]',
+	medium: 'px-4 py-2.5 font-semibold text-sm leading-5',
+	large: 'px-5 py-2 font-medium text-lg leading-[30px]',
+	extraLarge: 'px-6 py-3 font-semibold text-lg leading-[30px]',
 }
 
 const DISABLED_CLASS =

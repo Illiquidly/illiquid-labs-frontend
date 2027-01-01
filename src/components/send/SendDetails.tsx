@@ -73,7 +73,7 @@ export const SendDetails = ({ goNextStep, goBackStep }: Props) => {
 
 					{sendType === SEND_TYPE.AIRDROP_TYPE &&
 						airdropType === AIRDROP_TYPE.PARTICIPANTS && (
-							<div className='flex flex-col gap-4 mt-3 mb-[25px]'>
+							<div className='flex flex-col gap-4 mt-3 mb-6'>
 								<div className='flex gap-6 items-center'>
 									<div className='w-[90px]'>
 										<NFTDetailsLabel>{"NFT"}</NFTDetailsLabel>
@@ -91,7 +91,7 @@ export const SendDetails = ({ goNextStep, goBackStep }: Props) => {
 												<PreviewImage src={nft.imageUrl ?? []} />
 											)}
 										</PreviewImageContainer>
-										<div className='flex flex-1 pt-[26px]'>
+										<div className='flex flex-1 pt-6.5'>
 											<TextInputField
 												{...register(`selectedNFTs.${index}.recipient`)}
 												placeholder={"Enter recipient address"}

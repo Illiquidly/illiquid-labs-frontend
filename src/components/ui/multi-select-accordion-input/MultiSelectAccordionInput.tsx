@@ -109,12 +109,12 @@ const MultiSelectAccordionInput = React.forwardRef<
 		<div
 			style={style}
 			ref={containerRef}
-			className='flex-1 px-3 py-[18px] flex flex-col gap-4 bg-dark300 border-2 border-dark500 rounded-button'
+			className='flex-1 px-3 py-4.5 flex flex-col gap-4 bg-dark300 border-2 border-dark500 rounded-button'
 		>
 			<div className='flex mx-1.5'>
 				<div
 					className={cn(
-						'inline-flex w-full border-2 px-[14px] py-[10px] bg-dark400 rounded-button',
+						'inline-flex w-full border-2 px-3.5 py-2.5 bg-dark400 rounded-button',
 						props.error ? 'border-error100' : 'border-dark500',
 						props.disabled && 'cursor-not-allowed border-2 border-dark500',
 						'hover:m-0 hover:outline-none',
@@ -174,7 +174,7 @@ const MultiSelectAccordionInput = React.forwardRef<
 							const checked = value.some(o => o.value === inputValue)
 							return (
 								<div
-									className='flex-1 py-[14px] flex items-center justify-between'
+									className='flex-1 py-3.5 flex items-center justify-between'
 									key={inputValue}
 								>
 									<div

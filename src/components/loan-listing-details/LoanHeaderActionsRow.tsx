@@ -128,11 +128,11 @@ export const LoanHeaderActionsRow = ({ loan }: LoanHeaderActionsRowProps) => {
 			: ''
 
 	return (
-		<div className='flex mt-[12.5px] sm:mt-6 md:mt-[22px] flex-1 justify-between'>
+		<div className='flex mt-3 sm:mt-6 md:mt-5.5 flex-1 justify-between'>
 			<div className='flex justify-start'>
 				<Button
 					onClick={() => router.push(ROUTES.LOAN_LISTINGS)}
-					className='h-10 p-[13px]'
+					className='h-10 p-3'
 					variant='secondary'
 					startIcon={<ArrowLeftIcon />}
 				>
@@ -143,11 +143,11 @@ export const LoanHeaderActionsRow = ({ loan }: LoanHeaderActionsRowProps) => {
 				<div className='flex gap-1.5 justify-end'>
 					<IconButton disabled={editDisabled} onClick={handleEditClick}>
 						<PenOutlineIcon />
-						<div className='ml-[9px] hidden md:block'>{"Edit"}</div>
+						<div className='ml-2 hidden md:block'>{"Edit"}</div>
 					</IconButton>
 					<IconButton disabled={removeDisabled} onClick={handleRemoveClick}>
 						<DeleteOutlineIcon />
-						<div className='ml-[9px] hidden md:block'>{"Remove"}</div>
+						<div className='ml-2 hidden md:block'>{"Remove"}</div>
 					</IconButton>
 					<XShareButton
 						text={"Checkout my loan on Illiquid Labs"}
@@ -155,7 +155,7 @@ export const LoanHeaderActionsRow = ({ loan }: LoanHeaderActionsRowProps) => {
 					>
 						<IconButton onClick={noop}>
 							<ShareOutlineIcon />
-							<div className='ml-[9px] hidden md:block'>{"Share"}</div>
+							<div className='ml-2 hidden md:block'>{"Share"}</div>
 						</IconButton>
 					</XShareButton>
 				</div>

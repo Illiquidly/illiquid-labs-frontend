@@ -92,7 +92,7 @@ const Select = (props: SelectInputProps) => {
 											handleDropdown()
 										}}
 										className={cn(
-											'px-3 py-[14px] flex items-center justify-between hover:bg-dark300 hover:cursor-pointer',
+											'px-3 py-3.5 flex items-center justify-between hover:bg-dark300 hover:cursor-pointer',
 											value === inputValue ? 'bg-primary600' : 'bg-dark100'
 										)}
 										key={inputValue}

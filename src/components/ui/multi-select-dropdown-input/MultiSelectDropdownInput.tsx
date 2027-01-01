@@ -111,7 +111,7 @@ const MultiSelectDropdownInput = React.forwardRef<
 		<div ref={containerRef} style={{ flex: 1 }}>
 			<div
 				className={cn(
-					'h-[42px] inline-flex w-full border-[1.5px] px-[14px] py-[10px] bg-dark400 rounded-button',
+					'h-control inline-flex w-full border-[1.5px] px-3.5 py-2.5 bg-dark400 rounded-button',
 					props.error ? 'border-error100' : 'border-dark500',
 					props.disabled && 'cursor-not-allowed border-[1.5px] border-dark500',
 					'hover:m-0 hover:outline-none',
@@ -150,7 +150,7 @@ const MultiSelectDropdownInput = React.forwardRef<
 						<div className='z-dropdown flex flex-col overflow-hidden bg-dark100 max-h-[208px] border border-dark500 rounded-button'>
 							<div className='overflow-scroll'>
 								{dropdownTitle && (
-									<div className='pl-3 pr-3 pt-[18px] pb-2 text-[rgba(255,255,255,0.5)]'>
+									<div className='pl-3 pr-3 pt-4.5 pb-2 text-[rgba(255,255,255,0.5)]'>
 										{dropdownTitle}
 									</div>
 								)}
@@ -166,7 +166,7 @@ const MultiSelectDropdownInput = React.forwardRef<
 												})
 											}
 											className={cn(
-												'px-3 py-[14px] flex items-center justify-between hover:cursor-pointer',
+												'px-3 py-3.5 flex items-center justify-between hover:cursor-pointer',
 												checked ? 'bg-primary600' : 'bg-dark100'
 											)}
 											key={inputValue}

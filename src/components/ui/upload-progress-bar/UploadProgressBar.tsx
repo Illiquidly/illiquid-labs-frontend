@@ -14,7 +14,7 @@ function UploadProgressBar({
 	onDismiss = noop,
 }: UploadProgressBarProps) {
 	return (
-		<div className='flex flex-1 items-center px-5 py-[18px] bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.1)] shadow-[0px_1px_2px_rgba(0,0,0,0.06),0px_1px_3px_rgba(0,0,0,0.1)] rounded-button'>
+		<div className='flex flex-1 items-center px-5 py-4.5 bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.1)] shadow-[0px_1px_2px_rgba(0,0,0,0.06),0px_1px_3px_rgba(0,0,0,0.1)] rounded-button'>
 			<div className='flex flex-1 gap-5'>
 				<div className='flex items-center'>
 					{(progress ?? 0) < 100 ? <DocumentIcon /> : <CheckCircleIcon />}
@@ -25,7 +25,7 @@ function UploadProgressBar({
 							{title}
 						</div>
 						<button type='button' onClick={onDismiss} className='p-0'>
-							<div className='flex bg-gray400 rounded-full p-[5px]'>
+							<div className='flex bg-gray400 rounded-full p-1'>
 								<CloseIcon width={10} height={10} />
 							</div>
 						</button>

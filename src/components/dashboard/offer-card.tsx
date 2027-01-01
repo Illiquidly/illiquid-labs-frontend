@@ -60,7 +60,7 @@ export const OfferCardDescriptionSection = ({
 export const OfferCardContainer = ({ className, ...props }: DivProps) => (
 	<div
 		className={cn(
-			'relative flex w-full flex-col overflow-hidden rounded-t-[10px] border-[1.34px] border-solid border-dark500 bg-secondary500 p-0 shadow-[0px_1px_3px_rgba(16,24,40,0.1),0px_1px_2px_rgba(16,24,40,0.06)] hover:cursor-pointer sm:flex-row sm:border-transparent',
+			'relative flex w-full flex-col overflow-hidden rounded-t-card border-[1.5px] border-solid border-dark500 bg-secondary500 p-0 shadow-[0px_1px_3px_rgba(16,24,40,0.1),0px_1px_2px_rgba(16,24,40,0.06)] hover:cursor-pointer sm:flex-row sm:border-transparent',
 			className
 		)}
 		{...props}
@@ -151,7 +151,7 @@ export const OfferCardAttributeName = React.forwardRef<
 	<p
 		ref={ref}
 		className={cn(
-			'm-0 mb-[3px] flex items-start text-left font-semibold leading-[17px] tracking-[-0.02em] text-gray600',
+			'm-0 mb-1 flex items-start text-left font-semibold leading-[17px] tracking-[-0.02em] text-gray600',
 			isSmall ? 'text-xs' : 'text-sm',
 			className
 		)}

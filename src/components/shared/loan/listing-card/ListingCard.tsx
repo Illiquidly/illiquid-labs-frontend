@@ -82,9 +82,9 @@ function ListingCard({
 						previewItemsLimit={previewItemsLimit}
 						onLikeClick={handleLikeClick}
 					/>
-					<div className='relative mt-2 flex flex-col overflow-hidden rounded border-[1.34px] border-dark500'>
+					<div className='relative mt-2 flex flex-col overflow-hidden rounded border-[1.5px] border-dark500'>
 						<div
-							className={`h-[4.8px] ${progressColorClass}`}
+							className={`h-1 ${progressColorClass}`}
 							style={{ width: `${progress}%` }}
 						/>
 					</div>

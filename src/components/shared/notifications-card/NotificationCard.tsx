@@ -37,7 +37,7 @@ export default function NotificationCard<T>({
 	fullWidth = false,
 }: NotificationCardProps<T>) {
 	return (
-		<div className='flex flex-1 flex-col gap-2.5 rounded-[10px] border border-dark500 bg-dark400 px-0 pb-2 pt-[13px] shadow-[0px_25px_50px_-12px_rgba(48,69,113,0.25)]'>
+		<div className='flex flex-1 flex-col gap-2.5 rounded-card border border-dark500 bg-dark400 px-0 pb-2 pt-3 shadow-[0px_25px_50px_-12px_rgba(48,69,113,0.25)]'>
 			<div className='flex h-9 w-full flex-row items-center justify-between px-2.5'>
 				<div className="font-['Inter'] text-xl font-semibold not-italic leading-[18px]">
 					{title}
@@ -75,10 +75,10 @@ export default function NotificationCard<T>({
 									<div
 										onClick={() => onNotificationClick(data)}
 										key={id}
-										className='mt-0.5 flex h-[112px] cursor-pointer rounded-[10px] p-3 hover:bg-dark300'
+										className='mt-0.5 flex h-[112px] cursor-pointer rounded-card p-3 hover:bg-dark300'
 									>
 										<div>
-											<div className='relative mr-[22px] flex h-[50px] w-[50px] rounded-full bg-gray300'>
+											<div className='relative mr-5.5 flex h-[50px] w-[50px] rounded-full bg-gray300'>
 												{imageUrl?.every(img => img === '') ? (
 													<ImagePlaceholder width='25px' height='25px' />
 												) : (
@@ -149,10 +149,10 @@ export default function NotificationCard<T>({
 									<div
 										onClick={() => onNotificationClick(data)}
 										key={id}
-										className='mt-0.5 flex h-[112px] cursor-pointer rounded-[10px] p-3 hover:bg-dark300'
+										className='mt-0.5 flex h-[112px] cursor-pointer rounded-card p-3 hover:bg-dark300'
 									>
 										<div>
-											<div className='relative mr-[22px] flex h-[50px] w-[50px] rounded-full bg-gray300'>
+											<div className='relative mr-5.5 flex h-[50px] w-[50px] rounded-full bg-gray300'>
 												{imageUrl?.every(img => img === '') ? (
 													<ImagePlaceholder width='25px' height='25px' />
 												) : (

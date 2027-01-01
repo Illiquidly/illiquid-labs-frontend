@@ -1,6 +1,31 @@
 @import url('https://rsms.me/inter/inter.css');
+@layer theme, base, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
+
+@layer base {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	button,
+	input[type='submit'],
+	input[type='reset'] {
+		background: none;
+		color: inherit;
+		border: none;
+		padding: 0;
+		font: inherit;
+		cursor: pointer;
+		outline: inherit;
+	}
+
+	a {
+		all: unset;
+	}
+}
 
 @source '../**/*.{js,ts,jsx,tsx}';
 
@@ -109,6 +134,11 @@
 	--z-index-dropdown: 3000;
 
 	--radius-button: 8px;
+	--radius-card: 10px;
+	--radius-modal: 12px;
+	--radius-panel: 20px;
+
+	--spacing-control: 42px;
 }
 
 @utility bg-primary90 {
@@ -145,21 +175,6 @@ img {
 	user-select: none;
 }
 
-button,
-input[type='submit'],
-input[type='reset'] {
-	background: none;
-	color: inherit;
-	border: none;
-	padding: 0;
-	font: inherit;
-	cursor: pointer;
-	outline: inherit;
-}
-
-a {
-	all: unset;
-}
 /* Customize website's scrollbar like Mac OS
 Not supports in Firefox and IE */
 

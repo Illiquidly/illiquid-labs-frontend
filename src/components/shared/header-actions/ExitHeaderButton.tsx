@@ -10,7 +10,7 @@ interface ExitHeaderButtonProps {
 export function ExitHeaderButton({ href, label }: ExitHeaderButtonProps) {
 	return (
 		<LinkButton
-			className='overflow-hidden text-ellipsis whitespace-nowrap px-[10px] text-xs sm:px-4 sm:text-sm'
+			className='overflow-hidden text-ellipsis whitespace-nowrap px-2.5 text-xs sm:px-4 sm:text-sm'
 			variant='secondary'
 			size='medium'
 			href={href}

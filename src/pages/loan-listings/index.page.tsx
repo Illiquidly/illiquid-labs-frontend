@@ -291,7 +291,7 @@ export default function LoanListings() {
 								gridType={Number(gridType)}
 								favoriteLoans={favoriteLoans}
 							/>
-							<div className='flex w-full mt-[14px]'>
+							<div className='flex w-full mt-3.5'>
 								{canLoadMore && (
 									<Button
 										disabled={isLastPage}

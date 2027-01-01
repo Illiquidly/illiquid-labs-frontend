@@ -30,8 +30,8 @@ function CheckboxCard({
 			style={style}
 			className={cn(
 				'flex flex-1 bg-dark300 border border-dark500 shadow-small rounded-button w-full flex-row items-center justify-between',
-				variant === 'small' && 'px-[17px] py-5 gap-2',
-				variant === 'medium' && 'px-[18px] py-[15.5px] gap-4'
+				variant === 'small' && 'px-4 py-5 gap-2',
+				variant === 'medium' && 'px-4.5 py-4 gap-4'
 			)}
 		>
 			<Checkbox ref={inputRef} {...inputProps} />

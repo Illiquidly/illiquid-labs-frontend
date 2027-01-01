@@ -328,7 +328,7 @@ export default function RaffleListings() {
 								gridType={Number(gridType)}
 								favoriteRaffles={favoriteRaffles}
 							/>
-							<div className='flex w-full mt-[14px]'>
+							<div className='flex w-full mt-3.5'>
 								{canLoadMore && (
 									<Button
 										disabled={isLastPage}

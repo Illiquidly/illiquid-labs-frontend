@@ -15,11 +15,11 @@ const linkTextClassName =
 function Footer() {
 
 	return (
-		<div className='mt-auto hidden w-full bg-dark200 pt-12 pb-[34px] md:block'>
+		<div className='mt-auto hidden w-full bg-dark200 pt-12 pb-8.5 md:block'>
 			<LayoutContainer>
 				<div className='flex w-full'>
 					<div className='flex max-w-[414px] flex-col'>
-						<div className='max-h-[38.63px] max-w-[127px] cursor-pointer sm:max-h-[42px] sm:max-w-[161px]'>
+						<div className='max-h-[38.63px] max-w-[127px] cursor-pointer sm:max-h-control sm:max-w-[161px]'>
 							<Link href={ROUTES.DASHBOARD}>
 								<IlliquidlyFooterLogo width='100%' height='100%' />
 							</Link>

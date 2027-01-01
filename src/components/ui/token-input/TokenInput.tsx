@@ -25,7 +25,7 @@ export const TokenChipContainer = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			'flex-1 flex items-center justify-between w-[68px] -mt-[5px] -mr-[10px] -mb-[5px] rounded-md p-1 pr-2 bg-dark500',
+			'flex-1 flex items-center justify-between w-[68px] -mt-[5px] -mr-2.5 -mb-[5px] rounded-md p-1 pr-2 bg-dark500',
 			className
 		)}
 		{...props}

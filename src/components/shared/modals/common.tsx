@@ -85,7 +85,7 @@ export function CompactModalCloseButton({
 	return (
 		<button
 			type='button'
-			className='inline-flex items-center justify-center rounded-[32px] bg-dark500 p-1'
+			className='inline-flex items-center justify-center rounded-full bg-dark500 p-1'
 			onClick={onClick}
 		>
 			{children}
@@ -113,7 +113,7 @@ interface PickerModalHeaderProps {
 /** Desktop close-button row used by the NFT picker modals. */
 export function PickerModalHeader({ children }: PickerModalHeaderProps) {
 	return (
-		<div className='hidden h-[72px] items-center justify-center p-[24px_16px] md:flex'>
+		<div className='hidden h-[72px] items-center justify-center px-4 py-6 md:flex'>
 			{children}
 		</div>
 	)
@@ -137,7 +137,7 @@ interface PickerModalBodyProps {
 /** Padded body used by the NFT picker modals. */
 export function PickerModalBody({ children }: PickerModalBodyProps) {
 	return (
-		<div className='flex flex-1 justify-center overflow-hidden rounded-none bg-dark100 py-5 pl-5 pr-2.5 sm:py-6 sm:pl-8 sm:pr-[22px] md:rounded-t-2xl md:px-[112px] md:py-8'>
+		<div className='flex flex-1 justify-center overflow-hidden rounded-none bg-dark100 py-5 pl-5 pr-2.5 sm:py-6 sm:pl-8 sm:pr-5.5 md:rounded-t-2xl md:px-28 md:py-8'>
 			{children}
 		</div>
 	)

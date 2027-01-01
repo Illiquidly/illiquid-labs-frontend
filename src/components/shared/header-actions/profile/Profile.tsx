@@ -74,7 +74,7 @@ export default function Profile() {
 			<Button
 				onClick={() => setExpanded(prevExpanded => !prevExpanded)}
 				variant='secondary'
-				className='!p-[6px] sm:w-[179px]'
+				className='!p-1.5 sm:w-[179px]'
 			>
 				<div className='flex gap-0.5 sm:gap-2'>
 					<div className='h-7 w-7'>

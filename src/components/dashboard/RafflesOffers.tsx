@@ -105,7 +105,7 @@ function RaffleOffers({
 					</ActivityCardEmptyContainer>
 				</ActivityCard>
 			) : (
-				<div className='flex min-h-[960px] flex-col items-center pb-[47px]'>
+				<div className='flex min-h-[960px] flex-col items-center pb-12'>
 					<div className='flex w-full flex-col gap-3 md:flex-1 md:flex-row md:gap-6'>
 						<div className='flex flex-1 flex-col sm:flex-row sm:gap-2 md:max-w-[308px] md:flex-col md:gap-0'>
 							<div className='sm:flex-1 md:[flex:unset]'>
@@ -155,7 +155,7 @@ function RaffleOffers({
 						</div>
 
 						<div className='flex flex-1 flex-col items-center justify-start'>
-							<div className='grid w-full grid-cols-1 gap-x-4 gap-y-2 overflow-auto sm:gap-x-[25px] sm:gap-y-4 md:gap-x-[14px] md:gap-y-[18px]'>
+							<div className='grid w-full grid-cols-1 gap-x-4 gap-y-2 overflow-auto sm:gap-x-6 sm:gap-y-4 md:gap-x-3.5 md:gap-y-4.5'>
 								{isLoading && (
 									<ActivityLoadingContainer>
 										<Loader />

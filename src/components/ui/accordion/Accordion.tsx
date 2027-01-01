@@ -45,7 +45,7 @@ const Accordion = React.forwardRef<AccordionRef, AccordionProps>(
 			<div className='flex flex-1 flex-col gap-2'>
 				<div
 					className={cn(
-						'w-full flex flex-row justify-between items-center bg-dark300 border-2 rounded-button py-[14.5px] px-[18px] hover:cursor-pointer hover:border-primary100 hover:shadow-focus',
+						'w-full flex flex-row justify-between items-center bg-dark300 border-2 rounded-button py-3.5 px-4.5 hover:cursor-pointer hover:border-primary100 hover:shadow-focus',
 						isOpen
 							? 'border-primary100 shadow-focus'
 							: 'border-dark500'
@@ -55,7 +55,7 @@ const Accordion = React.forwardRef<AccordionRef, AccordionProps>(
 					<div
 						className={cn(
 							'flex items-center',
-							icon ? 'gap-[13px]' : 'gap-0'
+							icon ? 'gap-3' : 'gap-0'
 						)}
 					>
 						{icon}

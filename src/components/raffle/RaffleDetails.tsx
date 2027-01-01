@@ -121,7 +121,7 @@ export const RaffleDetails = ({ goNextStep, goBackStep }: Props) => {
 					</div>
 
 					<AccordionCard title={"Terms & Conditions"}>
-						<div className='flex flex-col pr-11 sm:pr-[63px]'>
+						<div className='flex flex-col pr-11 sm:pr-16'>
 							{terms.map((term, index) => (
 								<AccordionCardText key={term}>{`${
 									index + 1

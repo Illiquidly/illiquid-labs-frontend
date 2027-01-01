@@ -47,7 +47,7 @@ const TimePickerField = ({
 					</Tooltip>
 				</div>
 			</FieldLabel>
-			<div className='flex h-[42px]'>
+			<div className='flex h-control'>
 				<TimePicker ref={inputRef} {...props} />
 			</div>
 			<FieldError>{fieldError || null}</FieldError>

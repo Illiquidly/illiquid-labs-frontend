@@ -13,7 +13,7 @@ export default function NotificationsBell() {
 			<Button
 				onClick={() => setExpanded(prevExpanded => !prevExpanded)}
 				variant='secondary'
-				className='!p-[10px]'
+				className='!p-2.5'
 			>
 				<NotificationOutlineIcon />
 			</Button>

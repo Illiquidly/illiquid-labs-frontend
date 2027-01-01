@@ -58,7 +58,7 @@ function ProgressBar({ progress, threshold }: ProgressBarProps) {
 	return (
 		<div
 			className={cn(
-				'h-[4.8px]',
+				'h-1',
 				isOverThreshold ? 'bg-error200' : 'bg-success200'
 			)}
 			style={{ width: `${progress ?? 0}%` }}
@@ -132,7 +132,7 @@ function LoanOfferCard({
 						) : null}
 					</OfferCardImageSection>
 
-					<div className='flex flex-col pb-3 pl-3 pr-3 sm:flex-1 sm:pb-0 sm:pl-[18px]'>
+					<div className='flex flex-col pb-3 pl-3 pr-3 sm:flex-1 sm:pb-0 sm:pl-4.5'>
 						<OfferCardDescriptionSection>
 							<div className='flex'>
 								<div className='flex flex-1'>
@@ -166,7 +166,7 @@ function LoanOfferCard({
 							</div>
 						</OfferCardDescriptionSection>
 						<div className='mb-3 flex'>
-							<div className='relative mt-2 flex flex-1 flex-col overflow-hidden rounded border-[1.34px] border-solid border-dark500'>
+							<div className='relative mt-2 flex flex-1 flex-col overflow-hidden rounded border-[1.5px] border-solid border-dark500'>
 								<ProgressBar progress={progress} threshold={threshold} />
 							</div>
 						</div>

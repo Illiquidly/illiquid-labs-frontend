@@ -180,10 +180,10 @@ export default function LoanCounter() {
 						<div className='mb-12 flex flex-col overflow-auto'>
 							{!isLoading ? (
 								<>
-									<div className='flex justify-start py-[22px]'>
+									<div className='flex justify-start py-5.5'>
 										<LinkButton
 											href={`${ROUTES.LOAN_LISTING_DETAILS}?loanId=${loanId}&borrower=${borrower}`}
-											className='h-10 p-[13px]'
+											className='h-10 p-3'
 											variant='secondary'
 											startIcon={<ArrowLeftIcon />}
 										>
@@ -232,7 +232,7 @@ export default function LoanCounter() {
 											<div className='flex-1'>
 												{Boolean(loanPreview?.cw721Coin?.attributes?.length) && (
 													<Row>
-														<div className='flex flex-wrap gap-[4.3px]'>
+														<div className='flex flex-wrap gap-1'>
 															{(loanPreview?.cw721Coin?.attributes ?? []).map(attribute => (
 																<PrimaryAttributeCard
 																	key={JSON.stringify(attribute)}
@@ -248,18 +248,18 @@ export default function LoanCounter() {
 														<DescriptionCardItem style={{ background: '#012539' }}>
 															<div className='flex items-center'>
 																<AvatarIcon />
-																<div className='ml-[3px] flex-1'>
+																<div className='ml-1 flex-1'>
 																	{`''${loanInfo?.comment ?? ''}''`}
 																</div>
 															</div>
 														</DescriptionCardItem>
 														<DescriptionCardItem style={{ background: '#012539' }}>
 															<WalletIcon width='20px' height='20px' color='#FFFFFF' />
-															<div className='ml-[9px] flex-1'>{borrower ?? ''}</div>
+															<div className='ml-2 flex-1'>{borrower ?? ''}</div>
 														</DescriptionCardItem>
 														<DescriptionCardItem style={{ background: '#012539' }}>
 															<CalendarIcon width='20px' height='20px' color='#FFFFFF' />
-															<div className='ml-[9px] flex-1'>
+															<div className='ml-2 flex-1'>
 																{`Listed ${fromNow(loanInfo?.listDate ?? '')}`}
 															</div>
 														</DescriptionCardItem>

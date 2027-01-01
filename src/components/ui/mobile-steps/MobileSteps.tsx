@@ -20,7 +20,7 @@ function MobileSteps({ steps, currentStep }: MobileStepsProps) {
 
 	return (
 		<div className='flex flex-col'>
-			<div className='flex mb-[13px]'>
+			<div className='flex mb-3'>
 				{steps.map(({ id }) => (
 					<div
 						key={id}

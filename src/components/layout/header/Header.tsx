@@ -35,7 +35,7 @@ function LinkContent({ active, className, style, children }: LinkContentProps) {
 		<div
 			style={style}
 			className={cn(
-				'flex items-center gap-[11.5px] rounded-lg px-3 py-1 text-gray600 hover:cursor-pointer',
+				'flex items-center gap-3 rounded-lg px-3 py-1 text-gray600 hover:cursor-pointer',
 				active
 					? 'bg-dark300 text-gray1000 hover:text-gray1000'
 					: 'hover:text-gray700',
@@ -103,12 +103,12 @@ function Header() {
 
 	return (
 		<header
-			className='fixed top-0 z-header flex w-full bg-dark400 py-[18px] [&+*]:pt-[80px]'
+			className='fixed top-0 z-header flex w-full bg-dark400 py-4.5 [&+*]:pt-[80px]'
 			style={{ minHeight: HEADER_HEIGHT }}
 		>
 			<LayoutContainer>
 				<div className='flex'>
-					<div className='max-h-[38.63px] max-w-[127px] cursor-pointer sm:max-h-[42px] sm:max-w-[161px]'>
+					<div className='max-h-[38.63px] max-w-[127px] cursor-pointer sm:max-h-control sm:max-w-[161px]'>
 						<Link href={ROUTES.DASHBOARD}>
 							<IlliquidlyFooterLogo width='100%' height='100%' />
 						</Link>
@@ -131,7 +131,7 @@ function Header() {
 					</div>
 					<div className='ml-auto flex items-center'>
 						<div className='flex'>{headerActions || <DefaultActions />}</div>
-						<div className='ml-[14px] flex md:hidden'>
+						<div className='ml-3.5 flex md:hidden'>
 							<button
 								type='button'
 								className='inline-flex items-center justify-center p-0'
@@ -164,7 +164,7 @@ function Header() {
 									className='flex h-[55px] items-center rounded-lg bg-dark400 hover:bg-dark200'
 								>
 									<Link href={route}>
-										<LinkContent className='h-full w-full px-[25px]'>
+										<LinkContent className='h-full w-full px-6'>
 											{icon}
 											<div className='font-body text-sm font-semibold leading-6'>
 												{{ dashboard: 'Dashboard', trade: 'Trade', send: 'Send', loans: 'Loans', raffles: 'Raffles', migrate: 'Migrate', notifications: 'Notifications' }[name]}

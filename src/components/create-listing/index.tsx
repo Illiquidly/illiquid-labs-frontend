@@ -113,7 +113,7 @@ export const HeaderContainer = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			'flex mb-4 md:mb-6 h-12 px-[0.5px] sm:px-0',
+			'flex mb-4 md:mb-6 h-12 px-0',
 			className
 		)}
 		{...props}
@@ -138,7 +138,7 @@ export const BodyContainer = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			'flex flex-col md:flex-row px-[0.5px] pb-12',
+			'flex flex-col md:flex-row px-0 pb-12',
 			className
 		)}
 		{...props}
@@ -161,7 +161,7 @@ export const SelectNFTsContentCard = ({
 	<div
 		className={cn(
 			CARD_BASE,
-			'rounded-[12px] items-center px-7 py-8 sm:px-[58px] sm:py-[52px] md:px-7 md:py-8 lg:px-[84px] lg:py-[52px]',
+			'rounded-modal items-center px-7 py-8 sm:px-14.5 sm:py-13 md:px-7 md:py-8 lg:px-21 lg:py-13',
 			className
 		)}
 		{...props}
@@ -189,7 +189,7 @@ export const ContentCardTitleChip = ({
 }: HTMLAttributes<HTMLSpanElement>) => (
 	<span
 		className={cn(
-			'ml-1 px-3 py-0.5 bg-[rgba(45,115,255,0.4)] text-natural50 rounded-[42px] text-base leading-6 hidden sm:inline-block',
+			'ml-1 px-3 py-0.5 bg-[rgba(45,115,255,0.4)] text-natural50 rounded-full text-base leading-6 hidden sm:inline-block',
 			className
 		)}
 		{...props}
@@ -215,7 +215,7 @@ export const AssetImageContainer = ({
 	className,
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
-	<div className={cn('mb-[7px]', className)} {...props} />
+	<div className={cn('mb-2', className)} {...props} />
 )
 
 /** Card that lists currently selected NFTs. */
@@ -263,7 +263,7 @@ export const ContentCard = ({
 	<div
 		className={cn(
 			CARD_BASE,
-			'rounded-[12px] p-4 md:p-6 lg:min-h-[393px]',
+			'rounded-modal p-4 md:p-6 lg:min-h-[393px]',
 			className
 		)}
 		{...props}
@@ -276,7 +276,7 @@ export const CompactContentCard = ({
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn(CARD_BASE, 'rounded-[12px] p-4 md:p-6', className)}
+		className={cn(CARD_BASE, 'rounded-modal p-4 md:p-6', className)}
 		{...props}
 	/>
 )
@@ -385,7 +385,7 @@ export const StepTitle = ({
 }: HTMLAttributes<HTMLHeadingElement>) => (
 	<h3
 		className={cn(
-			"font-semibold text-base leading-6 m-0 pb-3 text-gray1000 [&_span]:ml-1 [&_span]:px-3 [&_span]:py-0.5 [&_span]:bg-[rgba(45,115,255,0.4)] [&_span]:text-natural50 [&_span]:rounded-[42px]",
+			"font-semibold text-base leading-6 m-0 pb-3 text-gray1000 [&_span]:ml-1 [&_span]:px-3 [&_span]:py-0.5 [&_span]:bg-[rgba(45,115,255,0.4)] [&_span]:text-natural50 [&_span]:rounded-full",
 			className
 		)}
 		{...props}

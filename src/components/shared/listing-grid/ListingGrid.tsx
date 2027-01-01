@@ -9,9 +9,9 @@ export enum GRID_TYPE {
 
 const listingGridClassByType = {
 	[GRID_TYPE.SMALL]:
-		'grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-[repeat(auto-fill,minmax(332px,1fr))] sm:gap-x-[25px] sm:gap-y-4 md:grid-cols-[repeat(auto-fill,minmax(245px,1fr))] md:gap-x-[14px] md:gap-y-[18px]',
+		'grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-[repeat(auto-fill,minmax(332px,1fr))] sm:gap-x-6 sm:gap-y-4 md:grid-cols-[repeat(auto-fill,minmax(245px,1fr))] md:gap-x-3.5 md:gap-y-4.5',
 	[GRID_TYPE.BIG]:
-		'grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-[repeat(auto-fill,minmax(332px,1fr))] sm:gap-x-[25px] sm:gap-y-4 md:grid-cols-[repeat(auto-fill,minmax(225px,1fr))] md:gap-x-[14px] md:gap-y-[18px]',
+		'grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-[repeat(auto-fill,minmax(332px,1fr))] sm:gap-x-6 sm:gap-y-4 md:grid-cols-[repeat(auto-fill,minmax(225px,1fr))] md:gap-x-3.5 md:gap-y-4.5',
 }
 
 interface ListingGridProps {

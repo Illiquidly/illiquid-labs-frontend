@@ -46,7 +46,7 @@ export const CardItem = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			'flex flex-1 flex-col items-center justify-center rounded-lg border-2 border-solid border-secondary400 cursor-pointer relative transition-[background-color] duration-200 ease-in hover:bg-primary600 py-[46px] bg-dark100',
+			'flex flex-1 flex-col items-center justify-center rounded-lg border-2 border-solid border-secondary400 cursor-pointer relative transition-[background-color] duration-200 ease-in hover:bg-primary600 py-11.5 bg-dark100',
 			className
 		)}
 		{...props}

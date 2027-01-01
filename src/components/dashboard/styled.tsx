@@ -29,7 +29,7 @@ export const SectionTitle = ({ className, ...props }: DivProps) => (
 export const ActivityCard = ({ className, ...props }: DivProps) => (
 	<div
 		className={cn(
-			'flex flex-1 flex-col rounded-[20px] bg-dark400 px-8 shadow-small sm:px-[18px]',
+			'flex flex-1 flex-col rounded-panel bg-dark400 px-8 shadow-small sm:px-4.5',
 			className
 		)}
 		{...props}

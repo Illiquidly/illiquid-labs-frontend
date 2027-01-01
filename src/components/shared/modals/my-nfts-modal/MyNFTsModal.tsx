@@ -214,7 +214,7 @@ export const MyNFTsModal = NiceModal.create(
 											<Loader loadingText={"loading..."} />
 										</div>
 									) : (
-										<div className='flex gap-[34px] overflow-[initial] md:mt-9 md:overflow-auto'>
+										<div className='flex gap-8.5 overflow-[initial] md:mt-9 md:overflow-auto'>
 											<PickerFiltersSection>
 												{ownedCollections.map(({ collectionAddress, collectionName }) => {
 													const checked = selectedCollections

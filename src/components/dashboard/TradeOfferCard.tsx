@@ -97,7 +97,7 @@ function TradeOfferCard({
 							</OfferCardBottomImageArea>
 						) : null}
 					</OfferCardImageSection>
-					<div className='pl-3 pr-3 sm:flex-1 sm:pl-[18px]'>
+					<div className='pl-3 pr-3 sm:flex-1 sm:pl-4.5'>
 						<OfferCardDescriptionSection>
 							<div className='flex'>
 								<div className='flex flex-1'>

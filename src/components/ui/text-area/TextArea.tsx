@@ -9,7 +9,7 @@ export interface TextAreaInputProps
 
 const textAreaContainerClass = (error?: boolean, disabled?: boolean) =>
 	cn(
-		'inline-flex w-full border-[1.5px] px-[14px] py-[10px] bg-dark400 rounded-button',
+		'inline-flex w-full border-[1.5px] px-3.5 py-2.5 bg-dark400 rounded-button',
 		error ? 'border-error100' : 'border-dark500',
 		disabled && 'cursor-not-allowed border-[1.5px] border-dark500',
 		'hover:cursor-pointer hover:m-0 hover:outline-none',

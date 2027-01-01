@@ -27,7 +27,7 @@ const TokenInputField = ({ fieldError, label, forwardedRef, ...props }) => {
 	return (
 		<FieldContainer>
 			<FieldLabel>{label}</FieldLabel>
-			<div className='flex h-[42px]'>
+			<div className='flex h-control'>
 				<TokenInput ref={inputRef} {...props} />
 			</div>
 			<FieldError>{fieldError || null}</FieldError>

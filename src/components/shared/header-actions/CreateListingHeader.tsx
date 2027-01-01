@@ -23,7 +23,7 @@ export function CreateListingHeader({ href }: CreateListingHeaderProps) {
 					variant='gradient'
 					size='medium'
 					href={href}
-					className='!p-[11.75px] sm:!px-4 sm:!py-[10px]'
+					className='!p-3 sm:!px-4 sm:!py-2.5'
 				>
 					<CreateListingAddIcon />
 					<OverflowTip>

@@ -132,9 +132,9 @@ export const ViewCounterOfferModal = NiceModal.create(
 								</ModalContentHeader>
 							</div>
 
-							<div className='mt-4 flex flex-1 flex-col overflow-auto pr-[10px] sm:mt-8 md:pr-0'>
+							<div className='mt-4 flex flex-1 flex-col overflow-auto pr-2.5 sm:mt-8 md:pr-0'>
 								<div className='flex h-full flex-col'>
-									<div className='flex min-h-[50px] gap-3 md:pr-[10px]'>
+									<div className='flex min-h-[50px] gap-3 md:pr-2.5'>
 										<SearchContainer>
 											<SearchInput
 												onChange={e => setSearchName(e.target.value)}
@@ -145,7 +145,7 @@ export const ViewCounterOfferModal = NiceModal.create(
 									</div>
 									<OnlyMobileAndTablet>
 										<div className='h-2' />
-										<div className='flex h-[50px] gap-[10px]'>
+										<div className='flex h-[50px] gap-2.5'>
 											<DropdownMultiselect
 												dropdownReferenceElement={dropdownRefElement}
 												label='Collections'
@@ -168,7 +168,7 @@ export const ViewCounterOfferModal = NiceModal.create(
 										/>
 									</OnlyMobileAndTablet>
 
-									<div className='mt-4 flex gap-[34px] overflow-visible sm:mt-8 md:mt-9 md:overflow-auto'>
+									<div className='mt-4 flex gap-8.5 overflow-visible sm:mt-8 md:mt-9 md:overflow-auto'>
 										<FiltersSection>
 											{availableCollections.map(
 												({ collectionAddress, collectionName }) => {
@@ -207,7 +207,7 @@ export const ViewCounterOfferModal = NiceModal.create(
 											)}
 										</FiltersSection>
 
-										<div className='w-full overflow-visible md:overflow-auto md:pr-[10px]'>
+										<div className='w-full overflow-visible md:overflow-auto md:pr-2.5'>
 											<NFTCardsGrid>
 												{filteredNFTs.map(nft => {
 													return (

@@ -33,9 +33,9 @@ const LookingForChip = React.forwardRef<HTMLDivElement, LookingForChipProps>(
 				className={cn(
 					'flex items-center justify-center',
 					primary &&
-						'h-[26.6px] rounded-[6.5px] bg-[rgba(255,255,255,0.1)] px-[12.8px] py-1 text-center text-xs font-semibold not-italic tracking-[-0.02em] text-gray700',
+						'h-7 rounded-md bg-[rgba(255,255,255,0.1)] px-3 py-1 text-center text-xs font-semibold not-italic tracking-[-0.02em] text-gray700',
 					secondary &&
-						'h-6 rounded-md bg-dark400 px-[12.8px] py-1 text-center text-base font-semibold not-italic leading-6 tracking-[-0.02em] text-gray600',
+						'h-6 rounded-md bg-dark400 px-3 py-1 text-center text-base font-semibold not-italic leading-6 tracking-[-0.02em] text-gray600',
 					className
 				)}
 				{...props}
@@ -56,14 +56,14 @@ export default function LookingFor({
 	return (
 		<div
 			className={cn(
-				'mt-3 h-[88.6px] flex-col overflow-hidden',
+				'mt-3 h-22 flex-col overflow-hidden',
 				hasLookingFor ? 'flex' : 'hidden'
 			)}
 		>
 			<div className="text-left font-['Inter'] text-xs font-semibold uppercase not-italic leading-[30px] tracking-[-0.02em] text-natural300">
 				{"looking for"}
 			</div>
-			<div className='flex flex-wrap gap-[4.3px]'>
+			<div className='flex flex-wrap gap-1'>
 				{!lookingFor?.length ? (
 					<LookingForChip primary={primary} secondary={secondary}>
 						{"Any offer"}
@@ -77,7 +77,7 @@ export default function LookingFor({
 							key={JSON.stringify(value)}
 						>
 							{value.currency && (
-								<div className='mr-[5px] flex items-center'>
+								<div className='mr-1 flex items-center'>
 									<LunaIcon
 										width={primary ? '16.2px' : '20px'}
 										height={primary ? '16.2px' : '20px'}

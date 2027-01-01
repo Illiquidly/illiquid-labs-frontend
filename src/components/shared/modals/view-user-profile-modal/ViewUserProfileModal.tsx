@@ -60,7 +60,7 @@ const ViewUserProfileModal = NiceModal.create(
 							</CompactModalHeader>
 							<CompactModalBody>
 								<div className='rounded-lg bg-dark400 p-4'>
-									<div className='flex flex-1 flex-col items-center sm:flex-row sm:gap-[17px]'>
+									<div className='flex flex-1 flex-col items-center sm:flex-row sm:gap-4'>
 										<div className='flex h-[117px] w-[117px] items-center justify-center overflow-hidden rounded-full bg-dark200'>
 											{imageUrl?.every(img => img === '') ? (
 												<ImagePlaceholder width='61.56px' height='57.87px' />

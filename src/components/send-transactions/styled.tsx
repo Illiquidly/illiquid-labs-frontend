@@ -52,7 +52,7 @@ export const SendingCard = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			'flex flex-1 flex-col bg-dark200 border border-solid border-dark500 shadow-small rounded-[12px] items-center justify-center text-center min-h-[412px] px-3 sm:px-6 md:px-16',
+			'flex flex-1 flex-col bg-dark200 border border-solid border-dark500 shadow-small rounded-modal items-center justify-center text-center min-h-[412px] px-3 sm:px-6 md:px-16',
 			className
 		)}
 		{...props}

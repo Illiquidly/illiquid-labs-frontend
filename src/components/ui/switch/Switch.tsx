@@ -27,7 +27,7 @@ const Switch = React.forwardRef<HTMLInputElement, SwitchProps>((props, ref) => {
 			/>
 			<div
 				className={cn(
-					'border border-transparent w-9 h-5 rounded-[15.5px] flex justify-start items-center p-0.5 box-border hover:border-primary600 hover:shadow-focus',
+					'border border-transparent w-9 h-5 rounded-full flex justify-start items-center p-0.5 box-border hover:border-primary600 hover:shadow-focus',
 					checked ? 'bg-primary100' : 'bg-dark300'
 				)}
 			>

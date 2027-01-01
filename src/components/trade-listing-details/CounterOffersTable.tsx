@@ -240,7 +240,7 @@ function CounterOffersTable({
 	}
 
 	return (
-		<div className='flex flex-col pb-[45px] w-full'>
+		<div className='flex flex-col pb-11 w-full'>
 			<Table
 				style={
 					excludeTopBorder ? { borderTopRightRadius: 0, borderTopLeftRadius: 0 } : {}

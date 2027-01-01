@@ -27,7 +27,7 @@ const DatePickerField = ({ fieldError, forwardedRef, label, ...props }) => {
 	return (
 		<FieldContainer>
 			<FieldLabel htmlFor={props.name}>{label}</FieldLabel>
-			<div className='flex h-[42px]'>
+			<div className='flex h-control'>
 				<DatePicker ref={inputRef} {...props} />
 			</div>
 			<FieldError>{fieldError || null}</FieldError>

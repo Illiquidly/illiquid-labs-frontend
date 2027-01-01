@@ -86,8 +86,8 @@ function ListingCard({
 					/>
 					<div className='relative mt-2 flex flex-col px-3'>
 						<div className='h-[0.8px] w-full bg-[rgba(57,94,113,0.2)]' />
-						<div className='absolute -left-[14px] -bottom-[11.39px] h-[22.78px] w-[12.39px] rounded-r-[22.78px] border-[1.34px] border-l-0 border-dark500 bg-dark100' />
-						<div className='absolute -right-[14px] -bottom-[11.39px] h-[22.78px] w-[12.39px] rounded-l-[22.78px] border-[1.34px] border-r-0 border-dark500 bg-dark100' />
+						<div className='absolute -left-[14px] -bottom-[11.39px] h-[22.78px] w-[12.39px] rounded-r-[22.78px] border-[1.5px] border-l-0 border-dark500 bg-dark100' />
+						<div className='absolute -right-[14px] -bottom-[11.39px] h-[22.78px] w-[12.39px] rounded-l-[22.78px] border-[1.5px] border-r-0 border-dark500 bg-dark100' />
 					</div>
 					<div className='mt-2 flex h-[62px] flex-col justify-end'>
 						<ListingCardNameRow name={name} />
@@ -157,7 +157,7 @@ function ListingCard({
 					)}
 				</ListingCardContainer>
 				{winner && (
-					<div className='flex h-[130px] flex-col justify-between rounded-b-[9.25px] bg-primary100 px-2.5 py-[18px]'>
+					<div className='flex h-[130px] flex-col justify-between rounded-b-card bg-primary100 px-2.5 py-4.5'>
 						<div className='flex h-[34px] w-full items-center justify-center gap-1 rounded bg-primary200'>
 							<div>🎊</div>
 							<div>🥳</div>

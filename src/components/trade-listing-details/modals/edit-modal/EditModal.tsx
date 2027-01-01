@@ -183,7 +183,7 @@ const EditModal = NiceModal.create(
 														)}
 													/>
 													{Boolean(watch('collections')?.length) && (
-														<div className='flex mt-4 flex-wrap gap-[4.3px]'>
+														<div className='flex mt-4 flex-wrap gap-1'>
 															{watch('collections').map(({ label, value }, index) => (
 																<SelectChip
 																	key={value}

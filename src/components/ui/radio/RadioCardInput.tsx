@@ -39,7 +39,7 @@ export const Background = ({
 }) => (
 	<div
 		className={cn(
-			'm-px overflow-hidden flex-1 flex px-3 py-[13px] items-center justify-start gap-2 max-sm:gap-3 border border-dark500 shadow-small rounded-button',
+			'm-px overflow-hidden flex-1 flex px-3 py-3 items-center justify-start gap-2 max-sm:gap-3 border border-dark500 shadow-small rounded-button',
 			checked ? 'bg-primary600' : 'bg-dark100',
 			!disabled &&
 				'hover:m-0 hover:border-2 hover:border-primary100 hover:shadow-focus',

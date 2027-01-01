@@ -12,7 +12,7 @@ export const AccordionCardText = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			"font-[Heebo] sm:font-[Inter] not-italic font-normal sm:font-medium text-sm sm:text-base leading-5 sm:leading-7 pb-2 sm:pb-[10px]",
+			"font-[Heebo] sm:font-[Inter] not-italic font-normal sm:font-medium text-sm sm:text-base leading-5 sm:leading-7 pb-2 sm:pb-2.5",
 			className
 		)}
 		{...props}
@@ -60,12 +60,12 @@ const AccordionCard = React.forwardRef<AccordionCardRef, AccordionCardProps>(
 				<div className='w-full flex flex-col justify-start bg-dark600 border border-dark500 rounded-button hover:cursor-pointer'>
 					<div
 						onClick={() => setIsOpen(prevIsOpen => !prevIsOpen)}
-						className='flex justify-between items-center p-[15px]'
+						className='flex justify-between items-center p-4'
 					>
 						<div
 							className={cn(
 								'flex items-center',
-								icon ? 'gap-[13px]' : 'gap-0'
+								icon ? 'gap-3' : 'gap-0'
 							)}
 						>
 							{icon}
@@ -76,8 +76,8 @@ const AccordionCard = React.forwardRef<AccordionCardRef, AccordionCardProps>(
 					</div>
 					<div
 						className={cn(
-							'pl-[15px] pr-[15px] w-full transition-all duration-150 ease-in-out overflow-hidden flex',
-							isOpen ? 'pb-[15px] max-h-none' : 'pb-0 max-h-0'
+							'pl-4 pr-4 w-full transition-all duration-150 ease-in-out overflow-hidden flex',
+							isOpen ? 'pb-4 max-h-none' : 'pb-0 max-h-0'
 						)}
 					>
 						{children}

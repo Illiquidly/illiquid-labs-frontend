@@ -38,7 +38,7 @@ const WithdrawCancelledCounterModal = NiceModal.create(
 								{"Offer Denied"}
 								<button
 									type='button'
-									className='inline-flex items-center justify-center rounded-[32px] bg-dark500 p-1'
+									className='inline-flex items-center justify-center rounded-full bg-dark500 p-1'
 									onClick={modal.remove}
 								>
 									<ModalCloseIcon />

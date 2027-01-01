@@ -16,7 +16,7 @@ export const RadioCard = forwardRef<HTMLInputElement, Props>((props, ref) => {
 
 	return (
 		<div
-			className='flex flex-1 flex-col items-center justify-center rounded-button border-2 border-secondary400 cursor-pointer relative transition-[background-color] duration-200 ease-in hover:bg-primary600 bg-dark100 py-[46px]'
+			className='flex flex-1 flex-col items-center justify-center rounded-button border-2 border-secondary400 cursor-pointer relative transition-[background-color] duration-200 ease-in hover:bg-primary600 bg-dark100 py-11.5'
 			onClick={() => inputRef?.current?.click()}
 		>
 			<input

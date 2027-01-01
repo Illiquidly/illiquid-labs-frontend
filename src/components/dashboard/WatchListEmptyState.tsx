@@ -21,7 +21,7 @@ function WatchListEmptyState({ listingsHref, asset }: WatchListEmptyStateProps) 
 	const isWalletDisconnected = wallet.status === WalletStatus.NOT_CONNECTED
 
 	return (
-		<div className='flex flex-1 justify-between rounded-[20px] bg-dark400'>
+		<div className='flex flex-1 justify-between rounded-panel bg-dark400'>
 			<div className='mx-4 my-12 flex max-w-none flex-1 sm:mx-8 sm:max-w-[517px] md:mx-[82px] md:my-[106px]'>
 				<div className='flex flex-col gap-3'>
 					<div className="font-['Inter'] text-xl font-semibold leading-8 text-gray1000 sm:text-4xl sm:leading-[44px]">

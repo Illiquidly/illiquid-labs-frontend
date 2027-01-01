@@ -177,7 +177,7 @@ export const FiltersContainer = ({
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn('flex gap-[37px] mt-3 flex-col', className)}
+		className={cn('flex gap-9 mt-3 flex-col', className)}
 		{...props}
 	/>
 )
@@ -201,7 +201,7 @@ export const CheckboxesContainer = ({
 	className,
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
-	<FiltersContainer className={cn('mt-[45px] flex-1', className)} {...props} />
+	<FiltersContainer className={cn('mt-11 flex-1', className)} {...props} />
 )
 
 /** Single filter row. */
@@ -225,7 +225,7 @@ export const FilterText = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			"ml-[19px] font-['Inter'] not-italic font-semibold text-base text-natural50",
+			"ml-5 font-['Inter'] not-italic font-semibold text-base text-natural50",
 			className
 		)}
 		{...props}

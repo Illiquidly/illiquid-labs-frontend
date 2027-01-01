@@ -184,7 +184,7 @@ export default function ListingDetails() {
 							{[TRADE_STATE.Cancelled, TRADE_STATE.Accepted].includes(
 								tradeInfo?.state as TRADE_STATE
 							) && (
-								<BlueWarning className='h-[49px] w-full'>
+								<BlueWarning className='h-12 w-full'>
 									{"This item is no longer available"}
 								</BlueWarning>
 							)}
@@ -226,7 +226,7 @@ export default function ListingDetails() {
 								</Row>
 								{Boolean(tradePreview?.cw721Coin?.attributes?.length) && (
 									<Row>
-										<div className='flex flex-wrap gap-[4.3px]'>
+										<div className='flex flex-wrap gap-1'>
 											{(tradePreview?.cw721Coin?.attributes ?? []).map(attribute => (
 												<AttributeCard
 													key={JSON.stringify(attribute)}
@@ -262,18 +262,18 @@ export default function ListingDetails() {
 										</DescriptionCardItem>
 										<DescriptionCardItem>
 											<WalletIcon width='20px' height='20px' color='#fff' />
-											<div className='ml-[9px] flex-1'>{tradeInfo?.owner ?? ''}</div>
+											<div className='ml-2 flex-1'>{tradeInfo?.owner ?? ''}</div>
 										</DescriptionCardItem>
 										<DescriptionCardItem>
 											<CalendarIcon width='20px' height='20px' color='#fff' />
-											<div className='ml-[9px] flex-1'>
+											<div className='ml-2 flex-1'>
 												{`Listed ${fromNow(tradeInfo?.additionalInfo?.time ?? '')}`}
 											</div>
 										</DescriptionCardItem>
 										{whitelistedUsers && (whitelistedUsers ?? []).length > 0 && (
 											<DescriptionCardItem>
 												<TradeIcon width='20px' height='20px' color='#fff' />
-												<div className='ml-[9px] flex-1'>
+												<div className='ml-2 flex-1'>
 													{first(whitelistedUsers) ?? ''}
 												</div>
 											</DescriptionCardItem>

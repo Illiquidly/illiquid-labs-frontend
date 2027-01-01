@@ -117,7 +117,7 @@ function LoanOffersTable({
 	const isMyLoan = loan?.borrower === myAddress
 
 	return (
-		<div className='flex flex-col pb-[45px] w-full'>
+		<div className='flex flex-col pb-11 w-full'>
 			<Table
 				style={
 					excludeTopBorder ? { borderTopRightRadius: 0, borderTopLeftRadius: 0 } : {}
@@ -168,7 +168,7 @@ function LoanOffersTable({
 											<div className='flex-1 justify-center'>
 												{offer?.offerInfo?.terms?.principle?.amount ? (
 													<div className='flex'>
-														<div className='flex mr-[2px] items-center'>
+														<div className='flex mr-0.5 items-center'>
 															{`${offer?.offerInfo?.terms?.principle?.amount} ${offer?.offerInfo?.terms?.principle?.currency}`}
 														</div>
 														<LunaIcon />

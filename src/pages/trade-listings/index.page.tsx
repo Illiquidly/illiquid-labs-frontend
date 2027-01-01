@@ -311,7 +311,7 @@ export default function TradeListings() {
 								gridType={Number(gridType)}
 								favoriteTrades={favoriteTrades}
 							/>
-							<div className='flex w-full mt-[14px]'>
+							<div className='flex w-full mt-3.5'>
 								{canLoadMore && (
 									<Button
 										disabled={isLastPage}

@@ -41,7 +41,7 @@ export const StartIconContainer = ({
 	className,
 	...props
 }: React.HTMLAttributes<HTMLSpanElement>) => (
-	<span className={cn('mr-[11px]', className)} {...props}>
+	<span className={cn('mr-3', className)} {...props}>
 		{children}
 	</span>
 )
@@ -52,7 +52,7 @@ export const EndIconContainer = ({
 	className,
 	...props
 }: React.HTMLAttributes<HTMLSpanElement>) => (
-	<span className={cn('ml-[11px]', className)} {...props}>
+	<span className={cn('ml-3', className)} {...props}>
 		{children}
 	</span>
 )

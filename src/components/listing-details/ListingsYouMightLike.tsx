@@ -16,7 +16,7 @@ export const ListingsYouMightLike = ({
 	...props
 }: ListingsYouMightLikeProps & HTMLAttributes<HTMLDivElement>) => (
 	<div className={cn('flex min-h-[400px] flex-col pb-12', className)} {...props}>
-		<div className='mb-4 sm:mb-[25px]'>
+		<div className='mb-4 sm:mb-6'>
 			<div className="flex font-['Inter'] not-italic font-semibold text-xl leading-7 sm:text-2xl">
 				{title}
 			</div>

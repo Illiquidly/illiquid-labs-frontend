@@ -59,7 +59,7 @@ export default function SelectNFTs() {
 					</AttributeName>
 					<AttributeValue>
 						<WalletIcon width='20px' height='20px' color='#FFFFFF' />
-						<div className='ml-[9px] flex-1'>{myAddress ?? ''}</div>
+						<div className='ml-2 flex-1'>{myAddress ?? ''}</div>
 					</AttributeValue>
 				</div>
 			</AttributeCard>
@@ -113,7 +113,7 @@ export default function SelectNFTs() {
 							</Subtitle>
 						</div> */}
 
-						<div className='mt-[10px]'>
+						<div className='mt-2.5'>
 							<Button
 								onClick={handleSelectMyNFTs}
 								className='min-w-[140px]'

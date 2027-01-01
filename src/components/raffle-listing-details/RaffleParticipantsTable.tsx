@@ -53,7 +53,7 @@ function RaffleParticipantsTable({
 	const nameServiceResolutions = useNameService(participants.map(p => p.user))
 
 	return (
-		<div className='flex flex-col pb-[45px] w-full'>
+		<div className='flex flex-col pb-11 w-full'>
 			<Table
 				style={
 					excludeTopBorder ? { borderTopRightRadius: 0, borderTopLeftRadius: 0 } : {}
@@ -108,7 +108,7 @@ function RaffleParticipantsTable({
 									<div className='flex gap-3 justify-end min-w-[160px]'>
 										{raffleParticipant.isWinner && (
 											<Button className='pointer-events-none' variant='primary'>
-												<div className='flex mr-[10px]'>
+												<div className='flex mr-2.5'>
 													<ConfettiIcon />
 												</div>
 												{"Raffler Winner!"}

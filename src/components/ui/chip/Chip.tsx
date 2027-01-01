@@ -18,7 +18,7 @@ export const Chip = ({
 	return (
 		<div
 			className={cn(
-				'flex items-center gap-1 bg-dark100 [filter:drop-shadow(0px_1px_2px_rgba(0,0,0,0.06))_drop-shadow(0px_1px_3px_rgba(0,0,0,0.1))] rounded-[10px] md:rounded-[100px] border-0 sm:border sm:border-solid sm:border-dark500 flex-[0_0_auto] md:flex-[0_1_auto]',
+				'flex items-center gap-1 bg-dark100 [filter:drop-shadow(0px_1px_2px_rgba(0,0,0,0.06))_drop-shadow(0px_1px_3px_rgba(0,0,0,0.1))] rounded-card md:rounded-full border-0 sm:border sm:border-solid sm:border-dark500 flex-[0_0_auto] md:flex-[0_1_auto]',
 				isViewMode ? 'px-3 py-1.5' : 'px-3 py-1',
 				flexGrowItems && 'grow shrink justify-center'
 			)}

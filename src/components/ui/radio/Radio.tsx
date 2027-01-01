@@ -41,7 +41,7 @@ export const Background = ({
 }) => (
 	<div
 		className={cn(
-			'overflow-hidden w-5 h-5 rounded-[10px] bg-dark300 flex justify-center items-center box-border border-2',
+			'overflow-hidden w-5 h-5 rounded-card bg-dark300 flex justify-center items-center box-border border-2',
 			checked ? 'border-primary200' : 'border-dark500',
 			!disabled && 'hover:border-primary200 hover:shadow-focus',
 			disabled && 'bg-dark200 border-2 border-transparent shadow-none',

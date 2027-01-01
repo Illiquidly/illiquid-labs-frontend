@@ -21,7 +21,7 @@ export interface DatePickerProps extends Omit<DateTimePickerProps, 'ref'> {
 
 const pickerContainerClass = (error?: boolean, disabled?: boolean) =>
 	cn(
-		'min-h-[42px] inline-flex items-center relative w-full border-[1.5px] px-[14px] bg-dark400 rounded-button',
+		'min-h-control inline-flex items-center relative w-full border-[1.5px] px-3.5 bg-dark400 rounded-button',
 		error ? 'border-error100' : 'border-dark500',
 		disabled && 'cursor-not-allowed border-[1.5px] border-dark500',
 		'hover:m-0 hover:outline-none hover:cursor-pointer',
@@ -58,7 +58,7 @@ export const DatePicker = React.forwardRef<
 					{...rest}
 					ref={inputRef}
 					disabled={props.disabled}
-					className="flex-1 font-[Inter] not-italic font-medium text-sm py-[10px] bg-dark400 border-0 text-natural50 placeholder:text-gray600 placeholder:opacity-100 disabled:cursor-not-allowed focus:outline-none"
+					className="flex-1 font-[Inter] not-italic font-medium text-sm py-2.5 bg-dark400 border-0 text-natural50 placeholder:text-gray600 placeholder:opacity-100 disabled:cursor-not-allowed focus:outline-none"
 					options={{
 						altFormat: 'd/m/Y',
 						altInput: true,

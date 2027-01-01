@@ -24,7 +24,7 @@ const TextInputField = React.forwardRef<HTMLInputElement, TextInputFieldProps>(
 		return (
 			<FieldContainer>
 				{label && <FieldLabel htmlFor={props.name}>{label}</FieldLabel>}
-				<div className='flex h-[42px]'>
+				<div className='flex h-control'>
 					<TextInput ref={ref} {...props} />
 				</div>
 				<FieldError>{props.fieldError || null}</FieldError>

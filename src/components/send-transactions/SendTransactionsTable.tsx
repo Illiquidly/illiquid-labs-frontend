@@ -131,7 +131,7 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 	)
 
 	return (
-		<div className='flex flex-col pb-[45px] w-full'>
+		<div className='flex flex-col pb-11 w-full'>
 			<TabsSection>
 				<Tabs
 					onChange={e => setSendType(e.target.value as SEND_TYPE_TABS)}
@@ -247,7 +247,7 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 					</TableBody>
 				</Table>
 			) : (
-				<div className='flex w-full h-[287px] items-center justify-center flex-col bg-dark400 rounded-[20px]'>
+				<div className='flex w-full h-[287px] items-center justify-center flex-col bg-dark400 rounded-panel'>
 					<EmptyBox />
 					<div className="font-['Inter'] font-medium text-2xl leading-8">
 						{"No previous transactions."}

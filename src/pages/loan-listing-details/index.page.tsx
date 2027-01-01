@@ -226,7 +226,7 @@ export default function LoanListingDetails() {
 						<LoanHeaderActionsRow loan={loan} />
 						<Row>
 							{![LOAN_STATE.Published].includes(loanInfo?.state as LOAN_STATE) && (
-								<BlueWarning className='h-[49px] w-full'>
+								<BlueWarning className='h-12 w-full'>
 									{"This item is no longer available"}
 								</BlueWarning>
 							)}
@@ -268,7 +268,7 @@ export default function LoanListingDetails() {
 								</Row>
 								{Boolean(loanPreview?.cw721Coin?.attributes?.length) && (
 									<Row>
-										<div className='flex flex-wrap gap-[4.3px]'>
+										<div className='flex flex-wrap gap-1'>
 											{(loanPreview?.cw721Coin?.attributes ?? []).map(attribute => (
 												<UIAttributeCard
 													key={JSON.stringify(attribute)}
@@ -302,11 +302,11 @@ export default function LoanListingDetails() {
 										</DescriptionCardItem>
 										<DescriptionCardItem>
 											<WalletIcon width='20px' height='20px' color='#fff' />
-											<div className='ml-[9px] flex-1'>{borrower ?? ''}</div>
+											<div className='ml-2 flex-1'>{borrower ?? ''}</div>
 										</DescriptionCardItem>
 										<DescriptionCardItem>
 											<CalendarIcon width='20px' height='20px' color='#fff' />
-											<div className='ml-[9px] flex-1'>
+											<div className='ml-2 flex-1'>
 												{fromNow(loan?.loanInfo?.listDate)}
 											</div>
 										</DescriptionCardItem>

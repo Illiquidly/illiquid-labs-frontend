@@ -13,10 +13,10 @@ export const NoLongerExist = () => {
 
 	return (
 		<>
-			<div className='flex justify-start py-[22px]'>
+			<div className='flex justify-start py-5.5'>
 				<Button
 					onClick={() => router.push(ROUTES.TRADE_LISTINGS)}
-					className='h-10 p-[13px]'
+					className='h-10 p-3'
 					variant='secondary'
 					startIcon={<ArrowLeftIcon />}
 				>
@@ -26,7 +26,7 @@ export const NoLongerExist = () => {
 			<div className='flex justify-center mt-12'>
 				<NotFoundImg />
 			</div>
-			<div className='flex pb-24 pt-[22px] items-center justify-center'>
+			<div className='flex pb-24 pt-5.5 items-center justify-center'>
 				<div className="flex font-['Inter'] not-italic font-bold text-center text-[30px] leading-9 sm:text-[50px] sm:leading-[66px]">
 					{"Oops! Looks like this listing"}
 					<br />

@@ -238,7 +238,7 @@ export default function ListingDetails() {
 							{![RAFFLE_STATE.Started, RAFFLE_STATE.Created].includes(
 								raffleInfo?.state as RAFFLE_STATE
 							) && (
-								<BlueWarning className='h-[49px] w-full'>
+								<BlueWarning className='h-12 w-full'>
 									{"This item is no longer available"}
 								</BlueWarning>
 							)}
@@ -280,7 +280,7 @@ export default function ListingDetails() {
 								</Row>
 								{Boolean(rafflePreview?.cw721Coin?.attributes?.length) && (
 									<Row>
-										<div className='flex flex-wrap gap-[4.3px]'>
+										<div className='flex flex-wrap gap-1'>
 											{(rafflePreview?.cw721Coin?.attributes ?? []).map(attribute => (
 												<UIAttributeCard
 													key={JSON.stringify(attribute)}
@@ -316,11 +316,11 @@ export default function ListingDetails() {
 										</DescriptionCardItem>
 										<DescriptionCardItem>
 											<WalletIcon width='20px' height='20px' color='#fff' />
-											<div className='ml-[9px] flex-1'>{raffleInfo?.owner ?? ''}</div>
+											<div className='ml-2 flex-1'>{raffleInfo?.owner ?? ''}</div>
 										</DescriptionCardItem>
 										<DescriptionCardItem>
 											<CalendarIcon width='20px' height='20px' color='#fff' />
-											<div className='ml-[9px] flex-1'>
+											<div className='ml-2 flex-1'>
 												{`Listed: ${fromNow(
 														raffleInfo?.raffleOptions?.raffleStartDate ?? ''
 													)}`}

@@ -17,7 +17,7 @@ export default function SendTransactions() {
 	return (
 		<Page title={"Illiquid Labs | NFT Infrastructure"}>
 			<LayoutContainer>
-				<div className='mt-[14px] sm:mt-8'>
+				<div className='mt-3 sm:mt-8'>
 					<Title>{"Start Sending"}</Title>
 				</div>
 				<div className='mt-2 flex flex-col gap-4 sm:gap-6 md:flex-row'>

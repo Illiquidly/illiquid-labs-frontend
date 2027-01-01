@@ -131,7 +131,7 @@ export const ViewNFTsModal = NiceModal.create(
 										/>
 									</OnlyMobileAndTablet>
 
-									<div className='mt-4 flex gap-[34px] overflow-[initial] sm:mt-8 md:mt-9 md:overflow-auto'>
+									<div className='mt-4 flex gap-8.5 overflow-[initial] sm:mt-8 md:mt-9 md:overflow-auto'>
 										<PickerFiltersSection>
 											{availableCollections.map(
 												({ collectionAddress, collectionName }) => {

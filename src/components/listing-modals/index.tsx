@@ -17,7 +17,7 @@ export const ModalCloseButton = ({
 	<button
 		type='button'
 		className={cn(
-			'inline-flex items-center justify-center size-8 rounded-[32px] bg-dark500 border-0 p-0 cursor-pointer text-inherit',
+			'inline-flex items-center justify-center size-8 rounded-full bg-dark500 border-0 p-0 cursor-pointer text-inherit',
 			className
 		)}
 		{...props}
@@ -33,7 +33,7 @@ export const ModalContainer = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			'flex w-full min-h-full rounded-[12px] bg-black/70',
+			'flex w-full min-h-full rounded-modal bg-black/70',
 			className
 		)}
 		{...props}
@@ -47,7 +47,7 @@ export const ModalContent = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			'flex flex-col rounded-[12px] border border-solid border-transparent relative overflow-hidden mt-20 bg-dark400',
+			'flex flex-col rounded-modal border border-solid border-transparent relative overflow-hidden mt-20 bg-dark400',
 			className
 		)}
 		{...props}
