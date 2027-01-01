@@ -21,16 +21,19 @@ import ImagePlaceholder from 'assets/images/ImagePlaceholder'
 import { LunaIcon } from 'assets/icons/mixed'
 import { TradeFee } from 'services/blockchain'
 import {
-	ModalCloseButton,
 	ModalBodySpaced,
 	ModalContainer,
-	ModalHeader,
 	ModalContent,
 	Grid,
 	PreviewImageContainer,
 	PreviewImage,
 	CoinCard,
 } from 'components/listing-modals'
+import {
+	ModalTitle,
+	PickerCloseButton,
+	PickerModalContentHeader,
+} from 'components/shared'
 import {
 	HorizontalTradeLine,
 	VerticalTradeLine,
@@ -66,13 +69,13 @@ const SubmitCounterOfferModal = NiceModal.create(
 				<ModalContainer>
 					<ModalLayoutContainer>
 						<ModalContent>
-							<ModalHeader>
-								Submit counter offer
-								<ModalCloseButton onClick={modal.remove}>
-									<ModalCloseIcon />
-								</ModalCloseButton>
-							</ModalHeader>
 							<ModalBodySpaced>
+								<PickerModalContentHeader>
+									<ModalTitle>Submit counter offer</ModalTitle>
+									<PickerCloseButton onClick={modal.remove}>
+										<ModalCloseIcon fill='#395e71' />
+									</PickerCloseButton>
+								</PickerModalContentHeader>
 								<div>
 									<p className='font-body font-semibold text-base leading-5 m-0 mb-1 text-gray1000'>
 										You’ll be able to remove your offer but only if its not accepted by

@@ -4,6 +4,7 @@ export {
 	ListingAttributeValue,
 	ListingCardContainer,
 	ListingCardImageChrome,
+	ListingCardInfo,
 	ListingCardMetaRow,
 	ListingCardNameRow,
 	ListingCardUnavailableOverlay,

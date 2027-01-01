@@ -30,11 +30,14 @@ import {
 	PickerModalBody,
 	PickerModalContent,
 	PickerModalContentHeader,
-	PickerModalHeader,
+	PickerEmptyState,
 	PickerModalOverlay,
 	PickerNFTCardsGrid,
 	PickerSearchContainer,
 } from '../common'
+
+const NO_NFTS_MESSAGE = 'There are no NFTs to show.'
+const NO_NFTS_MATCH_MESSAGE = 'No NFTs match your search.'
 
 export interface MyNFTsModalProps {
 	title?: string
@@ -77,6 +80,7 @@ export const MyNFTsModal = NiceModal.create(
 			partiallyLoading,
 			fullyLoading,
 			ownedNFTs,
+			ownedNFTCount,
 			ownedCollections,
 			fetchMyNFTs,
 		} = useMyNFTs({
@@ -84,6 +88,15 @@ export const MyNFTsModal = NiceModal.create(
 			name: searchName,
 			sort: selectedSortValue as NFTS_SORT_VALUE,
 		})
+
+		const isLoadingNFTs =
+			partiallyLoading || (fullyLoading && ownedNFTCount === 0)
+		const hasActiveFilters =
+			Boolean(searchName) || selectedCollections.length > 0
+		const emptyStateMessage =
+			ownedNFTCount > 0 && hasActiveFilters
+				? NO_NFTS_MATCH_MESSAGE
+				: NO_NFTS_MESSAGE
 
 		const { data: verifiedCollections } = useVerifiedCollections()
 
@@ -102,21 +115,11 @@ export const MyNFTsModal = NiceModal.create(
 		return (
 			<Modal isOverHeader isOpen={modal.visible} onCloseModal={modal.remove}>
 				<PickerModalOverlay>
-					<PickerModalHeader>
-						<PickerModalContent>
-							<div className='-mr-3 ml-auto'>
-								<PickerCloseButton onClick={modal.remove}>
-									<ModalCloseIcon />
-								</PickerCloseButton>
-							</div>
-						</PickerModalContent>
-					</PickerModalHeader>
-
 					<PickerModalBody>
 						<PickerModalContent>
 							<div className='flex flex-col'>
 								<PickerModalContentHeader>
-									<div className='flex w-full'>
+									<div className='flex w-full items-center gap-3'>
 										<ModalTitle>{title}</ModalTitle>
 										<div className='ml-auto'>
 											{!inViewMode && (
@@ -135,12 +138,10 @@ export const MyNFTsModal = NiceModal.create(
 												</div>
 											)}
 										</div>
-									</div>
-									<OnlyMobileAndTablet>
 										<PickerCloseButton onClick={modal.hide}>
 											<ModalCloseIcon fill='#395e71' />
 										</PickerCloseButton>
-									</OnlyMobileAndTablet>
+									</div>
 								</PickerModalContentHeader>
 							</div>
 
@@ -212,10 +213,12 @@ export const MyNFTsModal = NiceModal.create(
 										</div>
 									</div>
 
-									{partiallyLoading || (fullyLoading && !ownedNFTs?.length) ? (
+									{isLoadingNFTs ? (
 										<div className='flex flex-1 items-center justify-center'>
 											<Loader loadingText='loading...' />
 										</div>
+									) : !ownedNFTs.length ? (
+										<PickerEmptyState message={emptyStateMessage} />
 									) : (
 										<div className='flex gap-8.5 overflow-[initial] md:mt-9 md:overflow-auto'>
 											<PickerFiltersSection>

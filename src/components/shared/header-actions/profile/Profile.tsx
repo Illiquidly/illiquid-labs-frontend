@@ -72,7 +72,7 @@ export default function Profile() {
 			<Button
 				onClick={() => setExpanded(prevExpanded => !prevExpanded)}
 				variant='secondary'
-				className='!p-1.5 sm:w-[179px]'
+				className='!py-1.5 !pr-1.5 !pl-2.5 sm:w-[196px]'
 			>
 				<div className='flex gap-0.5 sm:gap-2'>
 					<div className='h-7 w-7'>
@@ -98,14 +98,14 @@ export default function Profile() {
 			{expanded && (
 				<>
 					<div
-						className='fixed left-0 right-0 top-[var(--header-offset)] z-header-popup mx-4 sm:absolute sm:left-auto sm:right-auto sm:top-auto sm:mx-0 sm:mt-1 sm:w-[179px]'
+						className='fixed left-0 right-0 top-[var(--header-offset)] z-header-popup mx-4 sm:absolute sm:left-auto sm:right-auto sm:top-auto sm:mx-0 sm:mt-1 sm:w-[196px]'
 						style={
 							{
 								'--header-offset': `calc(${HEADER_HEIGHT} - 8px)`,
 							} as React.CSSProperties
 						}
 					>
-						<div className='flex w-full flex-col rounded-lg bg-dark300 sm:w-[178px]'>
+						<div className='flex w-full flex-col rounded-lg bg-dark300 sm:w-[195px]'>
 							{wallet.status === WalletStatus.CONNECTED ? (
 								<>
 									<div className={dropdownItemClassName} onClick={viewMyProfile}>

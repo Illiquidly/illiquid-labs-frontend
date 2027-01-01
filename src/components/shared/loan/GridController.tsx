@@ -62,7 +62,7 @@ function GridController({
 					}
 
 					return (
-						<div key={`${loanId}_${borrower}`}>
+						<div key={`${loanId}_${borrower}`} className='h-full'>
 							<ListingCard
 								onLike={toggleLike}
 								state={state}

@@ -96,20 +96,21 @@ function useMyNFTs(filters: UseMyNFTsFilters) {
 
 	const ownedCollections = useMemo(() => data?.ownedCollections ?? [], [data])
 
-	const ownedNFTs = useMemo(() => {
-		const tokens = data?.ownedTokens ?? []
+	const ownedTokens = useMemo(() => data?.ownedTokens ?? [], [data])
 
-		return tokens
+	const ownedNFTs = useMemo(() => {
+		return ownedTokens
 			.filter(
 				nft =>
 					matchesCollection(nft, filters.collectionAddresses) &&
 					matchesName(nft, filters.name),
 			)
 			.sort((left, right) => compareNftNames(left, right, filters.sort))
-	}, [data, filters.sort, filters.name, filters.collectionAddresses])
+	}, [ownedTokens, filters.sort, filters.name, filters.collectionAddresses])
 
 	return {
 		ownedNFTs,
+		ownedNFTCount: ownedTokens.length,
 		ownedCollections,
 		partiallyLoading,
 		fullyLoading,

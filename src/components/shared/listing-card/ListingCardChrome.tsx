@@ -24,7 +24,7 @@ export function ListingCardContainer({
 	return (
 		<div
 			className={cn(
-				'relative w-full cursor-pointer p-3',
+				'relative flex h-full w-full cursor-pointer flex-col p-3',
 				unavailable
 					? 'rounded-none border-[1.5px] border-transparent bg-transparent shadow-none'
 					: 'rounded-card border-[1.5px] border-dark500 bg-secondary500',
@@ -133,7 +133,7 @@ interface ListingCardSubtitleProps extends React.HTMLAttributes<HTMLDivElement> 
 	children: React.ReactNode
 }
 
-/** Listing card collection name. Forwards a ref so OverflowTip can measure overflow. */
+/** Listing card collection name. Wraps when the card is too narrow for badges. */
 const ListingCardSubtitle = React.forwardRef<
 	HTMLDivElement,
 	ListingCardSubtitleProps
@@ -142,7 +142,7 @@ const ListingCardSubtitle = React.forwardRef<
 		<div
 			ref={ref}
 			className={cn(
-				'text-sm font-medium leading-[30px] tracking-[-0.02em] text-natural300',
+				'text-sm font-medium leading-5 tracking-[-0.02em] text-natural300',
 				className,
 			)}
 			{...props}
@@ -163,7 +163,7 @@ function ListingCardVerifiedIcon({ verified }: ListingCardVerifiedIconProps) {
 	}
 
 	return (
-		<div className='ml-1 mt-1.5'>
+		<div className='ml-1 shrink-0'>
 			<VerifiedIcon width='17.27px' height='17.27px' />
 		</div>
 	)
@@ -255,8 +255,8 @@ export function ListingCardNameRow({
 	trailing,
 }: ListingCardNameRowProps) {
 	return (
-		<div className='flex'>
-			<div className='flex flex-1'>
+		<div className='flex min-w-0'>
+			<div className='flex min-w-0 flex-1'>
 				<OverflowTip>
 					<ListingCardTitle>{name}</ListingCardTitle>
 				</OverflowTip>
@@ -279,12 +279,31 @@ export function ListingCardMetaRow({
 	children,
 }: ListingCardMetaRowProps) {
 	return (
-		<div className='flex items-center'>
-			<OverflowTip>
-				<ListingCardSubtitle>{collectionName}</ListingCardSubtitle>
-			</OverflowTip>
-			<ListingCardVerifiedIcon verified={verified} />
-			<div className='ml-auto flex'>{children}</div>
+		<div className='flex flex-col gap-1'>
+			<div className='flex min-h-10 items-start'>
+				<ListingCardSubtitle className='line-clamp-2 min-w-0 whitespace-normal break-words'>
+					{collectionName}
+				</ListingCardSubtitle>
+				<ListingCardVerifiedIcon verified={verified} />
+			</div>
+			<div className='flex min-h-[18px] items-center gap-1'>{children}</div>
+		</div>
+	)
+}
+
+interface ListingCardInfoProps extends React.HTMLAttributes<HTMLDivElement> {
+	children: React.ReactNode
+}
+
+/** Fixed-height title and metadata block so listing cards stay the same size. */
+export function ListingCardInfo({
+	children,
+	className,
+	...props
+}: ListingCardInfoProps) {
+	return (
+		<div className={cn('mt-2 flex min-h-[92px] flex-col', className)} {...props}>
+			{children}
 		</div>
 	)
 }

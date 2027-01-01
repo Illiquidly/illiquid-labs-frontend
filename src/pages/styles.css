@@ -142,8 +142,10 @@
 	--spacing-control: 42px;
 }
 
-@utility bg-primary90 {
-	background: linear-gradient(80.27deg, #1453cd -20.95%, #62cefd 112.08%);
+@layer utilities {
+	.bg-primary90 {
+		background: linear-gradient(80.27deg, #1453cd -20.95%, #62cefd 112.08%);
+	}
 }
 
 body {

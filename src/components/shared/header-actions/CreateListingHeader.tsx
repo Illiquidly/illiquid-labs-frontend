@@ -9,14 +9,14 @@ interface CreateListingHeaderProps {
 	href: string
 }
 
-/** Header actions for a listings page: profile, notifications, and create when a wallet is connected. */
+/** Header actions for a listings page: notifications, profile, and create when a wallet is connected. */
 export function CreateListingHeader({ href }: CreateListingHeaderProps) {
 	const wallet = useWallet()
 
 	return (
 		<div className='flex gap-1.5 sm:gap-2'>
-			<Profile />
 			<NotificationsBell />
+			<Profile />
 			{wallet.status === WalletStatus.CONNECTED && (
 				<LinkButton
 					variant='gradient'

@@ -19,14 +19,14 @@ function Footer() {
 			<LayoutContainer>
 				<div className='flex w-full'>
 					<div className='flex max-w-[414px] flex-col'>
-						<div className='max-h-[38.63px] max-w-[127px] cursor-pointer sm:max-h-control sm:max-w-[161px]'>
+						<div className='shrink-0 cursor-pointer'>
 							<Link href={ROUTES.DASHBOARD}>
 								<Image
 									src={logoImage}
 									width={161}
 									height={36}
 									alt='Illiquid Labs'
-									className='h-full w-full object-contain'
+									className='block h-auto w-[127px] sm:w-[161px]'
 								/>
 							</Link>
 						</div>

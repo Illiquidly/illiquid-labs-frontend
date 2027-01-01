@@ -22,12 +22,15 @@ import {
 	PickerModalBody,
 	PickerModalContent,
 	PickerModalContentHeader,
-	PickerModalHeader,
+	PickerEmptyState,
 	PickerModalOverlay,
 	PickerNFTCardsGrid,
 	PickerSearchContainer,
 } from '../common'
 import { uniqBy } from 'utils/js/collections'
+
+const NO_NFTS_MESSAGE = 'There are no NFTs to show.'
+const NO_NFTS_MATCH_MESSAGE = 'No NFTs match your search.'
 
 export interface ViewNFTsModalProps {
 	title?: string
@@ -67,19 +70,16 @@ export const ViewNFTsModal = NiceModal.create(
 					: true),
 		)
 
+		const hasActiveFilters =
+			Boolean(searchName) || selectedCollections.length > 0
+		const emptyStateMessage =
+			nfts.length > 0 && hasActiveFilters
+				? NO_NFTS_MATCH_MESSAGE
+				: NO_NFTS_MESSAGE
+
 		return (
 			<Modal isOverHeader isOpen={modal.visible} onCloseModal={modal.remove}>
 				<PickerModalOverlay>
-					<PickerModalHeader>
-						<PickerModalContent>
-							<div className='-mr-3 ml-auto'>
-								<PickerCloseButton onClick={modal.hide}>
-									<ModalCloseIcon />
-								</PickerCloseButton>
-							</div>
-						</PickerModalContent>
-					</PickerModalHeader>
-
 					<PickerModalBody>
 						<PickerModalContent>
 							<div className='flex flex-col'>
@@ -87,11 +87,9 @@ export const ViewNFTsModal = NiceModal.create(
 									<div className='flex w-full'>
 										<ModalTitle>{title}</ModalTitle>
 									</div>
-									<OnlyMobileAndTablet>
-										<PickerCloseButton onClick={modal.hide}>
-											<ModalCloseIcon fill='#395e71' />
-										</PickerCloseButton>
-									</OnlyMobileAndTablet>
+									<PickerCloseButton onClick={modal.hide}>
+										<ModalCloseIcon fill='#395e71' />
+									</PickerCloseButton>
 								</PickerModalContentHeader>
 							</div>
 
@@ -131,67 +129,71 @@ export const ViewNFTsModal = NiceModal.create(
 										/>
 									</OnlyMobileAndTablet>
 
-									<div className='mt-4 flex gap-8.5 overflow-[initial] sm:mt-8 md:mt-9 md:overflow-auto'>
-										<PickerFiltersSection>
-											{availableCollections.map(
-												({ collectionAddress, collectionName }) => {
-													const checked = selectedCollections
-														.map(({ value }) => value)
-														.includes(collectionAddress)
+									{!filteredNFTs.length ? (
+										<PickerEmptyState message={emptyStateMessage} />
+									) : (
+										<div className='mt-4 flex gap-8.5 overflow-[initial] sm:mt-8 md:mt-9 md:overflow-auto'>
+											<PickerFiltersSection>
+												{availableCollections.map(
+													({ collectionAddress, collectionName }) => {
+														const checked = selectedCollections
+															.map(({ value }) => value)
+															.includes(collectionAddress)
 
-													const setCollections = prevCollectionAddresses => {
-														if (checked) {
-															return selectedCollections.filter(
-																collection => collection.value !== collectionAddress,
-															)
+														const setCollections = prevCollectionAddresses => {
+															if (checked) {
+																return selectedCollections.filter(
+																	collection => collection.value !== collectionAddress,
+																)
+															}
+															return [
+																...prevCollectionAddresses,
+																{
+																	label: collectionName,
+																	value: collectionAddress,
+																},
+															]
 														}
-														return [
-															...prevCollectionAddresses,
-															{
-																label: collectionName,
-																value: collectionAddress,
-															},
-														]
-													}
 
-													return (
-														<div key={collectionAddress} className='max-h-[66px] flex-1'>
-															<CheckboxCard
-																checked={checked}
-																onChange={() => setSelectedCollections(setCollections)}
-																title={collectionName}
-															/>
-														</div>
-													)
-												},
-											)}
-										</PickerFiltersSection>
+														return (
+															<div key={collectionAddress} className='max-h-[66px] flex-1'>
+																<CheckboxCard
+																	checked={checked}
+																	onChange={() => setSelectedCollections(setCollections)}
+																	title={collectionName}
+																/>
+															</div>
+														)
+													},
+												)}
+											</PickerFiltersSection>
 
-										<div className='w-full overflow-[initial] md:overflow-auto md:pr-2.5'>
-											<PickerNFTCardsGrid>
-												{filteredNFTs.map(nft => {
-													return (
-														<div key={`${nft.collectionAddress}_${nft.tokenId}`}>
-															<NFTCard
-																{...nft}
-																verified={(verifiedCollections ?? []).some(
-																	({ collectionAddress }) =>
-																		nft.collectionAddress === collectionAddress,
-																)}
-																onCardClick={() => {
-																	modal.resolve({
-																		nft,
-																	})
-																	modal.remove()
-																}}
-																checked={false}
-															/>
-														</div>
-													)
-												})}
-											</PickerNFTCardsGrid>
+											<div className='w-full overflow-[initial] md:overflow-auto md:pr-2.5'>
+												<PickerNFTCardsGrid>
+													{filteredNFTs.map(nft => {
+														return (
+															<div key={`${nft.collectionAddress}_${nft.tokenId}`}>
+																<NFTCard
+																	{...nft}
+																	verified={(verifiedCollections ?? []).some(
+																		({ collectionAddress }) =>
+																			nft.collectionAddress === collectionAddress,
+																	)}
+																	onCardClick={() => {
+																		modal.resolve({
+																			nft,
+																		})
+																		modal.remove()
+																	}}
+																	checked={false}
+																/>
+															</div>
+														)
+													})}
+												</PickerNFTCardsGrid>
+											</div>
 										</div>
-									</div>
+									)}
 								</div>
 							</div>
 						</PickerModalContent>

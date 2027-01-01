@@ -1,3 +1,4 @@
+import EmptyBox from 'assets/images/EmptyBox'
 import React from 'react'
 import { cn } from 'utils/cn'
 
@@ -108,19 +109,6 @@ export function PickerModalOverlay({ children }: PickerModalOverlayProps) {
 	)
 }
 
-interface PickerModalHeaderProps {
-	children: React.ReactNode
-}
-
-/** Desktop close-button row used by the NFT picker modals. */
-export function PickerModalHeader({ children }: PickerModalHeaderProps) {
-	return (
-		<div className='hidden h-[72px] items-center justify-center px-4 py-6 md:flex'>
-			{children}
-		</div>
-	)
-}
-
 interface PickerModalContentProps {
 	children: React.ReactNode
 }
@@ -206,10 +194,26 @@ export function PickerCloseButton({
 	return (
 		<button
 			type='button'
-			className='inline-flex h-10 w-10 items-center justify-center p-1'
+			className='inline-flex h-10 w-10 shrink-0 items-center justify-center p-1'
 			onClick={onClick}
 		>
 			{children}
 		</button>
+	)
+}
+
+interface PickerEmptyStateProps {
+	message: string
+}
+
+/** Empty illustration and message used when an NFT picker has nothing to show. */
+export function PickerEmptyState({ message }: PickerEmptyStateProps) {
+	return (
+		<div className='flex min-h-[320px] flex-1 flex-col items-center justify-center gap-4 px-4 text-center sm:min-h-[400px] sm:gap-6'>
+			<EmptyBox />
+			<div className='max-w-[524px] font-body text-base font-normal leading-6 text-gray1000 sm:text-2xl sm:leading-8'>
+				{message}
+			</div>
+		</div>
 	)
 }

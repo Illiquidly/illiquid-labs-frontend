@@ -8,6 +8,7 @@ import { OverflowTip } from '../../../ui/overflow-tip'
 import {
 	ListingCardContainer,
 	ListingCardImageChrome,
+	ListingCardInfo,
 	ListingCardMetaRow,
 	ListingCardNameRow,
 	ListingCardUnavailableOverlay,
@@ -62,8 +63,9 @@ function ListingCard({
 	}
 
 	return (
-		<Link href={href} disabled={disabled}>
-			<ListingCardContainer unavailable={unavailable} hasShadow>
+		<div className='h-full [&>a]:block [&>a]:h-full'>
+			<Link href={href} disabled={disabled}>
+				<ListingCardContainer unavailable={unavailable} hasShadow>
 				{unavailable && (
 					<ListingCardUnavailableOverlay>
 						{unavailableText}
@@ -76,7 +78,7 @@ function ListingCard({
 					previewItemsLimit={previewItemsLimit}
 					onLikeClick={handleLikeClick}
 				/>
-				<div className='mt-3 flex h-[62px] flex-col justify-end'>
+				<ListingCardInfo className='mt-3'>
 					<ListingCardNameRow
 						name={name}
 						trailing={
@@ -99,14 +101,17 @@ function ListingCard({
 						)}
 						<TradeStateBadge tradeState={state} />
 					</ListingCardMetaRow>
+				</ListingCardInfo>
+				<div className='mt-auto'>
+					<LookingFor
+						lookingFor={lookingFor ?? []}
+						lookingForItemsLimit={lookingForItemsLimit}
+						hasLookingFor={hasLookingFor}
+					/>
 				</div>
-				<LookingFor
-					lookingFor={lookingFor ?? []}
-					lookingForItemsLimit={lookingForItemsLimit}
-					hasLookingFor={hasLookingFor}
-				/>
-			</ListingCardContainer>
-		</Link>
+				</ListingCardContainer>
+			</Link>
+		</div>
 	)
 }
 

@@ -1,8 +1,15 @@
 import { AxiosError } from 'axios'
 import { amountConverter } from './terraUtils'
 
+const ACCOUNT_NOT_FOUND = /^account (terra1[0-9a-z]+) not found$/i
+
 // TODO: this can be written cleaner, but okay for now.
 const processErrorMessage = message => {
+	const missingAccount = message.trim().match(ACCOUNT_NOT_FOUND)
+	if (missingAccount) {
+		return `This wallet has no Terra account yet. Deposit LUNA to ${missingAccount[1]}, then try again.`
+	}
+
 	const coins = [...message.matchAll(/(\s+)([0-9]+)(u[a-zA-Z]+)/g)]
 	let processedMessage = message
 	coins.forEach(([toReplace, , amount, denom]) => {

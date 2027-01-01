@@ -45,7 +45,7 @@ function GridController({
 					}
 
 					return (
-						<div key={tradeId}>
+						<div key={tradeId} className='h-full'>
 							<ListingCard
 								onLike={toggleLike}
 								unavailableText='We’re sorry, but this listing is no longer available'

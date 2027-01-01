@@ -108,19 +108,19 @@ function Header() {
 			style={{ minHeight: HEADER_HEIGHT }}
 		>
 			<LayoutContainer>
-				<div className='flex'>
-					<div className='max-h-[38.63px] max-w-[127px] cursor-pointer sm:max-h-control sm:max-w-[161px]'>
+				<div className='flex items-center'>
+					<div className='shrink-0 cursor-pointer'>
 						<Link href={ROUTES.DASHBOARD}>
 							<Image
 								src={logoImage}
 								width={161}
 								height={36}
 								alt='Illiquid Labs'
-								className='h-full w-full object-contain'
+								className='block h-auto w-[127px] sm:w-[161px]'
 							/>
 						</Link>
 					</div>
-					<div className='ml-6 hidden items-center justify-start gap-2 md:flex'>
+					<div className='ml-6 hidden items-center justify-start gap-2 lg:flex'>
 						{navigationRoutes.map(({ name, route, icon }) => {
 							const isActive = (router.route ?? '').startsWith(`/${name}`)
 
@@ -140,7 +140,7 @@ function Header() {
 												}[name]
 											}
 										</div>
-										{icon}
+										<span className='hidden xl:inline-flex'>{icon}</span>
 									</LinkContent>
 								</Link>
 							)
@@ -148,7 +148,7 @@ function Header() {
 					</div>
 					<div className='ml-auto flex items-center'>
 						<div className='flex'>{headerActions || <DefaultActions />}</div>
-						<div className='ml-3.5 flex md:hidden'>
+						<div className='ml-3.5 flex lg:hidden'>
 							<button
 								type='button'
 								className='inline-flex items-center justify-center p-0'

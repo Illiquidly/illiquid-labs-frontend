@@ -11,7 +11,7 @@ function WatchListLoans() {
 				<Image
 					src={watchListLoansImage}
 					width={280}
-					height={146}
+					height={158}
 					alt=''
 					className='h-full w-full object-contain'
 				/>

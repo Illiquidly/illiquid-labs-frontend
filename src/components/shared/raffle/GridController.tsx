@@ -74,7 +74,7 @@ function GridController({
 						(raffleOptions?.maxParticipantNumber ?? 0) - ticketsSold
 
 					return (
-						<div key={raffleId}>
+						<div key={raffleId} className='h-full'>
 							<ListingCard
 								state={state}
 								winner={winner}

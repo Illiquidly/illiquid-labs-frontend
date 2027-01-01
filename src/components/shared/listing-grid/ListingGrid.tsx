@@ -1,3 +1,4 @@
+import EmptyBox from 'assets/images/EmptyBox'
 import { Loader } from 'components/ui'
 import React from 'react'
 import { cn } from 'utils/cn'
@@ -30,6 +31,19 @@ export function ListingGrid({
 		return (
 			<div className='mt-[240px] flex items-center justify-center'>
 				<Loader loadingText='loading...' />
+			</div>
+		)
+	}
+
+	const listings = React.Children.toArray(children).filter(Boolean)
+
+	if (listings.length === 0) {
+		return (
+			<div className='flex min-h-[448px] flex-col items-center justify-center gap-4 px-4 text-center sm:min-h-[472px] sm:gap-6'>
+				<EmptyBox />
+				<div className='max-w-[524px] font-body text-base font-normal leading-6 text-gray1000 sm:text-2xl sm:leading-8'>
+					No listings found.
+				</div>
 			</div>
 		)
 	}

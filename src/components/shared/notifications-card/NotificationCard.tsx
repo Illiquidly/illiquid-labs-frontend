@@ -37,17 +37,17 @@ export default function NotificationCard<T>({
 	fullWidth = false,
 }: NotificationCardProps<T>) {
 	return (
-		<div className='flex flex-1 flex-col gap-2.5 rounded-card border border-dark500 bg-dark400 px-0 pb-2 pt-3 shadow-[0px_25px_50px_-12px_rgba(48,69,113,0.25)]'>
+		<div className='flex min-h-[420px] flex-1 flex-col gap-2.5 rounded-card border border-dark500 bg-dark400 px-0 pb-2 pt-3 shadow-[0px_25px_50px_-12px_rgba(48,69,113,0.25)]'>
 			<div className='flex h-9 w-full flex-row items-center justify-between px-2.5'>
 				<div className='font-body text-xl font-semibold leading-[18px]'>
 					{title}
 				</div>
 			</div>
-			<div className='flex items-center justify-center'>
-				{!newNotifications.length && !oldNotifications.length && (
-					<NotificationsEmptyImage />
-				)}
-			</div>
+			{!newNotifications.length && !oldNotifications.length && (
+				<div className='flex flex-1 items-center justify-center px-2.5 pb-4'>
+					<NotificationsEmptyImage className='h-auto w-full max-w-[280px]' />
+				</div>
+			)}
 			{Boolean(newNotifications.length) && (
 				<div className={cn('mt-2.5 flex flex-col', !fullWidth && 'max-h-[288px]')}>
 					<div className='flex px-2.5'>

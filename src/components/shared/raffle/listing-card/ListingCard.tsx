@@ -14,6 +14,7 @@ import {
 	ListingAttributeValue,
 	ListingCardContainer,
 	ListingCardImageChrome,
+	ListingCardInfo,
 	ListingCardMetaRow,
 	ListingCardNameRow,
 } from '../../listing-card'
@@ -74,7 +75,7 @@ function ListingCard({
 	const endsInLabel = isAfter(new Date(), endsIn) ? 'ended' : 'ends-in'
 
 	return (
-		<div className='overflow-hidden'>
+		<div className='h-full overflow-hidden [&>a]:block [&>a]:h-full'>
 			<Link href={href} disabled={disabled}>
 				<ListingCardContainer hasNoBottomRadius={!!winner}>
 					<ListingCardImageChrome
@@ -89,7 +90,7 @@ function ListingCard({
 						<div className='absolute -left-[14px] -bottom-[11.39px] h-[22.78px] w-[12.39px] rounded-r-[22.78px] border-[1.5px] border-l-0 border-dark500 bg-dark100' />
 						<div className='absolute -right-[14px] -bottom-[11.39px] h-[22.78px] w-[12.39px] rounded-l-[22.78px] border-[1.5px] border-r-0 border-dark500 bg-dark100' />
 					</div>
-					<div className='mt-2 flex h-[62px] flex-col justify-end'>
+					<ListingCardInfo>
 						<ListingCardNameRow name={name} />
 						<ListingCardMetaRow collectionName={collectionName} verified={verified}>
 							{Boolean(nfts.length > 1) && (
@@ -101,9 +102,9 @@ function ListingCard({
 							)}
 							<RaffleStateBadge raffleState={state} />
 						</ListingCardMetaRow>
-					</div>
+					</ListingCardInfo>
 					{!winner && (
-						<div className='flex h-[130px] flex-col gap-1.5'>
+						<div className='mt-auto flex h-[130px] flex-col gap-1.5'>
 							<ListingAttributeCard>
 								<div className='flex w-full justify-between'>
 									<div className='flex flex-col'>

@@ -70,20 +70,6 @@ export const ViewCounterOfferModal = NiceModal.create(
 		return (
 			<Modal isOverHeader isOpen={modal.visible} onCloseModal={modal.remove}>
 				<div className='flex w-full h-full bg-black/70 flex-col'>
-					<div className='hidden md:flex h-[72px] py-6 px-4 justify-center items-center'>
-						<div className='flex flex-col w-full h-full max-w-[1272px]'>
-							<div className='ml-auto mr-[-12px]'>
-								<button
-									type='button'
-									className='inline-flex size-10 items-center justify-center border-0 bg-transparent p-0 text-inherit cursor-pointer'
-									onClick={modal.hide}
-								>
-									<ModalCloseIcon />
-								</button>
-							</div>
-						</div>
-					</div>
-
 					<div className='flex bg-dark100 flex-1 p-5 sm:py-6 sm:px-8 md:py-8 md:px-28 rounded-none md:rounded-t-2xl overflow-hidden justify-center'>
 						<div className='flex flex-col w-full h-full max-w-[1272px]'>
 							<div className='flex flex-col'>
@@ -93,15 +79,13 @@ export const ViewCounterOfferModal = NiceModal.create(
 											{title}
 										</div>
 									</div>
-									<OnlyMobileAndTablet>
-										<button
-											type='button'
-											className='inline-flex size-10 items-center justify-center border-0 bg-transparent p-0 text-inherit cursor-pointer'
-											onClick={modal.hide}
-										>
-											<ModalCloseIcon fill='#395e71' />
-										</button>
-									</OnlyMobileAndTablet>
+									<button
+										type='button'
+										className='inline-flex size-10 items-center justify-center border-0 bg-transparent p-0 text-inherit cursor-pointer'
+										onClick={modal.hide}
+									>
+										<ModalCloseIcon fill='#395e71' />
+									</button>
 								</div>
 								<div className='flex justify-between items-center'>
 									<div className='font-body font-bold text-sm leading-5'>

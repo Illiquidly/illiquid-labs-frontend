@@ -11,6 +11,7 @@ import {
 	ListingAttributeValue,
 	ListingCardContainer,
 	ListingCardImageChrome,
+	ListingCardInfo,
 	ListingCardMetaRow,
 	ListingCardNameRow,
 } from '../../listing-card'
@@ -72,7 +73,7 @@ function ListingCard({
 		progress > threshold ? 'bg-error200' : 'bg-success200'
 
 	return (
-		<div className='overflow-hidden'>
+		<div className='h-full overflow-hidden [&>a]:block [&>a]:h-full'>
 			<Link href={href} disabled={disabled}>
 				<ListingCardContainer>
 					<ListingCardImageChrome
@@ -88,7 +89,7 @@ function ListingCard({
 							style={{ width: `${progress}%` }}
 						/>
 					</div>
-					<div className='mt-2 flex h-[62px] flex-col justify-end'>
+					<ListingCardInfo>
 						<ListingCardNameRow name={name} />
 						<ListingCardMetaRow collectionName={collectionName} verified={verified}>
 							{Boolean(nfts.length > 1) && (
@@ -100,8 +101,8 @@ function ListingCard({
 							)}
 							<LoanStateBadge loanState={state} />
 						</ListingCardMetaRow>
-					</div>
-					<div className='flex h-16 flex-col gap-1.5'>
+					</ListingCardInfo>
+					<div className='mt-auto flex h-16 flex-col gap-1.5'>
 						<ListingAttributeCard>
 							<div className='flex w-full justify-between'>
 								<div className='flex flex-col'>
