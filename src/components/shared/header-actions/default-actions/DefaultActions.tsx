@@ -1,14 +1,13 @@
 import React from 'react'
-import { Flex } from 'theme-ui'
 import { NotificationsBell } from '../notifications-bell'
 
 import { Profile } from '../profile'
 
 export default function DefaultActions() {
 	return (
-		<Flex sx={{ gap: ['6px', '8px'] }}>
+		<div className='flex gap-1.5 sm:gap-2'>
 			<NotificationsBell />
 			<Profile />
-		</Flex>
+		</div>
 	)
 }

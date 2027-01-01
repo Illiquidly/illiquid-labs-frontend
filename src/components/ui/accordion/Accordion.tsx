@@ -1,62 +1,20 @@
 import React from 'react'
-import styled from '@emotion/styled'
-import { Box, Flex } from 'theme-ui'
 import {
 	AccordionChevronDownIcon,
 	AccordionChevronUpIcon,
 } from 'assets/icons/mixed'
+import { cn } from 'utils/cn'
 
-const AccordionContent = styled.div<{ isOpen?: boolean }>`
-	width: 100%;
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-start;
-
-	background: ${props => props.theme.colors.dark300};
-
-	border: 2px solid
-		${props =>
-			props.isOpen ? props.theme.colors.primary100 : props.theme.colors.dark500};
-	border-radius: 8px;
-
-	box-shadow: ${props =>
-		props.isOpen && '0px 0px 0px 4px rgba(63, 138, 224, 0.3)'};
-	padding: 14.5px 18px;
-`
-
-const AccordionWrapper = styled(AccordionContent)<{ isOpen?: boolean }>`
-	flex-direction: row;
-	justify-content: space-between;
-	align-items: center;
-	&:hover {
-		cursor: pointer;
-
-		border: 2px solid ${props => props.theme.colors.primary100};
-
-		box-shadow: 0px 0px 0px 4px rgba(63, 138, 224, 0.3);
-	}
-`
-
-const AccordionContentWrapper = styled.div<{ isOpen: boolean }>`
-	width: 100%;
-	max-height: ${props => (props.isOpen ? 'unset' : '0')};
-	transition: all 1.35s ease-in-out;
-	overflow: hidden;
-	display: flex;
-`
-
-const Container = styled(Flex)`
-	flex: 1;
-	flex-direction: column;
-	gap: 8px;
-`
-
-export const AccordionTitle = styled(Box)`
-	font-style: normal;
-	font-weight: 600;
-	font-size: 16px;
-	line-height: 27px;
-`
+/** Title text used by Accordion. */
+export const AccordionTitle = ({
+	className,
+	...props
+}: React.HTMLAttributes<HTMLDivElement>) => (
+	<div
+		className={cn('not-italic font-semibold text-base leading-[27px]', className)}
+		{...props}
+	/>
+)
 
 export type AccordionRef = {
 	open: () => void
@@ -84,21 +42,36 @@ const Accordion = React.forwardRef<AccordionRef, AccordionProps>(
 		}))
 
 		return (
-			<Container>
-				<AccordionWrapper
-					isOpen={isOpen}
+			<div className='flex flex-1 flex-col gap-2'>
+				<div
+					className={cn(
+						'w-full flex flex-row justify-between items-center bg-dark300 border-2 rounded-button py-[14.5px] px-[18px] hover:cursor-pointer hover:border-primary100 hover:shadow-focus',
+						isOpen
+							? 'border-primary100 shadow-focus'
+							: 'border-dark500'
+					)}
 					onClick={() => setIsOpen(prevIsOpen => !prevIsOpen)}
 				>
-					<Flex sx={{ alignItems: 'center', gap: icon ? '13px' : 0 }}>
+					<div
+						className={cn(
+							'flex items-center',
+							icon ? 'gap-[13px]' : 'gap-0'
+						)}
+					>
 						{icon}
 						{title}
-					</Flex>
+					</div>
 					{isOpen ? <AccordionChevronUpIcon /> : <AccordionChevronDownIcon />}
-				</AccordionWrapper>
-				<AccordionContentWrapper isOpen={isOpen}>
+				</div>
+				<div
+					className={cn(
+						'w-full transition-all duration-[1.35s] ease-in-out overflow-hidden flex',
+						isOpen ? 'max-h-none' : 'max-h-0'
+					)}
+				>
 					{children}
-				</AccordionContentWrapper>
-			</Container>
+				</div>
+			</div>
 		)
 	}
 )

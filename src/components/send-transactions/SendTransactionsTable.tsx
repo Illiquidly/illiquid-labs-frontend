@@ -1,5 +1,3 @@
-import styled from '@emotion/styled'
-
 import {
 	Table,
 	TableHead,
@@ -15,8 +13,6 @@ import {
 } from 'components/ui'
 import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
-
-import { Box, Flex } from 'theme-ui'
 
 import { useQuery } from '@tanstack/react-query'
 import NiceModal from '@ebay/nice-modal-react'
@@ -54,31 +50,6 @@ import {
 	TabsSection,
 } from './styled'
 import { asStringArray } from 'utils/js/asStringArray'
-
-const Container = styled(Flex)`
-	flex-direction: column;
-	padding-bottom: 45px;
-	width: 100%;
-`
-
-const EmptyCard = styled(Flex)`
-	width: 100%;
-	height: 287px;
-	align-items: center;
-	justify-content: center;
-	flex-direction: column;
-
-	background: ${props => props.theme.colors.dark400};
-	border-radius: 20px;
-`
-
-const EmptyCardTitle = styled(Box)`
-	font-family: 'Inter';
-	font-style: normal;
-	font-weight: 500;
-	font-size: 24px;
-	line-height: 32px;
-`
 
 export enum SEND_TYPE_TABS {
 	MULTISENDER = 'MULTISENDER',
@@ -170,7 +141,7 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 	)
 
 	return (
-		<Container>
+		<div className='flex flex-col pb-[45px] w-full'>
 			<TabsSection>
 				<Tabs
 					onChange={e => setSendType(e.target.value as SEND_TYPE_TABS)}
@@ -210,7 +181,7 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 							return (
 								<TableBodyRow key={id} onClick={() => handleViewAllNFTs(nfts)}>
 									<TableBodyRowCell>
-										<Flex sx={{ gap: '12px', flex: 1 }}>
+										<div className='flex gap-3 flex-1'>
 											<NameServiceImagePlaceholder>
 												{profileImage ? (
 													<NameServiceImage src={fromIPFSImageURLtoImageURL(profileImage)} />
@@ -229,16 +200,10 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 													<div>{`"${last(transaction.memo.split(':'))}"`}</div>
 												</OverflowTip>
 											</div>
-										</Flex>
+										</div>
 									</TableBodyRowCell>
 									<TableBodyRowCell>
-										<Flex
-											sx={{
-												flex: 1,
-												maxWidth: '144px',
-												justifyContent: 'flex-start',
-											}}
-										>
+										<div className='flex flex-1 max-w-[144px] justify-start'>
 											<PreviewNFTsSection>
 												{nfts.slice(0, previewItemsLimit).map(nft => (
 													<PreviewImageContainer
@@ -255,29 +220,19 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 													? `+${(nfts || []).slice(previewItemsLimit).length}`
 													: ''}
 											</PreviewNFTsSection>
-										</Flex>
+										</div>
 									</TableBodyRowCell>
 									<TableBodyRowCell>
-										<Flex
-											sx={{
-												minWidth: '160px',
-												justifyContent: 'flex-start',
-											}}
-										>
+										<div className='flex min-w-[160px] justify-start'>
 											{getShortText(transaction.txHash, 6)}
-										</Flex>
+										</div>
 									</TableBodyRowCell>
 									<TableBodyRowCell>
-										<Box sx={{ textTransform: 'capitalize' }}>
-											<Flex
-												sx={{
-													minWidth: '100px',
-													justifyContent: 'flex-start',
-												}}
-											>
+										<div className='capitalize'>
+											<div className='flex min-w-[100px] justify-start'>
 												{moment(transaction.date).fromNow()}
-											</Flex>
-										</Box>
+											</div>
+										</div>
 									</TableBodyRowCell>
 									<TableBodyRowCell
 										onClick={e => {
@@ -285,12 +240,7 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 											e.preventDefault()
 										}}
 									>
-										<Flex
-											sx={{
-												minWidth: '172px',
-												justifyContent: 'flex-start',
-											}}
-										>
+										<div className='flex min-w-[172px] justify-start'>
 											<Button
 												onClick={async () =>
 													window.open(getTransactionExplorer(transaction.txHash), '_blank')
@@ -299,7 +249,7 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 											>
 												{t('common:view-transaction')}
 											</Button>
-										</Flex>
+										</div>
 									</TableBodyRowCell>
 								</TableBodyRow>
 							)
@@ -307,14 +257,14 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 					</TableBody>
 				</Table>
 			) : (
-				<EmptyCard>
+				<div className='flex w-full h-[287px] items-center justify-center flex-col bg-dark400 rounded-[20px]'>
 					<EmptyBox />
-					<EmptyCardTitle>
+					<div className="font-['Inter'] font-medium text-2xl leading-8">
 						{t('send-transactions:no-previous-transactions')}
-					</EmptyCardTitle>
-				</EmptyCard>
+					</div>
+				</div>
 			)}
-			<Flex sx={{ mt: '8px' }}>
+			<div className='flex mt-2'>
 				{transactions?.data && !!transactions.data?.length && !isLoading && (
 					<Button
 						disabled={transactions?.page === transactions.pageCount}
@@ -325,8 +275,8 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 						{t('common:show-more')}
 					</Button>
 				)}
-			</Flex>
-		</Container>
+			</div>
+		</div>
 	)
 }
 

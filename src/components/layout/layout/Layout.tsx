@@ -1,34 +1,24 @@
-import styled from '@emotion/styled'
-import { Box } from 'theme-ui'
+import React from 'react'
+import { cn } from 'utils/cn'
 
-export const OnlyOnMobile = styled(Box)``
+type VisibilityProps = React.HTMLAttributes<HTMLDivElement>
 
-OnlyOnMobile.defaultProps = {
-	sx: {
-		display: ['block', 'none'],
-	},
-}
+/** Renders children only below the tablet breakpoint. */
+export const OnlyOnMobile = ({ className, ...props }: VisibilityProps) => (
+	<div className={cn('block sm:hidden', className)} {...props} />
+)
 
-export const OnlyOnTablet = styled(Box)``
+/** Renders children only between the tablet and desktop breakpoints. */
+export const OnlyOnTablet = ({ className, ...props }: VisibilityProps) => (
+	<div className={cn('hidden sm:block md:hidden', className)} {...props} />
+)
 
-OnlyOnTablet.defaultProps = {
-	sx: {
-		display: ['none', 'block', 'none'],
-	},
-}
+/** Renders children on mobile and tablet, hiding them from desktop up. */
+export const OnlyMobileAndTablet = ({ className, ...props }: VisibilityProps) => (
+	<div className={cn('block md:hidden', className)} {...props} />
+)
 
-export const OnlyMobileAndTablet = styled(Box)``
-
-OnlyMobileAndTablet.defaultProps = {
-	sx: {
-		display: ['block', 'block', 'none'],
-	},
-}
-
-export const OnlyOnDesktop = styled(Box)``
-
-OnlyOnDesktop.defaultProps = {
-	sx: {
-		display: ['none', 'none', 'block'],
-	},
-}
+/** Renders children from the desktop breakpoint up. */
+export const OnlyOnDesktop = ({ className, ...props }: VisibilityProps) => (
+	<div className={cn('hidden md:block', className)} {...props} />
+)

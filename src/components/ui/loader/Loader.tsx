@@ -1,6 +1,4 @@
-import styled from '@emotion/styled'
 import React from 'react'
-import { Box, Flex } from 'theme-ui'
 
 export interface LoaderProps {
 	size?: number
@@ -9,137 +7,104 @@ export interface LoaderProps {
 	loadingText?: string
 }
 
-const LoadingBoxContainer = styled.div<{
-	size: number
-	duration: number
-}>`
-	height: ${props => props.size * 2}px;
-	width: ${props => props.size * 3}px;
-	position: relative;
-	transform-style: preserve-3d;
-	transform-origin: 50% 50%;
-	margin-top: ${props => props.size * 1.5 * -1}px;
-	transform: rotateX(60deg) rotateZ(45deg) rotateY(0deg) translateZ(0px);
+const LOADER_KEYFRAMES = `
+@keyframes box1 {
+	0%, 50% { transform: translate(100%, 0); }
+	100% { transform: translate(200%, 0); }
+}
+@keyframes box2 {
+	0% { transform: translate(0, 100%); }
+	50% { transform: translate(0, 0); }
+	100% { transform: translate(100%, 0); }
+}
+@keyframes box3 {
+	0%, 50% { transform: translate(100%, 100%); }
+	100% { transform: translate(0, 100%); }
+}
+@keyframes box4 {
+	0% { transform: translate(200%, 0); }
+	50% { transform: translate(200%, 100%); }
+	100% { transform: translate(100%, 100%); }
+}
 `
-const LoadingBox = styled.div<{
+
+const BOX_FACE_CLASS =
+	'absolute w-full h-full bg-[var(--background)] top-[var(--top)] right-[var(--right)] bottom-[var(--bottom)] left-[var(--left)] [transform:rotateY(var(--rotateY))_rotateX(var(--rotateX))_translateZ(var(--translateZ))]'
+
+function LoaderBox({
+	size,
+	duration,
+	shadowDistanceMultiplier,
+	animationName,
+	initialTransform,
+}: {
 	size: number
 	duration: number
 	shadowDistanceMultiplier: number
-}>`
-	@keyframes box1 {
-		0%,
-		50% {
-			transform: translate(100%, 0);
-		}
-		100% {
-			transform: translate(200%, 0);
-		}
-	}
+	animationName: string
+	initialTransform: string
+}) {
+	const faceStyle = {
+		'--background': '#6c90f0',
+		'--top': 'auto',
+		'--right': 'auto',
+		'--bottom': 'auto',
+		'--left': 'auto',
+		'--translateZ': `${size / 2}px`,
+		'--rotateY': '0deg',
+		'--rotateX': '0deg',
+	} as React.CSSProperties
 
-	@keyframes box2 {
-		0% {
-			transform: translate(0, 100%);
-		}
-		50% {
-			transform: translate(0, 0);
-		}
-		100% {
-			transform: translate(100%, 0);
-		}
-	}
-
-	@keyframes box3 {
-		0%,
-		50% {
-			transform: translate(100%, 100%);
-		}
-		100% {
-			transform: translate(0, 100%);
-		}
-	}
-
-	@keyframes box4 {
-		0% {
-			transform: translate(200%, 0);
-		}
-		50% {
-			transform: translate(200%, 100%);
-		}
-		100% {
-			transform: translate(100%, 100%);
-		}
-	}
-	width: ${props => props.size}px;
-	height: ${props => props.size}px;
-	top: 0;
-	left: 0;
-	position: absolute;
-	transform-style: preserve-3d;
-	&:nth-of-type(1) {
-		transform: translate(100%, 0);
-		animation: box1 ${props => props.duration}ms linear infinite;
-	}
-	&:nth-of-type(2) {
-		transform: translate(0, 100%);
-		animation: box2 ${props => props.duration}ms linear infinite;
-	}
-	&:nth-of-type(3) {
-		transform: translate(100%, 100%);
-		animation: box3 ${props => props.duration}ms linear infinite;
-	}
-	&:nth-of-type(4) {
-		transform: translate(200%, 0);
-		animation: box4 ${props => props.duration}ms linear infinite;
-	}
-	& > div {
-		--background: #6c90f0;
-		--top: auto;
-		--right: auto;
-		--bottom: auto;
-		--left: auto;
-		--translateZ: ${props => props.size / 2}px;
-		--rotateY: 0deg;
-		--rotateX: 0deg;
-
-		position: absolute;
-		width: 100%;
-		height: 100%;
-		background: var(--background);
-		top: var(--top);
-		right: var(--right);
-		bottom: var(--bottom);
-		left: var(--left);
-		transform: rotateY(var(--rotateY)) rotateX(var(--rotateX))
-			translateZ(var(--translateZ));
-		&:nth-of-type(1) {
-			--top: 0;
-			--left: 0;
-		}
-		&:nth-of-type(2) {
-			--background: #6b9cff;
-			--right: 0;
-			--rotateY: 90deg;
-		}
-		&:nth-of-type(3) {
-			--background: rgb(72, 112, 234);
-			--rotateX: -90deg;
-		}
-		&:nth-of-type(4) {
-			--background: #05151d;
-			--top: 0;
-			--left: 0;
-			--translateZ: ${props => props.size * props.shadowDistanceMultiplier * -1}px;
-		}
-	}
-`
-
-const LoadingText = styled.div`
-	font-family: 'Inter';
-	font-style: normal;
-	font-weight: 400;
-	font-size: 16px;
-	line-height: 24px;
-`
+	return (
+		<div
+			className='absolute top-0 left-0 [transform-style:preserve-3d]'
+			style={{
+				width: size,
+				height: size,
+				transform: initialTransform,
+				animation: `${animationName} ${duration}ms linear infinite`,
+			}}
+		>
+			<div
+				className={BOX_FACE_CLASS}
+				style={{ ...faceStyle, '--top': '0', '--left': '0' } as React.CSSProperties}
+			/>
+			<div
+				className={BOX_FACE_CLASS}
+				style={
+					{
+						...faceStyle,
+						'--background': '#6b9cff',
+						'--right': '0',
+						'--rotateY': '90deg',
+					} as React.CSSProperties
+				}
+			/>
+			<div
+				className={BOX_FACE_CLASS}
+				style={
+					{
+						...faceStyle,
+						'--background': 'rgb(72, 112, 234)',
+						'--rotateX': '-90deg',
+					} as React.CSSProperties
+				}
+			/>
+			<div
+				className={BOX_FACE_CLASS}
+				style={
+					{
+						...faceStyle,
+						'--background': '#05151d',
+						'--top': '0',
+						'--left': '0',
+						'--translateZ': `${size * shadowDistanceMultiplier * -1}px`,
+					} as React.CSSProperties
+				}
+			/>
+		</div>
+	)
+}
 
 function Loader({
 	size = 32,
@@ -148,53 +113,53 @@ function Loader({
 	loadingText = '',
 }: LoaderProps) {
 	return (
-		<Flex sx={{ flexDirection: 'column', alignItems: 'center' }}>
-			<LoadingBoxContainer size={size} duration={duration}>
-				<LoadingBox
-					shadowDistanceMultiplier={shadowDistanceMultiplier}
+		<div className='flex flex-col items-center'>
+			<style>{LOADER_KEYFRAMES}</style>
+			<div
+				className='relative [transform-style:preserve-3d] origin-center'
+				style={{
+					height: size * 2,
+					width: size * 3,
+					marginTop: size * 1.5 * -1,
+					transform:
+						'rotateX(60deg) rotateZ(45deg) rotateY(0deg) translateZ(0px)',
+				}}
+			>
+				<LoaderBox
 					size={size}
 					duration={duration}
-				>
-					<div />
-					<div />
-					<div />
-					<div />
-				</LoadingBox>
-				<LoadingBox
 					shadowDistanceMultiplier={shadowDistanceMultiplier}
+					animationName='box1'
+					initialTransform='translate(100%, 0)'
+				/>
+				<LoaderBox
 					size={size}
 					duration={duration}
-				>
-					<div />
-					<div />
-					<div />
-					<div />
-				</LoadingBox>
-				<LoadingBox
 					shadowDistanceMultiplier={shadowDistanceMultiplier}
+					animationName='box2'
+					initialTransform='translate(0, 100%)'
+				/>
+				<LoaderBox
 					size={size}
 					duration={duration}
-				>
-					<div />
-					<div />
-					<div />
-					<div />
-				</LoadingBox>
-				<LoadingBox
 					shadowDistanceMultiplier={shadowDistanceMultiplier}
+					animationName='box3'
+					initialTransform='translate(100%, 100%)'
+				/>
+				<LoaderBox
 					size={size}
 					duration={duration}
-				>
-					<div />
-					<div />
-					<div />
-					<div />
-				</LoadingBox>
-			</LoadingBoxContainer>
-			<Box sx={{ marginTop: size * shadowDistanceMultiplier }}>
-				<LoadingText>{loadingText}</LoadingText>
-			</Box>
-		</Flex>
+					shadowDistanceMultiplier={shadowDistanceMultiplier}
+					animationName='box4'
+					initialTransform='translate(200%, 0)'
+				/>
+			</div>
+			<div style={{ marginTop: size * shadowDistanceMultiplier }}>
+				<div className="font-[Inter] not-italic font-normal text-base leading-6">
+					{loadingText}
+				</div>
+			</div>
+		</div>
 	)
 }
 

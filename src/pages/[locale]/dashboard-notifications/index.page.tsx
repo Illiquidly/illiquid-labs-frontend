@@ -1,6 +1,5 @@
 import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
-import { Flex } from 'theme-ui'
 
 import { makeStaticPaths, makeStaticProps } from 'lib/getStatic'
 import { LayoutContainer, Page } from 'components/layout'
@@ -16,9 +15,9 @@ export default function Dashboard() {
 	return (
 		<Page title={t('common:title')}>
 			<LayoutContainer>
-				<Flex sx={{ py: 48 }}>
+				<div className='flex py-12'>
 					<Notifications fullWidth />
-				</Flex>
+				</div>
 			</LayoutContainer>
 		</Page>
 	)

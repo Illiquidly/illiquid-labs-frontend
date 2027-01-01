@@ -1,6 +1,11 @@
-import styled from '@emotion/styled'
+import React from 'react'
+import { cn } from 'utils/cn'
 
-const TableBody = styled.tbody`
-	width: 100%;
-`
+const TableBody = ({
+	className,
+	...props
+}: React.HTMLAttributes<HTMLTableSectionElement>) => (
+	<tbody className={cn('w-full', className)} {...props} />
+)
+
 export default TableBody

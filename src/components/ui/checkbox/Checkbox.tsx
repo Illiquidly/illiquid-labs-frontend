@@ -1,8 +1,7 @@
 import React from 'react'
 import { CheckboxCheckedIcon, CheckboxDisabledIcon } from 'assets/icons/mixed'
-import { Box, Flex } from 'theme-ui'
 import { withForwardRef } from 'hoc'
-import { Background, Container, Input } from './Checkbox.styled'
+import { cn } from 'utils/cn'
 
 interface CheckboxProps extends React.InputHTMLAttributes<HTMLInputElement> {
 	backgroundStyle?: React.CSSProperties
@@ -33,15 +32,34 @@ const Checkbox = (props: CheckboxProps) => {
 	}, [checked, disabled])
 
 	return (
-		<Flex>
-			<Container disabled={disabled} onClick={handleClick}>
-				<Input {...props} type='checkbox' ref={inputRef} />
-				<Background style={backgroundStyle} checked={checked}>
+		<div className='flex'>
+			<div
+				className={cn(
+					'inline-flex',
+					disabled ? 'cursor-not-allowed' : 'cursor-pointer'
+				)}
+				onClick={handleClick}
+			>
+				<input
+					{...props}
+					type='checkbox'
+					ref={inputRef}
+					className='h-0 m-0 opacity-0 p-0 absolute w-0 -z-[9999]'
+				/>
+				<div
+					style={backgroundStyle}
+					className={cn(
+						'overflow-hidden w-5 h-5 rounded-md flex justify-center items-center box-border border-2 hover:border-primary200 hover:shadow-focus',
+						checked
+							? 'border-primary200 bg-primary100'
+							: 'border-dark500 bg-dark300'
+					)}
+				>
 					{renderIcon()}
-				</Background>
-			</Container>
-			<Box onClick={() => inputRef?.current?.click()}>{label}</Box>
-		</Flex>
+				</div>
+			</div>
+			<div onClick={() => inputRef?.current?.click()}>{label}</div>
+		</div>
 	)
 }
 

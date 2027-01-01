@@ -1,10 +1,7 @@
-import { useTheme } from '@emotion/react'
-
 import { CheckLineIcon } from 'assets/icons/24pt'
 import React from 'react'
-import { Flex, Text } from 'theme-ui'
+import { cn } from 'utils/cn'
 import Card from '../card/Card'
-import { Circle, StepBox } from './MobileSteps.styled'
 
 type Step = {
 	id: number
@@ -21,28 +18,32 @@ function MobileSteps({ steps, currentStep }: MobileStepsProps) {
 		[steps, currentStep]
 	)
 
-	const theme = useTheme()
-
 	return (
-		<Flex sx={{ flexDirection: 'column' }}>
-			<Flex sx={{ mb: '13px' }}>
+		<div className='flex flex-col'>
+			<div className='flex mb-[13px]'>
 				{steps.map(({ id }) => (
-					<StepBox key={id} checked={currentStep >= id} />
+					<div
+						key={id}
+						className={cn(
+							'flex-1 select-none rounded-button mr-2.5 last:mr-0 h-3',
+							currentStep >= id ? 'bg-primary100' : 'bg-dark200'
+						)}
+					/>
 				))}
-			</Flex>
-			<Card sx={{ p: ['16px 12px'] }}>
-				<Flex sx={{ alignItems: 'center' }}>
-					<Flex sx={{ alignItems: 'center', mr: ['12px'] }}>
-						<Circle isHighlighted>
-							<CheckLineIcon fill={theme.colors.natural50} />
-						</Circle>
-					</Flex>
-					<Text color='gray1000' variant='textMdSemibold'>
+			</div>
+			<Card className='p-[16px_12px]'>
+				<div className='flex items-center'>
+					<div className='flex items-center mr-3'>
+						<div className='flex items-center justify-center bg-primary100 rounded-full p-1 w-8 h-8'>
+							<CheckLineIcon fill='#F9FAFB' />
+						</div>
+					</div>
+					<span className='text-base leading-6 font-semibold text-gray1000'>
 						{stepLabel}
-					</Text>
-				</Flex>
+					</span>
+				</div>
 			</Card>
-		</Flex>
+		</div>
 	)
 }
 

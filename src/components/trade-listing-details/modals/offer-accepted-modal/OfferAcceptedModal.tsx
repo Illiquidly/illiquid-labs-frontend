@@ -1,9 +1,7 @@
 import React from 'react'
-import { Box, Flex, IconButton } from 'theme-ui'
 import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
-import { useTheme } from '@emotion/react'
 
 import { ModalCloseIcon, ModalSuccessCircleIcon } from 'assets/icons/modal'
 
@@ -34,8 +32,6 @@ const OfferAcceptedModal = NiceModal.create(
 
 		const { t } = useTranslation(['common', 'trade-listings'])
 
-		const theme = useTheme()
-
 		const router = useRouter()
 
 		return (
@@ -45,37 +41,29 @@ const OfferAcceptedModal = NiceModal.create(
 						<ModalContent>
 							<ModalHeader>
 								{t('trade-listings:offer-accepted-modal.title')}
-								<IconButton
-									sx={{
-										borderRadius: '32px',
-										backgroundColor: theme.colors.dark500,
-									}}
+								<button
+									type='button'
+									className='inline-flex items-center justify-center rounded-[32px] bg-dark500 p-1'
 									onClick={modal.remove}
 								>
 									<ModalCloseIcon />
-								</IconButton>
+								</button>
 							</ModalHeader>
 							<ModalBody>
-								<Flex sx={{ gap: '8px' }}>
-									<Box sx={{ minWidth: '32px', minHeight: '32px' }}>
+								<div className='flex gap-2'>
+									<div className='min-h-8 min-w-8'>
 										<ModalSuccessCircleIcon />
-									</Box>
-									<Box>
+									</div>
+									<div>
 										<Title>
 											{t('trade-listings:offer-accepted-modal.answer', {
 												username: getShortText(counterTrade?.tradeInfo?.owner ?? '', 8),
 											})}
 										</Title>
-									</Box>
-								</Flex>
+									</div>
+								</div>
 
-								<Flex
-									sx={{
-										justifyContent: 'space-between',
-										gap: '12px',
-										marginTop: '24px',
-									}}
-								>
+								<div className='mt-6 flex justify-between gap-3'>
 									<Button
 										variant='secondary'
 										fullWidth
@@ -95,7 +83,7 @@ const OfferAcceptedModal = NiceModal.create(
 									>
 										{t('trade-listings:offer-accepted-modal.go-to-dashboard')}
 									</Button>
-								</Flex>
+								</div>
 							</ModalBody>
 						</ModalContent>
 					</ModalLayoutContainer>

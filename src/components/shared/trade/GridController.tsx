@@ -1,25 +1,15 @@
-import { Loader } from 'components/ui'
 import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { SupportedCollectionGetResponse } from 'services/api/supportedCollectionsService'
 import { Trade } from 'services/api/tradesService'
 import { NFT } from 'services/api/walletNFTsService'
-import { Box, Flex } from 'theme-ui'
 import * as ROUTES from 'constants/routes'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import {
-	FavoriteTradeResponse,
-	FavoriteTradesService,
-} from 'services/api/favoriteTradesService'
-import useAddress from 'hooks/useAddress'
-import { FAVORITES_TRADES } from 'constants/useQueryKeys'
-import { getNetworkName } from 'utils/blockchain/terraUtils'
+import { FavoriteTradeResponse } from 'services/api/favoriteTradesService'
+import useFavoriteTradeMutations from 'hooks/query/useFavoriteTradeMutations'
+import { GRID_TYPE, ListingGrid } from '../listing-grid'
 import { ListingCard } from './listing-card'
 
-export enum GRID_TYPE {
-	SMALL = 0,
-	BIG = 1,
-}
+export { GRID_TYPE }
 
 interface GridControllerProps {
 	trades: Trade[]
@@ -27,27 +17,6 @@ interface GridControllerProps {
 	verifiedCollections?: SupportedCollectionGetResponse[]
 	isLoading?: boolean
 	favoriteTrades?: FavoriteTradeResponse[]
-}
-
-const stylesByGrid = {
-	[GRID_TYPE.SMALL]: {
-		gridTemplateColumns: [
-			'1fr',
-			'repeat(auto-fill, minmax(332px, 1fr))',
-			'repeat(auto-fill, minmax(245px, 1fr))',
-		],
-		gridColumnGap: ['16px', '25px', '14px'],
-		gridRowGap: ['8px', '16px', '18px'],
-	},
-	[GRID_TYPE.BIG]: {
-		gridTemplateColumns: [
-			'1fr',
-			'repeat(auto-fill, minmax(332px, 1fr))',
-			'repeat(auto-fill, minmax(225px, 1fr))',
-		],
-		gridColumnGap: ['16px', '25px', '14px'],
-		gridRowGap: ['8px', '16px', '18px'],
-	},
 }
 
 function GridController({
@@ -59,55 +28,10 @@ function GridController({
 }: GridControllerProps) {
 	const { t } = useTranslation()
 
-	const networkName = getNetworkName()
-
-	const myAddress = useAddress()
-
-	const queryClient = useQueryClient()
-
-	const updateFavoriteTradeState = data =>
-		queryClient.setQueryData(
-			[FAVORITES_TRADES, networkName, myAddress],
-			(old: any) => [...old.filter(o => o.id !== data.id), data]
-		)
-
-	const { mutate: addFavoriteTrade } = useMutation(
-		FavoriteTradesService.addFavoriteTrade,
-		{
-			onSuccess: updateFavoriteTradeState,
-		}
-	)
-
-	const { mutate: removeFavoriteTrade } = useMutation(
-		FavoriteTradesService.removeFavoriteTrade,
-		{
-			onSuccess: updateFavoriteTradeState,
-		}
-	)
-
-	if (isLoading) {
-		return (
-			<Flex
-				sx={{
-					marginTop: '240px',
-					alignItems: 'center',
-					justifyContent: 'center',
-				}}
-			>
-				<Loader loadingText={t('common:loading')} />
-			</Flex>
-		)
-	}
+	const { toggleFavoriteTrade } = useFavoriteTradeMutations()
 
 	return (
-		<Flex
-			sx={{
-				display: 'grid',
-				width: [null, null, '100%'],
-				overflow: 'auto',
-				...stylesByGrid[gridType],
-			}}
-		>
+		<ListingGrid gridType={gridType} isLoading={isLoading}>
 			{trades.map(
 				({
 					id,
@@ -120,17 +44,12 @@ function GridController({
 						)
 					)
 
-					const toggleLike = () =>
-						({ addFavoriteTrade, removeFavoriteTrade }[
-							liked ? 'removeFavoriteTrade' : 'addFavoriteTrade'
-						]({
-							network: networkName,
-							tradeId: [Number(tradeId)],
-							user: myAddress,
-						}))
+					const toggleLike = () => {
+						toggleFavoriteTrade(tradeId, liked)
+					}
 
 					return (
-						<Box key={tradeId}>
+						<div key={tradeId}>
 							<ListingCard
 								onLike={toggleLike}
 								unavailableText={t('trade-listings:listing-unavailable')}
@@ -160,11 +79,11 @@ function GridController({
 								hasLookingFor={gridType !== GRID_TYPE.BIG}
 								state={state}
 							/>
-						</Box>
+						</div>
 					)
 				}
 			)}
-		</Flex>
+		</ListingGrid>
 	)
 }
 

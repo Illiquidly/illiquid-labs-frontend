@@ -1,7 +1,11 @@
-import styled from '@emotion/styled'
+import React from 'react'
+import { cn } from 'utils/cn'
 
-const TableFooterRow = styled.tr`
-	width: 100%;
-`
+const TableFooterRow = ({
+	className,
+	...props
+}: React.HTMLAttributes<HTMLTableRowElement>) => (
+	<tr className={cn('w-full', className)} {...props} />
+)
 
 export default TableFooterRow

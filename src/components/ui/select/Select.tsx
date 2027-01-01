@@ -1,19 +1,13 @@
 import React from 'react'
-import { Flex } from 'theme-ui'
 
 /* eslint-disable no-param-reassign */
 import { ModifierPhases } from '@popperjs/core'
 
 import { noop, omit } from 'lodash'
 import { usePopper } from 'react-popper'
-import { useOnClickOutside } from 'utils/react/useOnClickOutside'
+import { useOnClickOutside } from 'hooks/react/useOnClickOutside'
 import { AccordionChevronDownIcon } from 'assets/icons/mixed'
-import {
-	DropdownContainer,
-	DropdownContent,
-	DropdownItem,
-	Label,
-} from './Select.styled'
+import { cn } from 'utils/cn'
 import { Button } from '../button'
 
 export type SelectOption = {
@@ -96,27 +90,25 @@ const Select = (props: SelectInputProps) => {
 		}
 	})
 
+	const dropdownOpenClass = isDropdownOpen
+		? '!bg-dark400 !shadow-focus !border-primary100'
+		: undefined
+
 	return (
-		<div style={{ display: 'flex', flex: 1 }} ref={containerRef}>
+		<div className='flex flex-1' ref={containerRef}>
 			<Button
-				sx={{
-					...(isDropdownOpen
-						? {
-								bg: 'dark400',
-								boxShadow: '0px 0px 0px 4px rgba(63, 138, 224, 0.3)',
-								borderColor: 'primary100',
-						  }
-						: {}),
-				}}
+				className={cn(dropdownOpenClass)}
 				fullWidth
 				onClick={() => handleDropdown()}
 				variant='select'
 				ref={setReferenceElement}
 			>
-				<Flex sx={{ flex: 1, justifyContent: 'space-between' }}>
-					<Label>{options.find(x => x.value === value)?.label}</Label>
+				<div className='flex flex-1 justify-between'>
+					<div className="font-[Inter] not-italic font-semibold text-base leading-6">
+						{options.find(x => x.value === value)?.label}
+					</div>
 					<AccordionChevronDownIcon />
-				</Flex>
+				</div>
 			</Button>
 			{isDropdownOpen && (
 				<div
@@ -124,24 +116,27 @@ const Select = (props: SelectInputProps) => {
 					style={{ ...styles.popper, zIndex: 3000 }}
 					{...attributes.popper}
 				>
-					<DropdownContainer>
-						<DropdownContent>
+					<div className='z-dropdown flex flex-col overflow-hidden bg-dark100 max-h-[208px] border border-dark500 rounded-button'>
+						<div className='overflow-y-auto'>
 							{options.map(({ value: inputValue, label }) => {
 								return (
-									<DropdownItem
+									<div
 										onClick={() => {
 											onChange(inputValue)
 											handleDropdown()
 										}}
-										checked={value === inputValue}
+										className={cn(
+											'px-3 py-[14px] flex items-center justify-between hover:bg-dark300 hover:cursor-pointer',
+											value === inputValue ? 'bg-primary600' : 'bg-dark100'
+										)}
 										key={inputValue}
 									>
 										<div>{label}</div>
-									</DropdownItem>
+									</div>
 								)
 							})}
-						</DropdownContent>
-					</DropdownContainer>
+						</div>
+					</div>
 				</div>
 			)}
 		</div>

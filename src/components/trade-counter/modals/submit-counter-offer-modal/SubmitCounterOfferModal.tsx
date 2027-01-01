@@ -1,9 +1,7 @@
 import React from 'react'
-import { Box, Flex, IconButton } from 'theme-ui'
 import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
-import { useTheme } from '@emotion/react'
 
 import { ModalCloseIcon } from 'assets/icons/modal'
 
@@ -38,6 +36,7 @@ import {
 	PreviewImage,
 	CoinCard,
 } from './SubmitCounterOfferModal.styled'
+import { ModalCloseButton } from 'components/listing-modals'
 
 export interface SubmitCounterOfferModalProps {
 	trade: Trade
@@ -56,7 +55,6 @@ const SubmitCounterOfferModal = NiceModal.create(
 
 		const { t } = useTranslation(['common', 'trade-listings'])
 
-		const theme = useTheme()
 
 		const router = useRouter()
 
@@ -75,27 +73,17 @@ const SubmitCounterOfferModal = NiceModal.create(
 						<ModalContent>
 							<ModalHeader>
 								{t('trade-listings:submit-counter-offer-modal.title')}
-								<IconButton
-									sx={{
-										borderRadius: '32px',
-										backgroundColor: theme.colors.dark500,
-									}}
-									onClick={modal.remove}
-								>
-									<ModalCloseIcon />
-								</IconButton>
+								<ModalCloseButton onClick={modal.remove}>
+								<ModalCloseIcon />
+							</ModalCloseButton>
 							</ModalHeader>
 							<ModalBody>
-								<Box>
+								<div>
 									<Title>{t('trade-listings:submit-counter-offer-modal.answer')}</Title>
-								</Box>
+								</div>
 
-								<Flex
-									sx={{
-										flexDirection: ['column', 'column', 'row'],
-									}}
-								>
-									<Box sx={{ flex: 1 }}>
+								<div className='flex flex-col sm:flex-col md:flex-row'>
+									<div className='flex-1'>
 										<Title>
 											{t('trade-listings:submit-counter-offer-modal.your-offer')}
 										</Title>
@@ -105,36 +93,31 @@ const SubmitCounterOfferModal = NiceModal.create(
 													key={`${nft.collectionAddress}_${nft.tokenId}`}
 												>
 													{nft?.imageUrl?.every(img => img === '') ? (
-														<Flex sx={{ maxWidth: '61px', maxHeight: '61px' }}>
+														<div className='flex max-w-[61px] max-h-[61px]'>
 															<ImagePlaceholder width='100%' height='100%' />
-														</Flex>
+														</div>
 													) : (
 														<PreviewImage src={nft?.imageUrl ?? []} />
 													)}
 												</PreviewImageContainer>
 											))}
 										</Grid>
-										<Flex sx={{ mt: 8, flexDirection: 'column', gap: 8 }}>
+										<div className='flex mt-2 flex-col gap-2'>
 											{counterTradeCoins.map(({ amount, currency }) => (
 												<CoinCard key={JSON.stringify({ amount, currency })}>
 													<LunaIcon />
 													<div>{`${Number(amount).toFixed(3)} ${currency}`}</div>
 												</CoinCard>
 											))}
-										</Flex>
-									</Box>
+										</div>
+									</div>
 									<OnlyMobileAndTablet>
 										<HorizontalTradeLine />
 									</OnlyMobileAndTablet>
 									<OnlyOnDesktop>
 										<VerticalTradeLine />
 									</OnlyOnDesktop>
-									<Flex
-										sx={{
-											flexDirection: 'column',
-											flex: 1,
-										}}
-									>
+									<div className='flex flex-col flex-1'>
 										<Title>
 											{t('trade-listings:submit-counter-offer-modal.offer', {
 												username: getShortText(trade?.tradeInfo?.owner, 6),
@@ -146,19 +129,19 @@ const SubmitCounterOfferModal = NiceModal.create(
 													key={`${nft.collectionAddress}_${nft.tokenId}`}
 												>
 													{nft?.imageUrl?.every(img => img === '') ? (
-														<Flex sx={{ maxWidth: '61px', maxHeight: '61px' }}>
+														<div className='flex max-w-[61px] max-h-[61px]'>
 															<ImagePlaceholder width='100%' height='100%' />
-														</Flex>
+														</div>
 													) : (
 														<PreviewImage src={nft?.imageUrl ?? []} />
 													)}
 												</PreviewImageContainer>
 											))}
 										</Grid>
-									</Flex>
-								</Flex>
+									</div>
+								</div>
 
-								<Flex sx={{ flexDirection: 'column' }}>
+								<div className='flex flex-col'>
 									<Title>
 										{t('trade-listings:submit-counter-offer-modal.withdrawal-fees')}
 									</Title>
@@ -169,17 +152,9 @@ const SubmitCounterOfferModal = NiceModal.create(
 											currency: fees.currency,
 										})}
 									</CoinCard>
-								</Flex>
-								<Flex
-									sx={{
-										justifyContent: [null, null, 'space-between'],
-										flexDirection: ['column', 'column', 'row'],
-										mt: ['24px', '24px', '48px'],
-									}}
-								>
-									<Flex
-										sx={{ flex: [1, 1, 'unset'], display: ['flex', 'flex', 'block'] }}
-									>
+								</div>
+								<div className='flex md:justify-between flex-col sm:flex-col md:flex-row mt-6 sm:mt-6 md:mt-12'>
+									<div className='flex flex-1 sm:flex-1 md:flex-[unset] sm:flex md:block'>
 										<Button
 											variant='dark'
 											fullWidth
@@ -192,25 +167,15 @@ const SubmitCounterOfferModal = NiceModal.create(
 										>
 											{t('trade-listings:submit-counter-offer-modal.back-to-listing')}
 										</Button>
-									</Flex>
+									</div>
 
-									<Flex
-										sx={{
-											justifyContent: 'space-between',
-											gap: '12px',
-											mt: ['12px', '12px', 0],
-										}}
-									>
-										<Flex
-											sx={{ flex: [1, 1, 'unset'], display: ['flex', 'flex', 'block'] }}
-										>
+									<div className='flex justify-between gap-3 mt-3 sm:mt-3 md:mt-0'>
+										<div className='flex flex-1 sm:flex-1 md:flex-[unset] sm:flex md:block'>
 											<Button variant='secondary' fullWidth onClick={modal.remove}>
 												{t('trade-listings:submit-counter-offer-modal.edit-offer')}
 											</Button>
-										</Flex>
-										<Flex
-											sx={{ flex: [1, 1, 'unset'], display: ['flex', 'flex', 'block'] }}
-										>
+										</div>
+										<div className='flex flex-1 sm:flex-1 md:flex-[unset] sm:flex md:block'>
 											<Button
 												variant='gradient'
 												fullWidth
@@ -221,9 +186,9 @@ const SubmitCounterOfferModal = NiceModal.create(
 											>
 												{t('trade-listings:submit-counter-offer-modal.submit-offer')}
 											</Button>
-										</Flex>
-									</Flex>
-								</Flex>
+										</div>
+									</div>
+								</div>
 							</ModalBody>
 						</ModalContent>
 					</ModalLayoutContainer>

@@ -1,13 +1,17 @@
-import styled from '@emotion/styled'
+import React from 'react'
+import { cn } from 'utils/cn'
 
-const TableHeadRowCell = styled.td`
-	text-align: left;
-	padding: 16px 12px;
-	vertical-align: middle;
-	text-transform: uppercase;
-	font-size: 12px;
-	line-height: 20px;
-	color: ${props => props.theme.colors.gray1000};
-`
+const TableHeadRowCell = ({
+	className,
+	...props
+}: React.TdHTMLAttributes<HTMLTableCellElement>) => (
+	<td
+		className={cn(
+			'text-left px-3 py-4 align-middle uppercase text-xs leading-5 text-gray1000',
+			className
+		)}
+		{...props}
+	/>
+)
 
 export default TableHeadRowCell

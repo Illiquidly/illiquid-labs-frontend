@@ -1,68 +1,68 @@
-import styled from '@emotion/styled'
 import React from 'react'
+import { cn } from 'utils/cn'
 import withRadioInputGroup from './hoc/withRadioInputGroup'
 import { RadioInput } from './Radio'
 
-export const Container = styled.div<{ disabled?: boolean }>`
-	${props => (props.disabled ? 'cursor: not-allowed;' : 'cursor: pointer;')}
-	display: inline-flex;
-	flex: 1;
-`
+export const Container = ({
+	disabled,
+	className,
+	...props
+}: React.HTMLAttributes<HTMLDivElement> & { disabled?: boolean }) => (
+	<div
+		className={cn(
+			'inline-flex flex-1',
+			disabled ? 'cursor-not-allowed' : 'cursor-pointer',
+			className
+		)}
+		{...props}
+	/>
+)
 
-export const Input = styled.input`
-	height: 0;
-	margin: 0;
-	opacity: 0;
-	padding: 0;
-	position: absolute;
-	width: 0;
-	z-index: -9999;
-`
+export const Input = ({
+	className,
+	...props
+}: React.InputHTMLAttributes<HTMLInputElement>) => (
+	<input
+		className={cn('h-0 m-0 opacity-0 p-0 absolute w-0 -z-[9999]', className)}
+		{...props}
+	/>
+)
 
-export const Background = styled.div<{ checked?: boolean; disabled?: boolean }>`
-	margin: 1px;
-	overflow: hidden;
-	flex: 1;
-	display: flex;
-	padding: 13px 12px;
-	align-items: center;
-	justify-content: flex-start;
-	gap: 8px;
+export const Background = ({
+	checked,
+	disabled,
+	className,
+	...props
+}: React.HTMLAttributes<HTMLDivElement> & {
+	checked?: boolean
+	disabled?: boolean
+}) => (
+	<div
+		className={cn(
+			'm-px overflow-hidden flex-1 flex px-3 py-[13px] items-center justify-start gap-2 max-sm:gap-3 border border-dark500 shadow-small rounded-button',
+			checked ? 'bg-primary600' : 'bg-dark100',
+			!disabled &&
+				'hover:m-0 hover:border-2 hover:border-primary100 hover:shadow-focus',
+			!disabled && (checked ? 'hover:bg-primary600' : 'hover:bg-[#011d2c]'),
+			className
+		)}
+		{...props}
+	/>
+)
 
-	@media screen and (max-width: ${props => props.theme.breakpoints[0]}) {
-		gap: 12px;
-	}
+/** Text label used inside radio cards. Kept as a component so Emotion callers can wrap it. */
+export const RadioCardText = React.forwardRef<
+	HTMLDivElement,
+	React.HTMLAttributes<HTMLDivElement>
+>(({ className, ...props }, ref) => (
+	<div
+		ref={ref}
+		className={cn('not-italic font-medium text-base leading-6', className)}
+		{...props}
+	/>
+))
 
-	background: ${props =>
-		props.checked ? props.theme.colors.primary600 : props.theme.colors.dark100};
-
-	border: 1px solid ${props => props.theme.colors.dark500};
-
-	box-shadow: 0px 1px 2px rgba(16, 24, 40, 0.05);
-	border-radius: 8px;
-
-	${props =>
-		!props.disabled &&
-		`&:hover {
-        margin: 0px;
-    
-
-        background: ${
-									props.checked ? props.theme.colors.primary600 : '#011d2c'
-								};
-
-        border: 2px solid ${props.theme.colors.primary100};
-
-        box-shadow: 0px 0px 0px 4px rgba(63, 138, 224, 0.3);
-	}`}
-`
-
-export const RadioCardText = styled.div`
-	font-style: normal;
-	font-weight: 500;
-	font-size: 16px;
-	line-height: 24px;
-`
+RadioCardText.displayName = 'RadioCardText'
 
 type RadioCardProps = React.InputHTMLAttributes<HTMLInputElement> & {
 	inputGroup?: any

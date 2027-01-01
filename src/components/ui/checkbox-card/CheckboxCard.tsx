@@ -1,8 +1,7 @@
 import { withForwardRef } from 'hoc'
 import React from 'react'
-import { Flex } from 'theme-ui'
+import { cn } from 'utils/cn'
 import Checkbox from '../checkbox/Checkbox'
-import { ContainerCard, Extra, Title } from './CheckboxCard.styled'
 
 interface CheckboxCardProps
 	extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'title'> {
@@ -27,26 +26,50 @@ function CheckboxCard({
 		() => inputRef.current as HTMLInputElement
 	)
 	return (
-		<ContainerCard variant={variant} style={style}>
+		<div
+			style={style}
+			className={cn(
+				'flex flex-1 bg-dark300 border border-dark500 shadow-small rounded-button w-full flex-row items-center justify-between',
+				variant === 'small' && 'px-[17px] py-5 gap-2',
+				variant === 'medium' && 'px-[18px] py-[15.5px] gap-4'
+			)}
+		>
 			<Checkbox ref={inputRef} {...inputProps} />
-			<Flex
+			<div
 				style={{ cursor: 'pointer' }}
+				className='flex'
 				onClick={() => inputRef?.current?.click()}
 			>
 				{typeof title === 'string' ? (
-					<Title variant={variant}>{title}</Title>
+					<div
+						className={cn(
+							"flex-1 font-[Inter] not-italic font-semibold",
+							variant === 'small' && 'text-sm leading-6',
+							variant === 'medium' && 'text-base leading-[27px]'
+						)}
+					>
+						{title}
+					</div>
 				) : (
 					title
 				)}
-			</Flex>
-			<Flex sx={{ flex: 1, justifyContent: 'flex-end' }}>
+			</div>
+			<div className='flex flex-1 justify-end'>
 				{typeof extra === 'string' ? (
-					<Extra variant={variant}>{extra}</Extra>
+					<div
+						className={cn(
+							"text-end font-[Inter] not-italic font-normal pointer-events-none text-secondary300",
+							variant === 'small' && 'text-sm leading-6',
+							variant === 'medium' && 'text-base leading-[27px]'
+						)}
+					>
+						{extra}
+					</div>
 				) : (
 					extra
 				)}
-			</Flex>
-		</ContainerCard>
+			</div>
+		</div>
 	)
 }
 

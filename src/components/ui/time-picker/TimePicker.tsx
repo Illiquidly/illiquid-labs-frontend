@@ -2,10 +2,9 @@ import 'flatpickr/dist/flatpickr.min.css'
 import React from 'react'
 import Flatpickr, { DateTimePickerProps } from 'react-flatpickr'
 
-import styled from '@emotion/styled'
 import { AlertCircleIcon } from 'assets/icons/16pt'
-import { Flex } from 'theme-ui'
 import { RecentOutline18pt } from 'assets/icons/mixed'
+import { cn } from 'utils/cn'
 
 export interface TimePickerProps extends DateTimePickerProps {
 	disabled?: boolean
@@ -14,86 +13,20 @@ export interface TimePickerProps extends DateTimePickerProps {
 	iconLeft?: React.ReactNode
 }
 
-interface ContainerProps {
-	error?: boolean
-	disabled?: boolean
-}
-
-const Container = styled.div<ContainerProps>`
-	min-height: 42px;
-	display: inline-flex;
-	align-items: center;
-	position: relative;
-	width: 100%;
-	border: 1.5px solid
-		${props =>
-			props.error ? props.theme.colors.error100 : props.theme.colors.dark500};
-	padding-inline: 14px;
-	background: ${props => props.theme.colors.dark400};
-	border-radius: 8px;
-
-	${props =>
-		props.disabled &&
-		`
-		cursor: not-allowed;
-		border: 1.5px solid ${props.theme.colors.dark500}
-	`}
-
-	&:hover {
-		margin: 0;
-		outline: none;
-		cursor: pointer;
-		border: ${props =>
-			`1.5px solid ${
-				props.error ? props.theme.colors.error100 : props.theme.colors.primary100
-			}`};
-	}
-	&:focus,
-	&:focus-within {
-		border: ${props =>
-			`1.5px solid ${
-				props.error ? props.theme.colors.error100 : props.theme.colors.primary100
-			}`};
-		box-shadow: 0px 1px 2px rgba(16, 24, 40, 0.05),
-			0px 0px 0px 4px rgba(63, 138, 224, 0.18);
-		outline: 0;
-	}
-	&:active {
-		outline: none;
-		margin: 0;
-		border: ${props =>
-			`1.5px solid ${
-				props.error ? props.theme.colors.error100 : props.theme.colors.primary100
-			}`};
-		box-shadow: rgba(0, 0, 0, 0.8) 0 1px;
-	}
-`
-
-const TextInputStyled = styled(Flatpickr)<TimePickerProps>`
-	flex: 1;
-	font-family: 'Inter';
-	font-style: normal;
-	font-weight: 500;
-	font-size: 14px;
-	padding-block: 10px;
-
-	&::placeholder {
-		color: ${props => props.theme.colors.gray600};
-		opacity: 1;
-	}
-	background: ${props => props.theme.colors.dark400};
-	border: 0;
-
-	&:disabled {
-		cursor: not-allowed;
-	}
-
-	&:focus {
-		outline: none;
-	}
-
-	color: ${props => props.theme.colors.natural50};
-`
+const pickerContainerClass = (error?: boolean, disabled?: boolean) =>
+	cn(
+		'min-h-[42px] inline-flex items-center relative w-full border-[1.5px] px-[14px] bg-dark400 rounded-button',
+		error ? 'border-error100' : 'border-dark500',
+		disabled && 'cursor-not-allowed border-[1.5px] border-dark500',
+		'hover:m-0 hover:outline-none hover:cursor-pointer',
+		error ? 'hover:border-error100' : 'hover:border-primary100',
+		'focus:outline-0 focus-within:shadow-[0px_1px_2px_rgba(16,24,40,0.05),0px_0px_0px_4px_rgba(63,138,224,0.18)] focus-within:outline-0',
+		error
+			? 'focus:border-error100 focus-within:border-error100'
+			: 'focus:border-primary100 focus-within:border-primary100',
+		'active:outline-none active:m-0 active:shadow-[rgba(0,0,0,0.8)_0_1px]',
+		error ? 'active:border-error100' : 'active:border-primary100'
+	)
 
 export const TimePicker = React.forwardRef<Flatpickr, TimePickerProps>(
 	(props, ref) => {
@@ -105,16 +38,16 @@ export const TimePicker = React.forwardRef<Flatpickr, TimePickerProps>(
 		React.useImperativeHandle(ref, () => inputRef.current as Flatpickr)
 
 		return (
-			<Container
-				disabled={props.disabled}
-				error={props.error}
+			<div
+				className={pickerContainerClass(props.error, props.disabled)}
 				onClick={handleClick}
 			>
-				{iconLeft ? <Flex sx={{ paddingRight: '8px' }}>{iconLeft}</Flex> : null}
-				<TextInputStyled
+				{iconLeft ? <div className='flex pr-2'>{iconLeft}</div> : null}
+				<Flatpickr
 					{...rest}
 					ref={inputRef}
 					disabled={props.disabled}
+					className="flex-1 font-[Inter] not-italic font-medium text-sm py-[10px] bg-dark400 border-0 text-natural50 placeholder:text-gray600 placeholder:opacity-100 disabled:cursor-not-allowed focus:outline-none"
 					options={{
 						enableTime: true,
 						noCalendar: true,
@@ -127,7 +60,7 @@ export const TimePicker = React.forwardRef<Flatpickr, TimePickerProps>(
 				) : (
 					<RecentOutline18pt width='15px' height='15px' />
 				)}
-			</Container>
+			</div>
 		)
 	}
 )

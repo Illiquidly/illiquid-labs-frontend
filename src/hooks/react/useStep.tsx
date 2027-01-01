@@ -1,6 +1,5 @@
 import { Dispatch, SetStateAction, useCallback, useMemo, useState } from 'react'
 
-// Note: this is implementation from react-use, refactor?
 interface Helpers {
 	goToNextStep: () => void
 	goToPrevStep: () => void
@@ -10,47 +9,58 @@ interface Helpers {
 	setStep: Dispatch<SetStateAction<number>>
 }
 
-type setStepCallbackType = (step: number | ((step: number) => number)) => void
+type SetStepCallback = (step: number | ((step: number) => number)) => void
 
+const FIRST_STEP = 1
+
+/** Steps through a 1-based wizard, rejecting values outside `[1, maxStep]`. */
 export function useStep(maxStep: number): [number, Helpers] {
-	const [currentStep, setCurrentStep] = useState(1)
+	const [currentStep, setCurrentStep] = useState(FIRST_STEP)
 
 	const canGoToNextStep = useMemo(
 		() => currentStep + 1 <= maxStep,
 		[currentStep, maxStep]
 	)
 
-	const canGoToPrevStep = useMemo(() => currentStep - 1 >= 1, [currentStep])
+	const canGoToPrevStep = useMemo(
+		() => currentStep - 1 >= FIRST_STEP,
+		[currentStep]
+	)
 
-	const setStep = useCallback<setStepCallbackType>(
+	const setStep = useCallback<SetStepCallback>(
 		step => {
-			// Allow value to be a function so we have the same API as useState
-			const newStep = step instanceof Function ? step(currentStep) : step
+			setCurrentStep(previousStep => {
+				const nextStep = typeof step === 'function' ? step(previousStep) : step
+				const isValidStep = nextStep >= FIRST_STEP && nextStep <= maxStep
 
-			if (newStep >= 1 && newStep <= maxStep) {
-				setCurrentStep(newStep)
-				return
-			}
+				if (!isValidStep) {
+					throw new Error('Step not valid')
+				}
 
-			throw new Error('Step not valid')
+				return nextStep
+			})
 		},
-		[maxStep, currentStep]
+		[maxStep]
 	)
 
 	const goToNextStep = useCallback(() => {
-		if (canGoToNextStep) {
-			setCurrentStep(step => step + 1)
+		if (!canGoToNextStep) {
+			return
 		}
+
+		setCurrentStep(step => step + 1)
 	}, [canGoToNextStep])
 
 	const goToPrevStep = useCallback(() => {
-		if (canGoToPrevStep) {
-			setCurrentStep(step => step - 1)
+		if (!canGoToPrevStep) {
+			return
 		}
+
+		setCurrentStep(step => step - 1)
 	}, [canGoToPrevStep])
 
 	const reset = useCallback(() => {
-		setCurrentStep(1)
+		setCurrentStep(FIRST_STEP)
 	}, [])
 
 	return [

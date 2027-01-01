@@ -1,27 +1,33 @@
 import { noop } from 'lodash'
-import * as React from 'react'
+import { RefObject, useCallback, useLayoutEffect, useState } from 'react'
 
 type UseIsOverflow = [boolean, () => void]
 
-// TODO: use this hook to replace, functions in OverflowTip component.
-export const useIsOverflow = (ref, callback = noop): UseIsOverflow => {
-	const [isOverflow, setIsOverflow] = React.useState(false)
+/** Tracks whether `ref` currently overflows its box. */
+export const useIsOverflow = (
+	ref: RefObject<HTMLElement | null>,
+	callback: (hasOverflow: boolean) => void = noop
+): UseIsOverflow => {
+	const [isOverflow, setIsOverflow] = useState(false)
 
-	const trigger = React.useCallback(() => {
+	const trigger = useCallback(() => {
+		const element = ref.current
+
+		if (!element) {
+			return
+		}
+
 		const hasOverflow =
-			ref?.current?.scrollHeight > ref?.current.clientHeight ||
-			ref?.current.scrollWidth > ref?.current.clientWidth
+			element.scrollHeight > element.clientHeight ||
+			element.scrollWidth > element.clientWidth
 
 		setIsOverflow(hasOverflow)
-
-		callback?.(hasOverflow)
+		callback(hasOverflow)
 	}, [ref, callback])
 
-	React.useLayoutEffect(() => {
-		if (ref?.current) {
-			trigger()
-		}
-	}, [callback, ref, trigger])
+	useLayoutEffect(() => {
+		trigger()
+	}, [trigger])
 
 	return [isOverflow, trigger]
 }

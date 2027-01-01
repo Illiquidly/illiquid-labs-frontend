@@ -1,135 +1,79 @@
-import { Box, Flex, Text } from 'theme-ui'
-import styled from '@emotion/styled'
-import { Card } from 'components/ui'
+import { HTMLAttributes } from 'react'
+import { cn } from 'utils/cn'
 
-export const ContentCardWrapper = styled.div`
-	flex: 1;
-	flex-direction: column;
-`
+export {
+	CompactContentCard as ContentCard,
+	ContentCardSubtitle,
+	ContentCardTitle,
+	ContentCardWrapper,
+	FormWrapper,
+	Label,
+	StackedRadioWrapper as RadioWrapper,
+} from 'components/create-listing'
 
-export const ContentCard = styled(Card)`
-	border-radius: 12px;
-`
-ContentCard.defaultProps = {
-	sx: {
-		p: ['16px', '16px', '24px', '24px'],
-	},
-}
+/** Mobile subtitle under a visibility radio option. */
+export const RadioWrapperSubtitle = ({
+	className,
+	...props
+}: HTMLAttributes<HTMLDivElement>) => (
+	<div
+		className={cn(
+			"block sm:hidden text-gray700 text-[13px] leading-5 font-['Heebo']",
+			className
+		)}
+		{...props}
+	/>
+)
 
-export const ContentCardTitle = styled(Text)``
+/** Visibility explanation banner. */
+export const MessageBox = ({
+	className,
+	...props
+}: HTMLAttributes<HTMLDivElement>) => (
+	<div
+		className={cn(
+			"text-center font-['Heebo'] font-medium text-base leading-6 rounded-lg px-10 py-3 md:px-3 md:py-6 text-gray800 bg-dark100 sm:bg-dark400",
+			className
+		)}
+		{...props}
+	/>
+)
 
-ContentCardTitle.defaultProps = {
-	as: 'h3',
-	variant: 'textXlSemibold',
-	sx: { lineHeight: '32px' },
-	color: 'neutral50',
-}
+/** Unused visibility card kept for compatibility. */
+export const CardItem = ({
+	className,
+	...props
+}: HTMLAttributes<HTMLDivElement>) => (
+	<div
+		className={cn(
+			'flex flex-1 flex-col items-center justify-center rounded-lg border-2 border-solid border-secondary400 cursor-pointer relative transition-[background-color] duration-200 ease-in hover:bg-primary600 py-[46px] bg-dark100',
+			className
+		)}
+		{...props}
+	/>
+)
 
-export const ContentCardSubtitle = styled(Text)`
-	padding: 2px 0 16px;
-`
+/** Unused visibility card label kept for compatibility. */
+export const CardItemText = ({
+	className,
+	...props
+}: HTMLAttributes<HTMLHeadingElement>) => (
+	<h4
+		className={cn(
+			"font-['Heebo'] text-base leading-6 font-medium text-center pt-1 px-3 text-natural50",
+			className
+		)}
+		{...props}
+	/>
+)
 
-ContentCardSubtitle.defaultProps = {
-	as: 'p',
-	variant: 'textSmRegular',
-	color: 'gray700',
-
-	sx: { lineHeight: '20px' },
-}
-
-export const CardItem = styled(Flex)`
-	flex: 1;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	border-radius: 8px;
-	border: 2px solid ${props => props.theme.colors.secondary400};
-	cursor: pointer;
-	position: relative;
-	transition: background-color 0.2s ease-in;
-
-	&:hover {
-		background-color: ${props => props.theme.colors.primary600};
-	}
-`
-
-CardItem.defaultProps = {
-	sx: {
-		py: ['46px'],
-	},
-	backgroundColor: 'dark100',
-}
-
-export const CardItemText = styled(Text)``
-
-CardItemText.defaultProps = {
-	as: 'h4',
-	sx: {
-		fontFamily: 'Heebo',
-		fontSize: '16px',
-		lineHeight: '24px',
-		fontWeight: 500,
-		textAlign: 'center',
-		padding: '4px 12px 0',
-	},
-	color: 'natural50',
-}
-
-export const CardItemInput = styled.input`
-	/* display: none; */
-	opacity: 0;
-	position: absolute;
-	inset: 0;
-	cursor: pointer;
-`
-
-export const FormWrapper = styled.div`
-	display: flex;
-	flex-direction: column;
-`
-
-export const RadioWrapper = styled(Flex)`
-	gap: 8px;
-`
-RadioWrapper.defaultProps = {
-	sx: {
-		flexDirection: ['column', 'row'],
-		width: ['100%', 'auto'],
-	},
-}
-
-export const RadioWrapperSubtitle = styled(Text)``
-RadioWrapperSubtitle.defaultProps = {
-	sx: {
-		display: ['block', 'none'],
-		color: 'gray700',
-		fontSize: '13px',
-		lineHeight: '20px',
-		fontFamily: 'Heebo',
-	},
-}
-
-export const Label = styled.label`
-	color: ${props => props.theme.colors.gray1000};
-	font-weight: 600;
-	font-size: 16px;
-	line-height: 20px;
-	display: block;
-	padding-bottom: 6px;
-`
-
-export const MessageBox = styled(Box)``
-
-MessageBox.defaultProps = {
-	sx: {
-		textAlign: 'center',
-		fontFamily: 'Heebo',
-		fontWeight: '500',
-		fontSize: '16px',
-		lineHeight: '24px',
-		borderRadius: '8px',
-		padding: ['12px 40px', null, '24px 12px'],
-		color: 'gray800',
-		backgroundColor: ['dark100', 'dark400'],
-	},
-}
+/** Unused visibility card input kept for compatibility. */
+export const CardItemInput = ({
+	className,
+	...props
+}: HTMLAttributes<HTMLInputElement>) => (
+	<input
+		className={cn('opacity-0 absolute inset-0 cursor-pointer', className)}
+		{...props}
+	/>
+)

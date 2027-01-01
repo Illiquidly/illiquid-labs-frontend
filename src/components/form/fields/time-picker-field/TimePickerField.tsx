@@ -11,7 +11,6 @@ import TimePicker, {
 import { withForwardRef } from 'hoc'
 import React from 'react'
 import TimePickerRef from 'react-flatpickr'
-import { Flex } from 'theme-ui'
 
 export interface TimePickerFieldProps extends TimePickerProps {
 	error?: boolean
@@ -39,18 +38,18 @@ const TimePickerField = ({
 	return (
 		<FieldContainer>
 			<FieldLabel htmlFor={props.name}>
-				<Flex sx={{ gap: '6px', alignItems: 'center' }}>
+				<div className='flex gap-1.5 items-center'>
 					<div>{label}</div>
 					<Tooltip overlay={<div>{help}</div>}>
-						<Flex sx={{ cursor: 'pointer' }}>
+						<div className='flex cursor-pointer'>
 							<HelpOutline14 />
-						</Flex>
+						</div>
 					</Tooltip>
-				</Flex>
+				</div>
 			</FieldLabel>
-			<Flex sx={{ height: '42px' }}>
+			<div className='flex h-[42px]'>
 				<TimePicker ref={inputRef} {...props} />
-			</Flex>
+			</div>
 			<FieldError>{fieldError || null}</FieldError>
 		</FieldContainer>
 	)

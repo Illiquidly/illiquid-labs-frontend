@@ -1,4 +1,3 @@
-import { Flex } from 'theme-ui'
 import { useTranslation } from 'next-i18next/pages'
 
 import { Button } from 'components/ui'
@@ -21,7 +20,7 @@ const NavigationFooter = ({
 	const { t } = useTranslation('common')
 
 	return (
-		<Flex sx={{ justifyContent: 'space-between', py: '12px' }}>
+		<div className='flex justify-between py-3'>
 			<Button
 				onClick={() => goBackStep()}
 				variant='secondary'
@@ -37,7 +36,7 @@ const NavigationFooter = ({
 			>
 				{t('common:buttons.save-and-continue')}
 			</Button>
-		</Flex>
+		</div>
 	)
 }
 

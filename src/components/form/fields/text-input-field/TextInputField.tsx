@@ -1,5 +1,4 @@
 import React from 'react'
-import { Flex } from 'theme-ui'
 import { TextInput } from 'components/ui'
 import {
 	FieldContainer,
@@ -25,9 +24,9 @@ const TextInputField = React.forwardRef<HTMLInputElement, TextInputFieldProps>(
 		return (
 			<FieldContainer>
 				{label && <FieldLabel htmlFor={props.name}>{label}</FieldLabel>}
-				<Flex sx={{ height: '42px' }}>
+				<div className='flex h-[42px]'>
 					<TextInput ref={ref} {...props} />
-				</Flex>
+				</div>
 				<FieldError>{props.fieldError || null}</FieldError>
 			</FieldContainer>
 		)

@@ -1,7 +1,6 @@
 import React from 'react'
 import { useTranslation } from 'next-i18next/pages'
 import { useFormContext } from 'react-hook-form'
-import { Box, Flex } from 'theme-ui'
 import { mapWithConcurrency } from 'utils/js/mapWithConcurrency'
 import {
 	FileDropZone,
@@ -45,7 +44,7 @@ const AirdropDetailsSelector = () => {
 	const isMobile = useIsMobile()
 
 	return (
-		<Flex sx={{ gap: '8px' }}>
+		<div className='flex gap-2'>
 			<If condition={isMobile}>
 				<If.Then>
 					<RadioInputGroupProvider
@@ -80,7 +79,7 @@ const AirdropDetailsSelector = () => {
 					/>
 				</If.Else>
 			</If>
-		</Flex>
+		</div>
 	)
 }
 
@@ -192,27 +191,27 @@ const AirdropDetailsForm = () => {
 				{t(`send:airdrop-details.answer-${airdropType}`)}
 			</ContentCardSubtitle>
 			{airdropType === AIRDROP_TYPE.CSV && (
-				<Box>
-					<Flex sx={{ mt: 20 }}>
+				<div>
+					<div className='flex mt-5'>
 						<LinkButton href={ROUTES.SENDER_CSV_TEMPLATE} variant='secondary'>
 							{t('common:download-csv-template-file')}
 						</LinkButton>
-					</Flex>
+					</div>
 
-					<Box sx={{ mt: 28 }}>
+					<div className='mt-7'>
 						<ContentCardTitle>{t('common:upload-csv-file')}</ContentCardTitle>
-					</Box>
+					</div>
 
 					{watch('selectedNFTs').length ? (
-						<Flex sx={{ mt: '8px', mb: '24px', height: ['76px'] }}>
+						<div className='flex mt-2 mb-6 h-[76px]'>
 							<UploadProgressBar
 								onDismiss={() => setValue('selectedNFTs', [], { shouldValidate: true })}
 								title={watch('fileName')}
 								progress={100}
 							/>
-						</Flex>
+						</div>
 					) : (
-						<Flex sx={{ mt: '8px', mb: '24px', height: ['207px'] }}>
+						<div className='flex mt-2 mb-6 h-[207px]'>
 							<FileDropZone
 								maxFiles={1}
 								maxSize={5 * 10 ** 6}
@@ -226,30 +225,28 @@ const AirdropDetailsForm = () => {
 									<UploadCircle>
 										<UploadIcon />
 									</UploadCircle>
-									<Flex
-										sx={{ flexDirection: 'column', alignItems: 'center', gap: '8px' }}
-									>
+									<div className='flex flex-col items-center gap-2'>
 										<UploadLabel>{t('common:upload-label')}</UploadLabel>
 										<UploadMaxSize>{t('common:max-csv-file-size-label')}</UploadMaxSize>
 										{errors.selectedNFTs?.message && (
-											<Box sx={{ fontSize: '14px', color: 'error100' }}>
+											<div className='text-sm text-error100'>
 												{t(`common:errors.${errors.selectedNFTs?.message}`)}
-											</Box>
+											</div>
 										)}
-									</Flex>
+									</div>
 								</UploadContentArea>
 							</FileDropZone>
-						</Flex>
+						</div>
 					)}
-				</Box>
+				</div>
 			)}
 			{airdropType === AIRDROP_TYPE.PARTICIPANTS &&
 				(selectedNFTs.length ? (
 					<SelectedNFTs />
 				) : (
-					<Flex sx={{ flexDirection: 'column', alignItems: 'center', mb: '24px' }}>
+					<div className='flex flex-col items-center mb-6'>
 						<SelectNFTsEmpty />
-					</Flex>
+					</div>
 				))}
 		</FormWrapper>
 	)

@@ -8,7 +8,6 @@ import { DatePicker, DatePickerProps } from 'components/ui'
 import { withForwardRef } from 'hoc'
 import React from 'react'
 import DatePickerRef from 'react-flatpickr'
-import { Flex } from 'theme-ui'
 
 export interface DatePickerFieldProps extends DatePickerProps {
 	error?: boolean
@@ -28,9 +27,9 @@ const DatePickerField = ({ fieldError, forwardedRef, label, ...props }) => {
 	return (
 		<FieldContainer>
 			<FieldLabel htmlFor={props.name}>{label}</FieldLabel>
-			<Flex sx={{ height: '42px' }}>
+			<div className='flex h-[42px]'>
 				<DatePicker ref={inputRef} {...props} />
-			</Flex>
+			</div>
 			<FieldError>{fieldError || null}</FieldError>
 		</FieldContainer>
 	)

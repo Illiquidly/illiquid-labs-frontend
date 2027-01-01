@@ -1,10 +1,9 @@
 import React from 'react'
 import { useTranslation } from 'next-i18next/pages'
 import NiceModal from '@ebay/nice-modal-react'
-import { Box, Flex } from 'theme-ui'
 import moment from 'moment'
 import { first, sample } from 'lodash'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { useRouter } from 'next/router'
 
 import {
@@ -31,23 +30,21 @@ import {
 import { AvatarIcon, CalendarIcon, WalletIcon } from 'assets/icons/mixed'
 import useHeaderActions from 'hooks/useHeaderActions'
 import * as ROUTES from 'constants/routes'
-import { TradesService, TRADE_STATE } from 'services/api/tradesService'
+import { TRADE_STATE } from 'services/api/tradesService'
 import { NFT } from 'services/api/walletNFTsService'
-import { CounterTradesService, SupportedCollectionsService } from 'services/api'
+import { CounterTradesService } from 'services/api'
 import { asyncAction } from 'utils/js/asyncAction'
 
 import useAddress from 'hooks/useAddress'
+import useVerifiedCollections from 'hooks/query/useVerifiedCollections'
+import useFavoriteTrades from 'hooks/query/useFavoriteTrades'
+import useFavoriteTradeMutations from 'hooks/query/useFavoriteTradeMutations'
+import useTradeDetail from 'hooks/query/useTradeDetail'
 import NFTPreviewImages from 'components/shared/nft-preview-images/NFTPreviewImages'
 import TradeIcon from 'assets/icons/mixed/components/TradeIcon'
-import {
-	ACCEPTED_COUNTER_TRADE,
-	FAVORITES_TRADES,
-	TRADE,
-	VERIFIED_COLLECTIONS,
-} from 'constants/useQueryKeys'
+import { ACCEPTED_COUNTER_TRADE } from 'constants/useQueryKeys'
 import { CounterTrade } from 'services/api/counterTradesService'
 import { Coin, Cw1155Coin } from 'types'
-import { FavoriteTradesService } from 'services/api/favoriteTradesService'
 import { LookingFor } from 'components/shared/trade/looking-for'
 import { P2PTradingContract } from 'services/blockchain'
 import useNameService from 'hooks/useNameService'
@@ -61,7 +58,7 @@ import {
 import { LayoutContainer, Page } from 'components/layout'
 import { DescriptionRow, ImageRow } from 'components/shared/trade'
 import { LinkButton } from 'components/link'
-import { CreateTradeListing } from 'components/shared/header-actions/create-trade-listing'
+import { CreateListingHeader } from 'components/shared/header-actions/CreateListingHeader'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 
 const getStaticProps = makeStaticProps(['common', 'trade-listings'])
@@ -70,7 +67,7 @@ const getStaticPaths = makeStaticPaths()
 export { getStaticPaths, getStaticProps }
 
 export default function ListingDetails() {
-	useHeaderActions(<CreateTradeListing />)
+	useHeaderActions(<CreateListingHeader href={ROUTES.TRADE_CREATE_LISTING} />)
 
 	const { t } = useTranslation(['common', 'trade-listings'])
 
@@ -80,64 +77,19 @@ export default function ListingDetails() {
 
 	const myAddress = useAddress()
 
-	const queryClient = useQueryClient()
-
 	const { tradeId } = route.query ?? {}
 
-	const updateFavoriteTradeState = data =>
-		queryClient.setQueryData(
-			[FAVORITES_TRADES, networkName, myAddress],
-			(old: any) => [...old.filter(o => o.id !== data.id), data]
-		)
+	const { toggleFavoriteTrade } = useFavoriteTradeMutations()
 
-	const { mutate: addFavoriteTrade } = useMutation(
-		FavoriteTradesService.addFavoriteTrade,
-		{
-			onSuccess: updateFavoriteTradeState,
-		}
-	)
-
-	const { mutate: removeFavoriteTrade } = useMutation(
-		FavoriteTradesService.removeFavoriteTrade,
-		{
-			onSuccess: updateFavoriteTradeState,
-		}
-	)
-
-	const { data: verifiedCollections } = useQuery(
-		[VERIFIED_COLLECTIONS, networkName],
-		async () => SupportedCollectionsService.getSupportedCollections(networkName),
-		{
-			retry: true,
-		}
-	)
+	const { data: verifiedCollections } = useVerifiedCollections()
 
 	const {
 		data: trade,
 		isLoading,
 		refetch,
-	} = useQuery(
-		[TRADE, tradeId, networkName],
-		async () => TradesService.getTrade(networkName, tradeId as string),
-		{
-			retry: true,
-		}
-	)
+	} = useTradeDetail(tradeId)
 
-	const { data: favoriteTrades } = useQuery(
-		[FAVORITES_TRADES, networkName, myAddress],
-		async () =>
-			FavoriteTradesService.getFavoriteTrades(
-				{ network: networkName },
-				{
-					users: [myAddress],
-				}
-			),
-		{
-			enabled: !!myAddress,
-			retry: true,
-		}
-	)
+	const { data: favoriteTrades } = useFavoriteTrades()
 
 	const { data: acceptedCounterTrades } = useQuery(
 		[ACCEPTED_COUNTER_TRADE, tradeId, networkName, myAddress],
@@ -228,14 +180,9 @@ export default function ListingDetails() {
 		)
 	)
 
-	const toggleLike = () =>
-		({ addFavoriteTrade, removeFavoriteTrade }[
-			liked ? 'removeFavoriteTrade' : 'addFavoriteTrade'
-		]({
-			network: networkName,
-			tradeId: [Number(tradeId)],
-			user: myAddress,
-		}))
+	const toggleLike = () => {
+		toggleFavoriteTrade(tradeId as string, liked)
+	}
 
 	return (
 		<Page title={t('title')}>
@@ -247,16 +194,14 @@ export default function ListingDetails() {
 							{[TRADE_STATE.Cancelled, TRADE_STATE.Accepted].includes(
 								tradeInfo?.state as TRADE_STATE
 							) && (
-								<BlueWarning sx={{ width: '100%', height: '49px' }}>
+								<BlueWarning className='h-[49px] w-full'>
 									{t('trade-listings:item-not-available')}
 								</BlueWarning>
 							)}
 						</Row>
 
-						<Flex
-							sx={{ flexDirection: ['column', 'column', 'row'], gap: [0, 0, '32px'] }}
-						>
-							<Box sx={{ flex: [1, 1, 'unset'], width: ['unset', 'unset', '491px'] }}>
+						<div className='flex flex-col gap-0 md:flex-row md:gap-8'>
+							<div className='flex-1 md:w-[491px] md:flex-none'>
 								<ImageRow
 									nft={tradePreview?.cw721Coin}
 									imageUrl={tradePreview?.cw721Coin?.imageUrl ?? []}
@@ -266,18 +211,18 @@ export default function ListingDetails() {
 
 								<Row>
 									<Button fullWidth variant='dark' onClick={handleViewAllNFTs}>
-										<Flex sx={{ alignItems: 'center' }}>
+										<div className='flex items-center'>
 											<NFTPreviewImages
 												nfts={(tradeInfo?.associatedAssets ?? [])
 													.filter(asset => asset.cw721Coin)
 													.map(({ cw721Coin }) => cw721Coin as NFT)}
 											/>
 											<div>{t('trade-listings:view-all-nfts')}</div>
-										</Flex>
+										</div>
 									</Button>
 								</Row>
-							</Box>
-							<Box sx={{ flex: 1 }}>
+							</div>
+							<div className='flex-1'>
 								<Row>
 									<DescriptionRow
 										name={tradePreview?.cw721Coin?.name}
@@ -291,7 +236,7 @@ export default function ListingDetails() {
 								</Row>
 								{Boolean(tradePreview?.cw721Coin?.attributes?.length) && (
 									<Row>
-										<Flex sx={{ flexWrap: 'wrap', gap: '4.3px' }}>
+										<div className='flex flex-wrap gap-[4.3px]'>
 											{(tradePreview?.cw721Coin?.attributes ?? []).map(attribute => (
 												<AttributeCard
 													key={JSON.stringify(attribute)}
@@ -299,21 +244,14 @@ export default function ListingDetails() {
 													value={attribute.value}
 												/>
 											))}
-										</Flex>
+										</div>
 									</Row>
 								)}
 								<Row>
 									<DescriptionCard>
 										<DescriptionCardItem>
-											<Flex sx={{ alignItems: 'center' }}>
-												<Box
-													sx={{
-														width: '24px',
-														height: '24px',
-														borderRadius: '4px',
-														overflow: 'hidden',
-													}}
-												>
+											<div className='flex items-center'>
+												<div className='h-6 w-6 overflow-hidden rounded'>
 													{ownerInfo?.extension?.image ? (
 														<OwnerAvatarImg
 															src={fromIPFSImageURLtoImageURL(ownerInfo?.extension?.image)}
@@ -321,52 +259,35 @@ export default function ListingDetails() {
 													) : (
 														<AvatarIcon width='100%' height='100%' />
 													)}
-												</Box>
+												</div>
 												{ownerName && (
-													<Box sx={{ ml: '4px' }}>
+													<div className='ml-1'>
 														<OwnerName>{ownerName}</OwnerName>
-													</Box>
+													</div>
 												)}
-												<Box sx={{ ml: '4px', flex: 1 }}>
+												<div className='ml-1 flex-1'>
 													{`''${tradeInfo?.additionalInfo?.ownerComment?.comment ?? ''}''`}
-												</Box>
-											</Flex>
+												</div>
+											</div>
 										</DescriptionCardItem>
 										<DescriptionCardItem>
 											<WalletIcon width='20px' height='20px' color='#fff' />
-											<Box
-												sx={{
-													ml: '9px',
-													flex: 1,
-												}}
-											>
-												{tradeInfo?.owner ?? ''}
-											</Box>
+											<div className='ml-[9px] flex-1'>{tradeInfo?.owner ?? ''}</div>
 										</DescriptionCardItem>
 										<DescriptionCardItem>
 											<CalendarIcon width='20px' height='20px' color='#fff' />
-											<Box
-												sx={{
-													ml: '9px',
-													flex: 1,
-												}}
-											>
+											<div className='ml-[9px] flex-1'>
 												{t(`trade-listings:listed`, {
 													listed: moment(tradeInfo?.additionalInfo?.time ?? '').fromNow(),
 												})}
-											</Box>
+											</div>
 										</DescriptionCardItem>
 										{whitelistedUsers && (whitelistedUsers ?? []).length > 0 && (
 											<DescriptionCardItem>
 												<TradeIcon width='20px' height='20px' color='#fff' />
-												<Box
-													sx={{
-														ml: '9px',
-														flex: 1,
-													}}
-												>
+												<div className='ml-[9px] flex-1'>
 													{first(whitelistedUsers) ?? ''}
-												</Box>
+												</div>
 											</DescriptionCardItem>
 										)}
 									</DescriptionCard>
@@ -413,18 +334,18 @@ export default function ListingDetails() {
 											</Button>
 										</Row>
 									)}
-							</Box>
-						</Flex>
+							</div>
+						</div>
 
 						<Row>
-							<Flex sx={{ flex: 1, flexDirection: 'column' }}>
-								<Box sx={{ padding: '8px 0' }}>
+							<div className='flex flex-1 flex-col'>
+								<div className='py-2'>
 									<CounterOffersTableTitle>
 										{t('trade-listings:counter-offers.title')}
 									</CounterOffersTableTitle>
-								</Box>
+								</div>
 								<CounterOffersTable trade={trade} refetchTrade={refetch} />
-							</Flex>
+							</div>
 						</Row>
 						<TradeListingsYouMightLike
 							search={
@@ -436,11 +357,9 @@ export default function ListingDetails() {
 						/>
 					</>
 				) : (
-					<Flex
-						sx={{ height: '100vh', alignItems: 'center', justifyContent: 'center' }}
-					>
+					<div className='flex h-screen items-center justify-center'>
 						<Loader />
-					</Flex>
+					</div>
 				)}
 			</LayoutContainer>
 		</Page>

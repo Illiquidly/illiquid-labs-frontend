@@ -10,25 +10,23 @@ import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { Loan, LOAN_STATE } from 'services/api/loansService'
 import { NFT } from 'services/api/walletNFTsService'
-import { Box, Flex } from 'theme-ui'
+import { cn } from 'utils/cn'
 
 import {
-	AttributeCard,
-	AttributeName,
-	AttributeValue,
-	BottomImageArea,
-	CardContainer,
-	DescriptionSection,
-	Image,
-	ImageSection,
-	PreviewImage,
-	PreviewImageContainer,
-	PreviewNFTsSection,
-	ProgressBar,
-	ProgressBarContainer,
-	Subtitle,
-	Title,
-} from './LoanOfferCard.styled'
+	OfferCardAttributeCard,
+	OfferCardAttributeName,
+	OfferCardAttributeValue,
+	OfferCardBottomImageArea,
+	OfferCardContainer,
+	OfferCardDescriptionSection,
+	OfferCardImage,
+	OfferCardImageSection,
+	OfferCardPreviewImage,
+	OfferCardPreviewImageContainer,
+	OfferCardPreviewNFTsSection,
+	OfferCardSubtitle,
+	OfferCardTitle,
+} from './offer-card'
 
 interface LoanOfferCardProps extends NFT {
 	verified?: boolean
@@ -47,6 +45,26 @@ interface LoanOfferCardProps extends NFT {
 	defaultPercentage?: number
 	daysUntilDefault?: string
 	state: LOAN_STATE
+}
+
+interface ProgressBarProps {
+	progress: number
+	threshold: number
+}
+
+/** Thin default-risk bar shown on dashboard loan offer cards. */
+function ProgressBar({ progress, threshold }: ProgressBarProps) {
+	const isOverThreshold = progress > threshold
+
+	return (
+		<div
+			className={cn(
+				'h-[4.8px]',
+				isOverThreshold ? 'bg-error200' : 'bg-success200'
+			)}
+			style={{ width: `${progress ?? 0}%` }}
+		/>
+	)
 }
 
 function LoanOfferCard({
@@ -70,200 +88,181 @@ function LoanOfferCard({
 	const { name, collectionName, imageUrl } = NFTProps
 	const { t } = useTranslation(['common', 'loan-listings', 'dashboard'])
 	const [showingOffers, setShowingOffers] = React.useState(false)
+	const previewNfts = nfts || []
+	const extraPreviewCount = previewNfts.slice(previewItemsLimit).length
+	const hasEmptyImage = imageUrl?.every(img => img === '')
+	const hasMultipleNfts = nfts.length > 1
+	const isInactiveLoan = [
+		LOAN_STATE.Inactive,
+		LOAN_STATE.Defaulted,
+		LOAN_STATE.Ended,
+	].includes(state)
+	const progress = isInactiveLoan ? 0 : clamp(defaultPercentage ?? 0, 0, 100)
+	const threshold = clamp(defaultThreshold ?? 0, 0, 100)
 
 	return (
-		<Flex sx={{ flexDirection: 'column' }}>
+		<div className='flex flex-col'>
 			<Link href={href} disabled={disabled}>
-					<CardContainer>
-						<ImageSection>
-							{imageUrl?.every(img => img === '') ? (
-								<ImagePlaceholder width='61.56px' height='57.87px' />
-							) : (
-								<Image src={imageUrl ?? []} />
-							)}
+				<OfferCardContainer>
+					<OfferCardImageSection>
+						{hasEmptyImage ? (
+							<ImagePlaceholder width='61.56px' height='57.87px' />
+						) : (
+							<OfferCardImage src={imageUrl ?? []} />
+						)}
 
-							{(nfts || []).length ? (
-								<BottomImageArea>
-									<PreviewNFTsSection>
-										{(nfts || []).slice(0, previewItemsLimit).map(nft => (
-											<PreviewImageContainer
-												key={`${nft.collectionAddress}_${nft.tokenId}`}
-											>
-												{nft?.imageUrl?.every(img => img === '') ? (
+						{previewNfts.length ? (
+							<OfferCardBottomImageArea>
+								<OfferCardPreviewNFTsSection>
+									{previewNfts.slice(0, previewItemsLimit).map(nft => {
+										const previewKey = `${nft.collectionAddress}_${nft.tokenId}`
+										const hasEmptyPreview = nft?.imageUrl?.every(img => img === '')
+
+										return (
+											<OfferCardPreviewImageContainer key={previewKey}>
+												{hasEmptyPreview ? (
 													<ImagePlaceholder width='18px' height='18px' />
 												) : (
-													<PreviewImage src={nft?.imageUrl ?? []} />
+													<OfferCardPreviewImage src={nft?.imageUrl ?? []} />
 												)}
-											</PreviewImageContainer>
-										))}
-										{(nfts || []).slice(previewItemsLimit).length
-											? `+${(nfts || []).slice(previewItemsLimit).length}`
-											: ''}
-									</PreviewNFTsSection>
-								</BottomImageArea>
-							) : null}
-						</ImageSection>
+											</OfferCardPreviewImageContainer>
+										)
+									})}
+									{extraPreviewCount ? `+${extraPreviewCount}` : ''}
+								</OfferCardPreviewNFTsSection>
+							</OfferCardBottomImageArea>
+						) : null}
+					</OfferCardImageSection>
 
-						<Flex
-							sx={{
-								flex: [null, 1],
-								pb: ['12px', 0],
-								pl: ['12px', '18px'],
-								pr: ['12px'],
-								flexDirection: ['column'],
-							}}
-						>
-							<DescriptionSection>
-								<Flex>
-									<Flex sx={{ flex: 1 }}>
-										<OverflowTip>
-											<Title>{name}</Title>
-										</OverflowTip>
-									</Flex>
-								</Flex>
-								<Flex sx={{ alignItems: 'center' }}>
+					<div className='flex flex-col pb-3 pl-3 pr-3 sm:flex-1 sm:pb-0 sm:pl-[18px]'>
+						<OfferCardDescriptionSection>
+							<div className='flex'>
+								<div className='flex flex-1'>
 									<OverflowTip>
-										<Subtitle>{collectionName}</Subtitle>
+										<OfferCardTitle>{name}</OfferCardTitle>
 									</OverflowTip>
+								</div>
+							</div>
+							<div className='flex items-center'>
+								<OverflowTip>
+									<OfferCardSubtitle>{collectionName}</OfferCardSubtitle>
+								</OverflowTip>
 
-									{verified && (
-										<Box ml={['4px']} mt='6px'>
-											<VerifiedIcon width='17.27px' height='17.27px' />
-										</Box>
+								{verified && (
+									<div className='ml-1 mt-1.5'>
+										<VerifiedIcon width='17.27px' height='17.27px' />
+									</div>
+								)}
+								<div className='ml-auto flex'>
+									{hasMultipleNfts && (
+										<div className='ml-1 flex max-h-[18px]'>
+											<OverflowTip>
+												<Badge bg='primary200'>
+													{t('common:more-nfts', { count: nfts.length })}
+												</Badge>
+											</OverflowTip>
+										</div>
 									)}
-									<Flex sx={{ ml: 'auto' }}>
-										{Boolean(nfts.length > 1) && (
-											<Flex sx={{ ml: '4px', maxHeight: '18px' }}>
-												<OverflowTip>
-													<Badge bg='primary200'>
-														{t('common:more-nfts', { count: nfts.length })}
-													</Badge>
-												</OverflowTip>
-											</Flex>
-										)}
-										<LoanStateBadge loanState={state} />
-									</Flex>
-								</Flex>
-							</DescriptionSection>
-							<Flex sx={{ mb: '12px' }}>
-								<ProgressBarContainer>
-									<ProgressBar
-										progress={
-											[
-												LOAN_STATE.Inactive,
-												LOAN_STATE.Defaulted,
-												LOAN_STATE.Ended,
-											].includes(state)
-												? 0
-												: clamp(defaultPercentage ?? 0, 0, 100)
-										}
-										threshold={clamp(defaultThreshold ?? 0, 0, 100)}
-									/>
-								</ProgressBarContainer>
-							</Flex>
+									<LoanStateBadge loanState={state} />
+								</div>
+							</div>
+						</OfferCardDescriptionSection>
+						<div className='mb-3 flex'>
+							<div className='relative mt-2 flex flex-1 flex-col overflow-hidden rounded border-[1.34px] border-solid border-dark500'>
+								<ProgressBar progress={progress} threshold={threshold} />
+							</div>
+						</div>
 
-							<Flex
-								sx={{
-									mt: 'auto',
-									flexDirection: 'column',
-									mb: '12px',
-									gap: '6px',
-									height: '130px',
-								}}
-							>
-								<AttributeCard>
-									<Flex sx={{ width: '100%', justifyContent: 'space-between' }}>
-										<Flex sx={{ flexDirection: 'column' }}>
-											<AttributeName isSmall={isSmall}>
-												{t('dashboard:loans.borrow')}
-											</AttributeName>
+						<div className='mt-auto mb-3 flex h-[130px] flex-col gap-1.5'>
+							<OfferCardAttributeCard>
+								<div className='flex w-full justify-between'>
+									<div className='flex flex-col'>
+										<OfferCardAttributeName isSmall={isSmall}>
+											{t('dashboard:loans.borrow')}
+										</OfferCardAttributeName>
 
-											<AttributeValue isSmall={isSmall}>
-												<OverflowTip>
-													<div>{borrowAmount}</div>
-												</OverflowTip>
+										<OfferCardAttributeValue isSmall={isSmall}>
+											<OverflowTip>
+												<div>{borrowAmount}</div>
+											</OverflowTip>
 
-												<Box sx={{ ml: 8 }}>
-													<LunaIcon />
-												</Box>
-											</AttributeValue>
-										</Flex>
-										<Flex sx={{ flexDirection: 'column' }}>
-											<AttributeName isSmall={isSmall}>
-												{t('dashboard:loans.earn')}
-											</AttributeName>
+											<div className='ml-2'>
+												<LunaIcon />
+											</div>
+										</OfferCardAttributeValue>
+									</div>
+									<div className='flex flex-col'>
+										<OfferCardAttributeName isSmall={isSmall}>
+											{t('dashboard:loans.earn')}
+										</OfferCardAttributeName>
 
-											<AttributeValue isSmall={isSmall}>
-												<OverflowTip>
-													<div>{t('dashboard:loans.apr', { apr })}</div>
-												</OverflowTip>
-											</AttributeValue>
-										</Flex>
-									</Flex>
-								</AttributeCard>
-								<AttributeCard>
-									<Flex sx={{ width: '100%', justifyContent: 'space-between' }}>
-										<Flex sx={{ flexDirection: 'column' }}>
-											<AttributeName isSmall={isSmall}>
-												{t('dashboard:loans.time-frame')}
-											</AttributeName>
+										<OfferCardAttributeValue isSmall={isSmall}>
+											<OverflowTip>
+												<div>{t('dashboard:loans.apr', { apr })}</div>
+											</OverflowTip>
+										</OfferCardAttributeValue>
+									</div>
+								</div>
+							</OfferCardAttributeCard>
+							<OfferCardAttributeCard>
+								<div className='flex w-full justify-between'>
+									<div className='flex flex-col'>
+										<OfferCardAttributeName isSmall={isSmall}>
+											{t('dashboard:loans.time-frame')}
+										</OfferCardAttributeName>
 
-											<AttributeValue isSmall={isSmall}>
-												<OverflowTip>
-													<div>{t('dashboard:loans.days', { count: timeFrame })}</div>
-												</OverflowTip>
-											</AttributeValue>
-										</Flex>
-										<Flex sx={{ flexDirection: 'column' }}>
-											<AttributeName isSmall={isSmall}>
-												{t('dashboard:loans.days-until-default')}
-											</AttributeName>
+										<OfferCardAttributeValue isSmall={isSmall}>
+											<OverflowTip>
+												<div>
+													{t('dashboard:loans.days', { count: timeFrame })}
+												</div>
+											</OverflowTip>
+										</OfferCardAttributeValue>
+									</div>
+									<div className='flex flex-col'>
+										<OfferCardAttributeName isSmall={isSmall}>
+											{t('dashboard:loans.days-until-default')}
+										</OfferCardAttributeName>
 
-											<AttributeValue
-												style={{ justifyContent: 'flex-end' }}
-												isSmall={isSmall}
-											>
-												<OverflowTip>
-													<div>
-														{daysUntilDefault
-															? t('dashboard:loans.days-estimated', {
-																	estimated: daysUntilDefault,
-															  })
-															: '-'}
-													</div>
-												</OverflowTip>
-											</AttributeValue>
-										</Flex>
-									</Flex>
-								</AttributeCard>
-							</Flex>
-						</Flex>
-					</CardContainer>
+										<OfferCardAttributeValue
+											style={{ justifyContent: 'flex-end' }}
+											isSmall={isSmall}
+										>
+											<OverflowTip>
+												<div>
+													{daysUntilDefault
+														? t('dashboard:loans.days-estimated', {
+																estimated: daysUntilDefault,
+														  })
+														: '-'}
+												</div>
+											</OverflowTip>
+										</OfferCardAttributeValue>
+									</div>
+								</div>
+							</OfferCardAttributeCard>
+						</div>
+					</div>
+				</OfferCardContainer>
 			</Link>
 
-			<Flex sx={{ flex: 1, maxHeight: '40px' }}>
+			<div className='flex max-h-10 flex-1'>
 				<Button
 					fullWidth
-					sx={{
-						borderTopLeftRadius: 0,
-						borderTopRightRadius: 0,
-						...(showingOffers
-							? {
-									borderBottomLeftRadius: 0,
-									borderBottomRightRadius: 0,
-							  }
-							: {}),
-					}}
+					className={cn(
+						'!rounded-tl-none !rounded-tr-none',
+						showingOffers && '!rounded-bl-none !rounded-br-none'
+					)}
 					variant={showingOffers ? 'dark' : 'primary'}
 					onClick={() => setShowingOffers(prev => !prev)}
 				>
 					{t(`dashboard:loans:${showingOffers ? 'hide-offers' : 'see-offers'}`)}
 				</Button>
-			</Flex>
+			</div>
 			{showingOffers && (
 				<LoanOffersTable excludeTopBorder refetchLoan={refetchLoan} loan={loan} />
 			)}
-		</Flex>
+		</div>
 	)
 }
 

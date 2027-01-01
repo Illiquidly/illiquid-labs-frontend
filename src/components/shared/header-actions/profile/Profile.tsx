@@ -1,8 +1,6 @@
 import NiceModal from '@ebay/nice-modal-react'
 import React from 'react'
 import { Img } from 'react-image'
-import { Box, Flex } from 'theme-ui'
-import styled from '@emotion/styled'
 import { useWallet, WalletStatus } from '@terra-money/wallet-kit'
 import { useTranslation } from 'next-i18next/pages'
 
@@ -25,75 +23,8 @@ import getShortText from 'utils/js/getShortText'
 import { MyNFTsModal } from 'components/shared/modals'
 import { ConnectWalletModal } from 'components/shared/modals/connect-wallet-modal/ConnectWalletModal'
 
-const ProfileTitle = styled(Box)`
-	font-family: 'Inter';
-	font-style: normal;
-	font-weight: 700;
-	font-size: 12px;
-	line-height: 12px;
-
-	color: ${props => props.theme.colors.gray1000};
-`
-
-const ProfileAddress = styled(ProfileTitle)`
-	color: #b8bac1;
-`
-
-const DropdownContainer = styled(Flex)`
-	flex-direction: column;
-	background: ${props => props.theme.colors.dark300};
-
-	border-radius: 8px;
-`
-DropdownContainer.defaultProps = {
-	sx: {
-		width: ['100%', '178px'],
-	},
-}
-
-const DropdownItem = styled(Flex)`
-	font-family: 'Inter';
-	font-style: normal;
-	font-weight: 600;
-	font-size: 14px;
-	line-height: 17px;
-	align-items: center;
-	justify-content: flex-start;
-
-	height: 40px;
-
-	border-radius: 0px;
-
-	border: 1px solid ${props => props.theme.colors.dark500};
-
-	padding: 0 16px;
-
-	cursor: pointer;
-
-	&:first-of-type {
-		border-top-left-radius: 6px;
-		border-top-right-radius: 6px;
-	}
-
-	&:last-of-type {
-		border-bottom-left-radius: 6px;
-		border-bottom-right-radius: 6px;
-	}
-
-	&:hover {
-		background: ${props => props.theme.colors.dark100};
-	}
-
-	&:active {
-		background: ${props => props.theme.colors.dark300};
-	}
-`
-
-const Image = styled(Img)`
-	width: 100%;
-	height: 100%;
-	border-radius: 8px;
-`
+const dropdownItemClassName =
+	"flex h-10 cursor-pointer items-center justify-start rounded-none border border-dark500 px-4 font-['Inter'] text-sm font-semibold not-italic leading-[17px] first:rounded-t-md last:rounded-b-md hover:bg-dark100 active:bg-dark300"
 
 export default function Profile() {
 	const [expanded, setExpanded] = React.useState(false)
@@ -142,96 +73,80 @@ export default function Profile() {
 		nameServiceInfo?.extension?.publicName ?? nameServiceInfo?.extension?.name
 
 	return (
-		<Box sx={{ position: 'relative' }}>
+		<div className='relative'>
 			<Button
 				onClick={() => setExpanded(prevExpanded => !prevExpanded)}
 				variant='secondary'
-				sx={{ padding: '6px', width: ['unset', '179px'] }}
+				className='!p-[6px] sm:w-[179px]'
 			>
-				<Flex sx={{ gap: ['2px', '8px'] }}>
-					<Box
-						sx={{
-							width: '28px',
-							height: '28px',
-						}}
-					>
+				<div className='flex gap-0.5 sm:gap-2'>
+					<div className='h-7 w-7'>
 						{nameServiceInfo?.extension?.image ? (
-							<Image
+							<Img
 								src={fromIPFSImageURLtoImageURL(nameServiceInfo?.extension?.image)}
+								className='h-full w-full rounded-lg'
 							/>
 						) : (
 							<AvatarIcon width='100%' height='100%' />
 						)}
-					</Box>
+					</div>
 
-					<Flex
-						sx={{
-							alignItems: 'flex-start',
-							gap: '2px',
-							flexDirection: 'column',
-							width: ['unset', '107px'],
-							overflow: 'hidden',
-							display: ['none', 'flex'],
-						}}
-					>
+					<div className='hidden flex-col items-start gap-0.5 overflow-hidden sm:flex sm:w-[107px]'>
 						<OverflowTip>
-							<ProfileTitle>{publicName ?? t('common:unnamed')}</ProfileTitle>
+							<div className="font-['Inter'] text-xs font-bold not-italic leading-3 text-gray1000">
+								{publicName ?? t('common:unnamed')}
+							</div>
 						</OverflowTip>
-						<ProfileAddress>
+						<div className="font-['Inter'] text-xs font-bold not-italic leading-3 text-[#b8bac1]">
 							{myAddress === NO_WALLET
 								? t(`common:${NO_WALLET}`)
 								: getShortText(myAddress, 6)}
-						</ProfileAddress>
-					</Flex>
+						</div>
+					</div>
 
-					<Flex>{expanded ? <ChevronUpSmallIcon /> : <ChevronDownSmallIcon />}</Flex>
-				</Flex>
+					<div className='flex'>
+						{expanded ? <ChevronUpSmallIcon /> : <ChevronDownSmallIcon />}
+					</div>
+				</div>
 			</Button>
 			{expanded && (
 				<>
-					<Box
-						sx={{
-							position: ['fixed', 'absolute'],
-							top: [`calc(${HEADER_HEIGHT} - 8px)`, 'unset'],
-							left: [0, 'unset'],
-							right: [0, 'unset'],
-							width: ['unset', '179px', '179px'],
-							margin: ['0 16px', '4px 0'],
-							zIndex: 'headerPopup',
-						}}
+					<div
+						className='fixed left-0 right-0 top-[var(--header-offset)] z-header-popup mx-4 sm:absolute sm:left-auto sm:right-auto sm:top-auto sm:mx-0 sm:mt-1 sm:w-[179px]'
+						style={
+							{
+								'--header-offset': `calc(${HEADER_HEIGHT} - 8px)`,
+							} as React.CSSProperties
+						}
 					>
-						<DropdownContainer>
+						<div className='flex w-full flex-col rounded-lg bg-dark300 sm:w-[178px]'>
 							{wallet.status === WalletStatus.CONNECTED ? (
 								<>
-									<DropdownItem onClick={viewMyProfile}>
+									<div className={dropdownItemClassName} onClick={viewMyProfile}>
 										{t('common:profile.view-profile')}
-									</DropdownItem>
-									<DropdownItem onClick={viewMyCollections}>
+									</div>
+									<div className={dropdownItemClassName} onClick={viewMyCollections}>
 										{t('common:profile.my-nft-collections')}
-									</DropdownItem>
-									<DropdownItem onClick={disconnectWallet}>
+									</div>
+									<div className={dropdownItemClassName} onClick={disconnectWallet}>
 										{t('common:profile.disconnect')}
-									</DropdownItem>
+									</div>
 								</>
 							) : (
 								<>
-									<DropdownItem onClick={connectWallet}>
+									<div className={dropdownItemClassName} onClick={connectWallet}>
 										{t('common:profile.connect')}
-									</DropdownItem>
+									</div>
 								</>
 							)}
-						</DropdownContainer>
-					</Box>
-					<Box
+						</div>
+					</div>
+					<div
 						onClick={() => setExpanded(false)}
-						sx={{
-							position: ['fixed'],
-							inset: 0,
-							zIndex: 'headerPopupBackgroundOverlay',
-						}}
+						className='fixed inset-0 z-header-popup-bg'
 					/>
 				</>
 			)}
-		</Box>
+		</div>
 	)
 }

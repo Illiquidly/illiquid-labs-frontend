@@ -1,5 +1,4 @@
 import React from 'react'
-import { Box } from 'theme-ui'
 
 import { NotificationOutlineIcon } from 'assets/icons/20ptOutline'
 import { Notifications } from 'components/shared/notifications'
@@ -10,39 +9,32 @@ export default function NotificationsBell() {
 	const [expanded, setExpanded] = React.useState(false)
 
 	return (
-		<Box sx={{ position: 'relative' }}>
+		<div className='relative'>
 			<Button
 				onClick={() => setExpanded(prevExpanded => !prevExpanded)}
 				variant='secondary'
-				sx={{ padding: '10px' }}
+				className='!p-[10px]'
 			>
 				<NotificationOutlineIcon />
 			</Button>
 			{expanded && (
 				<>
-					<Box
-						sx={{
-							position: ['fixed', 'absolute'],
-							top: [`calc(${HEADER_HEIGHT} - 8px)`, 'unset'],
-							left: [0, 'unset'],
-							right: [0, 'unset'],
-							width: ['unset', '341px', '341px'],
-							margin: ['0 16px', '4px 0'],
-							zIndex: 'headerPopup',
-						}}
+					<div
+						className='fixed left-0 right-0 top-[var(--header-offset)] z-header-popup mx-4 w-auto sm:absolute sm:left-auto sm:right-auto sm:top-auto sm:mx-0 sm:mt-1 sm:w-[341px]'
+						style={
+							{
+								'--header-offset': `calc(${HEADER_HEIGHT} - 8px)`,
+							} as React.CSSProperties
+						}
 					>
 						<Notifications />
-					</Box>
-					<Box
+					</div>
+					<div
 						onClick={() => setExpanded(false)}
-						sx={{
-							position: ['fixed'],
-							inset: 0,
-							zIndex: 'headerPopupBackgroundOverlay',
-						}}
+						className='fixed inset-0 z-header-popup-bg'
 					/>
 				</>
 			)}
-		</Box>
+		</div>
 	)
 }

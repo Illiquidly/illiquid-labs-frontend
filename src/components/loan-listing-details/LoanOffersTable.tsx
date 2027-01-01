@@ -1,5 +1,3 @@
-import styled from '@emotion/styled'
-
 import {
 	Table,
 	TableHead,
@@ -12,22 +10,18 @@ import {
 	Button,
 } from 'components/ui'
 import { useTranslation } from 'next-i18next/pages'
-import React from 'react'
 
-import { Box, Flex } from 'theme-ui'
 import NiceModal from '@ebay/nice-modal-react'
 import { AvatarIcon, LunaIcon } from 'assets/icons/mixed'
 import moment from 'moment'
 import { Loan, LOAN_STATE } from 'services/api/loansService'
-import { LOAN_OFFERS } from 'constants/useQueryKeys'
-import { useQuery } from '@tanstack/react-query'
-import { isNil } from 'lodash'
 import {
 	LoanOffer,
 	LoanOffersService,
 	OFFER_STATE,
 } from 'services/api/loansOffersService'
 import useAddress from 'hooks/useAddress'
+import useLoanOffersQuery from 'hooks/query/useLoanOffersQuery'
 import { TxBroadcastingModal } from 'components/shared'
 import { LoansContract } from 'services/blockchain'
 import { BLOCKS_PER_DAY } from 'constants/core'
@@ -42,11 +36,6 @@ import {
 } from './styled'
 import { asStringArray } from 'utils/js/asStringArray'
 
-const Container = styled(Flex)`
-	flex-direction: column;
-	padding-bottom: 45px;
-	width: 100%;
-`
 interface LoanOffersTableProps {
 	loan?: Loan
 	excludeTopBorder?: boolean
@@ -67,40 +56,13 @@ function LoanOffersTable({
 
 	const { loanId, borrower } = loan ?? {}
 
-	const [page, setPage] = React.useState(1)
-
-	// TODO extract this into hook, along with useQuery part.
-	const [infiniteData, setInfiniteData] = React.useState<LoanOffer[]>([])
-
-	React.useEffect(() => {
-		setInfiniteData([])
-		setPage(1)
-	}, [networkName, loanId, borrower])
-
-	const { data: loanOffers, isLoading } = useQuery(
-		[LOAN_OFFERS, networkName, page, borrower, loanId],
-		async () =>
-			LoanOffersService.getAllLoanOffers(
-				networkName ?? 'mainnet',
-				{
-					loanIds: [`${loanId}`],
-					borrowers: [`${borrower}`],
-				},
-				{
-					limit: 20,
-					page,
-				}
-			),
-		{
-			enabled: !isNil(loanId) && !isNil(borrower),
-			retry: true,
-		}
-	)
-
-	React.useEffect(
-		() => loanOffers && setInfiniteData(prev => [...prev, ...loanOffers.data]),
-		[loanOffers]
-	)
+	const {
+		items: infiniteData,
+		setItems: setInfiniteData,
+		loadMore,
+		canLoadMore,
+		isLastPage,
+	} = useLoanOffersQuery(loanId, borrower)
 
 	const updateLoanOffer = async (offer: LoanOffer) => {
 		refetchLoan()
@@ -160,7 +122,7 @@ function LoanOffersTable({
 	const isMyLoan = loan?.borrower === myAddress
 
 	return (
-		<Container>
+		<div className='flex flex-col pb-[45px] w-full'>
 			<Table
 				style={
 					excludeTopBorder ? { borderTopRightRadius: 0, borderTopLeftRadius: 0 } : {}
@@ -184,7 +146,7 @@ function LoanOffersTable({
 						return (
 							<TableBodyRow key={offer.id}>
 								<TableBodyRowCell style={{ verticalAlign: 'top' }}>
-									<Flex sx={{ gap: '12px', flex: 1 }}>
+									<div className='flex gap-3 flex-1'>
 										<NameServiceImagePlaceholder>
 											{profileImage ? (
 												<NameServiceImage src={fromIPFSImageURLtoImageURL(profileImage)} />
@@ -203,60 +165,50 @@ function LoanOffersTable({
 												<div>{`''${offer?.offerInfo?.comment ?? ''}''`}</div>
 											</OverflowTip>
 										</div>
-									</Flex>
+									</div>
 								</TableBodyRowCell>
 								<TableBodyRowCell>
-									<Flex
-										sx={{
-											justifyContent: 'flex-start',
-											minWidth: '160px',
-										}}
-									>
+									<div className='flex justify-start min-w-[160px]'>
 										<TokenChip>
-											<Box sx={{ flex: 1, justifyContent: 'center' }}>
+											<div className='flex-1 justify-center'>
 												{offer?.offerInfo?.terms?.principle?.amount ? (
-													<Flex>
-														<Flex sx={{ mr: '2px', alignItems: 'center' }}>
+													<div className='flex'>
+														<div className='flex mr-[2px] items-center'>
 															{`${offer?.offerInfo?.terms?.principle?.amount} ${offer?.offerInfo?.terms?.principle?.currency}`}
-														</Flex>
+														</div>
 														<LunaIcon />
-													</Flex>
+													</div>
 												) : (
 													<div>-</div>
 												)}
-											</Box>
+											</div>
 										</TokenChip>
-									</Flex>
+									</div>
 								</TableBodyRowCell>
 								<TableBodyRowCell>
-									<Flex sx={{ minWidth: '40px' }}>
+									<div className='flex min-w-[40px]'>
 										{t('common:percentage', {
 											value: offer?.offerInfo?.terms?.interestRate,
 										})}
-									</Flex>
+									</div>
 								</TableBodyRowCell>
 								<TableBodyRowCell>
-									<Flex sx={{ minWidth: '80px' }}>
+									<div className='flex min-w-[80px]'>
 										{t('loan-listings:days', {
 											count: Math.floor(
 												offer?.offerInfo?.terms?.durationInBlocks / BLOCKS_PER_DAY
 											),
 										})}
-									</Flex>
+									</div>
 								</TableBodyRowCell>
 
 								<TableBodyRowCell>
-									<Flex sx={{ minWidth: '60px' }}>{offer?.offerInfo?.state}</Flex>
+									<div className='flex min-w-[60px]'>{offer?.offerInfo?.state}</div>
 								</TableBodyRowCell>
 								<TableBodyRowCell>
-									<Flex
-										sx={{
-											justifyContent: 'flex-start',
-											minWidth: '90px',
-										}}
-									>
+									<div className='flex justify-start min-w-[90px]'>
 										{moment(offer?.offerInfo.listDate).fromNow()}
-									</Flex>
+									</div>
 								</TableBodyRowCell>
 								<TableBodyRowCell>
 									{/* 
@@ -284,7 +236,7 @@ function LoanOffersTable({
 										) &&
 										!isMyOffer &&
 										[OFFER_STATE.Published].includes(offer?.offerInfo.state) && (
-											<Flex sx={{ gap: '8px' }}>
+											<div className='flex gap-2'>
 												<Button variant='primary' onClick={() => handleApprove(offer)}>
 													{t('loan-listings:loan-offers.table.approve')}
 												</Button>
@@ -292,7 +244,7 @@ function LoanOffersTable({
 												<Button onClick={() => handleDeny(offer)} variant='secondary'>
 													{t('loan-listings:loan-offers.table.deny')}
 												</Button>
-											</Flex>
+											</div>
 										)}
 
 									{/* {
@@ -312,19 +264,19 @@ function LoanOffersTable({
 					})}
 				</TableBody>
 			</Table>
-			<Flex sx={{ mt: '12px' }}>
-				{loanOffers?.data && !!loanOffers.data?.length && !isLoading && (
+			<div className='flex mt-3'>
+				{canLoadMore && (
 					<Button
-						disabled={loanOffers?.page === loanOffers.pageCount}
+						disabled={isLastPage}
 						fullWidth
 						variant='dark'
-						onClick={() => setPage(prev => prev + 1)}
+						onClick={loadMore}
 					>
 						{t('common:show-more')}
 					</Button>
 				)}
-			</Flex>
-		</Container>
+			</div>
+		</div>
 	)
 }
 

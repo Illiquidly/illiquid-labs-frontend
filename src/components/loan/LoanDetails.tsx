@@ -3,7 +3,6 @@ import { NavigationFooter } from 'components/shared/navigation-footer'
 import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { useFormContext } from 'react-hook-form'
-import { Flex } from 'theme-ui'
 import { LoanFormStepsProps } from 'types'
 import {
 	ContentCard,
@@ -45,7 +44,7 @@ export const LoanDetails = ({ goNextStep, goBackStep }: LoanDetailsProps) => {
 					tokenName={getValues('tokenName')}
 				/>
 
-				<Flex sx={{ flexDirection: ['column', 'row'], gap: [0, '16px'] }}>
+				<div className='flex flex-col sm:flex-row gap-0 sm:gap-4'>
 					<TextInputField
 						label={t('loan:loan-details.interest-rate-label')}
 						id='interestRate'
@@ -69,7 +68,7 @@ export const LoanDetails = ({ goNextStep, goBackStep }: LoanDetailsProps) => {
 						error={!!errors.loanPeriod}
 						placeholder={t('loan:loan-details.loan-period-placeholder')}
 					/>
-				</Flex>
+				</div>
 
 				<TextAreaField
 					label={t('loan:loan-details.text-area-label')}

@@ -1,9 +1,6 @@
 import React from 'react'
-import { Box, Flex, IconButton } from 'theme-ui'
-import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'next-i18next/pages'
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
-import { useTheme } from '@emotion/react'
 import { uniqBy } from 'lodash'
 
 import { ModalCloseIcon } from 'assets/icons/modal'
@@ -16,13 +13,11 @@ import {
 } from 'components/ui'
 import { OnlyMobileAndTablet } from 'components/layout/layout'
 import { NFT } from 'services/api/walletNFTsService'
-import { SupportedCollectionsService } from 'services/api/supportedCollectionsService'
-import { VERIFIED_COLLECTIONS } from 'constants/useQueryKeys'
+import useVerifiedCollections from 'hooks/query/useVerifiedCollections'
 import { CounterTrade } from 'services/api/counterTradesService'
 import getShortText from 'utils/js/getShortText'
 import { HumanCoin } from 'types'
 import { NFTCard } from 'components/shared'
-import { getNetworkName } from 'utils/blockchain/terraUtils'
 import {
 	CoinText,
 	CounterTradeComment,
@@ -48,8 +43,6 @@ export const ViewCounterOfferModal = NiceModal.create(
 	({ title, counterTrade }: ViewCounterOfferModalProps) => {
 		const { t } = useTranslation()
 		const modal = useModal()
-		const theme = useTheme()
-		const networkName = getNetworkName()
 		const nfts = React.useMemo(
 			() =>
 				(counterTrade?.tradeInfo.associatedAssets ?? [])
@@ -66,13 +59,7 @@ export const ViewCounterOfferModal = NiceModal.create(
 			[counterTrade]
 		)
 
-		const { data: verifiedCollections } = useQuery(
-			[VERIFIED_COLLECTIONS, networkName],
-			async () => SupportedCollectionsService.getSupportedCollections(networkName),
-			{
-				retry: true,
-			}
-		)
+		const { data: verifiedCollections } = useVerifiedCollections()
 
 		const availableCollections = uniqBy(nfts, col => col.collectionAddress)
 
@@ -101,25 +88,33 @@ export const ViewCounterOfferModal = NiceModal.create(
 				<ModalOverlay>
 					<ModalHeader>
 						<ModalContent>
-							<Box ml='auto' mr='-12px'>
-								<IconButton size='40px' onClick={modal.hide}>
+							<div className='ml-auto mr-[-12px]'>
+								<button
+									type='button'
+									className='inline-flex size-10 items-center justify-center border-0 bg-transparent p-0 text-inherit cursor-pointer'
+									onClick={modal.hide}
+								>
 									<ModalCloseIcon />
-								</IconButton>
-							</Box>
+								</button>
+							</div>
 						</ModalContent>
 					</ModalHeader>
 
 					<ModalBody>
 						<ModalContent>
-							<Flex sx={{ flexDirection: 'column' }}>
+							<div className='flex flex-col'>
 								<ModalContentHeader>
-									<Flex sx={{ width: '100%' }}>
+									<div className='flex w-full'>
 										<ModalTitle>{title}</ModalTitle>
-									</Flex>
+									</div>
 									<OnlyMobileAndTablet>
-										<IconButton size='40px' onClick={modal.hide}>
-											<ModalCloseIcon fill={theme.colors.dark500} />
-										</IconButton>
+										<button
+											type='button'
+											className='inline-flex size-10 items-center justify-center border-0 bg-transparent p-0 text-inherit cursor-pointer'
+											onClick={modal.hide}
+										>
+											<ModalCloseIcon fill='#395e71' />
+										</button>
 									</OnlyMobileAndTablet>
 								</ModalContentHeader>
 								<ModalContentHeader>
@@ -137,19 +132,11 @@ export const ViewCounterOfferModal = NiceModal.create(
 										<CoinText key={`${currency}-${amount}`}>{`${amount} ${currency}`}</CoinText>
 									))}
 								</ModalContentHeader>
-							</Flex>
+							</div>
 
-							<Flex
-								sx={{
-									overflow: 'auto',
-									marginTop: ['16px', '32px'],
-									pr: ['10px', '10px', 0],
-									flexDirection: 'column',
-									flex: 1,
-								}}
-							>
-								<Flex sx={{ flexDirection: 'column', height: '100%' }}>
-									<Flex sx={{ gap: '12px', minHeight: ['50px'], pr: [0, 0, '10px'] }}>
+							<div className='mt-4 flex flex-1 flex-col overflow-auto pr-[10px] sm:mt-8 md:pr-0'>
+								<div className='flex h-full flex-col'>
+									<div className='flex min-h-[50px] gap-3 md:pr-[10px]'>
 										<SearchContainer>
 											<SearchInput
 												onChange={e => setSearchName(e.target.value)}
@@ -157,10 +144,10 @@ export const ViewCounterOfferModal = NiceModal.create(
 												placeholder={t('common:search')}
 											/>
 										</SearchContainer>
-									</Flex>
+									</div>
 									<OnlyMobileAndTablet>
-										<Box sx={{ height: ['8px'] }} />
-										<Flex sx={{ height: ['50px'], gap: 10 }}>
+										<div className='h-2' />
+										<div className='flex h-[50px] gap-[10px]'>
 											<DropdownMultiselect
 												dropdownReferenceElement={dropdownRefElement}
 												label='Collections'
@@ -173,7 +160,7 @@ export const ViewCounterOfferModal = NiceModal.create(
 													})
 												)}
 											/>
-										</Flex>
+										</div>
 										<div
 											ref={setDropdownRefElement}
 											style={{
@@ -183,13 +170,7 @@ export const ViewCounterOfferModal = NiceModal.create(
 										/>
 									</OnlyMobileAndTablet>
 
-									<Flex
-										sx={{
-											mt: ['16px', '32px', '36px'],
-											gap: '34px',
-											overflow: ['initial', 'initial', 'auto'],
-										}}
-									>
+									<div className='mt-4 flex gap-[34px] overflow-visible sm:mt-8 md:mt-9 md:overflow-auto'>
 										<FiltersSection>
 											{availableCollections.map(
 												({ collectionAddress, collectionName }) => {
@@ -213,29 +194,26 @@ export const ViewCounterOfferModal = NiceModal.create(
 													}
 
 													return (
-														<Box key={collectionAddress} sx={{ flex: 1, maxHeight: '66px' }}>
+														<div
+															key={collectionAddress}
+															className='max-h-[66px] flex-1'
+														>
 															<CheckboxCard
 																checked={checked}
 																onChange={() => setSelectedCollections(setCollections)}
 																title={collectionName}
 															/>
-														</Box>
+														</div>
 													)
 												}
 											)}
 										</FiltersSection>
 
-										<Box
-											sx={{
-												overflow: ['initial', 'initial', 'auto'],
-												pr: [0, 0, '10px'],
-												width: '100%',
-											}}
-										>
+										<div className='w-full overflow-visible md:overflow-auto md:pr-[10px]'>
 											<NFTCardsGrid>
 												{filteredNFTs.map(nft => {
 													return (
-														<Box key={`${nft.collectionAddress}_${nft.tokenId}`}>
+														<div key={`${nft.collectionAddress}_${nft.tokenId}`}>
 															<NFTCard
 																{...nft}
 																verified={(verifiedCollections ?? []).some(
@@ -250,14 +228,14 @@ export const ViewCounterOfferModal = NiceModal.create(
 																}}
 																checked={false}
 															/>
-														</Box>
+														</div>
 													)
 												})}
 											</NFTCardsGrid>
-										</Box>
-									</Flex>
-								</Flex>
-							</Flex>
+										</div>
+									</div>
+								</div>
+							</div>
 						</ModalContent>
 					</ModalBody>
 				</ModalOverlay>

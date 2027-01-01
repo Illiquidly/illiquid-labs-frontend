@@ -2,7 +2,6 @@ import NiceModal from '@ebay/nice-modal-react'
 import EmptyBox from 'assets/images/EmptyBox'
 import { LinkButton } from 'components/link'
 import React from 'react'
-import { Box, Flex } from 'theme-ui'
 import * as ROUTES from 'constants/routes'
 
 import {
@@ -16,14 +15,11 @@ import {
 import { CollectionsBoxesIcon, TargetIcon } from 'assets/icons/mixed'
 import { NFT } from 'services/api/walletNFTsService'
 import { useTranslation } from 'next-i18next/pages'
-import { VERIFIED_COLLECTIONS } from 'constants/useQueryKeys'
 import { useWallet, WalletStatus } from '@terra-money/wallet-kit'
-import { SupportedCollectionsService } from 'services/api'
-import { useQuery } from '@tanstack/react-query'
 import { MultiSelectAccordionInputOption } from 'components/ui/multi-select-accordion-input/MultiSelectAccordionInput'
 import { RafflesResponse } from 'services/api/rafflesService'
 import moment from 'moment'
-import { getNetworkName } from 'utils/blockchain/terraUtils'
+import useVerifiedCollections from 'hooks/query/useVerifiedCollections'
 import { ConnectWalletModal } from 'components/shared/modals/connect-wallet-modal/ConnectWalletModal'
 import {
 	AccordionContentWrapper,
@@ -68,38 +64,34 @@ function RaffleOffers({
 }: RaffleOffersProps) {
 	const { t } = useTranslation()
 	const wallet = useWallet()
-	const networkName = getNetworkName()
 
-	const { data: verifiedCollections } = useQuery(
-		[VERIFIED_COLLECTIONS, networkName],
-		async () => SupportedCollectionsService.getSupportedCollections(networkName),
-		{
-			retry: true,
-		}
-	)
+	const { data: verifiedCollections } = useVerifiedCollections()
 
 	const connectWallet = () => {
 		NiceModal.show(ConnectWalletModal)
 	}
 
+	const hasNoRaffles = !allRaffles?.total && rafflesFetched
+	const isWalletDisconnected = wallet.status === WalletStatus.NOT_CONNECTED
+
 	return (
-		<Flex sx={{ flexDirection: 'column', gap: '24px', pb: '48px' }}>
+		<div className='flex flex-col gap-6 pb-12'>
 			<SectionTitle>{t('dashboard:raffles:title')}</SectionTitle>
 
-			{!allRaffles?.total && rafflesFetched ? (
+			{hasNoRaffles ? (
 				<ActivityCard>
 					<ActivityCardEmptyContainer>
 						<EmptyBox />
 
-						<Box sx={{ maxWidth: '524px' }}>
+						<div className='max-w-[524px]'>
 							<ActivityCardEmptyTitle>
 								{t('dashboard:raffles:no-offers')}
 								<br />
 								{t('dashboard:raffles:make-offer-to-appear')}
 							</ActivityCardEmptyTitle>
-						</Box>
+						</div>
 
-						{wallet.status === WalletStatus.NOT_CONNECTED ? (
+						{isWalletDisconnected ? (
 							<Button onClick={connectWallet} variant='gradient' size='large'>
 								{t('common:connect-wallet')}
 							</Button>
@@ -115,31 +107,10 @@ function RaffleOffers({
 					</ActivityCardEmptyContainer>
 				</ActivityCard>
 			) : (
-				<Flex
-					sx={{
-						flexDirection: ['column'],
-						alignItems: 'center',
-						minHeight: '960px',
-						pb: ['47px'],
-					}}
-				>
-					<Flex
-						sx={{
-							flex: [null, null, 1],
-							width: '100%',
-							flexDirection: ['column', 'column', 'row'],
-							gap: ['12px', '12px', '24px'],
-						}}
-					>
-						<Flex
-							sx={{
-								flex: 1,
-								flexDirection: ['column', 'row', 'column'],
-								maxWidth: [null, null, '308px'],
-								gap: [null, '8px', null],
-							}}
-						>
-							<Box sx={{ flex: [null, 1, 'unset'] }}>
+				<div className='flex min-h-[960px] flex-col items-center pb-[47px]'>
+					<div className='flex w-full flex-col gap-3 md:flex-1 md:flex-row md:gap-6'>
+						<div className='flex flex-1 flex-col sm:flex-row sm:gap-2 md:max-w-[308px] md:flex-col md:gap-0'>
+							<div className='sm:flex-1 md:[flex:unset]'>
 								<Accordion
 									icon={<TargetIcon />}
 									title={
@@ -157,8 +128,8 @@ function RaffleOffers({
 										/>
 									</AccordionContentWrapper>
 								</Accordion>
-							</Box>
-							<Box sx={{ flex: [null, 1, 'unset'] }}>
+							</div>
+							<div className='sm:flex-1 md:[flex:unset]'>
 								<Accordion
 									icon={<CollectionsBoxesIcon />}
 									title={
@@ -186,27 +157,11 @@ function RaffleOffers({
 										/>
 									</AccordionContentWrapper>
 								</Accordion>
-							</Box>
-						</Flex>
+							</div>
+						</div>
 
-						<Flex
-							sx={{
-								flexDirection: 'column',
-								flex: 1,
-								justifyContent: 'flex-start',
-								alignItems: 'center',
-							}}
-						>
-							<Box
-								sx={{
-									display: 'grid',
-									width: ['100%'],
-									overflow: 'auto',
-									gridTemplateColumns: '1fr',
-									gridColumnGap: ['16px', '25px', '14px'],
-									gridRowGap: ['8px', '16px', '18px'],
-								}}
-							>
+						<div className='flex flex-1 flex-col items-center justify-start'>
+							<div className='grid w-full grid-cols-1 gap-x-4 gap-y-2 overflow-auto sm:gap-x-[25px] sm:gap-y-4 md:gap-x-[14px] md:gap-y-[18px]'>
 								{isLoading && (
 									<ActivityLoadingContainer>
 										<Loader />
@@ -233,7 +188,7 @@ function RaffleOffers({
 												.reduce((a, b) => a + b, 0)
 
 										return (
-											<Box key={raffleId}>
+											<div key={raffleId}>
 												<RaffleOfferCard
 													state={state}
 													raffle={raffle}
@@ -276,22 +231,22 @@ function RaffleOffers({
 														.add(raffleOptions?.raffleDuration ?? 0, 'seconds')
 														.toDate()}
 												/>
-											</Box>
+											</div>
 										)
 									})}
-							</Box>
-							<Box sx={{ mt: 'auto', pt: '24px' }}>
+							</div>
+							<div className='mt-auto pt-6'>
 								<Pagination
 									currentPage={page}
 									pageCount={raffles?.pageCount}
 									setPage={setPage}
 								/>
-							</Box>
-						</Flex>
-					</Flex>
-				</Flex>
+							</div>
+						</div>
+					</div>
+				</div>
 			)}
-		</Flex>
+		</div>
 	)
 }
 

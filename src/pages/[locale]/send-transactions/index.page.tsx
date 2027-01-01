@@ -1,7 +1,5 @@
 import React from 'react'
 import { useTranslation } from 'next-i18next/pages'
-import { Box, Flex } from 'theme-ui'
-
 import AirdropperImg from 'assets/images/AirdropperImg'
 import MultisenderImg from 'assets/images/MultisenderImg'
 import {
@@ -26,27 +24,21 @@ export default function SendTransactions() {
 	return (
 		<Page title={t('common:title')}>
 			<LayoutContainer>
-				<Box sx={{ mt: ['14px', '32px'] }}>
+				<div className='mt-[14px] sm:mt-8'>
 					<Title>{t('send-transactions:start-sending')}</Title>
-				</Box>
-				<Flex
-					sx={{
-						flexDirection: ['column', 'column', 'row'],
-						mt: ['8px'],
-						gap: ['16px', '24px'],
-					}}
-				>
+				</div>
+				<div className='mt-2 flex flex-col gap-4 sm:gap-6 md:flex-row'>
 					<SendingCard>
 						<MultisenderImg width={263} height={182} />
-						<Box sx={{ mt: '8px' }}>
+						<div className='mt-2'>
 							<Title>{t('send-transactions:nft-multisender')}</Title>
-						</Box>
-						<Box sx={{ mt: '8px' }}>
+						</div>
+						<div className='mt-2'>
 							<CardSubtitle>
 								{t('send-transactions:nft-multisender-description')}
 							</CardSubtitle>
-						</Box>
-						<Flex sx={{ mt: '16px', width: '128px' }}>
+						</div>
+						<div className='mt-4 flex w-32'>
 							<LinkButton
 								href={`${ROUTES.SEND}?type=${SEND_TYPE.MULTI_SEND_TYPE}`}
 								fullWidth
@@ -54,20 +46,20 @@ export default function SendTransactions() {
 							>
 								{t('send-transactions:multisend')}
 							</LinkButton>
-						</Flex>
+						</div>
 					</SendingCard>
 					<SendingCard>
 						<AirdropperImg width={263} height={182} />
-						<Box sx={{ mt: '8px' }}>
+						<div className='mt-2'>
 							<Title>{t('send-transactions:nft-airdropper')}</Title>
-						</Box>
-						<Box sx={{ mt: '8px' }}>
+						</div>
+						<div className='mt-2'>
 							<CardSubtitle>
 								{t('send-transactions:nft-airdropper-description')}
 							</CardSubtitle>
-						</Box>
+						</div>
 
-						<Flex sx={{ mt: '16px', width: '128px' }}>
+						<div className='mt-4 flex w-32'>
 							<LinkButton
 								href={`${ROUTES.SEND}?type=${SEND_TYPE.AIRDROP_TYPE}`}
 								fullWidth
@@ -75,13 +67,13 @@ export default function SendTransactions() {
 							>
 								{t('send-transactions:airdrop')}
 							</LinkButton>
-						</Flex>
+						</div>
 					</SendingCard>
-				</Flex>
-				<Flex sx={{ mt: ['32px'], flexDirection: 'column', gap: '12px' }}>
+				</div>
+				<div className='mt-8 flex flex-col gap-3'>
 					<Title>{t('send-transactions:previous-transactions')}</Title>
 					<SendTransactionsTable />
-				</Flex>
+				</div>
 			</LayoutContainer>
 		</Page>
 	)

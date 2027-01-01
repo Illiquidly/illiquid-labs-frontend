@@ -4,60 +4,70 @@ import { parseTxResult } from 'utils/blockchain/parseTxResult'
 import terraUtils from 'utils/blockchain/terraUtils'
 import scrollToBottom from 'utils/react/scrollToBottom'
 
+const TX_POLL_INTERVAL_MS = 2000
+
+const INITIAL_LOADING = {
+	send: false,
+	broadcasting: false,
+}
+
+type BroadcastingTxResult = ReturnType<typeof parseTxResult>
+
+/** Polls a submitted transaction until it lands or the lookup fails. */
 export const useBroadcastingTx = (
 	txId?: TxReceipt['txId'],
-	onSuccessBroadcast?: (data: any) => void,
+	onSuccessBroadcast?: (data: BroadcastingTxResult) => void,
 	scrollAfterTx = false
 ) => {
-	const initialLoading = {
-		send: false,
-		broadcasting: false,
-	}
-
-	const [loading, setLoading] = useState(initialLoading)
+	const [loading, setLoading] = useState(INITIAL_LOADING)
 	const [broadcasted, setBroadcasted] = useState(false)
 
 	useEffect(() => {
-		if (txId) {
-			setLoading({
-				send: false,
-				broadcasting: true,
-			})
+		if (!txId) {
+			return
 		}
+
+		setLoading({
+			send: false,
+			broadcasting: true,
+		})
 	}, [txId])
 
 	useEffect(() => {
-		let interval: ReturnType<typeof setInterval>
-
-		if (txId && loading.broadcasting) {
-			interval = setInterval(async () => {
-				try {
-					const txResult = await terraUtils.getTxResult(txId)
-
-					if (txResult?.logs) {
-						setLoading(initialLoading)
-
-						// eslint-disable-next-line no-unused-expressions
-						onSuccessBroadcast && onSuccessBroadcast(parseTxResult(txResult))
-
-						setBroadcasted(true)
-
-						// eslint-disable-next-line no-unused-expressions
-						scrollAfterTx && scrollToBottom()
-					}
-				} catch {
-					setBroadcasted(true)
-					setLoading(initialLoading)
-					// eslint-disable-next-line no-unused-expressions
-					scrollAfterTx && scrollToBottom()
-				}
-			}, 2000)
+		if (!txId || !loading.broadcasting) {
+			return
 		}
+
+		const intervalId = window.setInterval(async () => {
+			try {
+				const txResult = await terraUtils.getTxResult(txId)
+				const hasLogs = Boolean(txResult?.logs)
+
+				if (!hasLogs) {
+					return
+				}
+
+				setLoading(INITIAL_LOADING)
+				onSuccessBroadcast?.(parseTxResult(txResult))
+				setBroadcasted(true)
+
+				if (scrollAfterTx) {
+					scrollToBottom()
+				}
+			} catch {
+				setBroadcasted(true)
+				setLoading(INITIAL_LOADING)
+
+				if (scrollAfterTx) {
+					scrollToBottom()
+				}
+			}
+		}, TX_POLL_INTERVAL_MS)
 
 		return () => {
-			clearInterval(interval as ReturnType<typeof setInterval>)
+			window.clearInterval(intervalId)
 		}
-	}, [txId, loading])
+	}, [txId, loading.broadcasting, onSuccessBroadcast, scrollAfterTx])
 
 	return {
 		loading,

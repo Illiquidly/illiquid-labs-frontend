@@ -1,123 +1,105 @@
 import { useTranslation } from 'next-i18next/pages'
 import IlliquidlyFooterLogo from 'assets/images/IlliquidLabsLogo'
 import * as ROUTES from 'constants/routes'
-import { Box, Flex, IconButton } from 'theme-ui'
 import { DiscordIcon, TwitterIcon } from 'assets/icons/mixed'
 import moment from 'moment'
 import { Link } from '../../link'
 import { Button } from '../../ui/button'
+import { cn } from 'utils/cn'
 import { LayoutContainer } from '../layout'
-import {
-	Content,
-	FooterWrapper,
-	LeftFooterSection,
-	LightText,
-	LinksContainer,
-	LinkText,
-	LitepaperText,
-	RightFooterSection,
-	SocialActionContainer,
-	TradeMarkContainer,
-} from './Footer.styled'
+
+const lightTextClassName =
+	'font-body text-base font-medium leading-6 text-gray600'
+const linkTextClassName =
+	'font-body text-base font-medium leading-6 hover:cursor-pointer'
 
 function Footer() {
 	const { t } = useTranslation('common')
 
 	return (
-		<FooterWrapper>
+		<div className='mt-auto hidden w-full bg-dark200 pt-12 pb-[34px] md:block'>
 			<LayoutContainer>
-				<Content>
-					<LeftFooterSection>
-						<Box
-							sx={{
-								cursor: 'pointer',
-								maxWidth: ['127px', '161px'],
-								maxHeight: ['38.63px', '42px'],
-							}}
-						>
+				<div className='flex w-full'>
+					<div className='flex max-w-[414px] flex-col'>
+						<div className='max-h-[38.63px] max-w-[127px] cursor-pointer sm:max-h-[42px] sm:max-w-[161px]'>
 							<Link href={ROUTES.DASHBOARD}>
 								<IlliquidlyFooterLogo width='100%' height='100%' />
 							</Link>
-						</Box>
-						<LightText sx={{ margin: '16px 0 40px' }}>{t('description')}</LightText>
+						</div>
+						<div className={cn(lightTextClassName, 'mt-4 mb-10')}>
+							{t('description')}
+						</div>
 
-						<SocialActionContainer>
+						<div className='mt-auto flex items-center gap-5'>
 							<Button
 								onClick={() => window.open(ROUTES.GITBOOK, '_blank')}
 								variant='primary'
 								size='small'
 							>
-								<LitepaperText>{t('litepaper')}</LitepaperText>
+								<span className='text-sm'>{t('litepaper')}</span>
 							</Button>
-							<IconButton
+							<button
+								type='button'
+								className='inline-flex h-6 w-6 items-center justify-center p-0'
 								onClick={() => window.open(ROUTES.TWITTER, '_blank')}
-								size='24px'
-								p={0}
 							>
 								<TwitterIcon />
-							</IconButton>
-							<IconButton
+							</button>
+							<button
+								type='button'
+								className='inline-flex h-7 w-7 items-center justify-center p-0'
 								onClick={() => window.open(ROUTES.DISCORD, '_blank')}
-								size='28px'
-								p={0}
 							>
 								<DiscordIcon />
-							</IconButton>
-						</SocialActionContainer>
-					</LeftFooterSection>
+							</button>
+						</div>
+					</div>
 
-					<RightFooterSection>
-						<LinksContainer>
+					<div className='flex flex-1 flex-col items-end justify-between'>
+						<div className='mr-4 flex gap-8'>
 							<Link href={ROUTES.DASHBOARD}>
-								<LinkText>{t('links.dashboard')}</LinkText>
+								<div className={linkTextClassName}>{t('links.dashboard')}</div>
 							</Link>
 							<Link href={ROUTES.TRADE_LISTINGS}>
-								<LinkText>{t('links.trade')}</LinkText>
+								<div className={linkTextClassName}>{t('links.trade')}</div>
 							</Link>
 							<Link href={ROUTES.SEND_TRANSACTIONS}>
-								<LinkText>{t('links.send')}</LinkText>
+								<div className={linkTextClassName}>{t('links.send')}</div>
 							</Link>
 							<Link href={ROUTES.LOAN_LISTINGS}>
-								<LinkText>{t('links.loans')}</LinkText>
+								<div className={linkTextClassName}>{t('links.loans')}</div>
 							</Link>
 							<Link href={ROUTES.RAFFLE_LISTINGS}>
-								<LinkText>{t('links.raffles')}</LinkText>
+								<div className={linkTextClassName}>{t('links.raffles')}</div>
 							</Link>
 							<Link href={ROUTES.MIGRATION}>
-								<LinkText>{t('links.migrate')}</LinkText>
+								<div className={linkTextClassName}>{t('links.migrate')}</div>
 							</Link>
-						</LinksContainer>
+						</div>
 
-						<Flex
-							sx={{
-								flexDirection: 'column',
-								textAlign: 'end',
-								justifyContent: 'flex-end',
-							}}
-						>
-							<LightText>{t('audit')}</LightText>
-							<LightText>
+						<div className='flex flex-col justify-end text-end'>
+							<div className={lightTextClassName}>{t('audit')}</div>
+							<div className={lightTextClassName}>
 								{`${t('click')} `}
-								<Box
+								<span
 									onClick={() => window.open(ROUTES.AUDIT, '_blank')}
-									as='span'
-									sx={{ color: 'primary200', cursor: 'pointer' }}
+									className='cursor-pointer text-primary200'
 								>
 									{t('here')}
-								</Box>
+								</span>
 								{` ${t('to-see-reports')}`}
-							</LightText>
-						</Flex>
+							</div>
+						</div>
 
-						<TradeMarkContainer>
-							<LightText>
+						<div className='mb-2 flex'>
+							<div className={lightTextClassName}>
 								{t('trademark', { year: moment().year().toString() })}
-							</LightText>
-						</TradeMarkContainer>
-					</RightFooterSection>
-				</Content>
+							</div>
+						</div>
+					</div>
+				</div>
 			</LayoutContainer>
-		</FooterWrapper>
+		</div>
 	)
 }
 

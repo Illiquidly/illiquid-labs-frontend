@@ -1,9 +1,7 @@
 import React from 'react'
-import { Flex, IconButton } from 'theme-ui'
 import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
-import { useTheme } from '@emotion/react'
 
 import { ModalCloseIcon } from 'assets/icons/modal'
 
@@ -21,6 +19,7 @@ import {
 	DescriptionCardLabel,
 	DescriptionCardContent,
 } from './BuyRaffleReviewModal.styled'
+import { ModalCloseButton } from 'components/listing-modals'
 
 export interface BuyRaffleReviewModalProps {
 	raffle: Raffle
@@ -33,7 +32,6 @@ const BuyRaffleReviewModal = NiceModal.create(
 
 		const { t } = useTranslation(['common', 'raffle-listings'])
 
-		const theme = useTheme()
 
 		const endsIn = moment(raffle?.raffleInfo?.raffleOptions?.raffleStartDate).add(
 			raffle?.raffleInfo?.raffleOptions?.raffleDuration ?? 0,
@@ -51,18 +49,12 @@ const BuyRaffleReviewModal = NiceModal.create(
 						<ModalContent>
 							<ModalHeader>
 								{t('raffle-listings:buy-raffle-review-modal.title')}
-								<IconButton
-									sx={{
-										borderRadius: '32px',
-										backgroundColor: theme.colors.dark500,
-									}}
-									onClick={modal.remove}
-								>
-									<ModalCloseIcon />
-								</IconButton>
+								<ModalCloseButton onClick={modal.remove}>
+								<ModalCloseIcon />
+							</ModalCloseButton>
 							</ModalHeader>
 							<ModalBody>
-								<Flex sx={{ flexDirection: 'column', gap: '12px' }}>
+								<div className='flex flex-col gap-3'>
 									<DescriptionCard>
 										<DescriptionCardLabel>
 											{t('raffle-listings:buy-raffle-review-modal.raffle-start-date')}
@@ -127,8 +119,8 @@ const BuyRaffleReviewModal = NiceModal.create(
 											}`}
 										</DescriptionCardContent>
 									</DescriptionCard>
-								</Flex>
-								<Flex>
+								</div>
+								<div className='flex'>
 									<Button
 										variant='gradient'
 										fullWidth
@@ -139,7 +131,7 @@ const BuyRaffleReviewModal = NiceModal.create(
 									>
 										{t('raffle-listings:buy-raffle-review-modal.buy-ticket')}
 									</Button>
-								</Flex>
+								</div>
 							</ModalBody>
 						</ModalContent>
 					</ModalLayoutContainer>

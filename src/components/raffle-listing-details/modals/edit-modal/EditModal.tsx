@@ -1,9 +1,7 @@
 import React from 'react'
-import { Flex, IconButton } from 'theme-ui'
 import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
-import { useTheme } from '@emotion/react'
 
 import { ModalCloseIcon } from 'assets/icons/modal'
 
@@ -25,6 +23,7 @@ import {
 	ModalContent,
 	ModalActions,
 } from './EditModal.styled'
+import { ModalCloseButton } from 'components/listing-modals'
 
 export interface EditModalProps {
 	initialComment?: string
@@ -66,7 +65,6 @@ const EditModal = NiceModal.create(
 
 		const { t } = useTranslation(['common', 'raffle-listings'])
 
-		const theme = useTheme()
 
 		const formMethods = useForm<EditModalPropsState>({
 			mode: 'all',
@@ -119,21 +117,15 @@ const EditModal = NiceModal.create(
 						<ModalContent>
 							<ModalHeader>
 								{t('raffle-listings:edit-modal.title')}
-								<IconButton
-									sx={{
-										borderRadius: '32px',
-										backgroundColor: theme.colors.dark500,
-									}}
-									onClick={modal.remove}
-								>
-									<ModalCloseIcon />
-								</IconButton>
+								<ModalCloseButton onClick={modal.remove}>
+								<ModalCloseIcon />
+							</ModalCloseButton>
 							</ModalHeader>
 							<FormProvider {...formMethods}>
 								<form onSubmit={formMethods.handleSubmit(onSubmit)}>
 									<ModalBody>
-										<Flex sx={{ flexDirection: 'column' }}>
-											<Flex sx={{ flexDirection: ['column', 'row'], gap: ['0', '8px'] }}>
+										<div className='flex flex-col'>
+											<div className='flex flex-col sm:flex-row gap-0 sm:gap-2'>
 												<DatePickerField
 													label={t('raffle-listings:edit-modal.end-date-label')}
 													id='endDate'
@@ -167,8 +159,8 @@ const EditModal = NiceModal.create(
 													error={!!errors.endTime}
 													placeholder={t('raffle-listings:edit-modal.enter-time')}
 												/>
-											</Flex>
-											<Flex sx={{ flexDirection: ['row', 'column'] }}>
+											</div>
+											<div className='flex flex-row sm:flex-col'>
 												<TextInputField
 													label={t('raffle-listings:edit-modal.ticket-supply-label')}
 													id='ticketSupply'
@@ -196,8 +188,8 @@ const EditModal = NiceModal.create(
 													})}
 													tokenName={getValues('ticketPriceCurrency')}
 												/>
-											</Flex>
-										</Flex>
+											</div>
+										</div>
 
 										<TextAreaField
 											label={t('raffle-listings:edit-modal:write-comment')}

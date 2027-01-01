@@ -1,30 +1,23 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 import { snakeCase } from 'lodash'
 
-function isArray(a) {
-	return Array.isArray(a)
-}
+const isObject = (value: unknown): value is Record<string, unknown> =>
+	value === Object(value) && !Array.isArray(value) && typeof value !== 'function'
 
-function isObject(o) {
-	return o === Object(o) && !isArray(o) && typeof o !== 'function'
-}
+/** Recursively converts object keys to snake_case. */
+export function keysToSnake<T = unknown>(value: unknown): T {
+	if (isObject(value)) {
+		const snakeCaseObject: Record<string, unknown> = {}
 
-function keysToSnake(o) {
-	if (isObject(o)) {
-		const n = {}
-
-		Object.keys(o).forEach((k: string) => {
-			n[snakeCase(k)] = keysToSnake(o[k])
+		Object.keys(value).forEach(key => {
+			snakeCaseObject[snakeCase(key)] = keysToSnake(value[key])
 		})
 
-		return n
-	}
-	if (isArray(o)) {
-		return o.map(i => keysToSnake(i))
+		return snakeCaseObject as T
 	}
 
-	return o
+	if (Array.isArray(value)) {
+		return value.map(item => keysToSnake(item)) as T
+	}
+
+	return value as T
 }
-
-export { keysToSnake }

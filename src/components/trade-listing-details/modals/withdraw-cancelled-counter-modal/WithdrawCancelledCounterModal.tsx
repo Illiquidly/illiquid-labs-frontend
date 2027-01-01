@@ -1,9 +1,7 @@
 import React from 'react'
-import { Box, Flex, IconButton } from 'theme-ui'
 import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
-import { useTheme } from '@emotion/react'
 
 import { ModalCloseIcon, ModalErrorCircleIcon } from 'assets/icons/modal'
 
@@ -34,8 +32,6 @@ const WithdrawCancelledCounterModal = NiceModal.create(
 
 		const { t } = useTranslation(['common', 'trade-listings'])
 
-		const theme = useTheme()
-
 		return (
 			<Modal isOverHeader isOpen={modal.visible} onCloseModal={modal.remove}>
 				<ModalContainer>
@@ -43,22 +39,20 @@ const WithdrawCancelledCounterModal = NiceModal.create(
 						<ModalContent>
 							<ModalHeader>
 								{t('trade-listings:withdraw-cancelled-counter-modal.title')}
-								<IconButton
-									sx={{
-										borderRadius: '32px',
-										backgroundColor: theme.colors.dark500,
-									}}
+								<button
+									type='button'
+									className='inline-flex items-center justify-center rounded-[32px] bg-dark500 p-1'
 									onClick={modal.remove}
 								>
 									<ModalCloseIcon />
-								</IconButton>
+								</button>
 							</ModalHeader>
 							<ModalBody>
-								<Flex sx={{ gap: '8px' }}>
-									<Box sx={{ minWidth: '32px', minHeight: '32px' }}>
+								<div className='flex gap-2'>
+									<div className='min-h-8 min-w-8'>
 										<ModalErrorCircleIcon />
-									</Box>
-									<Box>
+									</div>
+									<div>
 										<Title>
 											{t('trade-listings:withdraw-cancelled-counter-modal.answer', {
 												username: getShortText(trade.tradeInfo.owner ?? '', 8),
@@ -67,10 +61,10 @@ const WithdrawCancelledCounterModal = NiceModal.create(
 										<Subtitle>
 											{t('trade-listings:withdraw-cancelled-counter-modal.note')}
 										</Subtitle>
-									</Box>
-								</Flex>
+									</div>
+								</div>
 
-								<Flex>
+								<div className='flex'>
 									<TextAreaField
 										label={t('trade-listings:withdraw-cancelled-counter-modal.comment', {
 											username: getShortText(trade.tradeInfo.owner ?? '', 8),
@@ -83,15 +77,9 @@ const WithdrawCancelledCounterModal = NiceModal.create(
 										style={{ height: '128px' }}
 										placeholder={t('trade-listings:deny-counter-offer-modal:enter-text')}
 									/>
-								</Flex>
+								</div>
 
-								<Flex
-									sx={{
-										justifyContent: 'space-between',
-										gap: '12px',
-										marginTop: '24px',
-									}}
-								>
+								<div className='mt-6 flex justify-between gap-3'>
 									<Button
 										variant='secondary'
 										fullWidth
@@ -111,7 +99,7 @@ const WithdrawCancelledCounterModal = NiceModal.create(
 									>
 										{t('trade-listings:withdraw-cancelled-counter-modal.withdraw-offer')}
 									</Button>
-								</Flex>
+								</div>
 							</ModalBody>
 						</ModalContent>
 					</ModalLayoutContainer>

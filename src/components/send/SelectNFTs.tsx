@@ -1,6 +1,5 @@
 import { useTranslation } from 'next-i18next/pages'
 import { useFormContext } from 'react-hook-form'
-import { Box, Flex, Text } from 'theme-ui'
 import NiceModal from '@ebay/nice-modal-react'
 import SendAssetImage from 'assets/images/TradeAsset'
 import { Button } from 'components/ui'
@@ -36,21 +35,18 @@ export const SelectedNFTs = () => {
 		<>
 			<ListOfSelectedNFTsHeader>
 				<div>
-					<ContentCardTitle sx={{ textAlign: 'left' }}>
+					<ContentCardTitle className='text-left'>
 						{t('send:select-NFTs.selected-nfts')}
 						<ContentCardTitleChip>
 							{t('common:nft', { count: watch('selectedNFTs').length })}
 						</ContentCardTitleChip>
 					</ContentCardTitle>
-					<ContentCardSubtitle sx={{ textAlign: 'left' }}>
+					<ContentCardSubtitle className='text-left'>
 						{t('send:select-NFTs.selected-nfts-description')}
 					</ContentCardSubtitle>
 				</div>
 				<Button
-					sx={{
-						marginLeft: [null, 'auto'],
-						marginTop: ['8px', '0px'],
-					}}
+					className='mt-2 sm:mt-0 sm:ml-auto'
 					variant='dark'
 					onClick={async e => {
 						e.preventDefault()
@@ -97,7 +93,7 @@ const ListOfSelectedNFTs = ({
 	goNextStep,
 }: ListOfSelectedNFTsProps) => {
 	return (
-		<Flex sx={{ flexDirection: 'column', flex: 1 }}>
+		<div className='flex flex-col flex-1'>
 			<ListOfSelectedNFTsCard>
 				<SelectedNFTs />
 			</ListOfSelectedNFTsCard>
@@ -108,7 +104,7 @@ const ListOfSelectedNFTs = ({
 				goNextStep={goNextStep}
 				isBackButtonDisabled
 			/>
-		</Flex>
+		</div>
 	)
 }
 
@@ -122,17 +118,17 @@ export const SelectNFTsEmpty = () => {
 				<SendAssetImage />
 			</SendAssetImageContainer>
 
-			<Box sx={{ mb: ['2px'] }}>
+			<div className='mb-0.5'>
 				<ContentCardTitle>{t('send:select-NFTs:question')}</ContentCardTitle>
-			</Box>
-			<Box sx={{ mb: ['16px'] }}>
+			</div>
+			<div className='mb-4'>
 				<ContentCardSubtitle>
 					{t('send:select-NFTs:add-instruction')}
 				</ContentCardSubtitle>
-			</Box>
+			</div>
 
 			<Button
-				sx={{ minWidth: ['140px'] }}
+				className='min-w-[140px]'
 				onClick={async e => {
 					e.preventDefault()
 					const [, NFTs] = await asyncAction<NFT[]>(
@@ -152,7 +148,9 @@ export const SelectNFTsEmpty = () => {
 				fullWidth
 				variant='gradient'
 			>
-				<Text variant='textSmMedium'>{t('send:select-NFTs.select-nfts')}</Text>
+				<span className='text-sm font-medium text-gray900'>
+					{t('send:select-NFTs.select-nfts')}
+				</span>
 			</Button>
 		</>
 	)

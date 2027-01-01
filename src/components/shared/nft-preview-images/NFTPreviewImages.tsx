@@ -1,47 +1,8 @@
 import React from 'react'
 import { Img } from 'react-image'
-import styled from '@emotion/styled'
 
 import ImagePlaceholder from 'assets/images/ImagePlaceholder'
 import { NFT } from 'services/api/walletNFTsService'
-
-const PreviewNFTsSection = styled.div`
-	display: flex;
-	height: 24px;
-	align-items: center;
-	padding-left: 4px;
-	padding-right: 4px;
-	overflow: hidden;
-	gap: 2px;
-
-	font-style: normal;
-	font-weight: 700;
-	font-size: 12px;
-`
-
-const Image = styled(Img)`
-	width: 100%;
-	height: 100%;
-	overflow: hidden;
-	z-index: ${props => props.theme.zIndices.listingCardImg};
-	position: absolute;
-`
-
-const PreviewImage = styled(Image)`
-	position: unset;
-`
-
-const PreviewImageContainer = styled.div`
-	overflow: hidden;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-
-	background: ${props => props.theme.colors.dark400};
-	width: 24px;
-	height: 24px;
-	border-radius: 6px;
-`
 
 interface NFTPreviewImagesProps {
 	nfts: NFT[]
@@ -53,25 +14,31 @@ function NFTPreviewImages({
 	previewItemsLimit = 4,
 }: NFTPreviewImagesProps) {
 	return (
-		<PreviewNFTsSection>
+		<div className='flex h-6 items-center gap-0.5 overflow-hidden px-1 text-xs font-bold not-italic'>
 			{(nfts || []).slice(0, previewItemsLimit).map(nft => (
-				<PreviewImageContainer key={`${nft.collectionAddress}_${nft.tokenId}`}>
+				<div
+					key={`${nft.collectionAddress}_${nft.tokenId}`}
+					className='flex h-6 w-6 items-center justify-center overflow-hidden rounded-md bg-dark400'
+				>
 					{nft?.imageUrl?.every(img => img === '') ? (
 						<ImagePlaceholder width='18px' height='18px' />
 					) : (
-						<PreviewImage src={nft?.imageUrl ?? []} />
+						<Img
+							src={nft?.imageUrl ?? []}
+							className='h-full w-full overflow-hidden'
+						/>
 					)}
-				</PreviewImageContainer>
+				</div>
 			))}
 
 			{(nfts || []).slice(previewItemsLimit).length ? (
-				<PreviewImageContainer>
+				<div className='flex h-6 w-6 items-center justify-center overflow-hidden rounded-md bg-dark400'>
 					+{(nfts || []).slice(previewItemsLimit).length}
-				</PreviewImageContainer>
+				</div>
 			) : (
 				''
 			)}
-		</PreviewNFTsSection>
+		</div>
 	)
 }
 

@@ -2,12 +2,9 @@ import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import NiceModal from '@ebay/nice-modal-react'
 import useHeaderActions from 'hooks/useHeaderActions'
-import { useQuery } from '@tanstack/react-query'
-import { Box, Flex } from 'theme-ui'
 
 import { makeStaticPaths, makeStaticProps } from 'lib/getStatic'
 
-import useAddress from 'hooks/useAddress'
 import { GRID_TYPE } from 'components/shared/loan/GridController'
 import {
 	AccordionContentWrapper,
@@ -27,20 +24,16 @@ import {
 	TargetIcon,
 } from 'assets/icons/mixed'
 import useIsTablet from 'hooks/react/useIsTablet'
-import { SupportedCollectionsService } from 'services/api'
-import { useDebounce } from 'react-use'
+import useDebouncedValue from 'hooks/react/useDebouncedValue'
+import useVerifiedCollections from 'hooks/query/useVerifiedCollections'
+import useLoanListingsQuery from 'hooks/listings/useLoanListingsQuery'
 import MultiSelectAccordionInput, {
 	MultiSelectAccordionInputOption,
 } from 'components/ui/multi-select-accordion-input/MultiSelectAccordionInput'
 
-import CreateLoanListing from 'components/shared/header-actions/create-loan-listing/CreateLoanListings'
-import {
-	FAVORITES_LOANS,
-	LOANS,
-	VERIFIED_COLLECTIONS,
-} from 'constants/useQueryKeys'
-import { FavoriteLoansService } from 'services/api/favoriteLoansService'
-import { Loan, LoansService, LOAN_STATE } from 'services/api/loansService'
+import { CreateListingHeader } from 'components/shared/header-actions/CreateListingHeader'
+import * as ROUTES from 'constants/routes'
+import { LOAN_STATE } from 'services/api/loansService'
 import { LoansGridController } from 'components/shared/loan'
 import { LOAN_LISTINGS_TYPE } from 'constants/listings'
 import {
@@ -59,7 +52,6 @@ import {
 	Tab,
 	Tabs,
 } from 'components/ui'
-import { getNetworkName } from 'utils/blockchain/terraUtils'
 import { asStringArray } from 'utils/js/asStringArray'
 
 const getStaticProps = makeStaticProps(['common', 'loan-listings'])
@@ -68,20 +60,13 @@ export { getStaticPaths, getStaticProps }
 
 export default function LoanListings() {
 	const { t } = useTranslation(['common', 'loan-listings'])
-	const networkName = getNetworkName()
 
-	useHeaderActions(<CreateLoanListing />)
+	useHeaderActions(<CreateListingHeader href={ROUTES.LOAN_CREATE_LISTING} />)
 
 	const isTablet = useIsTablet()
 	const [filtersExpanded, setFiltersExpanded] = React.useState(false)
 	const { data: verifiedCollections, isFetched: verifiedCollectionsFetched } =
-		useQuery(
-			[VERIFIED_COLLECTIONS, networkName],
-			async () => SupportedCollectionsService.getSupportedCollections(networkName),
-			{
-				retry: true,
-			}
-		)
+		useVerifiedCollections()
 
 	const [
 		activeStatusLabel,
@@ -135,16 +120,11 @@ export default function LoanListings() {
 	const [gridType, setGridType] = React.useState(Boolean(GRID_TYPE.SMALL))
 
 	const [search, setSearch] = React.useState('')
-
-	const [debouncedSearch, setDebouncedSearch] = React.useState('')
-
-	useDebounce(() => setDebouncedSearch(search), 800, [search])
+	const debouncedSearch = useDebouncedValue(search, 800)
 
 	const [listingsType, setListingsType] = React.useState(
 		LOAN_LISTINGS_TYPE.ALL_LISTINGS
 	)
-
-	const [page, setPage] = React.useState(1)
 
 	const [statuses, setStatuses] = React.useState<
 		MultiSelectAccordionInputOption[]
@@ -158,81 +138,21 @@ export default function LoanListings() {
 
 	const [counteredByMeChecked, setCounteredByMeChecked] = React.useState(false)
 
-	const myAddress = useAddress()
-
-	const { data: favoriteLoans } = useQuery(
-		[FAVORITES_LOANS, networkName, myAddress],
-		async () =>
-			FavoriteLoansService.getFavoriteLoans(
-				{ network: networkName },
-				{
-					users: [myAddress],
-				}
-			),
-		{
-			enabled: !!myAddress,
-			retry: true,
-		}
-	)
-
-	// TODO extract this into hook, along with useQuery part.
-	const [infiniteData, setInfiniteData] = React.useState<Loan[]>([])
-	React.useEffect(() => {
-		setInfiniteData([])
-		setPage(1)
-	}, [
-		networkName,
+	const {
+		items: infiniteData,
+		isLoading,
+		favoriteLoans,
+		loadMore,
+		canLoadMore,
+		isLastPage,
+	} = useLoanListingsQuery({
 		listingsType,
 		statuses,
 		collections,
 		myFavoritesChecked,
 		counteredByMeChecked,
 		debouncedSearch,
-		myAddress,
-	])
-
-	const { data: loans, isLoading } = useQuery(
-		[
-			LOANS,
-			networkName,
-			listingsType,
-			statuses,
-			collections,
-			myFavoritesChecked,
-			counteredByMeChecked,
-			debouncedSearch,
-			page,
-			myAddress,
-		],
-		async () =>
-			LoansService.getAllLoans(
-				networkName,
-				{
-					search: debouncedSearch,
-					myAddress,
-					borrowers:
-						listingsType === LOAN_LISTINGS_TYPE.MY_LISTINGS ? [myAddress] : undefined,
-					states: statuses.flatMap(({ value }) => JSON.parse(value)),
-					collections: collections.map(({ value }) => value),
-					favoritesOf: myFavoritesChecked ? myAddress : undefined,
-					fundedByMe: listingsType === LOAN_LISTINGS_TYPE.FUNDED_BY_ME,
-					offeredBy: counteredByMeChecked ? [myAddress] : undefined,
-				},
-				{
-					page,
-					limit: 28,
-				}
-			),
-		{
-			enabled: !!favoriteLoans,
-			retry: true,
-		}
-	)
-
-	React.useEffect(
-		() => loans && setInfiniteData(prev => [...prev, ...loans.data]),
-		[loans]
-	)
+	})
 
 	const onFiltersClick = async () => {
 		if (!isTablet) {
@@ -265,7 +185,7 @@ export default function LoanListings() {
 	return (
 		<Page title={t('title')}>
 			<LayoutContainer>
-				<Box sx={{ minHeight: '1248px' }}>
+				<div className='min-h-[1248px]'>
 					<TabsSection>
 						<Tabs
 							onChange={e => setListingsType(e.target.value as LOAN_LISTINGS_TYPE)}
@@ -309,7 +229,7 @@ export default function LoanListings() {
 					<ListingsNFTsContainer>
 						{filtersExpanded && (
 							<DesktopFiltersSection>
-								<Box>
+								<div>
 									<Accordion
 										icon={<TargetIcon />}
 										title={
@@ -327,8 +247,8 @@ export default function LoanListings() {
 											/>
 										</AccordionContentWrapper>
 									</Accordion>
-								</Box>
-								<Box>
+								</div>
+								<div>
 									<Accordion
 										icon={<CollectionsBoxesIcon />}
 										title={
@@ -356,28 +276,28 @@ export default function LoanListings() {
 											/>
 										</AccordionContentWrapper>
 									</Accordion>
-								</Box>
+								</div>
 
-								<Box mb='8px'>
+								<div className='mb-2'>
 									<CheckboxCard
 										variant='medium'
 										title={t('loan-listings:filters:countered-by-me-label')}
 										onChange={e => setCounteredByMeChecked(e.target.checked)}
 										checked={counteredByMeChecked}
 									/>
-								</Box>
+								</div>
 
-								<Box mb='8px'>
+								<div className='mb-2'>
 									<CheckboxCard
 										variant='medium'
 										title={t('loan-listings:filters:my-favorites-label')}
 										onChange={e => setMyFavoritesChecked(e.target.checked)}
 										checked={myFavoritesChecked}
 									/>
-								</Box>
+								</div>
 							</DesktopFiltersSection>
 						)}
-						<Box sx={{ width: '100%' }}>
+						<div className='w-full'>
 							<LoansGridController
 								loans={infiniteData}
 								isLoading={!infiniteData.length && isLoading}
@@ -385,21 +305,21 @@ export default function LoanListings() {
 								gridType={Number(gridType)}
 								favoriteLoans={favoriteLoans}
 							/>
-							<Flex sx={{ width: '100%', marginTop: '14px' }}>
-								{loans?.data && !!loans.data?.length && !isLoading && (
+							<div className='flex w-full mt-[14px]'>
+								{canLoadMore && (
 									<Button
-										disabled={loans?.page === loans.pageCount}
+										disabled={isLastPage}
 										fullWidth
 										variant='dark'
-										onClick={() => setPage(prev => prev + 1)}
+										onClick={loadMore}
 									>
 										{t('common:show-more')}
 									</Button>
 								)}
-							</Flex>
-						</Box>
+							</div>
+						</div>
 					</ListingsNFTsContainer>
-				</Box>
+				</div>
 			</LayoutContainer>
 		</Page>
 	)

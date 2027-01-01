@@ -1,6 +1,5 @@
 import { CheckLineIcon } from 'assets/icons/24pt'
-import { Flex, Text } from 'theme-ui'
-import { Card, Circle, StepsContainer } from './Steps.styled'
+import { cn } from 'utils/cn'
 
 type Step = {
 	id: number
@@ -13,22 +12,32 @@ interface StepsProps {
 
 export default function Steps({ steps, currentStep }: StepsProps) {
 	return (
-		<StepsContainer>
+		<div className='flex flex-1 flex-col overflow-hidden rounded-button border border-dark500'>
 			{steps.map(({ id, label }) => (
-				<Card key={id}>
-					<Flex sx={{ alignItems: 'center', mr: ['12px'] }}>
-						<Circle isHighlighted={currentStep >= id}>
+				<div
+					key={id}
+					className='flex items-center bg-secondary500 px-3 py-4 mb-0.5 last:mb-0'
+				>
+					<div className='flex items-center mr-3'>
+						<div
+							className={cn(
+								'flex items-center justify-center rounded-full p-1 w-8 h-8',
+								currentStep >= id ? 'bg-primary100' : 'bg-dark100'
+							)}
+						>
 							{currentStep >= id && <CheckLineIcon />}
-						</Circle>
-					</Flex>
-					<Text
-						color={currentStep >= id ? 'gray1000' : 'secondary200'}
-						variant='textMdSemibold'
+						</div>
+					</div>
+					<span
+						className={cn(
+							'text-base leading-6 font-semibold',
+							currentStep >= id ? 'text-gray1000' : 'text-secondary200'
+						)}
 					>
 						{label}
-					</Text>
-				</Card>
+					</span>
+				</div>
 			))}
-		</StepsContainer>
+		</div>
 	)
 }

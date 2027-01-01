@@ -1,14 +1,10 @@
 import Tooltip from 'rc-tooltip'
-import { Box, Flex } from 'theme-ui'
+import React from 'react'
 import { useTranslation } from 'next-i18next/pages'
 
 import { Collection } from 'services/api/walletNFTsService'
 import { LunaIcon } from 'assets/icons/mixed'
-import {
-	LookingForSection,
-	LookingForTitle,
-	Chip,
-} from '../listing-card/ListingCard.styled'
+import { cn } from 'utils/cn'
 
 export interface LookingForProps {
 	lookingFor: (Partial<Collection> & {
@@ -21,6 +17,36 @@ export interface LookingForProps {
 	secondary?: boolean
 }
 
+interface LookingForChipProps extends React.HTMLAttributes<HTMLDivElement> {
+	primary?: boolean
+	secondary?: boolean
+	children: React.ReactNode
+}
+
+const LookingForChip = React.forwardRef<HTMLDivElement, LookingForChipProps>(
+	function LookingForChip(
+		{ primary, secondary, children, className, ...props },
+		ref
+	) {
+		return (
+			<div
+				ref={ref}
+				className={cn(
+					'flex items-center justify-center',
+					primary &&
+						'h-[26.6px] rounded-[6.5px] bg-[rgba(255,255,255,0.1)] px-[12.8px] py-1 text-center text-xs font-semibold not-italic tracking-[-0.02em] text-gray700',
+					secondary &&
+						'h-6 rounded-md bg-dark400 px-[12.8px] py-1 text-center text-base font-semibold not-italic leading-6 tracking-[-0.02em] text-gray600',
+					className
+				)}
+				{...props}
+			>
+				{children}
+			</div>
+		)
+	}
+)
+
 export default function LookingFor({
 	lookingFor = [],
 	lookingForItemsLimit = 4,
@@ -30,31 +56,42 @@ export default function LookingFor({
 }: LookingForProps) {
 	const { t } = useTranslation('common')
 	return (
-		<LookingForSection sx={{ display: hasLookingFor ? 'flex' : 'none' }}>
-			<LookingForTitle>{t('common:looking-for')}</LookingForTitle>
-			<Flex sx={{ flexWrap: 'wrap', gap: '4.3px' }}>
+		<div
+			className={cn(
+				'mt-3 h-[88.6px] flex-col overflow-hidden',
+				hasLookingFor ? 'flex' : 'hidden'
+			)}
+		>
+			<div className="text-left font-['Inter'] text-xs font-semibold uppercase not-italic leading-[30px] tracking-[-0.02em] text-natural300">
+				{t('common:looking-for')}
+			</div>
+			<div className='flex flex-wrap gap-[4.3px]'>
 				{!lookingFor?.length ? (
-					<Chip primary={primary} secondary={secondary}>
+					<LookingForChip primary={primary} secondary={secondary}>
 						{t('common:any-offer')}
-					</Chip>
+					</LookingForChip>
 				) : null}
 				{(lookingFor || []).map((value, index) =>
 					index < lookingForItemsLimit ? (
-						<Chip primary={primary} secondary={secondary} key={JSON.stringify(value)}>
+						<LookingForChip
+							primary={primary}
+							secondary={secondary}
+							key={JSON.stringify(value)}
+						>
 							{value.currency && (
-								<Flex sx={{ mr: '5px', alignItems: 'center' }}>
+								<div className='mr-[5px] flex items-center'>
 									<LunaIcon
 										width={primary ? '16.2px' : '20px'}
 										height={primary ? '16.2px' : '20px'}
 									/>
-								</Flex>
+								</div>
 							)}
-							<Box>
+							<div>
 								{value.amount
 									? `${value.amount} ${value.currency}`
 									: value.collectionName}
-							</Box>
-						</Chip>
+							</div>
+						</LookingForChip>
 					) : null
 				)}
 				{lookingFor?.slice(lookingForItemsLimit).length ? (
@@ -71,13 +108,13 @@ export default function LookingFor({
 							</div>
 						}
 					>
-						<Chip primary={primary} secondary={secondary}>
+						<LookingForChip primary={primary} secondary={secondary}>
 							+{lookingFor?.slice(lookingForItemsLimit).length}
-						</Chip>
+						</LookingForChip>
 					</Tooltip>
 				) : null}
-			</Flex>
-		</LookingForSection>
+			</div>
+		</div>
 	)
 }
 

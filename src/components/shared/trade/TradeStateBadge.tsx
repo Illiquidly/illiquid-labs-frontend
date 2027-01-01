@@ -1,7 +1,6 @@
 import { Badge, OverflowTip } from 'components/ui'
 import { useTranslation } from 'next-i18next/pages'
 import { TRADE_STATE } from 'services/api/tradesService'
-import { Flex } from 'theme-ui'
 
 const TradeStateBadge = ({ tradeState }: { tradeState: TRADE_STATE }) => {
 	const { t } = useTranslation()
@@ -34,11 +33,11 @@ const TradeStateBadge = ({ tradeState }: { tradeState: TRADE_STATE }) => {
 	}[tradeState]
 
 	return (
-		<Flex sx={{ ml: '4px', maxHeight: '18px' }}>
+		<div className='ml-1 flex max-h-[18px]'>
 			<OverflowTip>
 				<Badge bg={badge.bg}>{t(badge.translation)}</Badge>
 			</OverflowTip>
-		</Flex>
+		</div>
 	)
 }
 

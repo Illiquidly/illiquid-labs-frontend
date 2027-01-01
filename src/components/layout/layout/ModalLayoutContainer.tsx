@@ -1,16 +1,25 @@
-import styled from '@emotion/styled'
-import { Box } from 'theme-ui'
+import React from 'react'
+import { cn } from 'utils/cn'
 
-export const ModalLayoutContainer = styled(Box)`
-	position: relative;
-	max-width: 668px;
-	width: 100%;
-	margin: 0 auto;
-`
+interface ModalLayoutContainerProps extends React.HTMLAttributes<HTMLDivElement> {
+	children?: React.ReactNode
+}
 
-ModalLayoutContainer.defaultProps = {
-	sx: {
-		px: ['16px', '32px', '32px', '16px'],
-		py: ['16px', '32px', '32px', '16px'],
-	},
+/** Centers modal content and applies the shared modal padding. */
+export const ModalLayoutContainer = ({
+	className,
+	children,
+	...props
+}: ModalLayoutContainerProps) => {
+	return (
+		<div
+			className={cn(
+				'relative mx-auto w-full max-w-[668px] px-4 py-4 sm:px-8 sm:py-8 md:px-8 md:py-8 lg:px-4 lg:py-4',
+				className
+			)}
+			{...props}
+		>
+			{children}
+		</div>
+	)
 }

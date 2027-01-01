@@ -1,4 +1,3 @@
-import styled from '@emotion/styled'
 import {
 	Button,
 	OverflowTip,
@@ -13,20 +12,13 @@ import {
 import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { NFT } from 'services/api/walletNFTsService'
-import { Flex } from 'theme-ui'
 import getShortText from 'utils/js/getShortText'
-import useInfiniteData from 'utils/react/useInfiniteData'
+import useInfiniteData from 'hooks/react/useInfiniteData'
 import { asStringArray } from 'utils/js/asStringArray'
 
 interface RecipientTableProps {
 	nfts: (NFT & { recipient: string })[]
 }
-
-const Container = styled(Flex)`
-	flex-direction: column;
-	padding-bottom: 8px;
-	width: 100%;
-`
 
 export default function RecipientTable({ nfts }: RecipientTableProps) {
 	const { t } = useTranslation(['send'])
@@ -43,7 +35,7 @@ export default function RecipientTable({ nfts }: RecipientTableProps) {
 	})
 
 	return (
-		<Container>
+		<div className='flex flex-col pb-2 w-full'>
 			<Table>
 				<TableHead>
 					<TableHeadRow>
@@ -62,34 +54,26 @@ export default function RecipientTable({ nfts }: RecipientTableProps) {
 									</OverflowTip>
 								</TableBodyRowCell>
 								<TableBodyRowCell>
-									<Flex
-										sx={{
-											justifyContent: 'flex-start',
-										}}
-									>
+									<div className='flex justify-start'>
 										{getShortText(nft?.collectionAddress ?? '', 10)}
-									</Flex>
+									</div>
 								</TableBodyRowCell>
 
 								<TableBodyRowCell>
-									<Flex
-										sx={{
-											justifyContent: 'flex-start',
-										}}
-									>
+									<div className='flex justify-start'>
 										{nft?.tokenId ?? ''}
-									</Flex>
+									</div>
 								</TableBodyRowCell>
 							</TableBodyRow>
 						)
 					})}
 				</TableBody>
 			</Table>
-			<Flex sx={{ mt: '8px' }}>
+			<div className='flex mt-2'>
 				<Button disabled={!hasMore} fullWidth variant='dark' onClick={loadMore}>
 					{t('common:show-more')}
 				</Button>
-			</Flex>
-		</Container>
+			</div>
+		</div>
 	)
 }

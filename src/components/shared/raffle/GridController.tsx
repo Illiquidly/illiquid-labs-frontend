@@ -1,27 +1,15 @@
-import { Loader } from 'components/ui'
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { SupportedCollectionGetResponse } from 'services/api/supportedCollectionsService'
 import { NFT } from 'services/api/walletNFTsService'
-import { Box, Flex } from 'theme-ui'
 import * as ROUTES from 'constants/routes'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-
-import useAddress from 'hooks/useAddress'
-import { FAVORITES_RAFFLES } from 'constants/useQueryKeys'
 import { Raffle } from 'services/api/rafflesService'
-import {
-	FavoriteRaffleResponse,
-	FavoriteRafflesService,
-} from 'services/api/favoriteRafflesService'
+import { FavoriteRaffleResponse } from 'services/api/favoriteRafflesService'
+import useFavoriteRaffleMutations from 'hooks/query/useFavoriteRaffleMutations'
 import moment from 'moment'
-import { getNetworkName } from 'utils/blockchain/terraUtils'
+import { GRID_TYPE, ListingGrid } from '../listing-grid'
 import { ListingCard } from './listing-card'
 
-export enum GRID_TYPE {
-	SMALL = 0,
-	BIG = 1,
-}
+export { GRID_TYPE }
 
 interface GridControllerProps {
 	raffles: Raffle[]
@@ -31,27 +19,6 @@ interface GridControllerProps {
 	favoriteRaffles?: FavoriteRaffleResponse[]
 }
 
-const stylesByGrid = {
-	[GRID_TYPE.SMALL]: {
-		gridTemplateColumns: [
-			'1fr',
-			'repeat(auto-fill, minmax(332px, 1fr))',
-			'repeat(auto-fill, minmax(245px, 1fr))',
-		],
-		gridColumnGap: ['16px', '25px', '14px'],
-		gridRowGap: ['8px', '16px', '18px'],
-	},
-	[GRID_TYPE.BIG]: {
-		gridTemplateColumns: [
-			'1fr',
-			'repeat(auto-fill, minmax(332px, 1fr))',
-			'repeat(auto-fill, minmax(225px, 1fr))',
-		],
-		gridColumnGap: ['16px', '25px', '14px'],
-		gridRowGap: ['8px', '16px', '18px'],
-	},
-}
-
 function GridController({
 	raffles,
 	gridType = GRID_TYPE.SMALL,
@@ -59,57 +26,10 @@ function GridController({
 	isLoading,
 	favoriteRaffles,
 }: GridControllerProps) {
-	const { t } = useTranslation()
-
-	const networkName = getNetworkName()
-
-	const myAddress = useAddress()
-
-	const queryClient = useQueryClient()
-
-	const updateFavoriteRaffleState = (data: FavoriteRaffleResponse) =>
-		queryClient.setQueryData(
-			[FAVORITES_RAFFLES, networkName, myAddress],
-			(old: any) => [...old.filter(o => o.id !== data.id), data]
-		)
-
-	const { mutate: addFavoriteRaffle } = useMutation(
-		FavoriteRafflesService.addFavoriteRaffle,
-		{
-			onSuccess: updateFavoriteRaffleState,
-		}
-	)
-
-	const { mutate: removeFavoriteRaffle } = useMutation(
-		FavoriteRafflesService.removeFavoriteRaffle,
-		{
-			onSuccess: updateFavoriteRaffleState,
-		}
-	)
-
-	if (isLoading) {
-		return (
-			<Flex
-				sx={{
-					marginTop: '240px',
-					alignItems: 'center',
-					justifyContent: 'center',
-				}}
-			>
-				<Loader loadingText={t('common:loading')} />
-			</Flex>
-		)
-	}
+	const { toggleFavoriteRaffle } = useFavoriteRaffleMutations()
 
 	return (
-		<Flex
-			sx={{
-				display: 'grid',
-				width: [null, null, '100%'],
-				overflow: 'auto',
-				...stylesByGrid[gridType],
-			}}
-		>
+		<ListingGrid gridType={gridType} isLoading={isLoading}>
 			{raffles.map(
 				({
 					id,
@@ -129,14 +49,9 @@ function GridController({
 						)
 					)
 
-					const toggleLike = () =>
-						({ addFavoriteRaffle, removeFavoriteRaffle }[
-							liked ? 'removeFavoriteRaffle' : 'addFavoriteRaffle'
-						]({
-							network: networkName,
-							raffleId: [Number(raffleId)],
-							user: myAddress,
-						}))
+					const toggleLike = () => {
+						toggleFavoriteRaffle(raffleId, liked)
+					}
 
 					const ticketsSold = (participants ?? []).reduce(
 						(a, b) => a + b.ticketNumber,
@@ -160,7 +75,7 @@ function GridController({
 						(raffleOptions?.maxParticipantNumber ?? 0) - ticketsSold
 
 					return (
-						<Box key={raffleId}>
+						<div key={raffleId}>
 							<ListingCard
 								state={state}
 								winner={winner}
@@ -196,11 +111,11 @@ function GridController({
 									.toDate()}
 								isSmall={gridType === GRID_TYPE.BIG}
 							/>
-						</Box>
+						</div>
 					)
 				}
 			)}
-		</Flex>
+		</ListingGrid>
 	)
 }
 

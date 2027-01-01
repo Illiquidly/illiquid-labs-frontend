@@ -1,7 +1,6 @@
 import { LunaIcon, TwitterIcon } from 'assets/icons/mixed'
 import ConfirmListingSuccessImage from 'assets/images/ConfirmListingSuccessImage'
 import If from 'components/core/if-statement'
-import { theme } from 'constants/theme'
 import { Button } from 'components/ui/button'
 import { Chip } from 'components/ui/chip'
 import { CopyField } from 'components/shared'
@@ -9,7 +8,6 @@ import { NFTCard } from 'components/shared/nft-card'
 import { useTranslation } from 'next-i18next/pages'
 import { Dispatch, ReactNode, SetStateAction } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { Box, Flex } from 'theme-ui'
 import { noop } from 'lodash'
 
 import { TwitterShareButton } from 'react-share'
@@ -52,10 +50,10 @@ const StepHeader = ({ children, onEditClick }: StepHeaderProps) => {
 	const { t } = useTranslation(['common'])
 
 	return (
-		<Flex style={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
+		<div className='flex justify-between items-baseline'>
 			{children}
 			<EditButton onClick={onEditClick}>{t('common:edit')}</EditButton>
-		</Flex>
+		</div>
 	)
 }
 
@@ -65,22 +63,15 @@ const SuccessScreen = ({ setStep }: SuccessScreenProps) => {
 	const loanDetailsUrl = getValues('loanDetailsUrl')
 
 	return (
-		<Flex sx={{ flexDirection: 'column', gap: '16px' }}>
-			<ContentCard sx={{ padding: ['16px 12px 32px', '24px 12px 40px'] }}>
-				<Flex
-					sx={{
-						margin: 'auto',
-						alignItems: 'center',
-						flexDirection: 'column',
-						maxWidth: '314px',
-					}}
-				>
+		<div className='flex flex-col gap-4'>
+			<ContentCard className='px-3 pt-4 pb-8 sm:pt-6 sm:pb-10'>
+				<div className='m-auto flex items-center flex-col max-w-[314px]'>
 					<ConfirmListingSuccessImage />
 					<SuccessTitle>{t('loan:confirm-listing.congratulations')}</SuccessTitle>
 					<SuccessMessage>
 						{t('loan:confirm-listing.congratulations-message')}
 					</SuccessMessage>
-					<Flex sx={{ justifyContent: 'center', gap: '12px' }}>
+					<div className='flex justify-center gap-3'>
 						<Button
 							variant='primary'
 							onClick={() => {
@@ -95,33 +86,26 @@ const SuccessScreen = ({ setStep }: SuccessScreenProps) => {
 							url={loanDetailsUrl}
 						>
 							<Button onClick={e => e.preventDefault()} variant='dark'>
-								<Flex pr={2}>
-									<TwitterIcon fill={theme.colors.natural50} />
-								</Flex>
+								<div className='pr-2'>
+									<TwitterIcon fill='#F9FAFB' />
+								</div>
 								{t('common:tweet')}
 							</Button>
 						</TwitterShareButton>
-					</Flex>
-				</Flex>
+					</div>
+				</div>
 			</ContentCard>
-			<ContentCard
-				sx={{
-					padding: ['16px 16px 28px', '24px 24px 36px'],
-					display: 'flex',
-					flexDirection: 'column',
-					gap: '36px',
-				}}
-			>
-				<Box>
+			<ContentCard className='px-4 pt-4 pb-7 sm:px-6 sm:pt-6 sm:pb-9 flex flex-col gap-9'>
+				<div>
 					<SuccessLabel>{t('loan:confirm-listing.your-listing-url')}</SuccessLabel>
 					<CopyField data={`${watch('loanDetailsUrl')}`} />
-				</Box>
-				<Box>
+				</div>
+				<div>
 					<SuccessLabel>{t('loan:confirm-listing.transaction-id')}</SuccessLabel>
 					<CopyField data={`${watch('terraFinderUrl')}`} />
-				</Box>
+				</div>
 			</ContentCard>
-		</Flex>
+		</div>
 	)
 }
 
@@ -159,7 +143,7 @@ export const ConfirmListing = ({
 						</ContentCardSubtitle>
 
 						{/* WHAT YOU ARE OFFERING */}
-						<Box>
+						<div>
 							<StepHeader
 								onEditClick={() => setStep(CREATE_TRADE_LISTING_FORM_STEPS.SELECT_NFTS)}
 							>
@@ -186,10 +170,10 @@ export const ConfirmListing = ({
 									)
 								})}
 							</NFTCardsContainer>
-						</Box>
+						</div>
 
 						{/* COMMENTS */}
-						<Box>
+						<div>
 							<StepHeader
 								onEditClick={() =>
 									setStep(CREATE_TRADE_LISTING_FORM_STEPS.TRADE_DETAILS)
@@ -197,11 +181,11 @@ export const ConfirmListing = ({
 							>
 								<StepTitle>{t('loan:confirm-listing.loan-details')}</StepTitle>
 							</StepHeader>
-							<Flex pb='24px' sx={{ gap: 8, flexWrap: 'wrap' }}>
+							<div className='flex pb-6 gap-2 flex-wrap'>
 								<Chip isViewMode>
-									<Flex sx={{ mr: '2px', alignItems: 'center' }}>
+									<div className='flex mr-0.5 items-center'>
 										<LunaIcon />
-									</Flex>
+									</div>
 									{tokenAmount} {tokenName}
 								</Chip>
 								<Chip isViewMode>
@@ -210,11 +194,11 @@ export const ConfirmListing = ({
 								<Chip isViewMode>
 									{t('loan:confirm-listing.day-loan', { day: loanPeriod })}
 								</Chip>
-							</Flex>
-						</Box>
+							</div>
+						</div>
 
 						{/* COMMENTS */}
-						<Box>
+						<div>
 							<StepHeader
 								onEditClick={() =>
 									setStep(CREATE_TRADE_LISTING_FORM_STEPS.TRADE_DETAILS)
@@ -222,14 +206,14 @@ export const ConfirmListing = ({
 							>
 								<StepTitle>{t('loan:confirm-listing.comments')}</StepTitle>
 							</StepHeader>
-							<Box pb='24px' style={{ width: 'fit-content' }}>
+							<div className='pb-6 w-fit'>
 								{selectedComment ? (
 									<Chip isViewMode>{`"${selectedComment}"`}</Chip>
 								) : (
 									<NoContent>{t('loan:confirm-listing.no-content-comments')}</NoContent>
 								)}
-							</Box>
-						</Box>
+							</div>
+						</div>
 					</ContentCard>
 
 					{/* Footer Navigation Section */}

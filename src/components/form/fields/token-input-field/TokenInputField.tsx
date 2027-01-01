@@ -1,5 +1,4 @@
 import React from 'react'
-import { Flex } from 'theme-ui'
 import { TokenInput } from 'components/ui'
 import {
 	FieldContainer,
@@ -28,9 +27,9 @@ const TokenInputField = ({ fieldError, label, forwardedRef, ...props }) => {
 	return (
 		<FieldContainer>
 			<FieldLabel>{label}</FieldLabel>
-			<Flex sx={{ height: '42px' }}>
+			<div className='flex h-[42px]'>
 				<TokenInput ref={inputRef} {...props} />
-			</Flex>
+			</div>
 			<FieldError>{fieldError || null}</FieldError>
 		</FieldContainer>
 	)

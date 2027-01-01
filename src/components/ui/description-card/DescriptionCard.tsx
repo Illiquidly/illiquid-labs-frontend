@@ -1,45 +1,46 @@
-import styled from '@emotion/styled'
-import { Flex } from 'theme-ui'
+import React from 'react'
+import { cn } from 'utils/cn'
 
-export const StyledDescriptionCard = styled(Flex)`
-	border-radius: 8px;
-	flex-direction: column;
-	gap: 2px;
-	width: 100%;
-	position: relative;
-`
+export const StyledDescriptionCard = ({
+	className,
+	...props
+}: React.HTMLAttributes<HTMLDivElement>) => (
+	<div
+		className={cn(
+			'flex rounded-button flex-col gap-0.5 w-full relative',
+			className
+		)}
+		{...props}
+	/>
+)
 
-export const StyledDescriptionCardItem = styled(Flex)`
-	overflow: hidden;
-	gap: 4px;
-	background: ${props => props.theme.colors.dark300};
-	width: 100%;
-	min-height: 40px;
-	align-items: center;
-	padding: 8px;
-	font-size: 14px;
-	line-height: 16px;
-	color: ${props => props.theme.colors.gray600};
+export const StyledDescriptionCardItem = ({
+	className,
+	...props
+}: React.HTMLAttributes<HTMLDivElement>) => (
+	<div
+		className={cn(
+			'flex overflow-hidden gap-1 bg-dark300 w-full min-h-10 items-center p-2 text-sm leading-4 text-gray600 first-of-type:rounded-t last-of-type:rounded-b',
+			className
+		)}
+		{...props}
+	/>
+)
 
-	&:first-of-type {
-		border-radius: 4px 4px 0 0;
-	}
-
-	&:last-of-type {
-		border-radius: 0 0 4px 4px;
-	}
-`
-
-export function DescriptionCard({ children, ...props }) {
+export function DescriptionCard({
+	children,
+	...props
+}: React.HTMLAttributes<HTMLDivElement>) {
 	return <StyledDescriptionCard {...props}>{children}</StyledDescriptionCard>
 }
 
-export function DescriptionCardItem({ children, ...props }) {
+export function DescriptionCardItem({
+	children,
+	...props
+}: React.HTMLAttributes<HTMLDivElement>) {
 	return (
 		<StyledDescriptionCardItem {...props}>
-			<Flex sx={{ width: '100%', overflow: 'hidden', alignItems: 'center' }}>
-				{children}
-			</Flex>
+			<div className='flex w-full overflow-hidden items-center'>{children}</div>
 		</StyledDescriptionCardItem>
 	)
 }

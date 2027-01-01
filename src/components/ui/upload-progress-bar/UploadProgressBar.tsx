@@ -1,59 +1,6 @@
-import styled from '@emotion/styled'
 import { CheckCircleIcon, CloseIcon, DocumentIcon } from 'assets/icons/mixed'
 import { noop } from 'lodash'
 import React from 'react'
-import { Box, Flex, IconButton } from 'theme-ui'
-
-const Container = styled(Flex)`
-	flex: 1;
-	align-items: center;
-
-	padding: 18px 20px;
-	background: rgba(255, 255, 255, 0.05);
-
-	border: 1px solid rgba(255, 255, 255, 0.1);
-
-	box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.06), 0px 1px 3px rgba(0, 0, 0, 0.1);
-	border-radius: 8px;
-`
-
-const Content = styled(Flex)`
-	flex: 1;
-	gap: 20px;
-`
-
-const Title = styled(Box)`
-	font-family: 'Inter';
-	font-style: normal;
-	font-weight: 400;
-	font-size: 14px;
-	line-height: 20px;
-
-	color: rgba(255, 255, 255, 0.7);
-`
-
-const ProgressBarContainer = styled(Flex)`
-	background: rgba(255, 255, 255, 0.05);
-	border-radius: 12px;
-	overflow: hidden;
-	height: 8px;
-	width: 100%;
-`
-
-const ProgressPercentage = styled(Box)`
-	font-family: 'Inter';
-	font-style: normal;
-	font-weight: 500;
-	font-size: 14px;
-	line-height: 20px;
-	margin-left: 4px;
-`
-
-const CloseCircle = styled(Flex)`
-	background: ${props => props.theme.colors.gray400};
-	border-radius: 100%;
-	padding: 5px;
-`
 
 interface UploadProgressBarProps {
 	title?: string
@@ -67,43 +14,43 @@ function UploadProgressBar({
 	onDismiss,
 }: UploadProgressBarProps) {
 	return (
-		<Container>
-			<Content>
-				<Flex sx={{ alignItems: 'center' }}>
+		<div className='flex flex-1 items-center px-5 py-[18px] bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.1)] shadow-[0px_1px_2px_rgba(0,0,0,0.06),0px_1px_3px_rgba(0,0,0,0.1)] rounded-button'>
+			<div className='flex flex-1 gap-5'>
+				<div className='flex items-center'>
 					{(progress ?? 0) < 100 ? <DocumentIcon /> : <CheckCircleIcon />}
-				</Flex>
-				<Flex sx={{ flexDirection: 'column', flex: 1 }}>
-					<Flex
-						sx={{
-							flex: 1,
-							alignItems: 'center',
-							gap: '12px',
-						}}
-					>
-						<Title>{title}</Title>
-						<IconButton type='button' onClick={onDismiss} sx={{ padding: '0px' }}>
-							<CloseCircle>
+				</div>
+				<div className='flex flex-col flex-1'>
+					<div className='flex flex-1 items-center gap-3'>
+						<div className="font-[Inter] not-italic font-normal text-sm leading-5 text-[rgba(255,255,255,0.7)]">
+							{title}
+						</div>
+						<button type='button' onClick={onDismiss} className='p-0'>
+							<div className='flex bg-gray400 rounded-full p-[5px]'>
 								<CloseIcon width={10} height={10} />
-							</CloseCircle>
-						</IconButton>
-					</Flex>
-					<Flex sx={{ flex: 1, alignItems: 'center' }}>
-						<ProgressBarContainer>
-							<Flex
-								sx={{
+							</div>
+						</button>
+					</div>
+					<div className='flex flex-1 items-center'>
+						<div className='flex bg-[rgba(255,255,255,0.05)] rounded-xl overflow-hidden h-2 w-full'>
+							<div
+								className='flex'
+								style={{
 									width: `${progress ?? 0}%`,
-									background: (progress ?? 0) < 100 ? 'primary200' : 'success100',
+									background:
+										(progress ?? 0) < 100 ? '#4A87FF' : '#22C55E',
 								}}
 							/>
-						</ProgressBarContainer>
+						</div>
 
-						<Box>
-							<ProgressPercentage>{`${progress}%`}</ProgressPercentage>
-						</Box>
-					</Flex>
-				</Flex>
-			</Content>
-		</Container>
+						<div>
+							<div className="font-[Inter] not-italic font-medium text-sm leading-5 ml-1">
+								{`${progress}%`}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
 	)
 }
 

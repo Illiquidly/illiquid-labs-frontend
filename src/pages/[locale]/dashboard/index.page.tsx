@@ -1,6 +1,5 @@
 import React from 'react'
 import { useTranslation } from 'next-i18next/pages'
-import { Flex } from 'theme-ui'
 import { parseAsStringEnum, useQueryState } from 'nuqs'
 import { makeStaticPaths, makeStaticProps } from 'lib/getStatic'
 import {
@@ -63,16 +62,9 @@ export default function Dashboard() {
 	return (
 		<Page title={t('common:title')}>
 			<LayoutContainer>
-				<Flex sx={{ flexDirection: 'column', pt: ['12px', '32px'] }}>
+				<div className='flex flex-col pt-3 sm:pt-8'>
 					<Title>{t('dashboard:watch-list.title')}</Title>
-					<Flex
-						sx={{
-							justifyContent: 'space-between',
-							maxWidth: [null, null, '410px'],
-							my: '12px',
-							mb: '24px',
-						}}
-					>
+					<div className='flex justify-between md:max-w-[410px] my-3 mb-6'>
 						<Tabs
 							onChange={e => setFeature(e.target.value as FEATURE_TYPE)}
 							value={feature}
@@ -84,8 +76,8 @@ export default function Dashboard() {
 								</Tab>
 							))}
 						</Tabs>
-					</Flex>
-					<Flex sx={{ mb: ['24px', '24px'] }}>
+					</div>
+					<div className='flex mb-6'>
 						<If condition={feature === FEATURE_TYPE.trade}>
 							<WatchListTrade />
 						</If>
@@ -95,16 +87,10 @@ export default function Dashboard() {
 						<If condition={feature === FEATURE_TYPE.loan}>
 							<WatchListLoans />
 						</If>
-					</Flex>
+					</div>
 
 					<Title>{t('dashboard:activity.title')}</Title>
-					<Flex
-						sx={{
-							justifyContent: 'space-between',
-							maxWidth: [null, null, '410px'],
-							my: '24px',
-						}}
-					>
+					<div className='flex justify-between md:max-w-[410px] my-6'>
 						<Tabs
 							onChange={e => setActivityType(e.target.value as ACTIVITY_TYPE)}
 							value={activityType}
@@ -117,7 +103,7 @@ export default function Dashboard() {
 								{t(`dashboard:${feature}s.activity.outgoing`)}
 							</Tab>
 						</Tabs>
-					</Flex>
+					</div>
 					<SectionTitle />
 					<If condition={feature === FEATURE_TYPE.trade}>
 						<>
@@ -149,7 +135,7 @@ export default function Dashboard() {
 							)}
 						</>
 					</If>
-				</Flex>
+				</div>
 			</LayoutContainer>
 		</Page>
 	)

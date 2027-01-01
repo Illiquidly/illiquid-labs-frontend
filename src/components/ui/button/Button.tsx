@@ -1,13 +1,13 @@
-import { useTheme } from '@emotion/react'
-import styled from '@emotion/styled'
 import { withForwardRef } from 'hoc'
 import { noop } from 'lodash'
 import React, { MouseEventHandler } from 'react'
+import { cn } from 'utils/cn'
+import { SxStyleObject, useSx } from '../sx'
 import {
-	Button as ThemeUIButton,
-	ThemeUIStyleObject,
-	ButtonProps as ThemeUIButtonProps,
-} from 'theme-ui'
+	BUTTON_BASE_CLASS,
+	BUTTON_SIZE_CLASS,
+	BUTTON_VARIANT_CLASS,
+} from './buttonStyles'
 
 export type ButtonTypeVariants =
 	| 'primary'
@@ -20,10 +20,11 @@ export type ButtonTypeVariants =
 
 export type ButtonSizeVariants = 'small' | 'medium' | 'large' | 'extraLarge'
 
-export interface ButtonProps {
+export interface ButtonProps
+	extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
 	fullWidth?: boolean
 	disabled?: boolean
-	sx?: ThemeUIStyleObject
+	sx?: SxStyleObject
 	forwardedRef?: React.LegacyRef<HTMLButtonElement | HTMLAnchorElement>
 
 	variant?: ButtonTypeVariants
@@ -37,22 +38,29 @@ export interface ButtonProps {
 	onClick?: MouseEventHandler<HTMLButtonElement>
 }
 
-const StyledButton = styled(ThemeUIButton, {
-	shouldForwardProp: prop => prop !== 'fullWidth',
-})<ButtonProps>`
-	${props => (props.fullWidth ? 'flex: 1' : '')}
-`
+/** Horizontal offset wrapper for a button start icon. */
+export const StartIconContainer = ({
+	children,
+	className,
+	...props
+}: React.HTMLAttributes<HTMLSpanElement>) => (
+	<span className={cn('mr-[11px]', className)} {...props}>
+		{children}
+	</span>
+)
 
-export const StartIconContainer = styled.span`
-	margin-right: 11px;
-`
+/** Horizontal offset wrapper for a button end icon. */
+export const EndIconContainer = ({
+	children,
+	className,
+	...props
+}: React.HTMLAttributes<HTMLSpanElement>) => (
+	<span className={cn('ml-[11px]', className)} {...props}>
+		{children}
+	</span>
+)
 
-export const EndIconContainer = styled.span`
-	margin-left: 11px;
-`
-const Button = (props: ButtonProps & ThemeUIButtonProps) => {
-	const theme = useTheme()
-
+const Button = (props: ButtonProps) => {
 	const {
 		startIcon,
 		endIcon,
@@ -60,25 +68,38 @@ const Button = (props: ButtonProps & ThemeUIButtonProps) => {
 		size = 'medium',
 		forwardedRef,
 		sx,
+		variant = 'primary',
+		fullWidth = false,
+		className,
+		style,
+		type = 'button',
 		...attrs
 	} = props
 
+	const sxProps = useSx(sx)
+
 	return (
-		<StyledButton
-			{...attrs}
-			ref={forwardedRef as React.Ref<HTMLButtonElement>}
-			sx={{
-				...theme.buttons.sizes[size],
-				...sx,
-			}}
-		>
-			{/* {loading ? <LoadingCircular size={16} /> : icon} */}
-			<>
+		<>
+			{sxProps.styleTag}
+			<button
+				{...attrs}
+				type={type}
+				ref={forwardedRef as React.Ref<HTMLButtonElement>}
+				className={cn(
+					BUTTON_BASE_CLASS,
+					BUTTON_SIZE_CLASS[size],
+					BUTTON_VARIANT_CLASS[variant],
+					fullWidth && 'flex-1',
+					className,
+					sxProps.className
+				)}
+				style={style}
+			>
 				{startIcon && <StartIconContainer>{startIcon}</StartIconContainer>}
 				{children}
 				{endIcon && <EndIconContainer>{endIcon}</EndIconContainer>}
-			</>
-		</StyledButton>
+			</button>
+		</>
 	)
 }
 
@@ -97,7 +118,4 @@ Button.defaultProps = {
 	sx: {},
 }
 
-export default withForwardRef<
-	HTMLButtonElement,
-	ButtonProps & ThemeUIButtonProps
->(Button)
+export default withForwardRef<HTMLButtonElement, ButtonProps>(Button)

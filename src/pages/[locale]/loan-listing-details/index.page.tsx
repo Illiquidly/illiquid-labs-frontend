@@ -1,11 +1,10 @@
 import React from 'react'
 import moment from 'moment'
-import { Box, Flex } from 'theme-ui'
 import { useTranslation } from 'next-i18next/pages'
 import NiceModal from '@ebay/nice-modal-react'
 import { sample } from 'lodash'
 import { useRouter } from 'next/router'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQueryClient } from '@tanstack/react-query'
 
 import {
 	AttributeCard as UIAttributeCard,
@@ -40,30 +39,21 @@ import {
 } from 'assets/icons/mixed'
 import useHeaderActions from 'hooks/useHeaderActions'
 import { NFT } from 'services/api/walletNFTsService'
-import { LoansService, SupportedCollectionsService } from 'services/api'
 import { asyncAction } from 'utils/js/asyncAction'
 
 import useAddress from 'hooks/useAddress'
-import {
-	FavoriteLoanResponse,
-	FavoriteLoansService,
-} from 'services/api/favoriteLoansService'
-import {
-	FAVORITES_LOANS,
-	LATEST_BLOCK,
-	LOAN,
-	LOAN_OFFERS,
-	VERIFIED_COLLECTIONS,
-} from 'constants/useQueryKeys'
+import useVerifiedCollections from 'hooks/query/useVerifiedCollections'
+import useFavoriteLoans from 'hooks/query/useFavoriteLoans'
+import useFavoriteLoanMutations from 'hooks/query/useFavoriteLoanMutations'
+import useLoanDetail from 'hooks/query/useLoanDetail'
+import useLatestBlockHeight from 'hooks/query/useLatestBlockHeight'
+import { LOAN_OFFERS } from 'constants/useQueryKeys'
 import useNameService from 'hooks/useNameService'
-import CreateLoanListing from 'components/shared/header-actions/create-loan-listing/CreateLoanListings'
+import { CreateListingHeader } from 'components/shared/header-actions/CreateListingHeader'
 import { LOAN_STATE } from 'services/api/loansService'
 import { fromIPFSImageURLtoImageURL } from 'utils/blockchain/ipfs'
 import { BLOCKS_PER_DAY } from 'constants/core'
-import terraUtils, {
-	amountConverter,
-	getNetworkName,
-} from 'utils/blockchain/terraUtils'
+import { amountConverter } from 'utils/blockchain/terraUtils'
 
 import * as ROUTES from 'constants/routes'
 import { LoansContract } from 'services/blockchain'
@@ -91,79 +81,27 @@ export default function LoanListingDetails() {
 
 	const route = useRouter()
 
-	const networkName = getNetworkName()
-
 	const myAddress = useAddress()
 
 	const queryClient = useQueryClient()
 
 	const { loanId, borrower } = route.query ?? {}
 
-	const updateFavoriteLoanState = (data: FavoriteLoanResponse) =>
-		queryClient.setQueryData(
-			[FAVORITES_LOANS, networkName, myAddress],
-			(old: any) => [...old.filter(o => o.id !== data.id), data]
-		)
+	const { toggleFavoriteLoan } = useFavoriteLoanMutations()
 
-	const { mutate: addFavoriteLoan } = useMutation(
-		FavoriteLoansService.addFavoriteLoan,
-		{
-			onSuccess: updateFavoriteLoanState,
-		}
-	)
-
-	const { mutate: removeFavoriteLoan } = useMutation(
-		FavoriteLoansService.removeFavoriteLoan,
-		{
-			onSuccess: updateFavoriteLoanState,
-		}
-	)
-
-	const { data: verifiedCollections } = useQuery(
-		[VERIFIED_COLLECTIONS, networkName],
-		async () => SupportedCollectionsService.getSupportedCollections(networkName),
-		{
-			retry: true,
-		}
-	)
+	const { data: verifiedCollections } = useVerifiedCollections()
 
 	const {
 		data: loan,
 		isLoading,
 		refetch,
-	} = useQuery(
-		[LOAN, loanId, networkName],
-		async () =>
-			LoansService.getLoan(networkName, loanId as string, borrower as string),
-		{
-			retry: true,
-			refetchInterval: 60 * 1000,
-		}
-	)
+	} = useLoanDetail(loanId, borrower, {
+		refetchInterval: 60 * 1000,
+	})
 
-	const { data: latestBlockHeight } = useQuery(
-		[LATEST_BLOCK, networkName],
-		async () => terraUtils.getLatestBlockHeight(),
-		{
-			retry: true,
-			refetchInterval: 60 * 1000,
-		}
-	)
+	const { data: latestBlockHeight } = useLatestBlockHeight()
 
-	const { data: favoriteLoans } = useQuery(
-		[FAVORITES_LOANS, networkName, myAddress],
-		async () =>
-			FavoriteLoansService.getFavoriteLoans(
-				{ network: networkName },
-				{
-					users: [myAddress],
-				}
-			),
-		{
-			enabled: !!myAddress,
-			retry: true,
-		}
-	)
+	const { data: favoriteLoans } = useFavoriteLoans()
 
 	const [ownerInfo] = useNameService(loan?.borrower ? [loan?.borrower] : [])
 
@@ -183,7 +121,7 @@ export default function LoanListingDetails() {
 		}
 	}, [loan])
 
-	useHeaderActions(<CreateLoanListing />)
+	useHeaderActions(<CreateListingHeader href={ROUTES.LOAN_CREATE_LISTING} />)
 
 	const handleViewAllNFTs = async () => {
 		if (!loan) {
@@ -278,15 +216,9 @@ export default function LoanListingDetails() {
 		}
 	}
 
-	const toggleLike = () =>
-		({ addFavoriteLoan, removeFavoriteLoan }[
-			liked ? 'removeFavoriteLoan' : 'addFavoriteLoan'
-		]({
-			network: networkName,
-			loanId: [Number(loanId)],
-			borrower: borrower as string,
-			user: myAddress,
-		}))
+	const toggleLike = () => {
+		toggleFavoriteLoan(loanId as string, borrower as string, liked)
+	}
 
 	const ownerName =
 		ownerInfo?.extension?.publicName ?? ownerInfo?.extension?.name
@@ -301,16 +233,14 @@ export default function LoanListingDetails() {
 						<LoanHeaderActionsRow loan={loan} />
 						<Row>
 							{![LOAN_STATE.Published].includes(loanInfo?.state as LOAN_STATE) && (
-								<BlueWarning sx={{ width: '100%', height: '49px' }}>
+								<BlueWarning className='h-[49px] w-full'>
 									{t('loan-listings:item-not-available')}
 								</BlueWarning>
 							)}
 						</Row>
 
-						<Flex
-							sx={{ flexDirection: ['column', 'column', 'row'], gap: [0, 0, '32px'] }}
-						>
-							<Box sx={{ flex: [1, 1, 'unset'], width: ['unset', 'unset', '491px'] }}>
+						<div className='flex flex-col gap-0 md:flex-row md:gap-8'>
+							<div className='flex-1 md:w-[491px] md:flex-none'>
 								<ImageRow
 									nft={loanPreview?.cw721Coin}
 									imageUrl={loanPreview?.cw721Coin?.imageUrl ?? []}
@@ -320,18 +250,18 @@ export default function LoanListingDetails() {
 
 								<Row>
 									<Button fullWidth variant='dark' onClick={handleViewAllNFTs}>
-										<Flex sx={{ alignItems: 'center' }}>
+										<div className='flex items-center'>
 											<NFTPreviewImages
 												nfts={(loanInfo?.associatedAssets ?? [])
 													.filter(asset => asset.cw721Coin)
 													.map(({ cw721Coin }) => cw721Coin as NFT)}
 											/>
 											<div>{t('loan-listings:view-all-nfts')}</div>
-										</Flex>
+										</div>
 									</Button>
 								</Row>
-							</Box>
-							<Box sx={{ flex: 1 }}>
+							</div>
+							<div className='flex-1'>
 								<Row>
 									<DescriptionRow
 										isPrivate={false}
@@ -345,7 +275,7 @@ export default function LoanListingDetails() {
 								</Row>
 								{Boolean(loanPreview?.cw721Coin?.attributes?.length) && (
 									<Row>
-										<Flex sx={{ flexWrap: 'wrap', gap: '4.3px' }}>
+										<div className='flex flex-wrap gap-[4.3px]'>
 											{(loanPreview?.cw721Coin?.attributes ?? []).map(attribute => (
 												<UIAttributeCard
 													key={JSON.stringify(attribute)}
@@ -353,21 +283,14 @@ export default function LoanListingDetails() {
 													value={attribute.value}
 												/>
 											))}
-										</Flex>
+										</div>
 									</Row>
 								)}
 								<Row>
 									<DescriptionCard>
 										<DescriptionCardItem>
-											<Flex sx={{ alignItems: 'center' }}>
-												<Box
-													sx={{
-														width: '24px',
-														height: '24px',
-														borderRadius: '4px',
-														overflow: 'hidden',
-													}}
-												>
+											<div className='flex items-center'>
+												<div className='h-6 w-6 overflow-hidden rounded'>
 													{ownerInfo?.extension?.image ? (
 														<OwnerAvatarImg
 															src={fromIPFSImageURLtoImageURL(ownerInfo?.extension?.image)}
@@ -375,36 +298,24 @@ export default function LoanListingDetails() {
 													) : (
 														<AvatarIcon width='100%' height='100%' />
 													)}
-												</Box>
+												</div>
 												{ownerName && (
-													<Box sx={{ ml: '4px' }}>
+													<div className='ml-1'>
 														<OwnerName>{ownerName}</OwnerName>
-													</Box>
+													</div>
 												)}
-												<Box sx={{ ml: '4px', flex: 1 }}>{`''${comment ?? ''}''`}</Box>
-											</Flex>
+												<div className='ml-1 flex-1'>{`''${comment ?? ''}''`}</div>
+											</div>
 										</DescriptionCardItem>
 										<DescriptionCardItem>
 											<WalletIcon width='20px' height='20px' color='#fff' />
-											<Box
-												sx={{
-													ml: '9px',
-													flex: 1,
-												}}
-											>
-												{borrower ?? ''}
-											</Box>
+											<div className='ml-[9px] flex-1'>{borrower ?? ''}</div>
 										</DescriptionCardItem>
 										<DescriptionCardItem>
 											<CalendarIcon width='20px' height='20px' color='#fff' />
-											<Box
-												sx={{
-													ml: '9px',
-													flex: 1,
-												}}
-											>
+											<div className='ml-[9px] flex-1'>
 												{moment(loan?.loanInfo?.listDate).fromNow()}
-											</Box>
+											</div>
 										</DescriptionCardItem>
 									</DescriptionCard>
 								</Row>
@@ -467,9 +378,9 @@ export default function LoanListingDetails() {
 														loanInfo?.terms?.principle?.currency,
 												})}
 
-												<Box sx={{ ml: 8 }}>
+												<div className='ml-2'>
 													<LunaIcon />
-												</Box>
+												</div>
 											</AttributeValue>
 										</AttributeCard>
 										<AttributeCard>
@@ -499,9 +410,9 @@ export default function LoanListingDetails() {
 														loanInfo?.terms?.principle?.currency ??
 														'',
 												})}
-												<Box sx={{ ml: 8 }}>
+												<div className='ml-2'>
 													<LunaIcon />
-												</Box>
+												</div>
 											</AttributeValue>
 										</AttributeCard>
 									</AttributesCard>
@@ -545,9 +456,7 @@ export default function LoanListingDetails() {
 									[LOAN_STATE.Published].includes(
 										loan?.loanInfo?.state ?? ('' as LOAN_STATE)
 									) && (
-										<Row
-											sx={{ gap: ['8px'], flexDirection: ['column', 'column', 'row'] }}
-										>
+										<Row className='gap-2 flex-col md:flex-row'>
 											<Button
 												size='extraLarge'
 												fullWidth
@@ -566,18 +475,18 @@ export default function LoanListingDetails() {
 											</LinkButton>
 										</Row>
 									)}
-							</Box>
-						</Flex>
+							</div>
+						</div>
 
 						<Row>
-							<Flex sx={{ flex: 1, flexDirection: 'column' }}>
-								<Box sx={{ padding: '8px 0' }}>
+							<div className='flex flex-1 flex-col'>
+								<div className='py-2'>
 									<ParticipantsTitle>
 										{t('loan-listings:loan-offers.title')}
 									</ParticipantsTitle>
-								</Box>
+								</div>
 								<LoanOffersTable refetchLoan={refetch} loan={loan} />
-							</Flex>
+							</div>
 						</Row>
 						<LoanListingsYouMightLike
 							search={
@@ -589,11 +498,9 @@ export default function LoanListingDetails() {
 						/>
 					</>
 				) : (
-					<Flex
-						sx={{ height: '100vh', alignItems: 'center', justifyContent: 'center' }}
-					>
+					<div className='flex h-screen items-center justify-center'>
 						<Loader />
-					</Flex>
+					</div>
 				)}
 			</LayoutContainer>
 		</Page>

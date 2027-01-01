@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import { Text } from 'theme-ui'
 import { useTranslation } from 'next-i18next/pages'
 import NiceModal from '@ebay/nice-modal-react'
 import { yupResolver } from '@hookform/resolvers/yup'
@@ -42,7 +41,7 @@ import { LoansService } from 'services/api/loansService'
 import { TxBroadcastingModal } from 'components/shared'
 import { LayoutContainer, Page } from 'components/layout'
 import { MobileSteps, Steps } from 'components/ui'
-import { ExitCreateLoanListing } from 'components/shared/header-actions/exit-create-loan-listing'
+import { ExitHeaderButton } from 'components/shared/header-actions/ExitHeaderButton'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 import { asStringArray } from 'utils/js/asStringArray'
 
@@ -52,7 +51,7 @@ export { getStaticPaths, getStaticProps }
 
 export default function Loan() {
 	const { t } = useTranslation(['common', 'loan'])
-	useHeaderActions(<ExitCreateLoanListing />)
+	useHeaderActions(<ExitHeaderButton href={ROUTES.LOAN_LISTINGS} labelKey='common:exit-create-listing' />)
 	const [selectNFTsLabel, loanDetailsLabel, confirmListingLabel]: Array<string> =
 		asStringArray(t('loan:steps', {
 			returnObjects: true,
@@ -152,9 +151,9 @@ export default function Loan() {
 						</HeaderTitleContainer>
 						{/* Only Mobile And Tablet */}
 						<HeaderSubtitleContainer>
-							<Text color='gray1000' variant='textMdBold'>
+							<span className='text-gray1000 text-base font-bold leading-6'>
 								{`${step}/${steps.length}`}
-							</Text>
+							</span>
 						</HeaderSubtitleContainer>
 					</HeaderContainer>
 

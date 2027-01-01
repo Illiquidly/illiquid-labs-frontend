@@ -1,90 +1,58 @@
-import styled from '@emotion/styled'
-import { Box, Flex } from 'theme-ui'
+import { HTMLAttributes } from 'react'
+import { cn } from 'utils/cn'
 
-export const ModalContainer = styled.div`
-	display: flex;
-	width: 100%;
-	min-height: 100%;
-	border-radius: 12px;
-	background: rgba(0, 0, 0, 0.7);
-`
+export {
+	ModalBodySpaced as ModalBody,
+	ModalContainer,
+	ModalContent,
+	ModalHeader,
+	Subtitle,
+	Title,
+} from 'components/listing-modals'
 
-export const ModalContent = styled.div`
-	display: flex;
-	flex-direction: column;
-	border-radius: 12px;
-	border: 1px solid transparent;
-	position: relative;
-	overflow: hidden;
-	margin-top: 80px;
-	background: ${props => props.theme.colors.dark400};
-`
+/** Review summary card. */
+export const Card = ({
+	className,
+	...props
+}: HTMLAttributes<HTMLDivElement>) => (
+	<div
+		className={cn(
+			'flex w-full bg-dark300 shadow-small rounded-lg p-2.5',
+			className
+		)}
+		{...props}
+	/>
+)
 
-export const ModalHeader = styled.div`
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	font-size: 16px;
-	line-height: 20px;
-	height: 59px;
-	border-bottom: 1px solid ${props => props.theme.colors.dark500};
-	padding: 0 12px;
-	background: ${props => props.theme.colors.dark200};
-	font-weight: 600;
-`
+/** Review description row. */
+export const DescriptionCard = ({
+	className,
+	...props
+}: HTMLAttributes<HTMLDivElement>) => (
+	<Card className={cn('px-5 justify-between', className)} {...props} />
+)
 
-export const ModalBody = styled.div`
-	flex: 1;
-	display: flex;
-	flex-direction: column;
-	padding: 24px 12px;
-	overflow: auto;
-	gap: 24px;
-`
+/** Review description label. */
+export const DescriptionCardLabel = ({
+	className,
+	...props
+}: HTMLAttributes<HTMLDivElement>) => (
+	<div
+		className={cn(
+			"font-['Inter'] not-italic font-medium text-base leading-6 text-gray600",
+			className
+		)}
+		{...props}
+	/>
+)
 
-export const Title = styled.p`
-	font-weight: 600;
-	font-size: 16px;
-	line-height: 20px;
-	margin: 0;
-	margin-bottom: 4px;
-`
-
-export const Subtitle = styled.p`
-	font-family: 'Heebo';
-	font-style: normal;
-	font-weight: 400;
-	font-size: 14px;
-	line-height: 20px;
-	margin: 0;
-	color: ${props => props.theme.colors.gray700};
-`
-
-export const Card = styled(Flex)`
-	width: 100%;
-	background: ${props => props.theme.colors.dark300};
-
-	box-shadow: 0px 1px 2px rgba(16, 24, 40, 0.05);
-	border-radius: 8px;
-
-	padding: 10px;
-`
-
-export const DescriptionCard = styled(Card)`
-	padding: 10px 20px;
-	justify-content: space-between;
-`
-
-export const DescriptionCardLabel = styled(Box)`
-	font-family: 'Inter';
-	font-style: normal;
-	font-weight: 500;
-	font-size: 16px;
-	line-height: 24px;
-	color: ${props => props.theme.colors.gray600};
-`
-
-export const DescriptionCardContent = styled(DescriptionCardLabel)`
-	font-weight: 600;
-	color: ${props => props.theme.colors.gray1000};
-`
+/** Review description value. */
+export const DescriptionCardContent = ({
+	className,
+	...props
+}: HTMLAttributes<HTMLDivElement>) => (
+	<DescriptionCardLabel
+		className={cn('font-semibold text-gray1000', className)}
+		{...props}
+	/>
+)

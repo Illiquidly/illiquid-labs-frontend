@@ -1,13 +1,23 @@
 import React from 'react'
-import { Container } from './LayoutContainer.styled'
+import { cn } from 'utils/cn'
 
-interface Props {
+interface Props extends React.HTMLAttributes<HTMLDivElement> {
 	children: React.ReactNode
 }
 
-export const LayoutContainer = (props: Props) => {
-	const { children } = props
-	return <Container {...props}>{children}</Container>
+/** Centers page content and applies the shared horizontal layout padding. */
+export const LayoutContainer = ({ className, children, ...props }: Props) => {
+	return (
+		<div
+			className={cn(
+				'relative mx-auto w-full max-w-[1272px] px-4 sm:px-8 md:px-8 lg:px-4',
+				className
+			)}
+			{...props}
+		>
+			{children}
+		</div>
+	)
 }
 
 export default LayoutContainer

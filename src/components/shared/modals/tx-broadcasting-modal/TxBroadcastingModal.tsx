@@ -1,5 +1,4 @@
 import React from 'react'
-import { Flex, IconButton } from 'theme-ui'
 import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
@@ -19,20 +18,6 @@ import { TxReceipt } from 'services/blockchain/blockchain.interface'
 import { asyncAction } from 'utils/js/asyncAction'
 import getShortText from 'utils/js/getShortText'
 import { AxiosError } from 'axios'
-import {
-	ModalContainer,
-	ModalContent,
-	Title,
-	Subtitle,
-	TxHashText,
-	TxHashContainer,
-	HeaderErrorIconContainer,
-	HeaderSuccessIconContainer,
-	DividerLine,
-	CompleteSectionTitle,
-	CompleteSectionTxHash,
-	CompleteSectionSubtitle,
-} from './TxBroadcastingModal.styled'
 
 export interface TxBroadcastingModalProps {
 	transactionAction: Promise<TxReceipt>
@@ -45,6 +30,9 @@ interface TxBroadcastingErrorProps {
 	onClose: () => void
 }
 
+const txCloseButtonClassName =
+	'inline-flex items-center justify-center rounded-full bg-dark500 p-1'
+
 const TxBroadcastingError = ({
 	errorMessage,
 	// onTryAgain,
@@ -52,33 +40,31 @@ const TxBroadcastingError = ({
 }: TxBroadcastingErrorProps) => {
 	const { t } = useTranslation(['common'])
 	return (
-		<Flex sx={{ flexDirection: 'column' }}>
-			<Flex sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
-				<HeaderErrorIconContainer>
+		<div className='flex flex-col'>
+			<div className='flex items-center justify-between'>
+				<div className='flex h-11 w-11 items-center justify-center rounded-full bg-[rgba(255,255,255,0.1)]'>
 					<ModalErrorCircleIcon width='19.2px' height='19.2px' />
-				</HeaderErrorIconContainer>
-				<IconButton
-					sx={{
-						borderRadius: '100%',
-						background: 'dark500',
-					}}
-					onClick={onClose}
-				>
+				</div>
+				<button type='button' className={txCloseButtonClassName} onClick={onClose}>
 					<ModalCloseIcon />
-				</IconButton>
-			</Flex>
-			<Flex sx={{ mt: '8px' }}>
-				<Title>{t('common:failed')}</Title>
-			</Flex>
-			<Flex sx={{ mt: '12px' }}>
-				<Subtitle>{errorMessage}</Subtitle>
-			</Flex>
+				</button>
+			</div>
+			<div className='mt-2 flex'>
+				<div className="font-['Inter'] text-2xl font-semibold not-italic leading-[34px] text-gray1000">
+					{t('common:failed')}
+				</div>
+			</div>
+			<div className='mt-3 flex'>
+				<div className="break-words font-['Inter'] text-base font-normal not-italic leading-6 text-gray700">
+					{errorMessage}
+				</div>
+			</div>
 			{/* <Flex sx={{ mt: '20px' }}>
 				<Button fullWidth onClick={onTryAgain}>
 					{t('common:try-again')}
 				</Button>
 			</Flex> */}
-		</Flex>
+		</div>
 	)
 }
 
@@ -95,36 +81,35 @@ const TxBroadcastingProcessing = ({
 }: TxBroadcastingProcessingProps) => {
 	const { t } = useTranslation(['common'])
 	return (
-		<Flex sx={{ flexDirection: 'column' }}>
+		<div className='flex flex-col'>
 			{!txHash && (
-				<Flex sx={{ justifyContent: 'flex-end', alignItems: 'center' }}>
-					<IconButton
-						sx={{
-							borderRadius: '100%',
-							background: 'dark500',
-						}}
-						onClick={onClose}
-					>
+				<div className='flex items-center justify-end'>
+					<button type='button' className={txCloseButtonClassName} onClick={onClose}>
 						<ModalCloseIcon />
-					</IconButton>
-				</Flex>
+					</button>
+				</div>
 			)}
-			<Flex sx={{ justifyContent: 'center', marginTop: '48px' }}>
+			<div className='mt-12 flex justify-center'>
 				<Loader
 					size={28}
 					loadingText={
 						txHash ? t('common:processing') : t('common:waiting-for-terra-station')
 					}
 				/>
-			</Flex>
+			</div>
 			{txHash && (
-				<Flex sx={{ mt: '12px' }}>
-					<TxHashContainer onClick={() => window.open(terraFinderUrl, '_blank')}>
-						<TxHashText>{getShortText(txHash, 6)}</TxHashText>
-					</TxHashContainer>
-				</Flex>
+				<div className='mt-3 flex'>
+					<div
+						className='flex w-full cursor-pointer flex-row items-center justify-center rounded bg-dark400 px-3 py-1'
+						onClick={() => window.open(terraFinderUrl, '_blank')}
+					>
+						<div className="cursor-pointer font-['Inter'] text-xs font-normal not-italic leading-5 text-gray1000 underline">
+							{getShortText(txHash, 6)}
+						</div>
+					</div>
+				</div>
 			)}
-		</Flex>
+		</div>
 	)
 }
 
@@ -149,49 +134,52 @@ const TxBroadcastingComplete = ({
 }: TxBroadcastingCompleteProps) => {
 	const { t } = useTranslation(['common'])
 	return (
-		<Flex sx={{ flexDirection: 'column' }}>
-			<Flex sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
-				<HeaderSuccessIconContainer>
+		<div className='flex flex-col'>
+			<div className='flex items-center justify-between'>
+				<div className='flex h-11 w-11 items-center justify-center rounded-full bg-success400'>
 					<ModalSuccessCircleIcon width='20px' height='20px' />
-				</HeaderSuccessIconContainer>
-				<IconButton
-					sx={{
-						borderRadius: '100%',
-						background: 'dark500',
-					}}
-					onClick={onDone}
-				>
+				</div>
+				<button type='button' className={txCloseButtonClassName} onClick={onDone}>
 					<ModalCloseIcon />
-				</IconButton>
-			</Flex>
-			<Flex sx={{ mt: '8px' }}>
-				<Title>{t('common:complete')}</Title>
-			</Flex>
+				</button>
+			</div>
+			<div className='mt-2 flex'>
+				<div className="font-['Inter'] text-2xl font-semibold not-italic leading-[34px] text-gray1000">
+					{t('common:complete')}
+				</div>
+			</div>
 
-			<Flex sx={{ mt: '28px' }}>
-				<DividerLine />
-			</Flex>
+			<div className='mt-7 flex'>
+				<div className='flex h-px w-full bg-[rgba(255,255,255,0.1)]' />
+			</div>
 
-			<Flex sx={{ mt: '8px', justifyContent: 'space-between' }}>
-				<CompleteSectionTitle>{t('common:tx-hash')}</CompleteSectionTitle>
-				<CompleteSectionTxHash
+			<div className='mt-2 flex justify-between'>
+				<div className="font-['Inter'] text-base font-medium not-italic leading-6 text-dark500">
+					{t('common:tx-hash')}
+				</div>
+				<div
+					className="cursor-pointer font-['Inter'] text-base font-normal not-italic leading-6 text-primary100 underline"
 					onClick={() => window.open(terraFinderUrl, '_blank')}
 				>
 					{getShortText(txHash, 6)}
-				</CompleteSectionTxHash>
-			</Flex>
+				</div>
+			</div>
 
-			<Flex sx={{ mt: '8px', justifyContent: 'space-between' }}>
-				<CompleteSectionSubtitle>{t('common:fee')}</CompleteSectionSubtitle>
-				<CompleteSectionSubtitle>{fee}</CompleteSectionSubtitle>
-			</Flex>
+			<div className='mt-2 flex justify-between'>
+				<div className="font-['Inter'] text-base font-medium not-italic leading-6 text-gray1000">
+					{t('common:fee')}
+				</div>
+				<div className="font-['Inter'] text-base font-medium not-italic leading-6 text-gray1000">
+					{fee}
+				</div>
+			</div>
 
-			<Flex sx={{ mt: '20px' }}>
+			<div className='mt-5 flex'>
 				<Button fullWidth onClick={onDone}>
 					{t('common:done')}
 				</Button>
-			</Flex>
-		</Flex>
+			</div>
+		</div>
 	)
 }
 
@@ -241,8 +229,8 @@ const TxBroadcastingModal = NiceModal.create(
 
 		return (
 			<Modal isOverHeader isOpen={modal.visible} onCloseModal={modal.remove}>
-				<ModalContainer>
-					<ModalContent>
+				<div className='flex min-h-full w-full items-center justify-center rounded-xl bg-[rgba(0,0,0,0.7)] p-4'>
+					<div className='relative mt-20 flex max-w-[384px] flex-1 flex-col overflow-hidden rounded-xl border border-[rgba(255,255,255,0.1)] bg-dark100 px-6 pb-7 pt-6 shadow-[0px_2px_4px_-1px_rgba(0,0,0,0.06),0px_4px_6px_-1px_rgba(0,0,0,0.08)]'>
 						{error && !loading.broadcasting && !loading.send && (
 							<TxBroadcastingError
 								// onTryAgain={executeBlockchain}
@@ -265,8 +253,8 @@ const TxBroadcastingModal = NiceModal.create(
 								onDone={closeResolveModal}
 							/>
 						)}
-					</ModalContent>
-				</ModalContainer>
+					</div>
+				</div>
 			</Modal>
 		)
 	}

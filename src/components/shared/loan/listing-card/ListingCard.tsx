@@ -1,6 +1,4 @@
-import { VerifiedIcon } from 'assets/icons/16pt'
-import { HeartFilledIcon, HeartIcon, LunaIcon } from 'assets/icons/mixed'
-import ImagePlaceholder from 'assets/images/ImagePlaceholder'
+import { LunaIcon } from 'assets/icons/mixed'
 import { Link } from 'components/link'
 import { Badge } from 'components/ui'
 import { clamp } from 'lodash'
@@ -8,28 +6,16 @@ import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { LOAN_STATE } from 'services/api/loansService'
 import { NFT } from 'services/api/walletNFTsService'
-import { Box, Flex } from 'theme-ui'
 import { OverflowTip } from '../../../ui/overflow-tip'
-
 import {
-	AttributeCard,
-	AttributeName,
-	AttributeValue,
-	BottomImageArea,
-	CardContainer,
-	DescriptionSection,
-	Image,
-	ImageSection,
-	LikeIconContainer,
-	LineSection,
-	PreviewImage,
-	PreviewImageContainer,
-	PreviewNFTsSection,
-	ProgressBar,
-	RightTopImageArea,
-	Subtitle,
-	Title,
-} from './ListingCard.styled'
+	ListingAttributeCard,
+	ListingAttributeName,
+	ListingAttributeValue,
+	ListingCardContainer,
+	ListingCardImageChrome,
+	ListingCardMetaRow,
+	ListingCardNameRow,
+} from '../../listing-card'
 import LoanStateBadge from './LoanStateBadge'
 
 interface ListingCardProps extends NFT {
@@ -71,143 +57,96 @@ function ListingCard({
 	const { name, collectionName, imageUrl } = NFTProps
 	const { t } = useTranslation(['common', 'loans-listings'])
 
+	const handleLikeClick = (event: React.MouseEvent<HTMLDivElement>) => {
+		// disable link when clicking on like icon
+		event.preventDefault()
+		onLike(NFTProps)
+	}
+
+	const isInactiveLoan = [
+		LOAN_STATE.Inactive,
+		LOAN_STATE.Defaulted,
+		LOAN_STATE.Ended,
+	].includes(state)
+	const progress = isInactiveLoan ? 0 : clamp(defaultPercentage ?? 0, 0, 100)
+	const threshold = clamp(defaultThreshold ?? 0, 0, 100)
+	const progressColorClass =
+		progress > threshold ? 'bg-error200' : 'bg-success200'
+
 	return (
-		<Box sx={{ overflow: 'hidden' }}>
+		<div className='overflow-hidden'>
 			<Link href={href} disabled={disabled}>
-					<CardContainer>
-						<ImageSection>
-							{imageUrl?.every(img => img === '') ? (
-								<ImagePlaceholder width='61.56px' height='57.87px' />
-							) : (
-								<Image src={imageUrl ?? []} />
-							)}
-							<RightTopImageArea
-								onClick={e => {
-									// disable link when clicking on like icon
-									e.preventDefault()
-									onLike(NFTProps)
-								}}
-							>
-								<LikeIconContainer>
-									{liked ? (
-										<HeartFilledIcon width='18px' height='15.24px' />
-									) : (
-										<HeartIcon width='18px' height='15.24px' />
-									)}
-								</LikeIconContainer>
-							</RightTopImageArea>
-							{(nfts || []).length ? (
-								<BottomImageArea>
-									<PreviewNFTsSection>
-										{(nfts || []).slice(0, previewItemsLimit).map(nft => (
-											<PreviewImageContainer
-												key={`${nft.collectionAddress}_${nft.tokenId}`}
-											>
-												{nft?.imageUrl?.every(img => img === '') ? (
-													<ImagePlaceholder width='18px' height='18px' />
-												) : (
-													<PreviewImage src={nft?.imageUrl ?? []} />
-												)}
-											</PreviewImageContainer>
-										))}
-										{(nfts || []).slice(previewItemsLimit).length
-											? `+${(nfts || []).slice(previewItemsLimit).length}`
-											: ''}
-									</PreviewNFTsSection>
-								</BottomImageArea>
-							) : null}
-						</ImageSection>
-						<LineSection>
-							<ProgressBar
-								progress={
-									[LOAN_STATE.Inactive, LOAN_STATE.Defaulted, LOAN_STATE.Ended].includes(
-										state
-									)
-										? 0
-										: clamp(defaultPercentage ?? 0, 0, 100)
-								}
-								threshold={clamp(defaultThreshold ?? 0, 0, 100)}
-							/>
-						</LineSection>
-						<DescriptionSection>
-							<Flex>
-								<Flex sx={{ flex: 1 }}>
+				<ListingCardContainer>
+					<ListingCardImageChrome
+						imageUrl={imageUrl}
+						nfts={nfts}
+						liked={liked}
+						previewItemsLimit={previewItemsLimit}
+						onLikeClick={handleLikeClick}
+					/>
+					<div className='relative mt-2 flex flex-col overflow-hidden rounded border-[1.34px] border-dark500'>
+						<div
+							className={`h-[4.8px] ${progressColorClass}`}
+							style={{ width: `${progress}%` }}
+						/>
+					</div>
+					<div className='mt-2 flex h-[62px] flex-col justify-end'>
+						<ListingCardNameRow name={name} />
+						<ListingCardMetaRow collectionName={collectionName} verified={verified}>
+							{Boolean(nfts.length > 1) && (
+								<div className='ml-1 flex max-h-[18px]'>
 									<OverflowTip>
-										<Title>{name}</Title>
+										<Badge className='bg-primary200'>
+											{t('common:more-nfts', { count: nfts.length })}
+										</Badge>
 									</OverflowTip>
-								</Flex>
-							</Flex>
-							<Flex sx={{ alignItems: 'center' }}>
-								<OverflowTip>
-									<Subtitle>{collectionName}</Subtitle>
-								</OverflowTip>
-
-								{verified && (
-									<Box ml={['4px']} mt='6px'>
-										<VerifiedIcon width='17.27px' height='17.27px' />
-									</Box>
-								)}
-								<Flex sx={{ ml: 'auto' }}>
-									{Boolean(nfts.length > 1) && (
-										<Flex sx={{ ml: '4px', maxHeight: '18px' }}>
-											<OverflowTip>
-												<Badge bg='primary200'>
-													{t('common:more-nfts', { count: nfts.length })}
-												</Badge>
-											</OverflowTip>
-										</Flex>
-									)}
-
-									<LoanStateBadge loanState={state} />
-								</Flex>
-							</Flex>
-						</DescriptionSection>
-						<Flex sx={{ flexDirection: 'column', gap: '6px', height: '64px' }}>
-							<AttributeCard>
-								<Flex sx={{ width: '100%', justifyContent: 'space-between' }}>
-									<Flex sx={{ flexDirection: 'column' }}>
-										<AttributeName isSmall={isSmall}>
-											{t('loan-listings:borrow')}
-										</AttributeName>
-
-										<AttributeValue isSmall={isSmall}>
-											<OverflowTip>
-												<div>{borrowAmount}</div>
-											</OverflowTip>
-
-											<Box sx={{ ml: 8 }}>
-												<LunaIcon />
-											</Box>
-										</AttributeValue>
-									</Flex>
-									<Flex sx={{ flexDirection: 'column' }}>
-										<AttributeName isSmall={isSmall}>
-											{t('loan-listings:earn')}
-										</AttributeName>
-
-										<AttributeValue isSmall={isSmall}>
-											<OverflowTip>
-												<div>{t('loan-listings:apr', { apr })}</div>
-											</OverflowTip>
-										</AttributeValue>
-									</Flex>
-									<Flex sx={{ flexDirection: 'column' }}>
-										<AttributeName isSmall={isSmall}>
-											{t('loan-listings:time-frame')}
-										</AttributeName>
-
-										<AttributeValue isSmall={isSmall}>
-											<OverflowTip>
-												<div>{t('loan-listings:days', { count: timeFrame })}</div>
-											</OverflowTip>
-										</AttributeValue>
-									</Flex>
-								</Flex>
-							</AttributeCard>
-						</Flex>
-					</CardContainer>
+								</div>
+							)}
+							<LoanStateBadge loanState={state} />
+						</ListingCardMetaRow>
+					</div>
+					<div className='flex h-16 flex-col gap-1.5'>
+						<ListingAttributeCard>
+							<div className='flex w-full justify-between'>
+								<div className='flex flex-col'>
+									<ListingAttributeName isSmall={isSmall}>
+										{t('loan-listings:borrow')}
+									</ListingAttributeName>
+									<ListingAttributeValue isSmall={isSmall}>
+										<OverflowTip>
+											<div>{borrowAmount}</div>
+										</OverflowTip>
+										<div className='ml-2'>
+											<LunaIcon />
+										</div>
+									</ListingAttributeValue>
+								</div>
+								<div className='flex flex-col'>
+									<ListingAttributeName isSmall={isSmall}>
+										{t('loan-listings:earn')}
+									</ListingAttributeName>
+									<ListingAttributeValue isSmall={isSmall}>
+										<OverflowTip>
+											<div>{t('loan-listings:apr', { apr })}</div>
+										</OverflowTip>
+									</ListingAttributeValue>
+								</div>
+								<div className='flex flex-col'>
+									<ListingAttributeName isSmall={isSmall}>
+										{t('loan-listings:time-frame')}
+									</ListingAttributeName>
+									<ListingAttributeValue isSmall={isSmall}>
+										<OverflowTip>
+											<div>{t('loan-listings:days', { count: timeFrame })}</div>
+										</OverflowTip>
+									</ListingAttributeValue>
+								</div>
+							</div>
+						</ListingAttributeCard>
+					</div>
+				</ListingCardContainer>
 			</Link>
-		</Box>
+		</div>
 	)
 }
 

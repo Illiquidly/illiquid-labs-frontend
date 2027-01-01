@@ -1,6 +1,6 @@
-import { RequestQueryBuilder } from '@nestjsx/crud-request'
 import { axios } from 'services/axios'
 import { NetworkName } from 'types'
+import { buildFavoritesQuery } from './favoritesQuery'
 
 export type FavoriteRaffleRequest = {
 	network: NetworkName
@@ -46,28 +46,11 @@ export class FavoriteRafflesService {
 
 	static async getFavoriteRaffles(
 		{ network }: { network: NetworkName },
-		filters
+		filters?: { users?: string[] }
 	): Promise<FavoriteRaffleResponse[]> {
-		const queryBuilder = RequestQueryBuilder.create()
-
-		queryBuilder.search({
-			$and: [
-				{
-					network,
-				},
-				...(filters?.users?.length
-					? [
-							{
-								user: {
-									$in: filters?.users,
-								},
-							},
-					  ]
-					: []),
-			],
-		})
-
-		const response = await axios.get(`/raffle-favorites/?${queryBuilder.query()}`)
+		const response = await axios.get(
+			`/raffle-favorites/?${buildFavoritesQuery(network, filters?.users)}`
+		)
 
 		return response.data
 	}

@@ -13,11 +13,9 @@ import TerraStationMobileWallet from '@terra-money/terra-station-mobile'
 import { appWithTranslation } from 'next-i18next/pages'
 import { AppProps } from 'next/app'
 import { NextComponentType, NextPageContext } from 'next/types'
-import { ThemeUIProvider } from 'theme-ui'
 import { GoogleAnalytics } from 'nextjs-google-analytics'
 import { NuqsAdapter } from 'nuqs/adapters/next/pages'
 
-import { theme } from 'constants/theme'
 import blockchain from 'utils/blockchain/terraUtils'
 import './styles.css'
 
@@ -55,12 +53,10 @@ const Main = ({
 	return (
 		<NuqsAdapter>
 			<QueryClientProvider client={queryClient}>
-				<ThemeUIProvider theme={theme}>
-					<NiceModal.Provider>
-						<GoogleAnalytics trackPageViews />
-						<Component {...pageProps} />
-					</NiceModal.Provider>
-				</ThemeUIProvider>
+				<NiceModal.Provider>
+					<GoogleAnalytics trackPageViews />
+					<Component {...pageProps} />
+				</NiceModal.Provider>
 			</QueryClientProvider>
 		</NuqsAdapter>
 	)

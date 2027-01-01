@@ -1,7 +1,6 @@
 import React from 'react'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { useRouter } from 'next/router'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'next-i18next/pages'
 import NiceModal from '@ebay/nice-modal-react'
 
@@ -15,7 +14,6 @@ import {
 } from 'components/ui'
 
 import { makeStaticPaths, makeStaticProps } from 'lib/getStatic'
-import { Box, Flex } from 'theme-ui'
 import moment from 'moment'
 
 import {
@@ -33,7 +31,7 @@ import {
 import useHeaderActions from 'hooks/useHeaderActions'
 import * as ROUTES from 'constants/routes'
 import { NFT } from 'services/api/walletNFTsService'
-import { LoanOffersService, LoansService } from 'services/api'
+import { LoanOffersService } from 'services/api'
 import { asyncAction } from 'utils/js/asyncAction'
 
 import {
@@ -45,14 +43,13 @@ import {
 } from 'components/shared'
 
 import NFTPreviewImages from 'components/shared/nft-preview-images/NFTPreviewImages'
-import { FAVORITES_LOANS, LOAN } from 'constants/useQueryKeys'
+import useFavoriteLoans from 'hooks/query/useFavoriteLoans'
+import useFavoriteLoanMutations from 'hooks/query/useFavoriteLoanMutations'
+import useLoanDetail from 'hooks/query/useLoanDetail'
 import { FormProvider, useForm } from 'react-hook-form'
 
-import useAddress from 'hooks/useAddress'
-import { theme } from 'constants/theme'
-import { FavoriteLoansService } from 'services/api/favoriteLoansService'
-import { Coin, NetworkName } from 'types'
-import CreateLoanListing from 'components/shared/header-actions/create-loan-listing/CreateLoanListings'
+import { Coin } from 'types'
+import { CreateListingHeader } from 'components/shared/header-actions/CreateListingHeader'
 import { LoanOfferForm } from 'types/loan/types'
 import Offer from 'components/loan-offer/Offer'
 import { LoanDetailsStepSchema } from 'constants/validation-schemas/loan'
@@ -80,53 +77,11 @@ export default function LoanCounter() {
 
 	const { loanId, borrower } = route.query ?? {}
 
-	const myAddress = useAddress()
+	const { toggleFavoriteLoan } = useFavoriteLoanMutations()
 
-	const queryClient = useQueryClient()
+	const { data: loan, isLoading } = useLoanDetail(loanId, borrower)
 
-	const updateFavoriteLoanState = data =>
-		queryClient.setQueryData(
-			[FAVORITES_LOANS, networkName, myAddress],
-			(old: any) => [...old.filter(o => o.id !== data.id), data]
-		)
-
-	const { mutate: addFavoriteLoan } = useMutation(
-		FavoriteLoansService.addFavoriteLoan,
-		{
-			onSuccess: updateFavoriteLoanState,
-		}
-	)
-
-	const { mutate: removeFavoriteLoan } = useMutation(
-		FavoriteLoansService.removeFavoriteLoan,
-		{
-			onSuccess: updateFavoriteLoanState,
-		}
-	)
-
-	const { data: loan, isLoading } = useQuery(
-		[LOAN, loanId, networkName],
-		async () =>
-			LoansService.getLoan(networkName, loanId as string, borrower as string),
-		{
-			retry: true,
-		}
-	)
-
-	const { data: favoriteLoans } = useQuery(
-		[FAVORITES_LOANS, networkName, myAddress],
-		async () =>
-			FavoriteLoansService.getFavoriteLoans(
-				{ network: networkName as NetworkName },
-				{
-					users: [myAddress],
-				}
-			),
-		{
-			enabled: !!myAddress,
-			retry: true,
-		}
-	)
+	const { data: favoriteLoans } = useFavoriteLoans()
 
 	const { loanInfo } = loan ?? {}
 
@@ -142,7 +97,7 @@ export default function LoanCounter() {
 		}
 	}, [loan])
 
-	useHeaderActions(<CreateLoanListing />)
+	useHeaderActions(<CreateListingHeader href={ROUTES.LOAN_CREATE_LISTING} />)
 
 	const formMethods = useForm<LoanOfferForm>({
 		mode: 'all',
@@ -220,83 +175,47 @@ export default function LoanCounter() {
 		)
 	)
 
-	const toggleLike = () =>
-		({ addFavoriteLoan, removeFavoriteLoan }[
-			liked ? 'removeFavoriteLoan' : 'addFavoriteLoan'
-		]({
-			network: networkName,
-			loanId: [`${loanId}`],
-			borrower: `${borrower}`,
-			user: myAddress,
-		}))
+	const toggleLike = () => {
+		toggleFavoriteLoan(loanId as string, `${borrower}`, liked)
+	}
 
 	return (
 		<Page title={t('title')}>
 			<LayoutContainer>
 				<FormProvider {...formMethods}>
 					<form onSubmit={formMethods.handleSubmit(onSubmit)}>
-						<Flex sx={{ flexDirection: 'column', mb: '48px', overflow: 'auto' }}>
+						<div className='mb-12 flex flex-col overflow-auto'>
 							{!isLoading ? (
 								<>
-									<Flex
-										sx={{
-											justifyContent: 'flex-start',
-											padding: '22px 0',
-										}}
-									>
+									<div className='flex justify-start py-[22px]'>
 										<LinkButton
 											href={`${ROUTES.LOAN_LISTING_DETAILS}?loanId=${loanId}&borrower=${borrower}`}
-											sx={{ height: '40px', padding: '13px' }}
+											className='h-10 p-[13px]'
 											variant='secondary'
 											startIcon={<ArrowLeftIcon />}
 										>
 											{t('loan-listings:back-to-listing')}
 										</LinkButton>
-									</Flex>
+									</div>
 									<Row>
 										<ModalTitle>{t('loan-listings:loan-counter.title')}</ModalTitle>
 									</Row>
-									<Flex sx={{ flexDirection: ['column', 'column', 'row'] }}>
-										<Flex
-											sx={{
-												flex: 1,
-												order: [1, 1, 3],
-											}}
-										>
-											<Box sx={{ width: '100%' }}>
+									<div className='flex flex-col md:flex-row'>
+										<div className='order-1 flex flex-1 md:order-3'>
+											<div className='w-full'>
 												<Offer />
-											</Box>
-										</Flex>
-										<Box
-											sx={{
-												order: 2,
-												my: 10,
-												width: '100%',
-												display: ['block', 'block', 'none'],
-											}}
-										>
+											</div>
+										</div>
+										<div className='order-2 my-2.5 block w-full md:hidden'>
 											<HorizontalLoanLine />
-										</Box>
+										</div>
 
-										<Box
-											sx={{
-												order: 2,
-												minHeight: '100%',
-												display: ['none', 'none', 'block'],
-											}}
-										>
+										<div className='order-2 hidden min-h-full md:block'>
 											<VerticalLoanLine />
-										</Box>
+										</div>
 
-										<Card
-											sx={{
-												flex: 1,
-												order: [3, 3, 1],
-												flexDirection: 'column',
-												p: '12px',
-											}}
-										>
-											<Box sx={{ flex: 1 }}>
+										<Card className='order-3 flex-1 flex-col p-3 md:order-1'>
+											<div className='flex-1'>
 												<ImageRow
 													nft={loanPreview?.cw721Coin}
 													imageUrl={loanPreview?.cw721Coin?.imageUrl ?? []}
@@ -306,21 +225,21 @@ export default function LoanCounter() {
 
 												<Row>
 													<Button fullWidth variant='dark' onClick={handleViewAllNFTs}>
-														<Flex sx={{ alignItems: 'center' }}>
+														<div className='flex items-center'>
 															<NFTPreviewImages
 																nfts={(loanInfo?.associatedAssets ?? [])
 																	.filter(asset => asset.cw721Coin)
 																	.map(({ cw721Coin }) => cw721Coin as NFT)}
 															/>
 															<div>{t('loan-listings:view-all-nfts')}</div>
-														</Flex>
+														</div>
 													</Button>
 												</Row>
-											</Box>
-											<Box sx={{ flex: 1 }}>
+											</div>
+											<div className='flex-1'>
 												{Boolean(loanPreview?.cw721Coin?.attributes?.length) && (
 													<Row>
-														<Flex sx={{ flexWrap: 'wrap', gap: '4.3px' }}>
+														<div className='flex flex-wrap gap-[4.3px]'>
 															{(loanPreview?.cw721Coin?.attributes ?? []).map(attribute => (
 																<PrimaryAttributeCard
 																	key={JSON.stringify(attribute)}
@@ -328,69 +247,43 @@ export default function LoanCounter() {
 																	value={attribute.value}
 																/>
 															))}
-														</Flex>
+														</div>
 													</Row>
 												)}
 												<Row>
 													<DescriptionCard>
-														<DescriptionCardItem style={{ background: theme.colors.dark400 }}>
-															<Flex sx={{ alignItems: 'center' }}>
+														<DescriptionCardItem style={{ background: '#012539' }}>
+															<div className='flex items-center'>
 																<AvatarIcon />
-																<Box sx={{ ml: '3px', flex: 1 }}>
+																<div className='ml-[3px] flex-1'>
 																	{`''${loanInfo?.comment ?? ''}''`}
-																</Box>
-															</Flex>
+																</div>
+															</div>
 														</DescriptionCardItem>
-														<DescriptionCardItem style={{ background: theme.colors.dark400 }}>
-															<WalletIcon
-																width='20px'
-																height='20px'
-																color={theme.colors.gray1000}
-															/>
-															<Box
-																sx={{
-																	ml: '9px',
-																	flex: 1,
-																}}
-															>
-																{borrower ?? ''}
-															</Box>
+														<DescriptionCardItem style={{ background: '#012539' }}>
+															<WalletIcon width='20px' height='20px' color='#FFFFFF' />
+															<div className='ml-[9px] flex-1'>{borrower ?? ''}</div>
 														</DescriptionCardItem>
-														<DescriptionCardItem style={{ background: theme.colors.dark400 }}>
-															<CalendarIcon
-																width='20px'
-																height='20px'
-																color={theme.colors.gray1000}
-															/>
-															<Box
-																sx={{
-																	ml: '9px',
-																	flex: 1,
-																}}
-															>
+														<DescriptionCardItem style={{ background: '#012539' }}>
+															<CalendarIcon width='20px' height='20px' color='#FFFFFF' />
+															<div className='ml-[9px] flex-1'>
 																{t(`loan-listings:listed`, {
 																	listed: moment(loanInfo?.listDate ?? '').fromNow(),
 																})}
-															</Box>
+															</div>
 														</DescriptionCardItem>
 													</DescriptionCard>
 												</Row>
-											</Box>
+											</div>
 										</Card>
-									</Flex>
+									</div>
 								</>
 							) : (
-								<Flex
-									sx={{
-										height: '100vh',
-										alignItems: 'center',
-										justifyContent: 'center',
-									}}
-								>
+								<div className='flex h-screen items-center justify-center'>
 									<Loader />
-								</Flex>
+								</div>
 							)}
-						</Flex>
+						</div>
 					</form>
 				</FormProvider>
 			</LayoutContainer>

@@ -1,11 +1,17 @@
-import styled from '@emotion/styled'
+import React from 'react'
+import { cn } from 'utils/cn'
 
-const Error = styled.div`
-	position: absolute;
-	left: 0;
-	bottom: 4px;
-	font-size: 14px;
-	color: ${props => props.theme.colors.error100};
-`
+const Error = ({
+	className,
+	...props
+}: React.HTMLAttributes<HTMLDivElement>) => (
+	<div
+		className={cn(
+			'absolute left-0 bottom-1 text-sm text-error100',
+			className
+		)}
+		{...props}
+	/>
+)
 
 export default Error

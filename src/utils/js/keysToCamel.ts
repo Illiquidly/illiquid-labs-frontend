@@ -1,32 +1,26 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-const toCamel = (s: string) =>
-	s.replace(/([-_][a-z])/gi, $1 =>
-		$1.toUpperCase().replace('-', '').replace('_', '')
+const toCamel = (value: string) =>
+	value.replace(/([-_][a-z])/gi, match =>
+		match.toUpperCase().replace('-', '').replace('_', '')
 	)
 
-function isArray(a) {
-	return Array.isArray(a)
-}
+const isObject = (value: unknown): value is Record<string, unknown> =>
+	value === Object(value) && !Array.isArray(value) && typeof value !== 'function'
 
-function isObject(o) {
-	return o === Object(o) && !isArray(o) && typeof o !== 'function'
-}
+/** Recursively converts object keys from snake/kebab case to camelCase. */
+export function keysToCamel<T = unknown>(value: unknown): T {
+	if (isObject(value)) {
+		const camelCaseObject: Record<string, unknown> = {}
 
-function keysToCamel(o) {
-	if (isObject(o)) {
-		const n = {}
-
-		Object.keys(o).forEach((k: string) => {
-			n[toCamel(k)] = keysToCamel(o[k])
+		Object.keys(value).forEach(key => {
+			camelCaseObject[toCamel(key)] = keysToCamel(value[key])
 		})
 
-		return n
-	}
-	if (isArray(o)) {
-		return o.map((i: any) => keysToCamel(i))
+		return camelCaseObject as T
 	}
 
-	return o
+	if (Array.isArray(value)) {
+		return value.map(item => keysToCamel(item)) as T
+	}
+
+	return value as T
 }
-
-export { keysToCamel }

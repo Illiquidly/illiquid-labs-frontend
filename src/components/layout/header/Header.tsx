@@ -1,5 +1,4 @@
 import IlliquidlyFooterLogo from 'assets/images/IlliquidLabsLogo'
-import { Box, Flex, IconButton } from 'theme-ui'
 import { Link } from 'components/link'
 import * as ROUTES from 'constants/routes'
 import useHeaderActions from 'hooks/useHeaderActions'
@@ -20,17 +19,34 @@ import useIsTablet from 'hooks/react/useIsTablet'
 import React from 'react'
 import { useRouter } from 'next/router'
 import { DefaultActions } from 'components/shared/header-actions/default-actions'
+import { HEADER_HEIGHT } from 'constants/components'
+import { cn } from 'utils/cn'
 import { LayoutContainer } from '../layout'
-import {
-	HeaderDropdown,
-	HeaderDropdownBackdrop,
-	HeaderDropdownContainer,
-	HeaderDropdownItem,
-	HeaderWrapper,
-	LinkContent,
-	LinksContainer,
-	LinkText,
-} from './Header.styled'
+
+interface LinkContentProps {
+	active?: boolean
+	className?: string
+	style?: React.CSSProperties
+	children: React.ReactNode
+}
+
+/** Navigation item chrome used by the desktop header and the mobile menu. */
+function LinkContent({ active, className, style, children }: LinkContentProps) {
+	return (
+		<div
+			style={style}
+			className={cn(
+				'flex items-center gap-[11.5px] rounded-lg px-3 py-1 text-gray600 hover:cursor-pointer',
+				active
+					? 'bg-dark300 text-gray1000 hover:text-gray1000'
+					: 'hover:text-gray700',
+				className
+			)}
+		>
+			{children}
+		</div>
+	)
+}
 
 function Header() {
 	const headerActions = useHeaderActions()
@@ -88,44 +104,41 @@ function Header() {
 	]
 
 	return (
-		<HeaderWrapper as='header'>
+		<header
+			className='fixed top-0 z-header flex w-full bg-dark400 py-[18px] [&+*]:pt-[80px]'
+			style={{ minHeight: HEADER_HEIGHT }}
+		>
 			<LayoutContainer>
-				<Flex>
-					<Box
-						sx={{
-							cursor: 'pointer',
-							maxWidth: ['127px', '161px'],
-							maxHeight: ['38.63px', '42px'],
-						}}
-					>
+				<div className='flex'>
+					<div className='max-h-[38.63px] max-w-[127px] cursor-pointer sm:max-h-[42px] sm:max-w-[161px]'>
 						<Link href={ROUTES.DASHBOARD}>
 							<IlliquidlyFooterLogo width='100%' height='100%' />
 						</Link>
-					</Box>
-					<LinksContainer>
-						{navigationRoutes.map(({ name, route, icon }) => (
-							<Link href={route} key={name}>
-								<LinkContent
-									active={(router.route ?? '')
-										.replace('/[locale]/', '')
-										.startsWith(name)}
-								>
-									<LinkText>{t(`links.${name}`)}</LinkText>
-									{icon}
-								</LinkContent>
-							</Link>
-						))}
-					</LinksContainer>
-					<Flex
-						sx={{
-							marginLeft: 'auto',
-							alignItems: 'center',
-						}}
-					>
-						<Flex>{headerActions || <DefaultActions />}</Flex>
-						<Flex sx={{ marginLeft: '14px', display: ['flex', 'flex', 'none'] }}>
-							<IconButton
-								sx={{ padding: 0 }}
+					</div>
+					<div className='ml-6 hidden items-center justify-start gap-2 md:flex'>
+						{navigationRoutes.map(({ name, route, icon }) => {
+							const isActive = (router.route ?? '')
+								.replace('/[locale]/', '')
+								.startsWith(name)
+
+							return (
+								<Link href={route} key={name}>
+									<LinkContent active={isActive}>
+										<div className='font-body text-sm font-semibold leading-6'>
+											{t(`links.${name}`)}
+										</div>
+										{icon}
+									</LinkContent>
+								</Link>
+							)
+						})}
+					</div>
+					<div className='ml-auto flex items-center'>
+						<div className='flex'>{headerActions || <DefaultActions />}</div>
+						<div className='ml-[14px] flex md:hidden'>
+							<button
+								type='button'
+								className='inline-flex items-center justify-center p-0'
 								onClick={() => setMenuOpen(isOpen => !isOpen)}
 							>
 								{isMenuOpen ? (
@@ -133,33 +146,42 @@ function Header() {
 								) : (
 									<BurgerMenuIcon />
 								)}
-							</IconButton>
-						</Flex>
-					</Flex>
-				</Flex>
+							</button>
+						</div>
+					</div>
+				</div>
 			</LayoutContainer>
 			{isMenuOpen && (
-				<HeaderDropdownContainer>
-					<HeaderDropdownBackdrop onClick={() => setMenuOpen(false)} />
-					<HeaderDropdown>
-						<Flex onClick={() => setMenuOpen(false)} sx={{ flexDirection: 'column' }}>
+				<div className='fixed inset-x-0 bottom-0 top-[80px] z-header-dropdown flex'>
+					<div
+						className='w-[43px] bg-[rgba(0,0,0,0.7)]'
+						onClick={() => setMenuOpen(false)}
+					/>
+					<div className='flex flex-1 flex-col bg-dark400 px-4 py-3'>
+						<div
+							onClick={() => setMenuOpen(false)}
+							className='flex flex-col'
+						>
 							{mobileNavigationRoutes.map(({ name, route, icon }) => (
-								<HeaderDropdownItem key={name}>
+								<div
+									key={name}
+									className='flex h-[55px] items-center rounded-lg bg-dark400 hover:bg-dark200'
+								>
 									<Link href={route}>
-										<LinkContent
-											style={{ width: '100%', height: '100%', padding: '0 25px' }}
-										>
+										<LinkContent className='h-full w-full px-[25px]'>
 											{icon}
-											<LinkText>{t(`links.${name}`)}</LinkText>
+											<div className='font-body text-sm font-semibold leading-6'>
+												{t(`links.${name}`)}
+											</div>
 										</LinkContent>
 									</Link>
-								</HeaderDropdownItem>
+								</div>
 							))}
-						</Flex>
-					</HeaderDropdown>
-				</HeaderDropdownContainer>
+						</div>
+					</div>
+				</div>
 			)}
-		</HeaderWrapper>
+		</header>
 	)
 }
 

@@ -1,11 +1,17 @@
-import styled from '@emotion/styled'
+import React from 'react'
+import { cn } from 'utils/cn'
 
-const Label = styled.label`
-	font-weight: 600;
-	font-size: 16px;
-	line-height: 20px;
-	display: block;
-	padding-bottom: 6px;
-`
+const Label = ({
+	className,
+	...props
+}: React.LabelHTMLAttributes<HTMLLabelElement>) => (
+	<label
+		className={cn(
+			'font-semibold text-base leading-5 block pb-1.5',
+			className
+		)}
+		{...props}
+	/>
+)
 
 export default Label

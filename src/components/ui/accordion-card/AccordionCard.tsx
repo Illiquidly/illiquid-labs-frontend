@@ -1,66 +1,34 @@
 import React from 'react'
-import styled from '@emotion/styled'
-import { Box, Flex } from 'theme-ui'
 import {
 	AccordionChevronDownIcon,
 	AccordionChevronUpIcon,
 } from 'assets/icons/mixed'
+import { cn } from 'utils/cn'
 
-const AccordionCardContent = styled.div<{ isOpen?: boolean }>`
-	width: 100%;
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-start;
+/** Body copy used inside AccordionCard. */
+export const AccordionCardText = ({
+	className,
+	...props
+}: React.HTMLAttributes<HTMLDivElement>) => (
+	<div
+		className={cn(
+			"font-[Heebo] sm:font-[Inter] not-italic font-normal sm:font-medium text-sm sm:text-base leading-5 sm:leading-7 pb-2 sm:pb-[10px]",
+			className
+		)}
+		{...props}
+	/>
+)
 
-	background: ${props => props.theme.colors.dark600};
-
-	border: 1px solid ${props => props.theme.colors.dark500};
-	border-radius: 8px;
-`
-
-const AccordionCardWrapper = styled(AccordionCardContent)<{ isOpen?: boolean }>`
-	flex-direction: column;
-	&:hover {
-		cursor: pointer;
-	}
-`
-
-const AccordionCardContentWrapper = styled.div<{ isOpen: boolean }>`
-	padding-left: 15px;
-	padding-right: 15px;
-	padding-bottom: ${props => (props.isOpen ? '15px' : '0')};
-	width: 100%;
-	max-height: ${props => (props.isOpen ? 'unset' : '0')};
-	transition: all 0.15s ease-in-out;
-	overflow: hidden;
-	display: flex;
-`
-
-const Container = styled(Flex)`
-	flex: 1;
-	flex-direction: column;
-	gap: 8px;
-`
-
-export const AccordionCardText = styled(Box)``
-
-AccordionCardText.defaultProps = {
-	sx: {
-		fontFamily: ['Heebo', 'Inter'],
-		fontStyle: 'normal',
-		fontWeight: ['400', '500'],
-		fontSize: ['14px', '16px'],
-		lineHeight: ['20px', '28px'],
-		pb: ['8px', '10px'],
-	},
-}
-
-export const AccordionCardTitle = styled(Box)`
-	font-style: normal;
-	font-weight: 600;
-	font-size: 16px;
-	line-height: 27px;
-`
+/** Title text used by AccordionCard. */
+export const AccordionCardTitle = ({
+	className,
+	...props
+}: React.HTMLAttributes<HTMLDivElement>) => (
+	<div
+		className={cn('not-italic font-semibold text-base leading-[27px]', className)}
+		{...props}
+	/>
+)
 
 export type AccordionCardRef = {
 	open: () => void
@@ -88,28 +56,34 @@ const AccordionCard = React.forwardRef<AccordionCardRef, AccordionCardProps>(
 		}))
 
 		return (
-			<Container>
-				<AccordionCardWrapper isOpen={isOpen}>
-					<Flex
+			<div className='flex flex-1 flex-col gap-2'>
+				<div className='w-full flex flex-col justify-start bg-dark600 border border-dark500 rounded-button hover:cursor-pointer'>
+					<div
 						onClick={() => setIsOpen(prevIsOpen => !prevIsOpen)}
-						sx={{
-							justifyContent: 'space-between',
-							alignItems: 'center',
-							p: '15px',
-						}}
+						className='flex justify-between items-center p-[15px]'
 					>
-						<Flex sx={{ alignItems: 'center', gap: icon ? '13px' : 0 }}>
+						<div
+							className={cn(
+								'flex items-center',
+								icon ? 'gap-[13px]' : 'gap-0'
+							)}
+						>
 							{icon}
 							{title}
-						</Flex>
+						</div>
 
 						{isOpen ? <AccordionChevronUpIcon /> : <AccordionChevronDownIcon />}
-					</Flex>
-					<AccordionCardContentWrapper isOpen={isOpen}>
+					</div>
+					<div
+						className={cn(
+							'pl-[15px] pr-[15px] w-full transition-all duration-150 ease-in-out overflow-hidden flex',
+							isOpen ? 'pb-[15px] max-h-none' : 'pb-0 max-h-0'
+						)}
+					>
 						{children}
-					</AccordionCardContentWrapper>
-				</AccordionCardWrapper>
-			</Container>
+					</div>
+				</div>
+			</div>
 		)
 	}
 )

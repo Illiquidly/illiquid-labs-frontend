@@ -1,18 +1,43 @@
-import styled from '@emotion/styled'
+import React from 'react'
+import { cn } from 'utils/cn'
+import { resolveThemeColor } from '../sx'
 
-import { Flex } from 'theme-ui'
+export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
+	bg?: string
+}
 
-export const Badge = styled(Flex)`
-	flex-direction: row;
-	justify-content: center;
-	align-items: center;
-	padding: 2px 8px;
+const BADGE_BG_CLASS: Record<string, string> = {
+	primary200: 'bg-primary200',
+	error200: 'bg-error200',
+	success200: 'bg-success200',
+	warning200: 'bg-warning200',
+}
 
-	border-radius: 16px;
+/** Pill badge used for listing and offer states. */
+export const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
+	({ className, bg, style, children, ...props }, ref) => {
+		const tokenBgClass = bg ? BADGE_BG_CLASS[bg] : undefined
+		const backgroundColor =
+			bg && !tokenBgClass ? resolveThemeColor(bg) : undefined
 
-	font-family: 'Inter';
-	font-style: normal;
-	font-weight: 500;
-	font-size: 12px;
-	line-height: 18px;
-`
+		return (
+			<div
+				ref={ref}
+				className={cn(
+					'flex flex-row justify-center items-center px-2 py-0.5 rounded-2xl font-[Inter] not-italic font-medium text-xs leading-[18px]',
+					tokenBgClass,
+					className
+				)}
+				style={{
+					...(backgroundColor ? { backgroundColor } : {}),
+					...style,
+				}}
+				{...props}
+			>
+				{children}
+			</div>
+		)
+	}
+)
+
+Badge.displayName = 'Badge'

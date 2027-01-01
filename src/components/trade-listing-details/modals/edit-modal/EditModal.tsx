@@ -1,9 +1,7 @@
 import React from 'react'
-import { Flex, IconButton } from 'theme-ui'
 import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
-import { useTheme } from '@emotion/react'
 
 import { ModalCloseIcon } from 'assets/icons/modal'
 
@@ -17,8 +15,7 @@ import {
 
 import RadioCard, { RadioCardText } from 'components/ui/radio/RadioCardInput'
 
-import { SupportedCollectionsService } from 'services/api'
-import { useQuery } from '@tanstack/react-query'
+import useVerifiedCollections from 'hooks/query/useVerifiedCollections'
 
 import {
 	Controller,
@@ -30,11 +27,9 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import { MultiSelectAccordionInputOption } from 'components/ui/multi-select-accordion-input/MultiSelectAccordionInput'
 import { TextAreaField, TokenInputField } from 'components/form'
 import { ModalLayoutContainer } from 'components/layout'
-import { VERIFIED_COLLECTIONS } from 'constants/useQueryKeys'
 import { TradeDetailsStepSchema } from 'constants/validation-schemas/trade'
 import { FieldLabel } from 'components/form/components'
 import { LOOKING_FOR_TYPE } from 'constants/trade'
-import { getNetworkName } from 'utils/blockchain/terraUtils'
 import {
 	ModalBody,
 	ModalContainer,
@@ -44,6 +39,7 @@ import {
 } from './EditModal.styled'
 
 import { LookingFor } from 'types/trade'
+import { ModalCloseButton } from 'components/listing-modals'
 
 export interface EditModalProps {
 	initialLookingFor?: LookingFor[]
@@ -72,20 +68,11 @@ export interface EditModalPropsState {
 
 const EditModal = NiceModal.create(
 	({ initialLookingFor, initialComment }: EditModalProps) => {
-		const networkName = getNetworkName()
-
-		const { data: verifiedCollections } = useQuery(
-			[VERIFIED_COLLECTIONS],
-			async () => SupportedCollectionsService.getSupportedCollections(networkName),
-			{
-				retry: true,
-			}
-		)
+		const { data: verifiedCollections } = useVerifiedCollections()
 		const modal = useModal()
 
 		const { t } = useTranslation(['common', 'trade-listings'])
 
-		const theme = useTheme()
 
 		const formMethods = useForm<EditModalPropsState>({
 			mode: 'all',
@@ -144,15 +131,9 @@ const EditModal = NiceModal.create(
 						<ModalContent>
 							<ModalHeader>
 								{t('trade-listings:edit-modal.title')}
-								<IconButton
-									sx={{
-										borderRadius: '32px',
-										backgroundColor: theme.colors.dark500,
-									}}
-									onClick={modal.remove}
-								>
-									<ModalCloseIcon />
-								</IconButton>
+								<ModalCloseButton onClick={modal.remove}>
+								<ModalCloseIcon />
+							</ModalCloseButton>
 							</ModalHeader>
 							<FormProvider {...formMethods}>
 								<form onSubmit={formMethods.handleSubmit(onSubmit)}>
@@ -164,7 +145,7 @@ const EditModal = NiceModal.create(
 												setValue('lookingForType', e.target.value as LOOKING_FOR_TYPE)
 											}
 										>
-											<Flex sx={{ flexDirection: 'column', gap: '16px', mb: '24px' }}>
+											<div className='flex flex-col gap-4 mb-6'>
 												<RadioCard value={LOOKING_FOR_TYPE.SPECIFIC}>
 													<RadioCardText>
 														{t('trade-listings:edit-modal.specific-collections-tokens')}
@@ -175,12 +156,12 @@ const EditModal = NiceModal.create(
 														{t('trade-listings:edit-modal.open-to-any-offers')}
 													</RadioCardText>
 												</RadioCard>
-											</Flex>
+											</div>
 										</RadioInputGroupProvider>
 
 										{watch('lookingForType') === LOOKING_FOR_TYPE.SPECIFIC && (
-											<Flex sx={{ flexDirection: 'column', gap: '24px' }}>
-												<Flex sx={{ flexDirection: 'column' }}>
+											<div className='flex flex-col gap-6'>
+												<div className='flex flex-col'>
 													<FieldLabel htmlFor='collections'>
 														{t('trade-listings:edit-modal:interested-in')}
 													</FieldLabel>
@@ -204,7 +185,7 @@ const EditModal = NiceModal.create(
 														)}
 													/>
 													{Boolean(watch('collections')?.length) && (
-														<Flex sx={{ mt: '16px', flexWrap: 'wrap', gap: '4.3px' }}>
+														<div className='flex mt-4 flex-wrap gap-[4.3px]'>
 															{watch('collections').map(({ label, value }, index) => (
 																<SelectChip
 																	key={value}
@@ -212,9 +193,9 @@ const EditModal = NiceModal.create(
 																	onRemove={() => remove(index)}
 																/>
 															))}
-														</Flex>
+														</div>
 													)}
-												</Flex>
+												</div>
 
 												<TokenInputField
 													label={t('trade-listings:edit-modal:tokens-interested-in')}
@@ -233,7 +214,7 @@ const EditModal = NiceModal.create(
 													)}
 													tokenName={getValues('tokenName')}
 												/>
-											</Flex>
+											</div>
 										)}
 
 										<TextAreaField

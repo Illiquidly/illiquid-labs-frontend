@@ -1,10 +1,7 @@
 import React from 'react'
 import { useTranslation } from 'next-i18next/pages'
 import { uniqBy } from 'lodash'
-import { Box, Flex, IconButton } from 'theme-ui'
-import { useQuery } from '@tanstack/react-query'
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
-import { useTheme } from '@emotion/react'
 import { ModalCloseIcon } from 'assets/icons/modal'
 import {
 	CheckboxCard,
@@ -18,21 +15,20 @@ import { OnlyMobileAndTablet } from 'components/layout/layout'
 
 import { NFT } from 'services/api/walletNFTsService'
 
-import { SupportedCollectionsService } from 'services/api/supportedCollectionsService'
-import { VERIFIED_COLLECTIONS } from 'constants/useQueryKeys'
+import useVerifiedCollections from 'hooks/query/useVerifiedCollections'
 import { NFTCard } from 'components/shared/nft-card'
-import { getNetworkName } from 'utils/blockchain/terraUtils'
 import {
-	FiltersSection,
-	ModalBody,
-	ModalContent,
-	ModalContentHeader,
-	ModalHeader,
-	ModalOverlay,
 	ModalTitle,
-	NFTCardsGrid,
-	SearchContainer,
-} from './ViewNFTsModal.styled'
+	PickerCloseButton,
+	PickerFiltersSection,
+	PickerModalBody,
+	PickerModalContent,
+	PickerModalContentHeader,
+	PickerModalHeader,
+	PickerModalOverlay,
+	PickerNFTCardsGrid,
+	PickerSearchContainer,
+} from '../common'
 
 export interface ViewNFTsModalProps {
 	title?: string
@@ -48,16 +44,8 @@ export const ViewNFTsModal = NiceModal.create(
 	({ title, nfts }: ViewNFTsModalProps) => {
 		const { t } = useTranslation()
 		const modal = useModal()
-		const theme = useTheme()
-		const networkName = getNetworkName()
 
-		const { data: verifiedCollections } = useQuery(
-			[VERIFIED_COLLECTIONS],
-			async () => SupportedCollectionsService.getSupportedCollections(networkName),
-			{
-				retry: true,
-			}
-		)
+		const { data: verifiedCollections } = useVerifiedCollections()
 
 		const availableCollections = uniqBy(nfts, col => col.collectionAddress)
 
@@ -83,54 +71,46 @@ export const ViewNFTsModal = NiceModal.create(
 
 		return (
 			<Modal isOverHeader isOpen={modal.visible} onCloseModal={modal.remove}>
-				<ModalOverlay>
-					<ModalHeader>
-						<ModalContent>
-							<Box ml='auto' mr='-12px'>
-								<IconButton size='40px' onClick={modal.hide}>
+				<PickerModalOverlay>
+					<PickerModalHeader>
+						<PickerModalContent>
+							<div className='-mr-3 ml-auto'>
+								<PickerCloseButton onClick={modal.hide}>
 									<ModalCloseIcon />
-								</IconButton>
-							</Box>
-						</ModalContent>
-					</ModalHeader>
+								</PickerCloseButton>
+							</div>
+						</PickerModalContent>
+					</PickerModalHeader>
 
-					<ModalBody>
-						<ModalContent>
-							<Flex sx={{ flexDirection: 'column' }}>
-								<ModalContentHeader>
-									<Flex sx={{ width: '100%' }}>
+					<PickerModalBody>
+						<PickerModalContent>
+							<div className='flex flex-col'>
+								<PickerModalContentHeader>
+									<div className='flex w-full'>
 										<ModalTitle>{title}</ModalTitle>
-									</Flex>
+									</div>
 									<OnlyMobileAndTablet>
-										<IconButton size='40px' onClick={modal.hide}>
-											<ModalCloseIcon fill={theme.colors.dark500} />
-										</IconButton>
+										<PickerCloseButton onClick={modal.hide}>
+											<ModalCloseIcon fill='#395e71' />
+										</PickerCloseButton>
 									</OnlyMobileAndTablet>
-								</ModalContentHeader>
-							</Flex>
+								</PickerModalContentHeader>
+							</div>
 
-							<Flex
-								sx={{
-									overflow: 'auto',
-									marginTop: ['16px', '32px'],
-									pr: ['10px', '10px', 0],
-									flexDirection: 'column',
-									flex: 1,
-								}}
-							>
-								<Flex sx={{ flexDirection: 'column', height: '100%' }}>
-									<Flex sx={{ gap: '12px', minHeight: ['50px'], pr: [0, 0, '10px'] }}>
-										<SearchContainer>
+							<div className='mt-4 flex flex-1 flex-col overflow-auto pr-2.5 sm:mt-8 md:pr-0'>
+								<div className='flex h-full flex-col'>
+									<div className='flex min-h-[50px] gap-3 md:pr-2.5'>
+										<PickerSearchContainer>
 											<SearchInput
 												onChange={e => setSearchName(e.target.value)}
 												value={searchName}
 												placeholder={t('common:search')}
 											/>
-										</SearchContainer>
-									</Flex>
+										</PickerSearchContainer>
+									</div>
 									<OnlyMobileAndTablet>
-										<Box sx={{ height: ['8px'] }} />
-										<Flex sx={{ height: ['50px'], gap: 10 }}>
+										<div className='h-2' />
+										<div className='flex h-[50px] gap-2.5'>
 											<DropdownMultiselect
 												dropdownReferenceElement={dropdownRefElement}
 												label='Collections'
@@ -143,7 +123,7 @@ export const ViewNFTsModal = NiceModal.create(
 													})
 												)}
 											/>
-										</Flex>
+										</div>
 										<div
 											ref={setDropdownRefElement}
 											style={{
@@ -153,14 +133,8 @@ export const ViewNFTsModal = NiceModal.create(
 										/>
 									</OnlyMobileAndTablet>
 
-									<Flex
-										sx={{
-											mt: ['16px', '32px', '36px'],
-											gap: '34px',
-											overflow: ['initial', 'initial', 'auto'],
-										}}
-									>
-										<FiltersSection>
+									<div className='mt-4 flex gap-[34px] overflow-[initial] sm:mt-8 md:mt-9 md:overflow-auto'>
+										<PickerFiltersSection>
 											{availableCollections.map(
 												({ collectionAddress, collectionName }) => {
 													const checked = selectedCollections
@@ -183,29 +157,26 @@ export const ViewNFTsModal = NiceModal.create(
 													}
 
 													return (
-														<Box key={collectionAddress} sx={{ flex: 1, maxHeight: '66px' }}>
+														<div
+															key={collectionAddress}
+															className='max-h-[66px] flex-1'
+														>
 															<CheckboxCard
 																checked={checked}
 																onChange={() => setSelectedCollections(setCollections)}
 																title={collectionName}
 															/>
-														</Box>
+														</div>
 													)
 												}
 											)}
-										</FiltersSection>
+										</PickerFiltersSection>
 
-										<Flex
-											sx={{
-												overflow: ['initial', 'initial', 'auto'],
-												pr: [0, 0, '10px'],
-												width: '100%',
-											}}
-										>
-											<NFTCardsGrid>
+										<div className='w-full overflow-[initial] md:overflow-auto md:pr-2.5'>
+											<PickerNFTCardsGrid>
 												{filteredNFTs.map(nft => {
 													return (
-														<Box key={`${nft.collectionAddress}_${nft.tokenId}`}>
+														<div key={`${nft.collectionAddress}_${nft.tokenId}`}>
 															<NFTCard
 																{...nft}
 																verified={(verifiedCollections ?? []).some(
@@ -220,17 +191,17 @@ export const ViewNFTsModal = NiceModal.create(
 																}}
 																checked={false}
 															/>
-														</Box>
+														</div>
 													)
 												})}
-											</NFTCardsGrid>
-										</Flex>
-									</Flex>
-								</Flex>
-							</Flex>
-						</ModalContent>
-					</ModalBody>
-				</ModalOverlay>
+											</PickerNFTCardsGrid>
+										</div>
+									</div>
+								</div>
+							</div>
+						</PickerModalContent>
+					</PickerModalBody>
+				</PickerModalOverlay>
 			</Modal>
 		)
 	}

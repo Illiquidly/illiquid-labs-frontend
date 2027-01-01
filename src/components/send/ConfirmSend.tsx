@@ -7,7 +7,6 @@ import { NFTCard } from 'components/shared/nft-card'
 import { useTranslation } from 'next-i18next/pages'
 import { Dispatch, ReactNode, SetStateAction } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { Box, Flex } from 'theme-ui'
 import { noop } from 'lodash'
 
 import { NavigationFooter } from 'components/shared/navigation-footer'
@@ -48,10 +47,10 @@ const StepHeader = ({ children, onEditClick }: StepHeaderProps) => {
 	const { t } = useTranslation(['common'])
 
 	return (
-		<Flex style={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
+		<div className='flex justify-between items-baseline'>
 			{children}
 			<EditButton onClick={onEditClick}>{t('common:edit')}</EditButton>
-		</Flex>
+		</div>
 	)
 }
 
@@ -60,22 +59,15 @@ const SuccessScreen = ({ setStep }: SuccessScreenProps) => {
 	const { reset, watch } = useFormContext<SendFormStepsProps>()
 
 	return (
-		<Flex sx={{ flexDirection: 'column', gap: '16px' }}>
-			<ContentCard sx={{ padding: ['16px 12px 32px', '24px 12px 40px'] }}>
-				<Flex
-					sx={{
-						margin: 'auto',
-						alignItems: 'center',
-						flexDirection: 'column',
-						maxWidth: '314px',
-					}}
-				>
+		<div className='flex flex-col gap-4'>
+			<ContentCard className='px-3 pt-4 pb-8 sm:pt-6 sm:pb-10'>
+				<div className='m-auto flex items-center flex-col max-w-[314px]'>
 					<ConfirmListingSuccessImage />
 					<SuccessTitle>{t('send:confirm-send.congratulations')}</SuccessTitle>
 					<SuccessMessage>
 						{t('send:confirm-send.congratulations-message')}
 					</SuccessMessage>
-					<Flex sx={{ justifyContent: 'center', gap: '12px' }}>
+					<div className='flex justify-center gap-3'>
 						<Button
 							variant='primary'
 							onClick={() => {
@@ -85,23 +77,16 @@ const SuccessScreen = ({ setStep }: SuccessScreenProps) => {
 						>
 							{t('common:send-another')}
 						</Button>
-					</Flex>
-				</Flex>
+					</div>
+				</div>
 			</ContentCard>
-			<ContentCard
-				sx={{
-					padding: ['16px 16px 28px', '24px 24px 36px'],
-					display: 'flex',
-					flexDirection: 'column',
-					gap: '36px',
-				}}
-			>
-				<Box>
+			<ContentCard className='px-4 pt-4 pb-7 sm:px-6 sm:pt-6 sm:pb-9 flex flex-col gap-9'>
+				<div>
 					<SuccessLabel>{t('send:confirm-send.transaction-id')}</SuccessLabel>
 					<CopyField data={`${watch('terraFinderUrl')}`} />
-				</Box>
+				</div>
 			</ContentCard>
-		</Flex>
+		</div>
 	)
 }
 
@@ -137,7 +122,7 @@ export const ConfirmSend = ({
 						</ContentCardSubtitle>
 
 						{/* WHAT YOU ARE SENDING */}
-						<Box>
+						<div>
 							<StepHeader
 								onEditClick={() => setStep(CREATE_SEND_FORM_STEPS.SELECT_NFTS)}
 							>
@@ -164,40 +149,40 @@ export const ConfirmSend = ({
 							{sendType === SEND_TYPE.AIRDROP_TYPE && (
 								<RecipientTable nfts={selectedNFTs} />
 							)}
-						</Box>
+						</div>
 
 						{/* Memo */}
-						<Box>
+						<div>
 							<StepHeader
 								onEditClick={() => setStep(CREATE_SEND_FORM_STEPS.RECIPIENT_DETAILS)}
 							>
 								<StepTitle>{t('send:confirm-send.memo')}</StepTitle>
 							</StepHeader>
-							<Box pb='24px' style={{ width: 'fit-content' }}>
+							<div className='pb-6 w-fit'>
 								{memo ? (
 									<Chip isViewMode>{`"${memo}"`}</Chip>
 								) : (
 									<NoContent>{t('send:confirm-send.no-content-memo')}</NoContent>
 								)}
-							</Box>
-						</Box>
+							</div>
+						</div>
 
 						{/* Recipient */}
 						{sendType === SEND_TYPE.MULTI_SEND_TYPE && (
-							<Box>
+							<div>
 								<StepHeader
 									onEditClick={() => setStep(CREATE_SEND_FORM_STEPS.RECIPIENT_DETAILS)}
 								>
 									<StepTitle>{t('send:confirm-send.recipient')}</StepTitle>
 								</StepHeader>
-								<Box pb='24px' style={{ width: 'fit-content' }}>
+								<div className='pb-6 w-fit'>
 									{recipient ? (
 										<Chip isViewMode>{`"${recipient}"`}</Chip>
 									) : (
 										<NoContent>{t('send:confirm-send.no-content-recipient')}</NoContent>
 									)}
-								</Box>
-							</Box>
+								</div>
+							</div>
 						)}
 					</ContentCard>
 

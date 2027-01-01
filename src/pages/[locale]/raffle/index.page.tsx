@@ -4,7 +4,6 @@ import NiceModal from '@ebay/nice-modal-react'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { DevTool } from '@hookform/devtools'
 import { useTranslation } from 'next-i18next/pages'
-import { Text } from 'theme-ui'
 import { FormProvider, SubmitHandler, useForm } from 'react-hook-form'
 
 import TradeBackgroundBlob from 'assets/images/TradeBackgroundBlob'
@@ -33,7 +32,7 @@ import { makeStaticPaths, makeStaticProps } from 'lib/getStatic'
 import * as ROUTES from 'constants/routes'
 import useHeaderActions from 'hooks/useHeaderActions'
 import { TxReceipt } from 'services/blockchain/blockchain.interface'
-import ExitCreateRaffleListing from 'components/shared/header-actions/exit-create-raffle-listing/ExitCreateRaffleListing'
+import { ExitHeaderButton } from 'components/shared/header-actions/ExitHeaderButton'
 import {
 	RaffleDetailsStepSchema,
 	RafflesSelectNFTStepSchema,
@@ -55,7 +54,7 @@ export default function Raffle() {
 	const networkName = getNetworkName()
 
 	const { t } = useTranslation(['common', 'raffle'])
-	useHeaderActions(<ExitCreateRaffleListing />)
+	useHeaderActions(<ExitHeaderButton href={ROUTES.RAFFLE_LISTINGS} labelKey='common:exit-create-listing' />)
 	const [
 		selectNFTsLabel,
 		raffleDetailsLabel,
@@ -170,9 +169,9 @@ export default function Raffle() {
 						</HeaderTitleContainer>
 						{/* Only Mobile And Tablet */}
 						<HeaderSubtitleContainer>
-							<Text color='gray1000' variant='textMdBold'>
+							<span className='text-gray1000 text-base font-bold leading-6'>
 								{`${step}/${steps.length}`}
-							</Text>
+							</span>
 						</HeaderSubtitleContainer>
 					</HeaderContainer>
 

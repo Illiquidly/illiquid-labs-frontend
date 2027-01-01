@@ -1,10 +1,9 @@
 import React from 'react'
 import { useTranslation } from 'next-i18next/pages'
 import NiceModal from '@ebay/nice-modal-react'
-import { Box, Flex } from 'theme-ui'
 import { useQueryClient } from '@tanstack/react-query'
 
-import { IconButton } from 'components/trade-listing-details'
+import { IconButton } from 'components/listing-details'
 import { TwitterShareButton } from 'react-share'
 import {
 	DeleteOutlineIcon,
@@ -132,45 +131,26 @@ export const LoanHeaderActionsRow = ({ loan }: LoanHeaderActionsRowProps) => {
 			: ''
 
 	return (
-		<Flex
-			sx={{
-				mt: ['12.5px', '24px', '22px'],
-				flex: 1,
-				justifyContent: 'space-between',
-			}}
-		>
-			<Flex
-				sx={{
-					justifyContent: 'flex-start',
-				}}
-			>
+		<div className='flex mt-[12.5px] sm:mt-6 md:mt-[22px] flex-1 justify-between'>
+			<div className='flex justify-start'>
 				<Button
 					onClick={() => router.push(ROUTES.LOAN_LISTINGS)}
-					sx={{ height: '40px', padding: '13px' }}
+					className='h-10 p-[13px]'
 					variant='secondary'
 					startIcon={<ArrowLeftIcon />}
 				>
 					{t('loan-listings:back-to-listings')}
 				</Button>
-			</Flex>
+			</div>
 			{isMyLoanListing && (
-				<Flex
-					sx={{
-						gap: '6px',
-						justifyContent: 'flex-end',
-					}}
-				>
+				<div className='flex gap-1.5 justify-end'>
 					<IconButton disabled={editDisabled} onClick={handleEditClick}>
 						<PenOutlineIcon />
-						<Box sx={{ ml: 9, display: ['none', 'none', 'block'] }}>
-							{t('common:edit')}
-						</Box>
+						<div className='ml-[9px] hidden md:block'>{t('common:edit')}</div>
 					</IconButton>
 					<IconButton disabled={removeDisabled} onClick={handleRemoveClick}>
 						<DeleteOutlineIcon />
-						<Box sx={{ ml: 9, display: ['none', 'none', 'block'] }}>
-							{t('common:remove')}
-						</Box>
+						<div className='ml-[9px] hidden md:block'>{t('common:remove')}</div>
 					</IconButton>
 					<TwitterShareButton
 						title={t('common:checkout-my-loan')}
@@ -178,14 +158,12 @@ export const LoanHeaderActionsRow = ({ loan }: LoanHeaderActionsRowProps) => {
 					>
 						<IconButton onClick={noop}>
 							<ShareOutlineIcon />
-							<Box sx={{ ml: 9, display: ['none', 'none', 'block'] }}>
-								{t('common:share')}
-							</Box>
+							<div className='ml-[9px] hidden md:block'>{t('common:share')}</div>
 						</IconButton>
 					</TwitterShareButton>
-				</Flex>
+				</div>
 			)}
-		</Flex>
+		</div>
 	)
 }
 

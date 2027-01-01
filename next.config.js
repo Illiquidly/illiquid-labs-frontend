@@ -11,6 +11,11 @@ const nextConfig = {
 		resolveAlias: {
 			fs: './src/lib/empty.ts',
 		},
+		rules: {
+			'*.css': {
+				loaders: ['@tailwindcss/turbopack'],
+			},
+		},
 	},
 }
 

@@ -1,5 +1,3 @@
-import styled from '@emotion/styled'
-import { useQuery } from '@tanstack/react-query'
 import ImagePlaceholder from 'assets/images/ImagePlaceholder'
 import NiceModal from '@ebay/nice-modal-react'
 import {
@@ -15,15 +13,12 @@ import {
 } from 'components/ui'
 import moment from 'moment'
 import { useTranslation } from 'next-i18next/pages'
-import React from 'react'
 import {
 	CounterTrade,
 	CounterTradesService,
 } from 'services/api/counterTradesService'
 import { Trade, TRADE_STATE } from 'services/api/tradesService'
 import { NFT } from 'services/api/walletNFTsService'
-import { Box, Flex } from 'theme-ui'
-
 import {
 	AcceptCounterOfferModal,
 	DenyCounterOfferSuccessModal,
@@ -38,9 +33,8 @@ import {
 import { asyncAction } from 'utils/js/asyncAction'
 import { TxBroadcastingModal } from 'components/shared'
 import useAddress from 'hooks/useAddress'
-import { COUNTER_TRADES } from 'constants/useQueryKeys'
+import useCounterTradesQuery from 'hooks/query/useCounterTradesQuery'
 import { AvatarIcon, LunaIcon } from 'assets/icons/mixed'
-import { isNil } from 'lodash'
 import { P2PTradingContract } from 'services/blockchain'
 import { HumanCoin } from 'types'
 import { fromIPFSImageURLtoImageURL } from 'utils/blockchain/ipfs'
@@ -62,12 +56,6 @@ import {
 import WithdrawCancelledCounterModal from './modals/withdraw-cancelled-counter-modal/WithdrawCancelledCounterModal'
 import { asStringArray } from 'utils/js/asStringArray'
 
-const Container = styled(Flex)`
-	flex-direction: column;
-	padding-bottom: 45px;
-	width: 100%;
-`
-
 interface CounterOffersTableProps {
 	trade?: Trade
 	refetchTrade: () => void
@@ -80,44 +68,17 @@ function CounterOffersTable({
 }: CounterOffersTableProps) {
 	const previewItemsLimit = 5
 
-	const [page, setPage] = React.useState(1)
-
 	const { tradeId, tradeInfo } = trade ?? {}
 
 	const networkName = getNetworkName()
 
-	// TODO extract this into hook, along with useQuery part.
-	const [infiniteData, setInfiniteData] = React.useState<CounterTrade[]>([])
-
-	React.useEffect(() => {
-		setInfiniteData([])
-		setPage(1)
-	}, [networkName, tradeId])
-
-	const { data: counterTrades, isLoading } = useQuery(
-		[COUNTER_TRADES, networkName, page, tradeId],
-		async () =>
-			CounterTradesService.getAllCounterTrades(
-				networkName,
-				{
-					tradeIds: [`${tradeId}`],
-				},
-				{
-					limit: 20,
-					page,
-				}
-			),
-		{
-			enabled: !isNil(tradeId),
-			retry: true,
-		}
-	)
-
-	React.useEffect(
-		() =>
-			counterTrades && setInfiniteData(prev => [...prev, ...counterTrades.data]),
-		[counterTrades]
-	)
+	const {
+		items: infiniteData,
+		setItems: setInfiniteData,
+		loadMore,
+		canLoadMore,
+		isLastPage,
+	} = useCounterTradesQuery(tradeId)
 
 	const updateCounterTrade = async (counterTrade: CounterTrade) => {
 		refetchTrade()
@@ -288,7 +249,7 @@ function CounterOffersTable({
 	}
 
 	return (
-		<Container>
+		<div className='flex flex-col pb-[45px] w-full'>
 			<Table
 				style={
 					excludeTopBorder ? { borderTopRightRadius: 0, borderTopLeftRadius: 0 } : {}
@@ -321,7 +282,7 @@ function CounterOffersTable({
 						return (
 							<TableBodyRow key={id} onClick={() => viewCounterTrade(counterTrade)}>
 								<TableBodyRowCell style={{ verticalAlign: 'top' }}>
-									<Flex sx={{ gap: '12px', flex: 1 }}>
+									<div className='flex gap-3 flex-1'>
 										<NameServiceImagePlaceholder>
 											{profileImage ? (
 												<NameServiceImage src={fromIPFSImageURLtoImageURL(profileImage)} />
@@ -344,16 +305,10 @@ function CounterOffersTable({
 												</div>
 											</OverflowTip>
 										</div>
-									</Flex>
+									</div>
 								</TableBodyRowCell>
 								<TableBodyRowCell>
-									<Flex
-										sx={{
-											flex: 1,
-											maxWidth: '144px',
-											justifyContent: 'flex-start',
-										}}
-									>
+									<div className='flex flex-1 max-w-[144px] justify-start'>
 										<PreviewNFTsSection>
 											{nfts.slice(0, previewItemsLimit).map(nft => (
 												<PreviewImageContainer
@@ -370,20 +325,15 @@ function CounterOffersTable({
 												? `+${(nfts || []).slice(previewItemsLimit).length}`
 												: ''}
 										</PreviewNFTsSection>
-									</Flex>
+									</div>
 								</TableBodyRowCell>
 								<TableBodyRowCell>
-									<Flex
-										sx={{
-											minWidth: '160px',
-											justifyContent: 'flex-start',
-										}}
-									>
+									<div className='flex min-w-[160px] justify-start'>
 										{!coins.length && (
 											<TokenChip>
-												<Box sx={{ flex: 1, justifyContent: 'center' }}>
+												<div className='flex-1 justify-center'>
 													<div>-</div>
-												</Box>
+												</div>
 											</TokenChip>
 										)}
 										{coins.map(({ amount, currency }) => (
@@ -392,22 +342,17 @@ function CounterOffersTable({
 												<div>{`${amount} ${currency}`}</div>
 											</TokenChip>
 										))}
-									</Flex>
+									</div>
 								</TableBodyRowCell>
 								<TableBodyRowCell>
-									<Box sx={{ textTransform: 'capitalize' }}>
+									<div className='capitalize'>
 										{counterTrade.tradeInfo.state}
-									</Box>
+									</div>
 								</TableBodyRowCell>
 								<TableBodyRowCell>
-									<Flex
-										sx={{
-											minWidth: '100px',
-											justifyContent: 'flex-start',
-										}}
-									>
+									<div className='flex min-w-[100px] justify-start'>
 										{moment(counterTradeInfo?.additionalInfo?.time).fromNow()}
-									</Flex>
+									</div>
 								</TableBodyRowCell>
 
 								<TableBodyRowCell
@@ -416,11 +361,7 @@ function CounterOffersTable({
 										e.preventDefault()
 									}}
 								>
-									<Flex
-										sx={{
-											gap: '12px',
-										}}
-									>
+									<div className='flex gap-3'>
 										{/* When trade is countered and I am the offerer and counter trade is
 										published. 
 											* I can refuse/deny counter trade.
@@ -494,26 +435,26 @@ function CounterOffersTable({
 													{t('common:publish')}
 												</Button>
 											)}
-									</Flex>
+									</div>
 								</TableBodyRowCell>
 							</TableBodyRow>
 						)
 					})}
 				</TableBody>
 			</Table>
-			<Flex sx={{ mt: '12px' }}>
-				{counterTrades?.data && !!counterTrades.data?.length && !isLoading && (
+			<div className='flex mt-3'>
+				{canLoadMore && (
 					<Button
-						disabled={counterTrades?.page === counterTrades.pageCount}
+						disabled={isLastPage}
 						fullWidth
 						variant='dark'
-						onClick={() => setPage(prev => prev + 1)}
+						onClick={loadMore}
 					>
 						{t('common:show-more')}
 					</Button>
 				)}
-			</Flex>
-		</Container>
+			</div>
+		</div>
 	)
 }
 

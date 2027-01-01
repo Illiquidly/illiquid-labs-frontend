@@ -1,50 +1,58 @@
-import styled from '@emotion/styled'
-import { Box } from 'theme-ui'
+import React from 'react'
+import { cn } from 'utils/cn'
 
 interface Props {
 	name: string
 	value: string
 }
 
-export const StyledAttributeCard = styled(Box)`
-	flex-direction: column;
-	padding: 11px;
-	background: ${props => props.theme.colors.dark400};
-	border: 1px solid transparent;
-	border-radius: 8px;
-	display: flex;
-	align-items: center;
-	gap: 4px;
-`
+/** Card shell for a single attribute name/value pair. */
+export const StyledAttributeCard = ({
+	className,
+	...props
+}: React.HTMLAttributes<HTMLDivElement>) => (
+	<div
+		className={cn(
+			'flex-col p-[11px] bg-dark400 border border-transparent rounded-button flex items-center gap-1',
+			className
+		)}
+		{...props}
+	/>
+)
 
-export const StyledAttributeName = styled.p`
-	margin: 0;
-	font-family: 'Inter';
-	font-style: normal;
-	font-weight: 600;
-	font-size: 12px;
-	line-height: 16px;
-	letter-spacing: -0.02;
-	margin-bottom: 3px;
-	color: ${props => props.theme.colors.gray700};
-	display: flex;
-	align-items: top;
-	text-transform: uppercase;
-	text-align: left;
-`
+/** Attribute label. Kept as a component so Emotion callers can wrap it. */
+export const StyledAttributeName = React.forwardRef<
+	HTMLParagraphElement,
+	React.HTMLAttributes<HTMLParagraphElement>
+>(({ className, ...props }, ref) => (
+	<p
+		ref={ref}
+		className={cn(
+			"m-0 font-[Inter] not-italic font-semibold text-xs leading-4 tracking-[-0.02] mb-[3px] text-gray700 flex items-start uppercase text-left",
+			className
+		)}
+		{...props}
+	/>
+))
 
-export const StyledAttributeValue = styled.p`
-	margin: 0;
-	font-family: 'Inter';
-	font-style: normal;
-	font-weight: 700;
-	font-size: 12px;
-	line-height: 16px;
-	color: ${props => props.theme.colors.gray1000};
-	display: flex;
-	align-items: top;
-	text-align: left;
-`
+StyledAttributeName.displayName = 'StyledAttributeName'
+
+/** Attribute value. Kept as a component so Emotion callers can wrap it. */
+export const StyledAttributeValue = React.forwardRef<
+	HTMLParagraphElement,
+	React.HTMLAttributes<HTMLParagraphElement>
+>(({ className, ...props }, ref) => (
+	<p
+		ref={ref}
+		className={cn(
+			"m-0 font-[Inter] not-italic font-bold text-xs leading-4 text-gray1000 flex items-start text-left",
+			className
+		)}
+		{...props}
+	/>
+))
+
+StyledAttributeValue.displayName = 'StyledAttributeValue'
 
 export const AttributeCard = ({ name, value }: Props) => {
 	return (

@@ -1,14 +1,8 @@
-import { useTheme } from '@emotion/react'
-import React from 'react'
-import { useWindowSize } from 'react-use'
+import useViewport from './useViewport'
 
-// TODO: useIsMobile, useIsTablet have to be abstracted into generic function that returns {isTablet: boolean, isMobile: boolean}
+/** True when the viewport is at or below the mobile breakpoint. */
 export default function useIsMobile() {
-	const theme = useTheme()
-	const size = useWindowSize()
-	return React.useMemo(() => {
-		const [mobileBreakpoint] = theme.breakpoints.map(br => +br.replace('px', ''))
+	const { isMobile } = useViewport()
 
-		return size.width <= mobileBreakpoint
-	}, [size, theme.breakpoints])
+	return isMobile
 }

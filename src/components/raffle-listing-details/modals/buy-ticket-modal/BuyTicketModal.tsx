@@ -1,9 +1,7 @@
 import React from 'react'
-import { Box, Flex, IconButton } from 'theme-ui'
 import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
-import { useTheme } from '@emotion/react'
 
 import { ModalCloseIcon } from 'assets/icons/modal'
 
@@ -26,6 +24,7 @@ import {
 	Title,
 	Subtitle,
 } from './BuyTicketModal.styled'
+import { ModalCloseButton } from 'components/listing-modals'
 
 export interface BuyTicketModalResult {
 	ticketNumber: string
@@ -40,7 +39,6 @@ const BuyTicketModal = NiceModal.create(() => {
 
 	const { t } = useTranslation(['common', 'raffle-listings'])
 
-	const theme = useTheme()
 
 	const formMethods = useForm<BuyTicketModalPropsState>({
 		mode: 'all',
@@ -74,24 +72,18 @@ const BuyTicketModal = NiceModal.create(() => {
 					<ModalContent>
 						<ModalHeader>
 							<div>{t('raffle-listings:buy-ticket-modal.title')}</div>
-							<IconButton
-								sx={{
-									borderRadius: '32px',
-									backgroundColor: theme.colors.dark500,
-								}}
-								onClick={modal.remove}
-							>
+							<ModalCloseButton onClick={modal.remove}>
 								<ModalCloseIcon />
-							</IconButton>
+							</ModalCloseButton>
 						</ModalHeader>
 						<FormProvider {...formMethods}>
 							<form onSubmit={formMethods.handleSubmit(onSubmit)}>
 								<ModalBody>
-									<Flex sx={{ gap: '8px' }}>
-										<Box>
+									<div className='flex gap-2'>
+										<div>
 											<TicketImage />
-										</Box>
-										<Box>
+										</div>
+										<div>
 											<Title>
 												{t('raffle-listings:buy-ticket-modal.selecting-amount-of-tickets')}
 											</Title>
@@ -100,9 +92,9 @@ const BuyTicketModal = NiceModal.create(() => {
 													'raffle-listings:buy-ticket-modal.feel-free-to-add-amount-of-tickets'
 												)}
 											</Subtitle>
-										</Box>
-									</Flex>
-									<Flex sx={{ mt: '12px', flexDirection: 'column' }}>
+										</div>
+									</div>
+									<div className='flex mt-3 flex-col'>
 										<TextInputField
 											label={t('raffle-listings:buy-ticket-modal:ticket-number')}
 											id='ticketNumber'
@@ -114,7 +106,7 @@ const BuyTicketModal = NiceModal.create(() => {
 											error={!!errors.ticketNumber}
 											placeholder={t('raffle-listings:buy-ticket-modal:enter-amount')}
 										/>
-									</Flex>
+									</div>
 
 									<ModalActions>
 										<Button

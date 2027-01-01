@@ -1,8 +1,7 @@
-import styled from '@emotion/styled'
 import { LunaIcon } from 'assets/icons/mixed'
 import { withForwardRef } from 'hoc'
 import React from 'react'
-import { Flex } from 'theme-ui'
+import { cn } from 'utils/cn'
 import { TextInput, TextInputProps } from '../text-input'
 
 export interface TokenInputProps extends TextInputProps {
@@ -10,38 +9,41 @@ export interface TokenInputProps extends TextInputProps {
 	tokenName?: string
 }
 
-export const IconContainer = styled(Flex)`
-	min-width: 20px;
-	min-height: 20px;
+export const IconContainer = ({
+	className,
+	...props
+}: React.HTMLAttributes<HTMLDivElement>) => (
+	<div
+		className={cn('flex min-w-5 min-h-5 hover:opacity-80', className)}
+		{...props}
+	/>
+)
 
-	&:hover {
-		opacity: 0.8;
-	}
-`
+export const TokenChipContainer = ({
+	className,
+	...props
+}: React.HTMLAttributes<HTMLDivElement>) => (
+	<div
+		className={cn(
+			'flex-1 flex items-center justify-between w-[68px] -mt-[5px] -mr-[10px] -mb-[5px] rounded-md p-1 pr-2 bg-dark500',
+			className
+		)}
+		{...props}
+	/>
+)
 
-export const TokenChipContainer = styled.div`
-	flex: 1;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	width: 68px;
-	margin-top: -5px;
-	margin-right: -10px;
-	margin-bottom: -5px;
-	border-radius: 6px;
-	padding: 4px;
-	padding-right: 8px;
-
-	background: ${props => props.theme.colors.dark500};
-`
-
-const TokenText = styled.div`
-	font-family: 'Heebo';
-	font-style: normal;
-	font-weight: 500;
-	font-size: 14px;
-	line-height: 20px;
-`
+const TokenText = ({
+	className,
+	...props
+}: React.HTMLAttributes<HTMLDivElement>) => (
+	<div
+		className={cn(
+			"font-[Heebo] not-italic font-medium text-sm leading-5",
+			className
+		)}
+		{...props}
+	/>
+)
 
 function TokenInput(props: TokenInputProps) {
 	const { forwardedRef, tokenName, ...inputProps } = props

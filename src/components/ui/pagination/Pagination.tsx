@@ -3,13 +3,8 @@ import {
 	ChevronRightSmallIcon,
 } from 'assets/icons/24ptOutline'
 import React from 'react'
-import { Button } from 'theme-ui'
-import {
-	Container,
-	PageContainer,
-	PageLabel,
-	PageLabelContainer,
-} from './Pagination.styled'
+import { cn } from 'utils/cn'
+import { Button } from '../button'
 
 interface PaginationProps {
 	currentPage: number
@@ -24,12 +19,13 @@ const Pagination: React.FC<PaginationProps> = ({
 	const pageArray = [-1, 0, 1, 2]
 		.map(v => currentPage + v)
 		.filter(page => page > 0 && page <= pageCount)
+	const paginationButtonClass = '!p-0 !w-[36px] !h-[36px]'
 
 	return (
-		<Container>
-			<PageContainer>
+		<div className='flex-1 grid grid-cols-[1fr_auto] h-9'>
+			<div className='flex items-center gap-2'>
 				<Button
-					sx={{ padding: 0, width: '36px', height: '36px' }}
+					className={paginationButtonClass}
 					disabled={currentPage === 1}
 					variant='dark'
 					onClick={() => setPage(prev => prev - 1)}
@@ -38,57 +34,82 @@ const Pagination: React.FC<PaginationProps> = ({
 				</Button>
 				{!pageArray.includes(1) && (
 					<>
-						<PageLabelContainer
-							isActive={currentPage === 1}
+						<div
+							className={cn(
+								'flex items-center justify-center w-6 h-6 opacity-100 rounded-full hover:cursor-pointer hover:opacity-90',
+								currentPage === 1
+									? 'text-gray1000 bg-dark500'
+									: 'text-dark500 bg-transparent'
+							)}
 							onClick={() => {
 								setPage(1)
 							}}
 						>
-							<PageLabel>1</PageLabel>
-						</PageLabelContainer>
-						<PageLabelContainer disablePointer isActive={false}>
-							<PageLabel>...</PageLabel>
-						</PageLabelContainer>
+							<div className="font-[Inter] not-italic font-semibold text-xs leading-4">
+								1
+							</div>
+						</div>
+						<div className='flex items-center justify-center w-6 h-6 rounded-full text-dark500 bg-transparent pointer-events-none opacity-100'>
+							<div className="font-[Inter] not-italic font-semibold text-xs leading-4">
+								...
+							</div>
+						</div>
 					</>
 				)}
 				{pageArray.map(page => {
 					return (
-						<PageLabelContainer
+						<div
 							key={page}
-							isActive={page === currentPage}
+							className={cn(
+								'flex items-center justify-center w-6 h-6 opacity-100 rounded-full hover:cursor-pointer hover:opacity-90',
+								page === currentPage
+									? 'text-gray1000 bg-dark500'
+									: 'text-dark500 bg-transparent'
+							)}
 							onClick={() => {
 								setPage(page)
 							}}
 						>
-							<PageLabel>{page}</PageLabel>
-						</PageLabelContainer>
+							<div className="font-[Inter] not-italic font-semibold text-xs leading-4">
+								{page}
+							</div>
+						</div>
 					)
 				})}
 				{!pageArray.includes(pageCount) && (
 					<>
-						<PageLabelContainer disablePointer isActive={false}>
-							<PageLabel>...</PageLabel>
-						</PageLabelContainer>
-						<PageLabelContainer
-							isActive={currentPage === pageCount}
+						<div className='flex items-center justify-center w-6 h-6 rounded-full text-dark500 bg-transparent pointer-events-none opacity-100'>
+							<div className="font-[Inter] not-italic font-semibold text-xs leading-4">
+								...
+							</div>
+						</div>
+						<div
+							className={cn(
+								'flex items-center justify-center w-6 h-6 opacity-100 rounded-full hover:cursor-pointer hover:opacity-90',
+								currentPage === pageCount
+									? 'text-gray1000 bg-dark500'
+									: 'text-dark500 bg-transparent'
+							)}
 							onClick={() => {
 								setPage(pageCount)
 							}}
 						>
-							<PageLabel>{pageCount}</PageLabel>
-						</PageLabelContainer>
+							<div className="font-[Inter] not-italic font-semibold text-xs leading-4">
+								{pageCount}
+							</div>
+						</div>
 					</>
 				)}
 				<Button
-					sx={{ padding: 0, width: '36px', height: '36px' }}
+					className={paginationButtonClass}
 					disabled={pageCount === currentPage}
 					variant='dark'
 					onClick={() => setPage(prev => Math.min(prev + 1, pageCount))}
 				>
 					<ChevronRightSmallIcon />
 				</Button>
-			</PageContainer>
-		</Container>
+			</div>
+		</div>
 	)
 }
 

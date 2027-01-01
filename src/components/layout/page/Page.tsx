@@ -1,6 +1,5 @@
 import React from 'react'
 import Head from 'next/head'
-import { Flex } from 'theme-ui'
 import { Footer } from '../footer'
 import Header from '../header/Header'
 
@@ -20,11 +19,11 @@ export const Page = (props: PageProps) => {
 				/>
 				<title>{title}</title>
 			</Head>
-			<Flex variant='appContainer'>
+			<div className='flex min-h-screen w-full flex-col'>
 				<Header />
 				{children}
 				<Footer />
-			</Flex>
+			</div>
 		</>
 	)
 }

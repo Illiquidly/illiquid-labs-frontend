@@ -1,9 +1,7 @@
 import React from 'react'
-import { Box, Flex, IconButton } from 'theme-ui'
 import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
-import { useTheme } from '@emotion/react'
 
 import { ModalCloseIcon, ModalSuccessCircleIcon } from 'assets/icons/modal'
 
@@ -22,6 +20,7 @@ import {
 	Title,
 	Subtitle,
 } from './SubmitCounterOfferSuccessModal.styled'
+import { ModalCloseButton } from 'components/listing-modals'
 
 export interface SubmitCounterOfferSuccessModalProps {
 	trade: Trade
@@ -32,7 +31,6 @@ const SubmitCounterOfferSuccessModal = NiceModal.create(
 
 		const { t } = useTranslation(['common', 'trade-listings'])
 
-		const theme = useTheme()
 
 		const router = useRouter()
 
@@ -43,22 +41,16 @@ const SubmitCounterOfferSuccessModal = NiceModal.create(
 						<ModalContent>
 							<ModalHeader>
 								{t('trade-listings:submit-counter-offer-success-modal.title')}
-								<IconButton
-									sx={{
-										borderRadius: '32px',
-										backgroundColor: theme.colors.dark500,
-									}}
-									onClick={modal.remove}
-								>
-									<ModalCloseIcon />
-								</IconButton>
+								<ModalCloseButton onClick={modal.remove}>
+								<ModalCloseIcon />
+							</ModalCloseButton>
 							</ModalHeader>
 							<ModalBody>
-								<Flex sx={{ gap: '8px' }}>
-									<Box sx={{ minWidth: '32px', minHeight: '32px' }}>
+								<div className='flex gap-2'>
+									<div className='min-w-[32px] min-h-[32px]'>
 										<ModalSuccessCircleIcon />
-									</Box>
-									<Box>
+									</div>
+									<div>
 										<Title>
 											{t('trade-listings:submit-counter-offer-success-modal.question', {
 												username: getShortText(trade?.tradeInfo?.owner ?? '', 8),
@@ -67,16 +59,10 @@ const SubmitCounterOfferSuccessModal = NiceModal.create(
 										<Subtitle>
 											{t('trade-listings:submit-counter-offer-success-modal.note')}
 										</Subtitle>
-									</Box>
-								</Flex>
-								<Box />
-								<Flex
-									sx={{
-										justifyContent: 'space-between',
-										gap: '12px',
-										marginTop: '24px',
-									}}
-								>
+									</div>
+								</div>
+								<div />
+								<div className='flex justify-between gap-3 mt-6'>
 									<Button
 										variant='secondary'
 										fullWidth
@@ -101,7 +87,7 @@ const SubmitCounterOfferSuccessModal = NiceModal.create(
 									>
 										{t('trade-listings:submit-counter-offer-success-modal.go-to-listing')}
 									</Button>
-								</Flex>
+								</div>
 							</ModalBody>
 						</ModalContent>
 					</ModalLayoutContainer>

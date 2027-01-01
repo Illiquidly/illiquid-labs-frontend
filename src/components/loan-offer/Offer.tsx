@@ -1,9 +1,10 @@
-import { Button, Card } from 'components/ui'
+import { Button } from 'components/ui'
+import { CARD_BASE } from 'components/create-listing'
 import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
-import { Flex } from 'theme-ui'
 import { useFormContext } from 'react-hook-form'
 import { TextAreaField, TextInputField, TokenInputField } from 'components/form'
+import { cn } from 'utils/cn'
 import { Title, Subtitle } from './styled'
 
 export default function Offer() {
@@ -15,13 +16,13 @@ export default function Offer() {
 	} = useFormContext()
 
 	return (
-		<Card sx={{ flexDirection: 'column', p: '16px', gap: '16px' }}>
-			<Flex sx={{ flexDirection: 'column', gap: '2px' }}>
+		<div className={cn(CARD_BASE, 'flex-col p-4 gap-4')}>
+			<div className='flex flex-col gap-0.5'>
 				<Title>{t('loan-listings:loan-counter.offer-title')}</Title>
 				<Subtitle>{t('loan-listings:loan-counter.offer-subtitle')}</Subtitle>
-			</Flex>
+			</div>
 
-			<Flex sx={{ flexDirection: 'column' }}>
+			<div className='flex flex-col'>
 				<TokenInputField
 					label={t('loan-listings:loan-counter.token-label')}
 					id='tokenAmount'
@@ -36,7 +37,7 @@ export default function Offer() {
 					tokenName={getValues('tokenName')}
 				/>
 
-				<Flex sx={{ flexDirection: ['column', 'row'], gap: [0, '16px'] }}>
+				<div className='flex flex-col sm:flex-row gap-0 sm:gap-4'>
 					<TextInputField
 						label={t('loan:loan-details.interest-rate-label')}
 						id='interestRate'
@@ -60,7 +61,7 @@ export default function Offer() {
 						error={!!errors.loanPeriod}
 						placeholder={t('loan:loan-details.loan-period-placeholder')}
 					/>
-				</Flex>
+				</div>
 				<TextAreaField
 					label={t('loan:loan-details.text-area-label')}
 					id='comment'
@@ -68,7 +69,7 @@ export default function Offer() {
 					style={{ height: '128px' }}
 					placeholder={t('loan:loan-details.text-area-placeholder')}
 				/>
-			</Flex>
+			</div>
 
 			<Button
 				disabled={!isValid}
@@ -78,6 +79,6 @@ export default function Offer() {
 			>
 				{t('loan-listings:loan-counter.review-offer')}
 			</Button>
-		</Card>
+		</div>
 	)
 }

@@ -1,9 +1,7 @@
 import React from 'react'
-import { Box, Flex, IconButton } from 'theme-ui'
 import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
-import { useTheme } from '@emotion/react'
 
 import { ModalCloseIcon, ModalSuccessCircleIcon } from 'assets/icons/modal'
 
@@ -26,8 +24,6 @@ const RemoveSuccessModal = NiceModal.create(() => {
 
 	const { t } = useTranslation(['common', 'raffle-listings'])
 
-	const theme = useTheme()
-
 	const router = useRouter()
 
 	return (
@@ -37,31 +33,27 @@ const RemoveSuccessModal = NiceModal.create(() => {
 					<ModalContent>
 						<ModalHeader>
 							{t('raffle-listings:remove-modal.title')}
-							<IconButton
-								sx={{
-									borderRadius: '32px',
-									backgroundColor: theme.colors.dark500,
-								}}
+							<button
+								type='button'
+								className='inline-flex items-center justify-center rounded-[32px] bg-dark500 p-1'
 								onClick={modal.remove}
 							>
 								<ModalCloseIcon />
-							</IconButton>
+							</button>
 						</ModalHeader>
 						<ModalBody>
-							<Flex sx={{ gap: '8px' }}>
-								<Box sx={{ width: '32px', height: '32px' }}>
+							<div className='flex gap-2'>
+								<div className='h-8 w-8'>
 									<ModalSuccessCircleIcon />
-								</Box>
-								<Box>
+								</div>
+								<div>
 									<Title>{t('raffle-listings:remove-modal.removal-successful')}</Title>
 									<Subtitle>
 										{t('raffle-listings:remove-modal.create-listing-suggestion')}
 									</Subtitle>
-								</Box>
-							</Flex>
-							<Flex
-								sx={{ justifyContent: 'space-between', gap: '12px', marginTop: '24px' }}
-							>
+								</div>
+							</div>
+							<div className='mt-6 flex justify-between gap-3'>
 								<Button
 									variant='secondary'
 									fullWidth
@@ -82,7 +74,7 @@ const RemoveSuccessModal = NiceModal.create(() => {
 								>
 									{t('raffle-listings:remove-modal.go-to-dashboard')}
 								</Button>
-							</Flex>
+							</div>
 						</ModalBody>
 					</ModalContent>
 				</ModalLayoutContainer>

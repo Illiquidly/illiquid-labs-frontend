@@ -2,13 +2,13 @@ import { useModal } from '@ebay/nice-modal-react'
 import { useQuery } from '@tanstack/react-query'
 import { NFTS_SORT_VALUE } from 'components/shared/modals/my-nfts-modal/MyNFTsModal.model'
 import { FULL_WALLET_NFTS, PARTIAL_WALLET_NFTS } from 'constants/useQueryKeys'
-import React from 'react'
+import { useMemo } from 'react'
 import {
+	NFT,
 	WalletNFTsService,
 	WALLET_NFT_STATE,
 } from 'services/api/walletNFTsService'
 import { asyncAction } from 'utils/js/asyncAction'
-
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 import useAddress from './useAddress'
 
@@ -18,7 +18,34 @@ export type UseMyNFTsFilters = {
 	sort: NFTS_SORT_VALUE
 }
 
-// TODO: this hook would have to be refactored, until we find better solution on backend for fetching wallet NFTs.
+const matchesCollection = (nft: NFT, collectionAddresses: string[]) => {
+	if (!collectionAddresses.length) {
+		return true
+	}
+
+	return collectionAddresses.includes(nft.collectionAddress)
+}
+
+const matchesName = (nft: NFT, name: string) => {
+	if (!name) {
+		return true
+	}
+
+	const nftName = (nft?.name || '').toLowerCase()
+	const searchName = name.toLowerCase()
+
+	return Boolean(nftName.match(`${searchName}.*`))
+}
+
+const compareNftNames = (left: NFT, right: NFT, sort: NFTS_SORT_VALUE) => {
+	const direction = sort === NFTS_SORT_VALUE.ASCENDING ? 1 : -1
+	const leftName = (left?.name || '').toLowerCase()
+	const rightName = (right?.name || '').toLowerCase()
+
+	return direction * leftName.localeCompare(rightName)
+}
+
+/** Loads the connected wallet's NFTs and applies modal filters. */
 export function useMyNFTs(filters: UseMyNFTsFilters) {
 	const myAddress = useAddress()
 	const networkName = getNetworkName()
@@ -44,12 +71,14 @@ export function useMyNFTs(filters: UseMyNFTsFilters) {
 		[FULL_WALLET_NFTS, myAddress, partialData],
 		async () => {
 			const data = await WalletNFTsService.requestNFTs(networkName, myAddress)
+			const isUpdating = data.state === WALLET_NFT_STATE.isUpdating
+			const isPartial = data.state === WALLET_NFT_STATE.Partial
 
-			if (data.state === WALLET_NFT_STATE.isUpdating) {
+			if (isUpdating) {
 				return Promise.reject(new Error('Not loaded fully reject!'))
 			}
 
-			if (data.state === WALLET_NFT_STATE.Partial) {
+			if (isPartial) {
 				refetchPartial()
 				return Promise.reject(new Error('Loaded partially return!'))
 			}
@@ -57,39 +86,28 @@ export function useMyNFTs(filters: UseMyNFTsFilters) {
 			return data
 		},
 		{
-			enabled: !!partialData && !!myAddress,
+			enabled: Boolean(partialData) && Boolean(myAddress),
 			retry: true,
 		}
 	)
 
-	const data = React.useMemo(
-		() => fullData ?? partialData,
-		[fullData, partialData]
-	)
+	const data = useMemo(() => fullData ?? partialData, [fullData, partialData])
 
-	const ownedCollections = React.useMemo(
+	const ownedCollections = useMemo(
 		() => data?.ownedCollections ?? [],
 		[data]
 	)
 
-	const ownedNFTs = React.useMemo(() => {
-		return (data?.ownedTokens ?? [])
+	const ownedNFTs = useMemo(() => {
+		const tokens = data?.ownedTokens ?? []
+
+		return tokens
 			.filter(
 				nft =>
-					// Filter by collections
-					(filters.collectionAddresses.length
-						? filters.collectionAddresses.includes(nft.collectionAddress)
-						: true) &&
-					// Filter by name %LIKE
-					(filters.name
-						? (nft?.name || '').toLowerCase().match(`${filters.name.toLowerCase()}.*`)
-						: true)
+					matchesCollection(nft, filters.collectionAddresses) &&
+					matchesName(nft, filters.name)
 			)
-			.sort(
-				(a, b) =>
-					(filters.sort === NFTS_SORT_VALUE.ASCENDING ? 1 : -1) *
-					(a?.name || '').toLowerCase().localeCompare((b?.name || '').toLowerCase())
-			)
+			.sort((left, right) => compareNftNames(left, right, filters.sort))
 	}, [data, filters.sort, filters.name, filters.collectionAddresses])
 
 	return {

@@ -1,30 +1,14 @@
-import styled from '@emotion/styled'
 import { useQuery } from '@tanstack/react-query'
 import { LoansGridController } from 'components/shared/loan'
 import { GRID_TYPE } from 'components/shared/loan/GridController'
-import { LOAN, VERIFIED_COLLECTIONS } from 'constants/useQueryKeys'
+import { ListingsYouMightLike } from 'components/listing-details/ListingsYouMightLike'
+import { LOAN } from 'constants/useQueryKeys'
 import useAddress from 'hooks/useAddress'
+import useVerifiedCollections from 'hooks/query/useVerifiedCollections'
 import { useTranslation } from 'next-i18next/pages'
-import React from 'react'
-import { LoansService, SupportedCollectionsService } from 'services/api'
+import { LoansService } from 'services/api'
 import { Loan, LOAN_STATE } from 'services/api/loansService'
-import { Box, Flex } from 'theme-ui'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
-
-const MightLikeText = styled(Flex)`
-	font-size: 20px;
-	line-height: 28px;
-	font-family: 'Inter';
-	font-style: normal;
-	font-weight: 600;
-`
-
-MightLikeText.defaultProps = {
-	sx: {
-		fontSize: ['20px', '24px'],
-		lineHeight: ['28px', '28px'],
-	},
-}
 
 export interface LoanListingsYouMightLikeProps {
 	search: string
@@ -38,14 +22,7 @@ function LoanListingsYouMightLike({
 	const networkName = getNetworkName()
 	const { t } = useTranslation(['common', 'loan-listings'])
 	const myAddress = useAddress()
-
-	const { data: verifiedCollections } = useQuery(
-		[VERIFIED_COLLECTIONS, networkName],
-		async () => SupportedCollectionsService.getSupportedCollections(networkName),
-		{
-			retry: true,
-		}
-	)
+	const { data: verifiedCollections } = useVerifiedCollections()
 
 	const { data: loans, isLoading } = useQuery(
 		[LOAN, networkName, search, myAddress],
@@ -70,25 +47,14 @@ function LoanListingsYouMightLike({
 	)
 
 	return (
-		<Flex
-			sx={{ minHeight: '400px', flexDirection: 'column', paddingBottom: '48px' }}
-		>
-			<Box
-				sx={{
-					marginBottom: ['16px', '25px'],
-				}}
-			>
-				<MightLikeText>{t('loan-listings:you-might-like')}</MightLikeText>
-			</Box>
-			<Box sx={{ width: '100%' }}>
-				<LoansGridController
-					loans={loans?.data ?? []}
-					isLoading={isLoading}
-					verifiedCollections={verifiedCollections}
-					gridType={Number(Boolean(GRID_TYPE.SMALL))}
-				/>
-			</Box>
-		</Flex>
+		<ListingsYouMightLike title={t('loan-listings:you-might-like')}>
+			<LoansGridController
+				loans={loans?.data ?? []}
+				isLoading={isLoading}
+				verifiedCollections={verifiedCollections}
+				gridType={Number(Boolean(GRID_TYPE.SMALL))}
+			/>
+		</ListingsYouMightLike>
 	)
 }
 

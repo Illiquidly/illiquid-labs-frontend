@@ -1,26 +1,13 @@
 import React from 'react'
 import { useTranslation } from 'next-i18next/pages'
-import { useDebounce } from 'react-use'
 import NiceModal from '@ebay/nice-modal-react'
-import { useQuery } from '@tanstack/react-query'
-import { Box, Flex } from 'theme-ui'
 
 import { makeStaticPaths, makeStaticProps } from 'lib/getStatic'
 import useHeaderActions from 'hooks/useHeaderActions'
-import CreateRaffleListing from 'components/shared/header-actions/create-raffle-listing/CreateRaffleListing'
-import {
-	FAVORITES_RAFFLES,
-	RAFFLES,
-	VERIFIED_COLLECTIONS,
-} from 'constants/useQueryKeys'
+import { CreateListingHeader } from 'components/shared/header-actions/CreateListingHeader'
+import * as ROUTES from 'constants/routes'
 
-import useAddress from 'hooks/useAddress'
-import {
-	Raffle,
-	RafflesService,
-	RAFFLE_STATE,
-} from 'services/api/rafflesService'
-import { FavoriteRafflesService } from 'services/api/favoriteRafflesService'
+import { RAFFLE_STATE } from 'services/api/rafflesService'
 import { GRID_TYPE } from 'components/shared/raffle/GridController'
 import {
 	AccordionContentWrapper,
@@ -40,7 +27,9 @@ import {
 	TargetIcon,
 } from 'assets/icons/mixed'
 import useIsTablet from 'hooks/react/useIsTablet'
-import { SupportedCollectionsService } from 'services/api'
+import useDebouncedValue from 'hooks/react/useDebouncedValue'
+import useVerifiedCollections from 'hooks/query/useVerifiedCollections'
+import useRaffleListingsQuery from 'hooks/listings/useRaffleListingsQuery'
 import { RAFFLE_LISTINGS_TYPE } from 'constants/listings'
 import { RaffleGridController } from 'components/shared/raffle'
 import {
@@ -61,7 +50,6 @@ import {
 	Tab,
 	Tabs,
 } from 'components/ui'
-import { getNetworkName } from 'utils/blockchain/terraUtils'
 import { asStringArray } from 'utils/js/asStringArray'
 
 const getStaticProps = makeStaticProps(['common', 'raffle-listings'])
@@ -69,21 +57,14 @@ const getStaticPaths = makeStaticPaths()
 export { getStaticPaths, getStaticProps }
 
 export default function RaffleListings() {
-	useHeaderActions(<CreateRaffleListing />)
+	useHeaderActions(<CreateListingHeader href={ROUTES.RAFFLE_CREATE_LISTING} />)
 
 	const { t } = useTranslation(['common', 'raffle-listings'])
-	const networkName = getNetworkName()
 
 	const isTablet = useIsTablet()
 	const [filtersExpanded, setFiltersExpanded] = React.useState(false)
 	const { data: verifiedCollections, isFetched: verifiedCollectionsFetched } =
-		useQuery(
-			[VERIFIED_COLLECTIONS, networkName],
-			async () => SupportedCollectionsService.getSupportedCollections(networkName),
-			{
-				retry: true,
-			}
-		)
+		useVerifiedCollections()
 
 	const [
 		startedStatusLabel,
@@ -125,16 +106,11 @@ export default function RaffleListings() {
 	const [search, setSearch] = React.useState('')
 
 	const [sort, setSort] = React.useState<'ASC' | 'DESC'>('ASC')
-
-	const [debouncedSearch, setDebouncedSearch] = React.useState('')
-
-	useDebounce(() => setDebouncedSearch(search), 800, [search])
+	const debouncedSearch = useDebouncedValue(search, 800)
 
 	const [listingsType, setListingsType] = React.useState(
 		RAFFLE_LISTINGS_TYPE.ALL_LISTINGS
 	)
-
-	const [page, setPage] = React.useState(1)
 
 	const [statuses, setStatuses] = React.useState<
 		MultiSelectAccordionInputOption[]
@@ -151,81 +127,23 @@ export default function RaffleListings() {
 
 	const [wonByMeChecked, setWonByMeChecked] = React.useState(false)
 
-	const myAddress = useAddress()
-
-	const { data: favoriteRaffles } = useQuery(
-		[FAVORITES_RAFFLES, networkName, myAddress],
-		async () =>
-			FavoriteRafflesService.getFavoriteRaffles(
-				{ network: networkName },
-				{
-					users: [myAddress],
-				}
-			),
-		{
-			enabled: !!myAddress,
-			retry: true,
-		}
-	)
-
-	// TODO extract this into hook, along with useQuery part.
-	const [infiniteData, setInfiniteData] = React.useState<Raffle[]>([])
-	React.useEffect(() => {
-		setInfiniteData([])
-		setPage(1)
-	}, [
-		networkName,
+	const {
+		items: infiniteData,
+		isLoading,
+		favoriteRaffles,
+		loadMore,
+		canLoadMore,
+		isLastPage,
+	} = useRaffleListingsQuery({
 		listingsType,
 		statuses,
 		collections,
 		myFavoritesChecked,
 		participatedByMeChecked,
-		debouncedSearch,
 		wonByMeChecked,
-		myAddress,
-	])
-
-	const { data: raffles, isLoading } = useQuery(
-		[
-			RAFFLES,
-			networkName,
-			listingsType,
-			statuses,
-			collections,
-			myFavoritesChecked,
-			participatedByMeChecked,
-			debouncedSearch,
-			wonByMeChecked,
-			page,
-			myAddress,
-		],
-		async () =>
-			RafflesService.getAllRaffles(
-				networkName,
-				{
-					search: debouncedSearch,
-					myAddress,
-					owners:
-						listingsType === RAFFLE_LISTINGS_TYPE.MY_LISTINGS
-							? [myAddress]
-							: undefined,
-					states: statuses.flatMap(({ value }) => JSON.parse(value)),
-					collections: collections.map(({ value }) => value),
-					participatedBy: participatedByMeChecked ? [myAddress] : undefined,
-					favoritesOf: myFavoritesChecked ? myAddress : undefined,
-					wonByMe: wonByMeChecked,
-				},
-				{
-					page,
-					limit: 28,
-				},
-				sort
-			),
-		{
-			enabled: !!favoriteRaffles,
-			retry: true,
-		}
-	)
+		debouncedSearch,
+		sort,
+	})
 
 	React.useEffect(() => {
 		const fnc = {
@@ -264,11 +182,6 @@ export default function RaffleListings() {
 		fnc?.()
 	}, [listingsType])
 
-	React.useEffect(
-		() => raffles && setInfiniteData(prev => [...prev, ...raffles.data]),
-		[raffles]
-	)
-
 	const onFiltersClick = async () => {
 		if (!isTablet) {
 			setFiltersExpanded(prevFiltersExpanded => !prevFiltersExpanded)
@@ -302,7 +215,7 @@ export default function RaffleListings() {
 	return (
 		<Page title={t('title')}>
 			<LayoutContainer>
-				<Box sx={{ minHeight: '1248px' }}>
+				<div className='min-h-[1248px]'>
 					<TabsSection>
 						<Tabs
 							onChange={e => setListingsType(e.target.value as RAFFLE_LISTINGS_TYPE)}
@@ -346,7 +259,7 @@ export default function RaffleListings() {
 					<ListingsNFTsContainer>
 						{filtersExpanded && (
 							<DesktopFiltersSection>
-								<Box>
+								<div>
 									<Accordion
 										icon={<TargetIcon />}
 										title={
@@ -364,8 +277,8 @@ export default function RaffleListings() {
 											/>
 										</AccordionContentWrapper>
 									</Accordion>
-								</Box>
-								<Box>
+								</div>
+								<div>
 									<Accordion
 										icon={<CollectionsBoxesIcon />}
 										title={
@@ -393,36 +306,36 @@ export default function RaffleListings() {
 											/>
 										</AccordionContentWrapper>
 									</Accordion>
-								</Box>
+								</div>
 
-								<Box mb='8px'>
+								<div className='mb-2'>
 									<CheckboxCard
 										variant='medium'
 										title={t('raffle-listings:filters:my-favorites-label')}
 										onChange={e => setMyFavoritesChecked(e.target.checked)}
 										checked={myFavoritesChecked}
 									/>
-								</Box>
-								<Box mb='8px'>
+								</div>
+								<div className='mb-2'>
 									<CheckboxCard
 										variant='medium'
 										title={t('raffle-listings:filters:participated-by-me-label')}
 										onChange={e => setParticipatedByMeChecked(e.target.checked)}
 										checked={participatedByMeChecked}
 									/>
-								</Box>
+								</div>
 
-								<Box mb='8px'>
+								<div className='mb-2'>
 									<CheckboxCard
 										variant='medium'
 										title={t('raffle-listings:filters:won-by-me-label')}
 										onChange={e => setWonByMeChecked(e.target.checked)}
 										checked={wonByMeChecked}
 									/>
-								</Box>
+								</div>
 							</DesktopFiltersSection>
 						)}
-						<Box sx={{ width: '100%' }}>
+						<div className='w-full'>
 							<RaffleGridController
 								raffles={infiniteData}
 								isLoading={!infiniteData.length && isLoading}
@@ -430,21 +343,21 @@ export default function RaffleListings() {
 								gridType={Number(gridType)}
 								favoriteRaffles={favoriteRaffles}
 							/>
-							<Flex sx={{ width: '100%', marginTop: '14px' }}>
-								{raffles?.data && !!raffles.data?.length && !isLoading && (
+							<div className='flex w-full mt-[14px]'>
+								{canLoadMore && (
 									<Button
-										disabled={raffles?.page === raffles.pageCount}
+										disabled={isLastPage}
 										fullWidth
 										variant='dark'
-										onClick={() => setPage(prev => prev + 1)}
+										onClick={loadMore}
 									>
 										{t('common:show-more')}
 									</Button>
 								)}
-							</Flex>
-						</Box>
+							</div>
+						</div>
 					</ListingsNFTsContainer>
-				</Box>
+				</div>
 			</LayoutContainer>
 		</Page>
 	)

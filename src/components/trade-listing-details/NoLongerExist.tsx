@@ -1,28 +1,12 @@
 import { ArrowLeftIcon } from 'assets/icons/mixed'
-import { Flex } from 'theme-ui'
 import { useTranslation } from 'next-i18next/pages'
 
 import NotFoundImg from 'assets/images/NotFoundImg'
 import React from 'react'
-import styled from '@emotion/styled'
 import { Button } from 'components/ui'
 import { useRouter } from 'next/router'
 
 import * as ROUTES from 'constants/routes'
-
-const NotFoundText = styled(Flex)`
-	font-family: 'Inter';
-	font-style: normal;
-	font-weight: 700;
-	text-align: center;
-`
-
-NotFoundText.defaultProps = {
-	sx: {
-		fontSize: ['30px', '50px', '50px'],
-		lineHeight: ['36px', '66px', '66px'],
-	},
-}
 
 export const NoLongerExist = () => {
 	const { t } = useTranslation(['common', 'trade-listings'])
@@ -31,38 +15,26 @@ export const NoLongerExist = () => {
 
 	return (
 		<>
-			<Flex
-				sx={{
-					justifyContent: 'flex-start',
-					padding: '22px 0',
-				}}
-			>
+			<div className='flex justify-start py-[22px]'>
 				<Button
 					onClick={() => router.push(ROUTES.TRADE_LISTINGS)}
-					sx={{ height: '40px', padding: '13px' }}
+					className='h-10 p-[13px]'
 					variant='secondary'
 					startIcon={<ArrowLeftIcon />}
 				>
 					{t('trade-listings:back-to-listings')}
 				</Button>
-			</Flex>
-			<Flex sx={{ justifyContent: 'center', marginTop: '48px' }}>
+			</div>
+			<div className='flex justify-center mt-12'>
 				<NotFoundImg />
-			</Flex>
-			<Flex
-				sx={{
-					paddingBottom: '96px',
-					paddingTop: '22px',
-					alignItems: 'center',
-					justifyContent: 'center',
-				}}
-			>
-				<NotFoundText>
+			</div>
+			<div className='flex pb-24 pt-[22px] items-center justify-center'>
+				<div className="flex font-['Inter'] not-italic font-bold text-center text-[30px] leading-9 sm:text-[50px] sm:leading-[66px]">
 					{t('trade-listings:not-found-text')}
 					<br />
 					{t('trade-listings:no-longer-exists')}
-				</NotFoundText>
-			</Flex>
+				</div>
+			</div>
 		</>
 	)
 }

@@ -1,9 +1,7 @@
 import React from 'react'
-import { Flex, IconButton } from 'theme-ui'
 import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
-import { useTheme } from '@emotion/react'
 
 import { ModalCloseIcon } from 'assets/icons/modal'
 
@@ -22,6 +20,7 @@ import {
 	ModalContent,
 	ModalActions,
 } from './EditModal.styled'
+import { ModalCloseButton } from 'components/listing-modals'
 
 export interface EditModalProps {
 	initialTokenAmount: string
@@ -59,7 +58,6 @@ const EditModal = NiceModal.create(
 
 		const { t } = useTranslation(['common', 'loan-listings'])
 
-		const theme = useTheme()
 
 		const formMethods = useForm<EditModalPropsState>({
 			mode: 'all',
@@ -108,15 +106,9 @@ const EditModal = NiceModal.create(
 						<ModalContent>
 							<ModalHeader>
 								{t('loan-listings:edit-modal.title')}
-								<IconButton
-									sx={{
-										borderRadius: '32px',
-										backgroundColor: theme.colors.dark500,
-									}}
-									onClick={modal.remove}
-								>
-									<ModalCloseIcon />
-								</IconButton>
+								<ModalCloseButton onClick={modal.remove}>
+								<ModalCloseIcon />
+							</ModalCloseButton>
 							</ModalHeader>
 							<FormProvider {...formMethods}>
 								<form onSubmit={formMethods.handleSubmit(onSubmit)}>
@@ -136,7 +128,7 @@ const EditModal = NiceModal.create(
 											tokenName={getValues('tokenName')}
 										/>
 
-										<Flex sx={{ flexDirection: ['column', 'row'], gap: [0, '16px'] }}>
+										<div className='flex flex-col sm:flex-row gap-0 sm:gap-4'>
 											<TextInputField
 												label={t('loan-listings:edit-modal.interest-rate-label')}
 												id='interestRate'
@@ -163,7 +155,7 @@ const EditModal = NiceModal.create(
 												error={!!errors.loanPeriod}
 												placeholder={t('loan-listings:edit-modal.loan-period-placeholder')}
 											/>
-										</Flex>
+										</div>
 
 										<TextAreaField
 											label={t('loan-listings:edit-modal:write-comment')}

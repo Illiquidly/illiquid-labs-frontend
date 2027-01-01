@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import { FormProvider, SubmitHandler, useForm } from 'react-hook-form'
 import { DevTool } from '@hookform/devtools'
 import { useTranslation } from 'next-i18next/pages'
-import { Text } from 'theme-ui'
 import NiceModal from '@ebay/nice-modal-react'
 import { yupResolver } from '@hookform/resolvers/yup'
 
@@ -35,7 +34,7 @@ import useHeaderActions from 'hooks/useHeaderActions'
 import { fromCreateTradeFormToBlockchain } from 'utils/mappers/fromCreateTradeFormToBlockchain'
 import { TxReceipt } from 'services/blockchain/blockchain.interface'
 import { TradesService } from 'services/api/tradesService'
-import ExitCreateTradeListing from 'components/shared/header-actions/exit-create-trade-listing/ExitCreateTradeListing'
+import { ExitHeaderButton } from 'components/shared/header-actions/ExitHeaderButton'
 import {
 	ChooseVisibilityStepSchema,
 	SelectNFTStepSchema,
@@ -54,7 +53,7 @@ const getStaticPaths = makeStaticPaths()
 export { getStaticPaths, getStaticProps }
 
 export default function Trade() {
-	useHeaderActions(<ExitCreateTradeListing />)
+	useHeaderActions(<ExitHeaderButton href={ROUTES.TRADE_LISTINGS} labelKey='common:exit-create-listing' />)
 
 	const { t } = useTranslation(['common', 'trade'])
 	const [
@@ -155,9 +154,9 @@ export default function Trade() {
 						</HeaderTitleContainer>
 						{/* Only Mobile And Tablet */}
 						<HeaderSubtitleContainer>
-							<Text color='gray1000' variant='textMdBold'>
+							<span className='text-gray1000 text-base font-bold leading-6'>
 								{`${step}/${steps.length}`}
-							</Text>
+							</span>
 						</HeaderSubtitleContainer>
 					</HeaderContainer>
 

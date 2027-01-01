@@ -1,6 +1,5 @@
 import { useTranslation } from 'next-i18next/pages'
 import { useFormContext } from 'react-hook-form'
-import { Box, Flex } from 'theme-ui'
 import moment from 'moment'
 import { AccordionCard, AccordionCardText } from 'components/ui'
 
@@ -50,8 +49,8 @@ export const RaffleDetails = ({ goNextStep, goBackStep }: Props) => {
 					{t('raffle:raffle-details.instructions')}
 				</ContentCardSubtitle>
 				<FormWrapper>
-					<Box sx={{ pt: '8px' }}>
-						<Flex sx={{ flexDirection: ['column', 'row'], gap: [0, '16px'] }}>
+					<div className='pt-2'>
+						<div className='flex flex-col sm:flex-row gap-0 sm:gap-4'>
 							<DatePickerField
 								label={t('raffle:raffle-details.end-date-label')}
 								id='endDate'
@@ -85,9 +84,9 @@ export const RaffleDetails = ({ goNextStep, goBackStep }: Props) => {
 								error={!!errors.endTime}
 								placeholder={t('raffle:raffle-details.enter-time')}
 							/>
-						</Flex>
+						</div>
 
-						<Flex sx={{ flexDirection: ['column', 'row'], gap: [0, '16px'] }}>
+						<div className='flex flex-col sm:flex-row gap-0 sm:gap-4'>
 							<TextInputField
 								label={t('raffle:raffle-details.ticket-supply-label')}
 								id='ticketSupply'
@@ -113,7 +112,7 @@ export const RaffleDetails = ({ goNextStep, goBackStep }: Props) => {
 								})}
 								tokenName={getValues('ticketPriceCurrency')}
 							/>
-						</Flex>
+						</div>
 
 						<TextAreaField
 							style={{ height: '128px' }}
@@ -126,16 +125,16 @@ export const RaffleDetails = ({ goNextStep, goBackStep }: Props) => {
 							error={!!errors.comment}
 							placeholder={t('raffle:raffle-details.comment-placeholder')}
 						/>
-					</Box>
+					</div>
 
 					<AccordionCard title={t('raffle:raffle-details.terms-title')}>
-						<Flex sx={{ flexDirection: 'column', pr: ['44px', '63px'] }}>
+						<div className='flex flex-col pr-11 sm:pr-[63px]'>
 							{terms.map((term, index) => (
 								<AccordionCardText key={term}>{`${
 									index + 1
 								}. ${term}`}</AccordionCardText>
 							))}
-						</Flex>
+						</div>
 					</AccordionCard>
 				</FormWrapper>
 			</ContentCard>

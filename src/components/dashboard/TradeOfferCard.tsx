@@ -9,21 +9,20 @@ import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { Trade, TRADE_STATE } from 'services/api/tradesService'
 import { Collection, NFT } from 'services/api/walletNFTsService'
-import { Box, Flex } from 'theme-ui'
+import { cn } from 'utils/cn'
 
 import {
-	BottomImageArea,
-	CardContainer,
-	DescriptionSection,
-	Image,
-	ImageSection,
-	PreviewImage,
-	PreviewImageContainer,
-	PreviewNFTsSection,
-	StatusIconContainer,
-	Subtitle,
-	Title,
-} from './TradeOfferCard.styled'
+	OfferCardBottomImageArea,
+	OfferCardContainer,
+	OfferCardDescriptionSection,
+	OfferCardImage,
+	OfferCardImageSection,
+	OfferCardPreviewImage,
+	OfferCardPreviewImageContainer,
+	OfferCardPreviewNFTsSection,
+	OfferCardSubtitle,
+	OfferCardTitle,
+} from './offer-card'
 
 interface TradeOfferCardProps extends NFT {
 	verified?: boolean
@@ -62,101 +61,100 @@ function TradeOfferCard({
 	const { name, collectionName, imageUrl } = NFTProps
 	const { t } = useTranslation('common')
 	const [showingCounterTrades, setShowingCounterTrades] = React.useState(false)
+	const previewNfts = nfts || []
+	const extraPreviewCount = previewNfts.slice(previewItemsLimit).length
+	const hasEmptyImage = imageUrl?.every(img => img === '')
+	const hasMultipleNfts = nfts.length > 1
 
 	return (
-		<Flex sx={{ flexDirection: 'column' }}>
+		<div className='flex flex-col'>
 			<Link href={href} disabled={disabled}>
-					<CardContainer>
-						<ImageSection>
-							{imageUrl?.every(img => img === '') ? (
-								<ImagePlaceholder width='61.56px' height='57.87px' />
-							) : (
-								<Image src={imageUrl ?? []} />
-							)}
+				<OfferCardContainer>
+					<OfferCardImageSection>
+						{hasEmptyImage ? (
+							<ImagePlaceholder width='61.56px' height='57.87px' />
+						) : (
+							<OfferCardImage src={imageUrl ?? []} />
+						)}
 
-							{(nfts || []).length ? (
-								<BottomImageArea>
-									<PreviewNFTsSection>
-										{(nfts || []).slice(0, previewItemsLimit).map(nft => (
-											<PreviewImageContainer
-												key={`${nft.collectionAddress}_${nft.tokenId}`}
-											>
-												{nft?.imageUrl?.every(img => img === '') ? (
+						{previewNfts.length ? (
+							<OfferCardBottomImageArea>
+								<OfferCardPreviewNFTsSection>
+									{previewNfts.slice(0, previewItemsLimit).map(nft => {
+										const previewKey = `${nft.collectionAddress}_${nft.tokenId}`
+										const hasEmptyPreview = nft?.imageUrl?.every(img => img === '')
+
+										return (
+											<OfferCardPreviewImageContainer key={previewKey}>
+												{hasEmptyPreview ? (
 													<ImagePlaceholder width='18px' height='18px' />
 												) : (
-													<PreviewImage src={nft?.imageUrl ?? []} />
+													<OfferCardPreviewImage src={nft?.imageUrl ?? []} />
 												)}
-											</PreviewImageContainer>
-										))}
-										{(nfts || []).slice(previewItemsLimit).length
-											? `+${(nfts || []).slice(previewItemsLimit).length}`
-											: ''}
-									</PreviewNFTsSection>
-								</BottomImageArea>
-							) : null}
-						</ImageSection>
-						<Box sx={{ flex: [null, 1], pl: ['12px', '18px'], pr: ['12px'] }}>
-							<DescriptionSection>
-								<Flex>
-									<Flex sx={{ flex: 1 }}>
-										<OverflowTip>
-											<Title>{name}</Title>
-										</OverflowTip>
-									</Flex>
-
-									<Flex sx={{ gap: '4px' }}>
-										{isPrivate && (
-											<StatusIconContainer>
-												<TradeIcon />
-											</StatusIconContainer>
-										)}
-									</Flex>
-								</Flex>
-								<Flex sx={{ alignItems: 'center' }}>
+											</OfferCardPreviewImageContainer>
+										)
+									})}
+									{extraPreviewCount ? `+${extraPreviewCount}` : ''}
+								</OfferCardPreviewNFTsSection>
+							</OfferCardBottomImageArea>
+						) : null}
+					</OfferCardImageSection>
+					<div className='pl-3 pr-3 sm:flex-1 sm:pl-[18px]'>
+						<OfferCardDescriptionSection>
+							<div className='flex'>
+								<div className='flex flex-1'>
 									<OverflowTip>
-										<Subtitle>{collectionName}</Subtitle>
+										<OfferCardTitle>{name}</OfferCardTitle>
 									</OverflowTip>
+								</div>
 
-									{verified && (
-										<Box ml={['4px']} mt='6px'>
-											<VerifiedIcon width='17.27px' height='17.27px' />
-										</Box>
+								<div className='flex gap-1'>
+									{isPrivate && (
+										<div className='flex h-8 w-[29px] items-center justify-center rounded-lg bg-dark400 text-gray1000 backdrop-blur-[24px]'>
+											<TradeIcon />
+										</div>
 									)}
-									<Flex sx={{ ml: 'auto' }}>
-										{Boolean(nfts.length > 1) && (
-											<Flex sx={{ ml: '4px', maxHeight: '18px' }}>
-												<OverflowTip>
-													<Badge bg='primary200'>
-														{t('common:more-nfts', { count: nfts.length })}
-													</Badge>
-												</OverflowTip>
-											</Flex>
-										)}
-										<TradeStateBadge tradeState={state} />
-									</Flex>
-								</Flex>
-							</DescriptionSection>
-							<LookingFor
-								lookingFor={lookingFor}
-								lookingForItemsLimit={lookingForItemsLimit}
-								hasLookingFor={hasLookingFor}
-							/>
-						</Box>
-					</CardContainer>
+								</div>
+							</div>
+							<div className='flex items-center'>
+								<OverflowTip>
+									<OfferCardSubtitle>{collectionName}</OfferCardSubtitle>
+								</OverflowTip>
+
+								{verified && (
+									<div className='ml-1 mt-1.5'>
+										<VerifiedIcon width='17.27px' height='17.27px' />
+									</div>
+								)}
+								<div className='ml-auto flex'>
+									{hasMultipleNfts && (
+										<div className='ml-1 flex max-h-[18px]'>
+											<OverflowTip>
+												<Badge bg='primary200'>
+													{t('common:more-nfts', { count: nfts.length })}
+												</Badge>
+											</OverflowTip>
+										</div>
+									)}
+									<TradeStateBadge tradeState={state} />
+								</div>
+							</div>
+						</OfferCardDescriptionSection>
+						<LookingFor
+							lookingFor={lookingFor}
+							lookingForItemsLimit={lookingForItemsLimit}
+							hasLookingFor={hasLookingFor}
+						/>
+					</div>
+				</OfferCardContainer>
 			</Link>
-			<Flex sx={{ flex: 1, maxHeight: '40px' }}>
+			<div className='flex max-h-10 flex-1'>
 				<Button
 					fullWidth
-					sx={{
-						borderTopLeftRadius: 0,
-						borderTopRightRadius: 0,
-						...(showingCounterTrades
-							? {
-									borderBottomLeftRadius: 0,
-									borderBottomRightRadius: 0,
-							  }
-							: {}),
-					}}
+					className={cn(
+						'!rounded-tl-none !rounded-tr-none',
+						showingCounterTrades && '!rounded-bl-none !rounded-br-none'
+					)}
 					variant={showingCounterTrades ? 'dark' : 'primary'}
 					onClick={() => setShowingCounterTrades(prev => !prev)}
 				>
@@ -164,7 +162,7 @@ function TradeOfferCard({
 						`dashboard:trades:${showingCounterTrades ? 'hide-offers' : 'see-offers'}`
 					)}
 				</Button>
-			</Flex>
+			</div>
 			{showingCounterTrades && (
 				<CounterOffersTable
 					excludeTopBorder
@@ -172,7 +170,7 @@ function TradeOfferCard({
 					trade={trade}
 				/>
 			)}
-		</Flex>
+		</div>
 	)
 }
 

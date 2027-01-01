@@ -1,29 +1,18 @@
-import { Loader } from 'components/ui'
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { SupportedCollectionGetResponse } from 'services/api/supportedCollectionsService'
-import { Box, Flex } from 'theme-ui'
 import * as ROUTES from 'constants/routes'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
-import useAddress from 'hooks/useAddress'
-
-import {
-	FavoriteLoanResponse,
-	FavoriteLoansService,
-} from 'services/api/favoriteLoansService'
+import { FavoriteLoanResponse } from 'services/api/favoriteLoansService'
 import { Loan } from 'services/api/loansService'
-import { FAVORITES_LOANS, LATEST_BLOCK } from 'constants/useQueryKeys'
 import { NFT } from 'services/api/walletNFTsService'
 import { BLOCKS_PER_DAY } from 'constants/core'
-import terraUtils, { getNetworkName } from 'utils/blockchain/terraUtils'
+import useFavoriteLoanMutations from 'hooks/query/useFavoriteLoanMutations'
+import useLatestBlockHeight from 'hooks/query/useLatestBlockHeight'
 import { calculateRangePercentage } from 'utils/js/calculateRangePercentage'
+import { GRID_TYPE, ListingGrid } from '../listing-grid'
 import { ListingCard } from './listing-card'
 
-export enum GRID_TYPE {
-	SMALL = 0,
-	BIG = 1,
-}
+export { GRID_TYPE }
 
 interface GridControllerProps {
 	loans: Loan[]
@@ -33,27 +22,6 @@ interface GridControllerProps {
 	favoriteLoans?: FavoriteLoanResponse[]
 }
 
-const stylesByGrid = {
-	[GRID_TYPE.SMALL]: {
-		gridTemplateColumns: [
-			'1fr',
-			'repeat(auto-fill, minmax(332px, 1fr))',
-			'repeat(auto-fill, minmax(245px, 1fr))',
-		],
-		gridColumnGap: ['16px', '25px', '14px'],
-		gridRowGap: ['8px', '16px', '18px'],
-	},
-	[GRID_TYPE.BIG]: {
-		gridTemplateColumns: [
-			'1fr',
-			'repeat(auto-fill, minmax(332px, 1fr))',
-			'repeat(auto-fill, minmax(225px, 1fr))',
-		],
-		gridColumnGap: ['16px', '25px', '14px'],
-		gridRowGap: ['8px', '16px', '18px'],
-	},
-}
-
 function GridController({
 	loans,
 	gridType = GRID_TYPE.SMALL,
@@ -61,66 +29,12 @@ function GridController({
 	isLoading,
 	favoriteLoans,
 }: GridControllerProps) {
-	const { t } = useTranslation()
+	const { data: latestBlockHeight } = useLatestBlockHeight()
 
-	const networkName = getNetworkName()
-
-	const myAddress = useAddress()
-
-	const queryClient = useQueryClient()
-
-	const { data: latestBlockHeight } = useQuery(
-		[LATEST_BLOCK, networkName],
-		async () => terraUtils.getLatestBlockHeight(),
-		{
-			retry: true,
-			refetchInterval: 60 * 1000,
-		}
-	)
-
-	const updateFavoriteLoanState = (data: FavoriteLoanResponse) =>
-		queryClient.setQueryData(
-			[FAVORITES_LOANS, networkName, myAddress],
-			(old: any) => [...old.filter(o => o.id !== data.id), data]
-		)
-
-	const { mutate: addFavoriteLoan } = useMutation(
-		FavoriteLoansService.addFavoriteLoan,
-		{
-			onSuccess: updateFavoriteLoanState,
-		}
-	)
-
-	const { mutate: removeFavoriteLoan } = useMutation(
-		FavoriteLoansService.removeFavoriteLoan,
-		{
-			onSuccess: updateFavoriteLoanState,
-		}
-	)
-
-	if (isLoading) {
-		return (
-			<Flex
-				sx={{
-					marginTop: '240px',
-					alignItems: 'center',
-					justifyContent: 'center',
-				}}
-			>
-				<Loader loadingText={t('common:loading')} />
-			</Flex>
-		)
-	}
+	const { toggleFavoriteLoan } = useFavoriteLoanMutations()
 
 	return (
-		<Flex
-			sx={{
-				display: 'grid',
-				width: [null, null, '100%'],
-				overflow: 'auto',
-				...stylesByGrid[gridType],
-			}}
-		>
+		<ListingGrid gridType={gridType} isLoading={isLoading}>
 			{loans.map(
 				({
 					id,
@@ -144,18 +58,12 @@ function GridController({
 						)
 					)
 
-					const toggleLike = () =>
-						({ addFavoriteLoan, removeFavoriteLoan }[
-							liked ? 'removeFavoriteLoan' : 'addFavoriteLoan'
-						]({
-							network: networkName,
-							loanId: [Number(loanId)],
-							borrower,
-							user: myAddress,
-						}))
+					const toggleLike = () => {
+						toggleFavoriteLoan(loanId, borrower, liked)
+					}
 
 					return (
-						<Box key={`${loanId}_${borrower}`}>
+						<div key={`${loanId}_${borrower}`}>
 							<ListingCard
 								onLike={toggleLike}
 								state={state}
@@ -201,11 +109,11 @@ function GridController({
 								collectionName={loanPreview?.cw721Coin?.collectionName || ''}
 								isSmall={gridType === GRID_TYPE.BIG}
 							/>
-						</Box>
+						</div>
 					)
 				}
 			)}
-		</Flex>
+		</ListingGrid>
 	)
 }
 

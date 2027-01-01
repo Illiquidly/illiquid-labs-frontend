@@ -1,25 +1,13 @@
 /* eslint-disable no-param-reassign */
-import { useTheme } from '@emotion/react'
-import styled from '@emotion/styled'
 import { ModifierPhases } from '@popperjs/core'
 import { AccordionChevronDownIcon } from 'assets/icons/mixed'
 import React from 'react'
 import { usePopper } from 'react-popper'
-import { Flex } from 'theme-ui'
-import { useOnClickOutside } from 'utils/react/useOnClickOutside'
+import { useOnClickOutside } from 'hooks/react/useOnClickOutside'
+import { cn } from 'utils/cn'
 import { Button } from '../button'
 import { MultiSelectAccordionInput } from '../multi-select-accordion-input'
 import { MultiSelectAccordionInputProps } from '../multi-select-accordion-input/MultiSelectAccordionInput'
-
-const ButtonText = styled.div`
-	font-family: 'Inter';
-	font-style: normal;
-	font-weight: 600;
-	font-size: 16px;
-	line-height: 24px;
-`
-
-export const ButtonContent = styled.div``
 
 interface DropdownMultiselectProps extends MultiSelectAccordionInputProps {
 	defaultExpanded?: boolean
@@ -42,8 +30,6 @@ function DropdownMultiselect(props: DropdownMultiselectProps) {
 		React.useState<HTMLButtonElement | null>(null)
 	const [popperElement, setPopperElement] =
 		React.useState<HTMLDivElement | null>(null)
-
-	const theme = useTheme()
 
 	const containerRef = React.useRef<HTMLDivElement>(null)
 
@@ -86,33 +72,31 @@ function DropdownMultiselect(props: DropdownMultiselectProps) {
 		() => dismissOnOutsideClick && setExpanded(false)
 	)
 
+	const dropdownOpenClass = expanded
+		? '!bg-dark400 !shadow-focus !border-primary100'
+		: undefined
+
 	return (
-		<div style={{ flex: 1, display: 'flex' }} ref={containerRef}>
+		<div className='flex flex-1' ref={containerRef}>
 			<Button
-				sx={{
-					...(expanded
-						? {
-								bg: 'dark400',
-								boxShadow: '0px 0px 0px 4px rgba(63, 138, 224, 0.3)',
-								borderColor: 'primary100',
-						  }
-						: {}),
-				}}
+				className={cn(dropdownOpenClass)}
 				fullWidth
 				onClick={() => setExpanded(prevExpanded => !prevExpanded)}
 				variant='select'
 				ref={_setReferenceElement}
 				disabled={rest.disabled}
 			>
-				<Flex sx={{ flex: 1, justifyContent: 'space-between' }}>
-					<ButtonText>{label}</ButtonText>
+				<div className='flex flex-1 justify-between'>
+					<div className="font-[Inter] not-italic font-semibold text-base leading-6">
+						{label}
+					</div>
 					<AccordionChevronDownIcon />
-				</Flex>
+				</div>
 			</Button>
 			{expanded && (
 				<div
 					ref={setPopperElement}
-					style={{ ...styles.popper, zIndex: theme.zIndices.dropdown }}
+					style={{ ...styles.popper, zIndex: 3000 }}
 					{...attributes.popper}
 				>
 					<MultiSelectAccordionInput {...rest} />

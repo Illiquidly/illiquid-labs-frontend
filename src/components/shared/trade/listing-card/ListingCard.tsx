@@ -1,34 +1,20 @@
-import { VerifiedIcon } from 'assets/icons/16pt'
-import { HeartFilledIcon, HeartIcon } from 'assets/icons/mixed'
 import TradeIcon from 'assets/icons/mixed/components/TradeIcon'
-import ImagePlaceholder from 'assets/images/ImagePlaceholder'
 import { Link } from 'components/link'
 import { Badge } from 'components/ui'
 import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { TRADE_STATE } from 'services/api/tradesService'
 import { Collection, NFT } from 'services/api/walletNFTsService'
-import { Box, Flex } from 'theme-ui'
 import { OverflowTip } from '../../../ui/overflow-tip'
+import {
+	ListingCardContainer,
+	ListingCardImageChrome,
+	ListingCardMetaRow,
+	ListingCardNameRow,
+	ListingCardUnavailableOverlay,
+} from '../../listing-card'
 import { LookingFor } from '../looking-for'
 import TradeStateBadge from '../TradeStateBadge'
-
-import {
-	BottomImageArea,
-	CardContainer,
-	DescriptionSection,
-	Image,
-	ImageSection,
-	LikeIconContainer,
-	ListingOverlay,
-	PreviewImage,
-	PreviewImageContainer,
-	PreviewNFTsSection,
-	RightTopImageArea,
-	StatusIconContainer,
-	Subtitle,
-	Title,
-} from './ListingCard.styled'
 
 interface ListingCardProps extends NFT {
 	liked?: boolean
@@ -71,99 +57,59 @@ function ListingCard({
 	const { name, collectionName, imageUrl } = NFTProps
 	const { t } = useTranslation('common')
 
+	const handleLikeClick = (event: React.MouseEvent<HTMLDivElement>) => {
+		// disable link when clicking on like icon
+		event.preventDefault()
+		onLike(NFTProps)
+	}
+
 	return (
 		<Link href={href} disabled={disabled}>
-				<CardContainer unavailable={unavailable}>
-					{unavailable && <ListingOverlay>{unavailableText}</ListingOverlay>}
-					<ImageSection>
-						{imageUrl?.every(img => img === '') ? (
-							<ImagePlaceholder width='61.56px' height='57.87px' />
-						) : (
-							<Image src={imageUrl ?? []} />
-						)}
-						<RightTopImageArea
-							onClick={e => {
-								// disable link when clicking on like icon
-								e.preventDefault()
-								onLike(NFTProps)
-							}}
-						>
-							<LikeIconContainer>
-								{liked ? (
-									<HeartFilledIcon width='18px' height='15.24px' />
-								) : (
-									<HeartIcon width='18px' height='15.24px' />
-								)}
-							</LikeIconContainer>
-						</RightTopImageArea>
-						{(nfts || []).length ? (
-							<BottomImageArea>
-								<PreviewNFTsSection>
-									{(nfts || []).slice(0, previewItemsLimit).map(nft => (
-										<PreviewImageContainer
-											key={`${nft.collectionAddress}_${nft.tokenId}`}
-										>
-											{nft?.imageUrl?.every(img => img === '') ? (
-												<ImagePlaceholder width='18px' height='18px' />
-											) : (
-												<PreviewImage src={nft?.imageUrl ?? []} />
-											)}
-										</PreviewImageContainer>
-									))}
-									{(nfts || []).slice(previewItemsLimit).length
-										? `+${(nfts || []).slice(previewItemsLimit).length}`
-										: ''}
-								</PreviewNFTsSection>
-							</BottomImageArea>
-						) : null}
-					</ImageSection>
-					<DescriptionSection>
-						<Flex>
-							<Flex sx={{ flex: 1 }}>
-								<OverflowTip>
-									<Title>{name}</Title>
-								</OverflowTip>
-							</Flex>
-
-							<Flex sx={{ gap: '4px' }}>
+			<ListingCardContainer unavailable={unavailable} hasShadow>
+				{unavailable && (
+					<ListingCardUnavailableOverlay>
+						{unavailableText}
+					</ListingCardUnavailableOverlay>
+				)}
+				<ListingCardImageChrome
+					imageUrl={imageUrl}
+					nfts={nfts}
+					liked={liked}
+					previewItemsLimit={previewItemsLimit}
+					onLikeClick={handleLikeClick}
+				/>
+				<div className='mt-3 flex h-[62px] flex-col justify-end'>
+					<ListingCardNameRow
+						name={name}
+						trailing={
+							<div className='flex gap-1'>
 								{isPrivate && (
-									<StatusIconContainer>
+									<div className='flex h-8 w-[29px] items-center justify-center rounded-lg bg-dark400 text-gray1000 backdrop-blur-[24px]'>
 										<TradeIcon />
-									</StatusIconContainer>
+									</div>
 								)}
-							</Flex>
-						</Flex>
-						<Flex sx={{ alignItems: 'center' }}>
-							<OverflowTip>
-								<Subtitle>{collectionName}</Subtitle>
-							</OverflowTip>
-
-							{verified && (
-								<Box ml={['4px']} mt='6px'>
-									<VerifiedIcon width='17.27px' height='17.27px' />
-								</Box>
-							)}
-							<Flex sx={{ ml: 'auto' }}>
-								{Boolean(nfts.length > 1) && (
-									<Flex sx={{ ml: '4px', maxHeight: '18px' }}>
-										<OverflowTip>
-											<Badge bg='primary200'>
-												{t('common:more-nfts', { count: nfts.length })}
-											</Badge>
-										</OverflowTip>
-									</Flex>
-								)}
-
-								<TradeStateBadge tradeState={state} />
-							</Flex>
-						</Flex>
-					</DescriptionSection>
-					<LookingFor
-						lookingFor={lookingFor}
-						lookingForItemsLimit={lookingForItemsLimit}
-						hasLookingFor={hasLookingFor}
+							</div>
+						}
 					/>
-				</CardContainer>
+					<ListingCardMetaRow collectionName={collectionName} verified={verified}>
+						{Boolean(nfts.length > 1) && (
+							<div className='ml-1 flex max-h-[18px]'>
+								<OverflowTip>
+									<Badge className='bg-primary200'>
+										{t('common:more-nfts', { count: nfts.length })}
+									</Badge>
+								</OverflowTip>
+							</div>
+						)}
+						<TradeStateBadge tradeState={state} />
+					</ListingCardMetaRow>
+				</div>
+				<LookingFor
+					lookingFor={lookingFor}
+					lookingForItemsLimit={lookingForItemsLimit}
+					hasLookingFor={hasLookingFor}
+				/>
+			</ListingCardContainer>
 		</Link>
 	)
 }

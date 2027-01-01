@@ -9,7 +9,7 @@ import MultiSelectAccordionInput, {
 import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { SupportedCollectionGetResponse } from 'services/api/supportedCollectionsService'
-import { Flex, IconButton } from 'theme-ui'
+import { FilterIconButton } from 'components/listings-filters'
 import MainView from './components/main-view/MainView'
 import {
 	FiltersContainer,
@@ -77,27 +77,15 @@ const TradeListingsFilterModal = NiceModal.create(
 				<ModalContainer>
 					<ModalHeader>
 						{viewType !== VIEW_TYPES.MAIN && (
-							<Flex sx={{ flex: 1 }}>
-								<IconButton
-									sx={{
-										padding: '4px',
-									}}
-									size='24px'
-									onClick={() => setViewType(VIEW_TYPES.MAIN)}
-								>
+							<div className='flex flex-1'>
+								<FilterIconButton onClick={() => setViewType(VIEW_TYPES.MAIN)}>
 									<ChevronLeftIcon width='100%' height='100%' />
-								</IconButton>
-							</Flex>
+								</FilterIconButton>
+							</div>
 						)}
-						<IconButton
-							sx={{
-								padding: '4px',
-							}}
-							size='24px'
-							onClick={modal.remove}
-						>
+						<FilterIconButton onClick={modal.remove}>
 							<CloseIconSmall width='100%' height='100%' />
-						</IconButton>
+						</FilterIconButton>
 					</ModalHeader>
 					<ModalBody>
 						{viewType === VIEW_TYPES.MAIN && (
@@ -167,9 +155,7 @@ const TradeListingsFilterModal = NiceModal.create(
 							</FiltersContainer>
 						)}
 						<Button
-							sx={{
-								padding: '12px 0',
-							}}
+							className='py-3 px-0'
 							onClick={() => {
 								modal.resolve({
 									statuses,

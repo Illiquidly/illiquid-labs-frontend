@@ -1,9 +1,7 @@
 import React from 'react'
 import { useRouter } from 'next/router'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'next-i18next/pages'
 import NiceModal from '@ebay/nice-modal-react'
-import { Box, Flex } from 'theme-ui'
 import moment from 'moment'
 
 import {
@@ -41,22 +39,17 @@ import {
 import useHeaderActions from 'hooks/useHeaderActions'
 import { NFT } from 'services/api/walletNFTsService'
 import { isNaN, sample } from 'lodash'
-import { SupportedCollectionsService } from 'services/api'
 import { asyncAction } from 'utils/js/asyncAction'
 
 import useAddress from 'hooks/useAddress'
+import useVerifiedCollections from 'hooks/query/useVerifiedCollections'
+import useFavoriteRaffles from 'hooks/query/useFavoriteRaffles'
+import useFavoriteRaffleMutations from 'hooks/query/useFavoriteRaffleMutations'
+import useRaffleDetail from 'hooks/query/useRaffleDetail'
 import NFTPreviewImages from 'components/shared/nft-preview-images/NFTPreviewImages'
-import {
-	FAVORITES_RAFFLES,
-	RAFFLE,
-	VERIFIED_COLLECTIONS,
-} from 'constants/useQueryKeys'
-import {
-	FavoriteRaffleResponse,
-	FavoriteRafflesService,
-} from 'services/api/favoriteRafflesService'
-import { RafflesService, RAFFLE_STATE } from 'services/api/rafflesService'
-import CreateRaffleListing from 'components/shared/header-actions/create-raffle-listing/CreateRaffleListing'
+import { RAFFLE_STATE } from 'services/api/rafflesService'
+import { CreateListingHeader } from 'components/shared/header-actions/CreateListingHeader'
+import * as ROUTES from 'constants/routes'
 import { RafflesContract } from 'services/blockchain'
 import BuyTicketModal, {
 	BuyTicketModalResult,
@@ -73,7 +66,6 @@ import {
 } from 'components/shared'
 import { DescriptionRow, ImageRow } from 'components/shared/trade'
 import { LayoutContainer, Page } from 'components/layout'
-import { getNetworkName } from 'utils/blockchain/terraUtils'
 
 const getStaticProps = makeStaticProps(['common', 'raffle-listings'])
 const getStaticPaths = makeStaticPaths()
@@ -85,69 +77,23 @@ export default function ListingDetails() {
 
 	const route = useRouter()
 
-	const networkName = getNetworkName()
-
 	const myAddress = useAddress()
-
-	const queryClient = useQueryClient()
 
 	const { raffleId, randomnessProvider } = route.query ?? {}
 
-	const updateFavoriteRaffleState = (data: FavoriteRaffleResponse) =>
-		queryClient.setQueryData(
-			[FAVORITES_RAFFLES, networkName, myAddress],
-			(old: any) => [...old.filter(o => o.id !== data.id), data]
-		)
+	const { toggleFavoriteRaffle } = useFavoriteRaffleMutations()
 
-	const { mutate: addFavoriteRaffle } = useMutation(
-		FavoriteRafflesService.addFavoriteRaffle,
-		{
-			onSuccess: updateFavoriteRaffleState,
-		}
-	)
-
-	const { mutate: removeFavoriteRaffle } = useMutation(
-		FavoriteRafflesService.removeFavoriteRaffle,
-		{
-			onSuccess: updateFavoriteRaffleState,
-		}
-	)
-
-	const { data: verifiedCollections } = useQuery(
-		[VERIFIED_COLLECTIONS, networkName],
-		async () => SupportedCollectionsService.getSupportedCollections(networkName),
-		{
-			retry: true,
-		}
-	)
+	const { data: verifiedCollections } = useVerifiedCollections()
 
 	const {
 		data: raffle,
 		isLoading,
 		refetch,
-	} = useQuery(
-		[RAFFLE, raffleId, networkName],
-		async () => RafflesService.getRaffle(networkName, raffleId as string),
-		{
-			retry: true,
-			refetchInterval: 60 * 1000, // Refetch every minute
-		}
-	)
+	} = useRaffleDetail(raffleId, {
+		refetchInterval: 60 * 1000,
+	})
 
-	const { data: favoriteRaffles } = useQuery(
-		[FAVORITES_RAFFLES, networkName, myAddress],
-		async () =>
-			FavoriteRafflesService.getFavoriteRaffles(
-				{ network: networkName },
-				{
-					users: [myAddress],
-				}
-			),
-		{
-			enabled: !!myAddress,
-			retry: true,
-		}
-	)
+	const { data: favoriteRaffles } = useFavoriteRaffles()
 
 	const [ownerInfo] = useNameService(
 		raffle?.raffleInfo?.owner ? [raffle?.raffleInfo?.owner] : []
@@ -167,7 +113,7 @@ export default function ListingDetails() {
 		}
 	}, [raffle])
 
-	useHeaderActions(<CreateRaffleListing />)
+	useHeaderActions(<CreateListingHeader href={ROUTES.RAFFLE_CREATE_LISTING} />)
 
 	const handleViewAllNFTs = async () => {
 		if (!raffle) {
@@ -195,14 +141,9 @@ export default function ListingDetails() {
 		)
 	)
 
-	const toggleLike = () =>
-		({ addFavoriteRaffle, removeFavoriteRaffle }[
-			liked ? 'removeFavoriteRaffle' : 'addFavoriteRaffle'
-		]({
-			network: networkName,
-			raffleId: [Number(raffleId)],
-			user: myAddress,
-		}))
+	const toggleLike = () => {
+		toggleFavoriteRaffle(raffleId as string, liked)
+	}
 
 	const purchaseTicket = async () => {
 		if (!raffle || !raffleInfo) {
@@ -307,16 +248,14 @@ export default function ListingDetails() {
 							{![RAFFLE_STATE.Started, RAFFLE_STATE.Created].includes(
 								raffleInfo?.state as RAFFLE_STATE
 							) && (
-								<BlueWarning sx={{ width: '100%', height: '49px' }}>
+								<BlueWarning className='h-[49px] w-full'>
 									{t('raffle-listings:item-not-available')}
 								</BlueWarning>
 							)}
 						</Row>
 
-						<Flex
-							sx={{ flexDirection: ['column', 'column', 'row'], gap: [0, 0, '32px'] }}
-						>
-							<Box sx={{ flex: [1, 1, 'unset'], width: ['unset', 'unset', '491px'] }}>
+						<div className='flex flex-col gap-0 md:flex-row md:gap-8'>
+							<div className='flex-1 md:w-[491px] md:flex-none'>
 								<ImageRow
 									nft={rafflePreview?.cw721Coin}
 									imageUrl={rafflePreview?.cw721Coin?.imageUrl ?? []}
@@ -326,18 +265,18 @@ export default function ListingDetails() {
 
 								<Row>
 									<Button fullWidth variant='dark' onClick={handleViewAllNFTs}>
-										<Flex sx={{ alignItems: 'center' }}>
+										<div className='flex items-center'>
 											<NFTPreviewImages
 												nfts={(raffleInfo?.allAssociatedAssets ?? [])
 													.filter(asset => asset.cw721Coin)
 													.map(({ cw721Coin }) => cw721Coin as NFT)}
 											/>
 											<div>{t('raffle-listings:view-all-nfts')}</div>
-										</Flex>
+										</div>
 									</Button>
 								</Row>
-							</Box>
-							<Box sx={{ flex: 1 }}>
+							</div>
+							<div className='flex-1'>
 								<Row>
 									<DescriptionRow
 										isPrivate={false}
@@ -351,7 +290,7 @@ export default function ListingDetails() {
 								</Row>
 								{Boolean(rafflePreview?.cw721Coin?.attributes?.length) && (
 									<Row>
-										<Flex sx={{ flexWrap: 'wrap', gap: '4.3px' }}>
+										<div className='flex flex-wrap gap-[4.3px]'>
 											{(rafflePreview?.cw721Coin?.attributes ?? []).map(attribute => (
 												<UIAttributeCard
 													key={JSON.stringify(attribute)}
@@ -359,21 +298,14 @@ export default function ListingDetails() {
 													value={attribute.value}
 												/>
 											))}
-										</Flex>
+										</div>
 									</Row>
 								)}
 								<Row>
 									<DescriptionCard>
 										<DescriptionCardItem>
-											<Flex sx={{ alignItems: 'center' }}>
-												<Box
-													sx={{
-														width: '24px',
-														height: '24px',
-														borderRadius: '4px',
-														overflow: 'hidden',
-													}}
-												>
+											<div className='flex items-center'>
+												<div className='h-6 w-6 overflow-hidden rounded'>
 													{ownerInfo?.extension?.image ? (
 														<OwnerAvatarImg
 															src={fromIPFSImageURLtoImageURL(ownerInfo?.extension?.image)}
@@ -381,42 +313,30 @@ export default function ListingDetails() {
 													) : (
 														<AvatarIcon width='100%' height='100%' />
 													)}
-												</Box>
+												</div>
 												{ownerName && (
-													<Box sx={{ ml: '4px' }}>
+													<div className='ml-1'>
 														<OwnerName>{ownerName}</OwnerName>
-													</Box>
+													</div>
 												)}
-												<Box sx={{ ml: '4px', flex: 1 }}>
+												<div className='ml-1 flex-1'>
 													{`''${raffleOptions?.comment ?? ''}''`}
-												</Box>
-											</Flex>
+												</div>
+											</div>
 										</DescriptionCardItem>
 										<DescriptionCardItem>
 											<WalletIcon width='20px' height='20px' color='#fff' />
-											<Box
-												sx={{
-													ml: '9px',
-													flex: 1,
-												}}
-											>
-												{raffleInfo?.owner ?? ''}
-											</Box>
+											<div className='ml-[9px] flex-1'>{raffleInfo?.owner ?? ''}</div>
 										</DescriptionCardItem>
 										<DescriptionCardItem>
 											<CalendarIcon width='20px' height='20px' color='#fff' />
-											<Box
-												sx={{
-													ml: '9px',
-													flex: 1,
-												}}
-											>
+											<div className='ml-[9px] flex-1'>
 												{t(`raffle-listings:listed`, {
 													listed: moment(
 														raffleInfo?.raffleOptions?.raffleStartDate ?? ''
 													).fromNow(),
 												})}
-											</Box>
+											</div>
 										</DescriptionCardItem>
 									</DescriptionCard>
 								</Row>
@@ -450,9 +370,9 @@ export default function ListingDetails() {
 											</AttributeName>
 											<AttributeValue>
 												{ticketPrice} {ticketCurrency}
-												<Box sx={{ ml: 8 }}>
+												<div className='ml-2'>
 													<LunaIcon />
-												</Box>
+												</div>
 											</AttributeValue>
 										</AttributeCard>
 										<AttributeCard>
@@ -531,18 +451,18 @@ export default function ListingDetails() {
 											</Button>
 										</Row>
 									)}
-							</Box>
-						</Flex>
+							</div>
+						</div>
 
 						<Row>
-							<Flex sx={{ flex: 1, flexDirection: 'column' }}>
-								<Box sx={{ padding: '8px 0' }}>
+							<div className='flex flex-1 flex-col'>
+								<div className='py-2'>
 									<ParticipantsTitle>
 										{t('raffle-listings:participants.title')}
 									</ParticipantsTitle>
-								</Box>
+								</div>
 								<RaffleParticipantsTable raffle={raffle} />
-							</Flex>
+							</div>
 						</Row>
 						<RaffleListingsYouMightLike
 							search={
@@ -554,11 +474,9 @@ export default function ListingDetails() {
 						/>
 					</>
 				) : (
-					<Flex
-						sx={{ height: '100vh', alignItems: 'center', justifyContent: 'center' }}
-					>
+					<div className='flex h-screen items-center justify-center'>
 						<Loader />
-					</Flex>
+					</div>
 				)}
 			</LayoutContainer>
 		</Page>

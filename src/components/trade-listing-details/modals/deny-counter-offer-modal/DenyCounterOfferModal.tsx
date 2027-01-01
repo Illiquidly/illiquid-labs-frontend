@@ -1,9 +1,7 @@
 import React from 'react'
-import { Flex, IconButton } from 'theme-ui'
 import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
-import { useTheme } from '@emotion/react'
 
 import { ModalCloseIcon } from 'assets/icons/modal'
 
@@ -28,6 +26,7 @@ import {
 	Title,
 	Subtitle,
 } from './DenyCounterOfferModal.styled'
+import { ModalCloseButton } from 'components/listing-modals'
 
 export interface DenyCounterOfferModalProps {
 	counterTrade: CounterTrade
@@ -52,7 +51,6 @@ const DenyCounterOfferModal = NiceModal.create(
 
 		const { t } = useTranslation(['common', 'trade-listings'])
 
-		const theme = useTheme()
 
 		const formMethods = useForm<DenyCounterOfferModalState>({
 			mode: 'all',
@@ -78,21 +76,15 @@ const DenyCounterOfferModal = NiceModal.create(
 						<ModalContent>
 							<ModalHeader>
 								{t('trade-listings:deny-counter-offer-modal.title')}
-								<IconButton
-									sx={{
-										borderRadius: '32px',
-										backgroundColor: theme.colors.dark500,
-									}}
-									onClick={modal.remove}
-								>
-									<ModalCloseIcon />
-								</IconButton>
+								<ModalCloseButton onClick={modal.remove}>
+								<ModalCloseIcon />
+							</ModalCloseButton>
 							</ModalHeader>
 							<ModalBody>
 								<FormProvider {...formMethods}>
 									<form onSubmit={formMethods.handleSubmit(onSubmit)}>
-										<Flex sx={{ flexDirection: 'column', gap: '24px' }}>
-											<Flex sx={{ flexDirection: 'column' }}>
+										<div className='flex flex-col gap-6'>
+											<div className='flex flex-col'>
 												<Title>
 													{t('trade-listings:deny-counter-offer-modal.question', {
 														username: getShortText(counterTrade?.tradeInfo.owner ?? '', 8),
@@ -101,8 +93,8 @@ const DenyCounterOfferModal = NiceModal.create(
 												<Subtitle>
 													{t('trade-listings:deny-counter-offer-modal.note')}
 												</Subtitle>
-											</Flex>
-											<Flex>
+											</div>
+											<div className='flex'>
 												<RadioInputGroupProvider
 													name='confirmStatusType'
 													value={watch('confirmStatusType')}
@@ -119,9 +111,9 @@ const DenyCounterOfferModal = NiceModal.create(
 														</RadioText>
 													</RadioCardInput>
 												</RadioInputGroupProvider>
-											</Flex>
+											</div>
 
-											<Flex>
+											<div className='flex'>
 												<TextAreaField
 													label={t('trade-listings:deny-counter-offer-modal:send-message')}
 													id='comment'
@@ -131,13 +123,8 @@ const DenyCounterOfferModal = NiceModal.create(
 														'trade-listings:deny-counter-offer-modal:enter-text'
 													)}
 												/>
-											</Flex>
-											<Flex
-												sx={{
-													gap: '12px',
-													marginTop: '24px',
-												}}
-											>
+											</div>
+											<div className='flex gap-3 mt-6'>
 												<Button onClick={modal.remove} variant='secondary' fullWidth>
 													{t('trade-listings:deny-counter-offer-modal.back-to-listing')}
 												</Button>
@@ -151,8 +138,8 @@ const DenyCounterOfferModal = NiceModal.create(
 												>
 													{t('trade-listings:deny-counter-offer-modal.deny-offer')}
 												</Button>
-											</Flex>
-										</Flex>
+											</div>
+										</div>
 									</form>
 								</FormProvider>
 							</ModalBody>

@@ -1,9 +1,7 @@
 import React from 'react'
-import { Box, Flex, IconButton } from 'theme-ui'
 import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
-import { useTheme } from '@emotion/react'
 
 import { ModalCloseIcon } from 'assets/icons/modal'
 
@@ -16,19 +14,14 @@ import { fromIPFSImageURLtoImageURL } from 'utils/blockchain/ipfs'
 import { WalletIcon } from 'assets/icons/mixed'
 import useAddress from 'hooks/useAddress'
 import getShortText from 'utils/js/getShortText'
+import { Img } from 'react-image'
 import {
-	ModalBody,
-	ModalContainer,
-	ModalHeader,
-	ModalContent,
-	SectionCard,
-	Image,
-	ImageContainer,
-	UserTitle,
-	WalletAddress,
-	SectionTitle,
-	SectionText,
-} from './ViewUserProfileModal.styled'
+	CompactModalBody,
+	CompactModalCloseButton,
+	CompactModalContainer,
+	CompactModalContent,
+	CompactModalHeader,
+} from '../common'
 
 export interface ViewUserProfileModalProps {
 	user?: NftInfoResponse
@@ -42,8 +35,6 @@ const ViewUserProfileModal = NiceModal.create(
 		const modal = useModal()
 
 		const { t } = useTranslation(['common'])
-
-		const theme = useTheme()
 
 		const myAddress = useAddress()
 
@@ -61,56 +52,40 @@ const ViewUserProfileModal = NiceModal.create(
 
 		return (
 			<Modal isOverHeader isOpen={modal.visible} onCloseModal={modal.remove}>
-				<ModalContainer>
+				<CompactModalContainer>
 					<ModalLayoutContainer>
-						<ModalContent>
-							<ModalHeader>
+						<CompactModalContent>
+							<CompactModalHeader>
 								{t('common:user-profile-modal.title')}
-								<IconButton
-									sx={{
-										borderRadius: '32px',
-										backgroundColor: theme.colors.dark500,
-									}}
-									onClick={modal.remove}
-								>
+								<CompactModalCloseButton onClick={modal.remove}>
 									<ModalCloseIcon />
-								</IconButton>
-							</ModalHeader>
-							<ModalBody>
-								<SectionCard>
-									<Flex
-										sx={{
-											flexDirection: ['column', 'row'],
-											flex: [1],
-											alignItems: 'center',
-											gap: [0, '17px'],
-										}}
-									>
-										<ImageContainer>
+								</CompactModalCloseButton>
+							</CompactModalHeader>
+							<CompactModalBody>
+								<div className='rounded-lg bg-dark400 p-4'>
+									<div className='flex flex-1 flex-col items-center sm:flex-row sm:gap-[17px]'>
+										<div className='flex h-[117px] w-[117px] items-center justify-center overflow-hidden rounded-full bg-dark200'>
 											{imageUrl?.every(img => img === '') ? (
 												<ImagePlaceholder width='61.56px' height='57.87px' />
 											) : (
-												<Image src={imageUrl} />
+												<Img src={imageUrl} className='min-h-full min-w-full' />
 											)}
-										</ImageContainer>
-										<Flex
-											sx={{
-												flexDirection: ['column'],
-												gap: '8px',
-												alignItems: ['center', 'start'],
-												flex: 1,
-											}}
-										>
-											<Box sx={{ mt: '16px' }}>
-												<UserTitle>{name ?? t('common:unnamed')}</UserTitle>
-											</Box>
-											<Flex sx={{ alignItems: 'center' }}>
+										</div>
+										<div className='flex flex-1 flex-col items-center gap-2 sm:items-start'>
+											<div className='mt-4'>
+												<div className="font-['Inter'] text-[21px] font-bold not-italic leading-[30px] tracking-[-0.02em] text-natural50 [font-feature-settings:'salt'_on]">
+													{name ?? t('common:unnamed')}
+												</div>
+											</div>
+											<div className='flex items-center'>
 												<WalletIcon width='13.71px' height='11.43px' />
-												<Box sx={{ ml: '8px' }}>
-													<WalletAddress>{getShortText(myAddress, 8)}</WalletAddress>
-												</Box>
-											</Flex>
-											<Flex sx={{ flexDirection: ['row'], gap: ['10px'] }}>
+												<div className='ml-2'>
+													<div className="font-['Heebo'] text-sm font-normal not-italic leading-[21px] text-gray1000">
+														{getShortText(myAddress, 8)}
+													</div>
+												</div>
+											</div>
+											<div className='flex flex-row gap-2.5'>
 												<Button variant='gradient' disabled>
 													{t('common:user-profile-modal.view-collection')}
 												</Button>
@@ -118,24 +93,21 @@ const ViewUserProfileModal = NiceModal.create(
 												<Button variant='secondary' disabled>
 													{t('common:user-profile-modal.edit-profile')}
 												</Button>
-											</Flex>
-										</Flex>
-									</Flex>
-								</SectionCard>
+											</div>
+										</div>
+									</div>
+								</div>
 
-								<SectionCard>
-									<Flex
-										sx={{
-											flexDirection: 'column',
-											gap: '4px',
-										}}
-									>
-										<SectionTitle>{t('common:user-profile-modal.bio')}</SectionTitle>
-										<SectionText>
+								<div className='rounded-lg bg-dark400 p-4'>
+									<div className='flex flex-col gap-1'>
+										<div className="font-['Heebo'] text-base font-medium not-italic leading-6 text-gray1000 [font-feature-settings:'salt'_on]">
+											{t('common:user-profile-modal.bio')}
+										</div>
+										<div className="font-['Heebo'] text-sm font-normal not-italic leading-5 text-gray600 [font-feature-settings:'salt'_on]">
 											{bio ?? t('common:user-profile-modal.no-bio')}
-										</SectionText>
-									</Flex>
-								</SectionCard>
+										</div>
+									</div>
+								</div>
 								{/* <Flex
 									sx={{
 										justifyContent: 'space-between',
@@ -162,10 +134,10 @@ const ViewUserProfileModal = NiceModal.create(
 										{t('common:user-profile-modal.update')}
 									</Button>
 								</Flex> */}
-							</ModalBody>
-						</ModalContent>
+							</CompactModalBody>
+						</CompactModalContent>
 					</ModalLayoutContainer>
-				</ModalContainer>
+				</CompactModalContainer>
 			</Modal>
 		)
 	}

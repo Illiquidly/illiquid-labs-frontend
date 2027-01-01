@@ -1,6 +1,6 @@
-import { RequestQueryBuilder } from '@nestjsx/crud-request'
 import { axios } from 'services/axios'
 import { NetworkName } from 'types'
+import { buildFavoritesQuery } from './favoritesQuery'
 
 export type FavoriteTradeRequest = {
 	network: NetworkName
@@ -46,28 +46,11 @@ export class FavoriteTradesService {
 
 	static async getFavoriteTrades(
 		{ network }: { network: NetworkName },
-		filters
+		filters?: { users?: string[] }
 	): Promise<FavoriteTradeResponse[]> {
-		const queryBuilder = RequestQueryBuilder.create()
-
-		queryBuilder.search({
-			$and: [
-				{
-					network,
-				},
-				...(filters?.users?.length
-					? [
-							{
-								user: {
-									$in: filters?.users,
-								},
-							},
-					  ]
-					: []),
-			],
-		})
-
-		const response = await axios.get(`/trade-favorites/?${queryBuilder.query()}`)
+		const response = await axios.get(
+			`/trade-favorites/?${buildFavoritesQuery(network, filters?.users)}`
+		)
 
 		return response.data
 	}

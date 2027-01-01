@@ -1,17 +1,24 @@
-import { useTheme } from '@emotion/react'
-import styled from '@emotion/styled'
 import { withForwardRef } from 'hoc'
 import React from 'react'
-import { Box, ThemeUIStyleObject } from 'theme-ui'
+import { cn } from 'utils/cn'
+import {
+	BUTTON_BASE_CLASS,
+	BUTTON_DISABLED_CLASS,
+	BUTTON_SIZE_CLASS,
+	BUTTON_VARIANT_CLASS,
+} from 'components/ui/button/buttonStyles'
+import { SxStyleObject, useSx } from 'components/ui/sx'
 
 import { Link } from '..'
 
 export interface LinkButtonProps {
 	fullWidth?: boolean
 	disabled?: boolean
-	sx?: ThemeUIStyleObject
+	sx?: SxStyleObject
 	href?: string
 	forwardedRef?: React.LegacyRef<HTMLAnchorElement>
+	className?: string
+	style?: React.CSSProperties
 
 	// Style variants
 	variant?:
@@ -33,22 +40,29 @@ export interface LinkButtonProps {
 	children?: React.ReactNode
 }
 
-const StyledButton = styled(Box, {
-	shouldForwardProp: prop => prop !== 'fullWidth',
-})<LinkButtonProps>`
-	${props => (props.fullWidth ? 'flex: 1' : '')}
-`
+/** Horizontal offset wrapper for a link-button start icon. */
+export const StartIconContainer = ({
+	children,
+	className,
+	...props
+}: React.HTMLAttributes<HTMLSpanElement>) => (
+	<span className={cn('mr-[11px]', className)} {...props}>
+		{children}
+	</span>
+)
 
-export const StartIconContainer = styled.span`
-	margin-right: 11px;
-`
+/** Horizontal offset wrapper for a link-button end icon. */
+export const EndIconContainer = ({
+	children,
+	className,
+	...props
+}: React.HTMLAttributes<HTMLSpanElement>) => (
+	<span className={cn('ml-[11px]', className)} {...props}>
+		{children}
+	</span>
+)
 
-export const EndIconContainer = styled.span`
-	margin-left: 11px;
-`
 const LinkButton = ({ children, ...props }: LinkButtonProps) => {
-	const theme = useTheme()
-
 	const {
 		startIcon,
 		endIcon,
@@ -56,30 +70,40 @@ const LinkButton = ({ children, ...props }: LinkButtonProps) => {
 		href,
 		forwardedRef,
 		variant = 'primary',
+		fullWidth = false,
+		disabled = false,
+		sx,
+		className,
+		style,
 		...attrs
 	} = props
 
+	const sxProps = useSx(sx)
+
 	return (
-		<Link disabled={props.disabled} href={href} passHref>
-			<StyledButton
-				ref={forwardedRef as React.Ref<HTMLAnchorElement>}
-				{...attrs}
-				sx={{
-					...theme.buttons.sizes[size],
-					...theme.buttons[variant],
-					...(theme.buttons[variant]
-						? { '&[disabled]': theme.buttons[variant]['&:disabled'] }
-						: {}),
-					...props.sx,
-				}}
-			>
-				<>
+		<>
+			{sxProps.styleTag}
+			<Link disabled={disabled} href={href} passHref>
+				<div
+					ref={forwardedRef as React.Ref<HTMLDivElement>}
+					{...attrs}
+					className={cn(
+						BUTTON_BASE_CLASS,
+						BUTTON_SIZE_CLASS[size],
+						BUTTON_VARIANT_CLASS[variant],
+						fullWidth && 'flex-1',
+						disabled && BUTTON_DISABLED_CLASS,
+						className,
+						sxProps.className
+					)}
+					style={style}
+				>
 					{startIcon && <StartIconContainer>{startIcon}</StartIconContainer>}
 					{children}
 					{endIcon && <EndIconContainer>{endIcon}</EndIconContainer>}
-				</>
-			</StyledButton>
-		</Link>
+				</div>
+			</Link>
+		</>
 	)
 }
 

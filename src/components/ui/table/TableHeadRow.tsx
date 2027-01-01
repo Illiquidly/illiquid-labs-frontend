@@ -1,9 +1,14 @@
-import styled from '@emotion/styled'
+import React from 'react'
+import { cn } from 'utils/cn'
 
-const TableHeadRow = styled.tr`
-	border-bottom: 1px solid ${props => props.theme.colors.dark500};
-	height: 44px;
-	width: 100%;
-`
+const TableHeadRow = ({
+	className,
+	...props
+}: React.HTMLAttributes<HTMLTableRowElement>) => (
+	<tr
+		className={cn('border-b border-dark500 h-11 w-full', className)}
+		{...props}
+	/>
+)
 
 export default TableHeadRow

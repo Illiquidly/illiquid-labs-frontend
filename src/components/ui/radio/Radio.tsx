@@ -1,59 +1,65 @@
-import styled from '@emotion/styled'
 import React from 'react'
+import { cn } from 'utils/cn'
 import withRadioInputGroup from './hoc/withRadioInputGroup'
 
-export const Container = styled.div<{ disabled?: boolean }>`
-	${props => (props.disabled ? 'cursor: not-allowed;' : 'cursor: pointer;')}
-	display: inline-flex;
-`
+export const Container = ({
+	disabled,
+	className,
+	...props
+}: React.HTMLAttributes<HTMLDivElement> & { disabled?: boolean }) => (
+	<div
+		className={cn(
+			'inline-flex',
+			disabled ? 'cursor-not-allowed' : 'cursor-pointer',
+			className
+		)}
+		{...props}
+	/>
+)
 
-export const Input = styled.input`
-	height: 0;
-	margin: 0;
-	opacity: 0;
-	padding: 0;
-	position: absolute;
-	width: 0;
-	z-index: -9999;
-`
+export const Input = React.forwardRef<
+	HTMLInputElement,
+	React.InputHTMLAttributes<HTMLInputElement>
+>(({ className, ...props }, ref) => (
+	<input
+		ref={ref}
+		className={cn('h-0 m-0 opacity-0 p-0 absolute w-0 -z-[9999]', className)}
+		{...props}
+	/>
+))
 
-export const Background = styled.div<{ checked?: boolean; disabled?: boolean }>`
-	overflow: hidden;
-	border: 2px solid
-		${props =>
-			props.checked ? props.theme.colors.primary200 : props.theme.colors.dark500};
-	width: 20px;
-	height: 20px;
-	border-radius: 10px;
-	background: ${props => props.theme.colors.dark300};
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	box-sizing: border-box;
+Input.displayName = 'Input'
 
-	&:hover {
-		border: ${props =>
-			!props.disabled &&
-			`2px solid ${props.theme.colors.primary200};
-            `}
+export const Background = ({
+	checked,
+	disabled,
+	className,
+	...props
+}: React.HTMLAttributes<HTMLDivElement> & {
+	checked?: boolean
+	disabled?: boolean
+}) => (
+	<div
+		className={cn(
+			'overflow-hidden w-5 h-5 rounded-[10px] bg-dark300 flex justify-center items-center box-border border-2',
+			checked ? 'border-primary200' : 'border-dark500',
+			!disabled && 'hover:border-primary200 hover:shadow-focus',
+			disabled && 'bg-dark200 border-2 border-transparent shadow-none',
+			className
+		)}
+		{...props}
+	/>
+)
 
-		box-shadow: ${props =>
-			!props.disabled && '0px 0px 0px 4px rgba(63, 138, 224, 0.3);'}
-    }
-
-    ${props => props.disabled && `background: ${props.theme.colors.dark200};`}
-    ${props => props.disabled && `border: 2px solid transparent;`}
-    ${props => props.disabled && `box-shadow: none;`}
-`
-
-export const Knob = styled.div`
-	width: 8px;
-	height: 8px;
-
-	border-radius: 100%;
-
-	background: ${props => props.theme.colors.primary100};
-`
+export const Knob = ({
+	className,
+	...props
+}: React.HTMLAttributes<HTMLDivElement>) => (
+	<div
+		className={cn('w-2 h-2 rounded-full bg-primary100', className)}
+		{...props}
+	/>
+)
 
 type RadioProps = React.InputHTMLAttributes<HTMLInputElement> & {
 	inputGroup?: any

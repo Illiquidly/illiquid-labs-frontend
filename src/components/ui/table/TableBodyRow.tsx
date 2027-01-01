@@ -1,18 +1,17 @@
-import styled from '@emotion/styled'
+import React from 'react'
+import { cn } from 'utils/cn'
 
-const TableBodyRow = styled.tr`
-	border-bottom: 1px solid ${props => props.theme.colors.dark500};
-	height: 80px;
-	width: 100%;
-
-	&:hover {
-		background: ${props => props.theme.colors.dark300};
-		cursor: pointer;
-	}
-
-	&:last-child {
-		border-bottom: none;
-	}
-`
+const TableBodyRow = ({
+	className,
+	...props
+}: React.HTMLAttributes<HTMLTableRowElement>) => (
+	<tr
+		className={cn(
+			'border-b border-dark500 h-20 w-full hover:bg-dark300 hover:cursor-pointer last:border-b-0',
+			className
+		)}
+		{...props}
+	/>
+)
 
 export default TableBodyRow

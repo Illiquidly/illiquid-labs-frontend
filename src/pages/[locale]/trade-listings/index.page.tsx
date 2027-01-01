@@ -1,9 +1,6 @@
 import React from 'react'
-import { Box, Flex } from 'theme-ui'
 import { useTranslation } from 'next-i18next/pages'
 import NiceModal from '@ebay/nice-modal-react'
-import { useQuery } from '@tanstack/react-query'
-import { useDebounce } from 'react-use'
 
 import {
 	CollectionsBoxesIcon,
@@ -26,9 +23,11 @@ import {
 
 import { MultiSelectAccordionInputOption } from 'components/ui/multi-select-accordion-input/MultiSelectAccordionInput'
 import useIsTablet from 'hooks/react/useIsTablet'
+import useDebouncedValue from 'hooks/react/useDebouncedValue'
+import useVerifiedCollections from 'hooks/query/useVerifiedCollections'
+import useTradeListingsQuery from 'hooks/listings/useTradeListingsQuery'
 import { makeStaticPaths, makeStaticProps } from 'lib/getStatic'
-import { SupportedCollectionsService } from 'services/api'
-import { Trade, TradesService, TRADE_STATE } from 'services/api/tradesService'
+import { TRADE_STATE } from 'services/api/tradesService'
 
 import { asyncAction } from 'utils/js/asyncAction'
 
@@ -48,18 +47,11 @@ import {
 } from 'components/trade-listings'
 import useHeaderActions from 'hooks/useHeaderActions'
 
-import useAddress from 'hooks/useAddress'
-import {
-	FAVORITES_TRADES,
-	TRADES,
-	VERIFIED_COLLECTIONS,
-} from 'constants/useQueryKeys'
-import CreateTradeListing from 'components/shared/header-actions/create-trade-listing/CreateTradeListing'
-import { FavoriteTradesService } from 'services/api/favoriteTradesService'
+import { CreateListingHeader } from 'components/shared/header-actions/CreateListingHeader'
+import * as ROUTES from 'constants/routes'
 import { TRADE_LISTINGS_TYPE } from 'constants/listings'
 import { GRID_TYPE, TradeGridController } from 'components/shared/trade'
 import { LayoutContainer, Page } from 'components/layout'
-import { getNetworkName } from 'utils/blockchain/terraUtils'
 import { asStringArray } from 'utils/js/asStringArray'
 
 const getStaticProps = makeStaticProps(['common', 'trade-listings'])
@@ -68,20 +60,13 @@ export { getStaticPaths, getStaticProps }
 
 export default function TradeListings() {
 	const { t } = useTranslation(['common', 'trade-listings'])
-	const networkName = getNetworkName()
 
-	useHeaderActions(<CreateTradeListing />)
+	useHeaderActions(<CreateListingHeader href={ROUTES.TRADE_CREATE_LISTING} />)
 
 	const isTablet = useIsTablet()
 	const [filtersExpanded, setFiltersExpanded] = React.useState(false)
 	const { data: verifiedCollections, isFetched: verifiedCollectionsFetched } =
-		useQuery(
-			[VERIFIED_COLLECTIONS, networkName],
-			async () => SupportedCollectionsService.getSupportedCollections(networkName),
-			{
-				retry: true,
-			}
-		)
+		useVerifiedCollections()
 
 	const statusesLabels: Array<string> = asStringArray(t('trade-listings:statuses', {
 		returnObjects: true,
@@ -115,16 +100,11 @@ export default function TradeListings() {
 	const [gridType, setGridType] = React.useState(Boolean(GRID_TYPE.SMALL))
 
 	const [search, setSearch] = React.useState('')
-
-	const [debouncedSearch, setDebouncedSearch] = React.useState('')
-
-	useDebounce(() => setDebouncedSearch(search), 800, [search])
+	const debouncedSearch = useDebouncedValue(search, 800)
 
 	const [listingsType, setListingsType] = React.useState(
 		TRADE_LISTINGS_TYPE.ALL_LISTINGS
 	)
-
-	const [page, setPage] = React.useState(1)
 
 	const [statuses, setStatuses] = React.useState<
 		MultiSelectAccordionInputOption[]
@@ -143,29 +123,14 @@ export default function TradeListings() {
 	const [lookingForLiquidAssetsChecked, setLookingForLiquidAssetsChecked] =
 		React.useState(false)
 
-	const myAddress = useAddress()
-
-	const { data: favoriteTrades } = useQuery(
-		[FAVORITES_TRADES, networkName, myAddress],
-		async () =>
-			FavoriteTradesService.getFavoriteTrades(
-				{ network: networkName },
-				{
-					users: [myAddress],
-				}
-			),
-		{
-			enabled: !!myAddress,
-			retry: true,
-		}
-	)
-
-	// TODO extract this into hook, along with useQuery part.
-	const [infiniteData, setInfiniteData] = React.useState<Trade[]>([])
-	React.useEffect(() => {
-		setInfiniteData([])
-		setPage(1)
-	}, [
+	const {
+		items: infiniteData,
+		isLoading,
+		favoriteTrades,
+		loadMore,
+		canLoadMore,
+		isLastPage,
+	} = useTradeListingsQuery({
 		listingsType,
 		statuses,
 		lookingForCollections,
@@ -174,56 +139,7 @@ export default function TradeListings() {
 		counteredByMeChecked,
 		lookingForLiquidAssetsChecked,
 		debouncedSearch,
-		myAddress,
-	])
-
-	const { data: trades, isLoading } = useQuery(
-		[
-			TRADES,
-			networkName,
-			listingsType,
-			statuses,
-			lookingForCollections,
-			collections,
-			myFavoritesChecked,
-			counteredByMeChecked,
-			lookingForLiquidAssetsChecked,
-			debouncedSearch,
-			myAddress,
-			page,
-		],
-		async () =>
-			TradesService.getAllTrades(
-				networkName,
-				{
-					owners:
-						listingsType === TRADE_LISTINGS_TYPE.MY_LISTINGS
-							? [myAddress]
-							: undefined,
-					states: statuses.flatMap(({ value }) => JSON.parse(value)),
-					collections: collections.map(({ value }) => value),
-					lookingFor: lookingForCollections.map(({ value }) => value),
-					counteredBy: counteredByMeChecked ? [myAddress] : undefined,
-					hasLiquidAsset: lookingForLiquidAssetsChecked,
-					search: debouncedSearch,
-					myAddress,
-					favoritesOf: myFavoritesChecked ? myAddress : undefined,
-				},
-				{
-					page,
-					limit: 28,
-				}
-			),
-		{
-			enabled: !!favoriteTrades,
-			retry: true,
-		}
-	)
-
-	React.useEffect(
-		() => trades && setInfiniteData(prev => [...prev, ...trades.data]),
-		[trades]
-	)
+	})
 
 	const onFiltersClick = async () => {
 		if (!isTablet) {
@@ -259,7 +175,7 @@ export default function TradeListings() {
 	return (
 		<Page title={t('title')}>
 			<LayoutContainer>
-				<Box sx={{ minHeight: '1248px' }}>
+				<div className='min-h-[1248px]'>
 					<TabsSection>
 						<Tabs
 							onChange={e => setListingsType(e.target.value as TRADE_LISTINGS_TYPE)}
@@ -301,7 +217,7 @@ export default function TradeListings() {
 					<ListingsNFTsContainer>
 						{filtersExpanded && (
 							<DesktopFiltersSection>
-								<Box>
+								<div>
 									<Accordion
 										icon={<TargetIcon />}
 										title={
@@ -319,8 +235,8 @@ export default function TradeListings() {
 											/>
 										</AccordionContentWrapper>
 									</Accordion>
-								</Box>
-								<Box>
+								</div>
+								<div>
 									<Accordion
 										icon={<CollectionsBoxesIcon />}
 										title={
@@ -348,9 +264,9 @@ export default function TradeListings() {
 											/>
 										</AccordionContentWrapper>
 									</Accordion>
-								</Box>
+								</div>
 
-								<Box>
+								<div>
 									<Accordion
 										icon={<LookingForCompassIcon />}
 										title={
@@ -378,34 +294,34 @@ export default function TradeListings() {
 											/>
 										</AccordionContentWrapper>
 									</Accordion>
-								</Box>
-								<Box mb='8px'>
+								</div>
+								<div className='mb-2'>
 									<CheckboxCard
 										variant='medium'
 										title={t('trade-listings:filters:my-favorites-label')}
 										onChange={e => setMyFavoritesChecked(e.target.checked)}
 										checked={myFavoritesChecked}
 									/>
-								</Box>
-								<Box mb='8px'>
+								</div>
+								<div className='mb-2'>
 									<CheckboxCard
 										variant='medium'
 										title={t('trade-listings:filters:countered-by-me-label')}
 										onChange={e => setCounteredByMeChecked(e.target.checked)}
 										checked={counteredByMeChecked}
 									/>
-								</Box>
-								<Box mb='8px'>
+								</div>
+								<div className='mb-2'>
 									<CheckboxCard
 										variant='medium'
 										title={t('trade-listings:filters:looking-for-liquid-assets-label')}
 										onChange={e => setLookingForLiquidAssetsChecked(e.target.checked)}
 										checked={lookingForLiquidAssetsChecked}
 									/>
-								</Box>
+								</div>
 							</DesktopFiltersSection>
 						)}
-						<Box sx={{ width: '100%' }}>
+						<div className='w-full'>
 							<TradeGridController
 								trades={infiniteData}
 								isLoading={!infiniteData.length && isLoading}
@@ -413,21 +329,21 @@ export default function TradeListings() {
 								gridType={Number(gridType)}
 								favoriteTrades={favoriteTrades}
 							/>
-							<Flex sx={{ width: '100%', marginTop: '14px' }}>
-								{trades?.data && !!trades.data?.length && !isLoading && (
+							<div className='flex w-full mt-[14px]'>
+								{canLoadMore && (
 									<Button
-										disabled={trades?.page === trades.pageCount}
+										disabled={isLastPage}
 										fullWidth
 										variant='dark'
-										onClick={() => setPage(prev => prev + 1)}
+										onClick={loadMore}
 									>
 										{t('common:show-more')}
 									</Button>
 								)}
-							</Flex>
-						</Box>
+							</div>
+						</div>
 					</ListingsNFTsContainer>
-				</Box>
+				</div>
 			</LayoutContainer>
 		</Page>
 	)

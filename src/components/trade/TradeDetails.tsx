@@ -1,6 +1,4 @@
-import { Flex } from 'theme-ui'
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form'
-import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'next-i18next/pages'
 
 import TradeDetailsOpenToOffers from 'assets/images/TradeDetailsOpenToOffers'
@@ -15,14 +13,12 @@ import { Chip } from 'components/ui/chip'
 import { TextInputField } from 'components/form/fields/text-input-field'
 import RadioCard, { RadioCardText } from 'components/ui/radio/RadioCardInput'
 import useIsMobile from 'hooks/react/useIsMobile'
-import { SupportedCollectionsService } from 'services/api'
-import { VERIFIED_COLLECTIONS } from 'constants/useQueryKeys'
+import useVerifiedCollections from 'hooks/query/useVerifiedCollections'
 import { TradeFormStepsProps } from 'types'
 import { NavigationFooter } from 'components/shared/navigation-footer'
 import { FieldLabel } from 'components/form/components'
 import { LOOKING_FOR_TYPE } from 'constants/trade'
 import { TextAreaField, TokenInputField } from 'components/form'
-import { getNetworkName } from 'utils/blockchain/terraUtils'
 import {
 	ChipsWrapper,
 	ContentCard,
@@ -39,7 +35,7 @@ const TradeDetailsCollectionSelector = () => {
 	const isMobile = useIsMobile()
 
 	return (
-		<Flex sx={{ gap: '8px' }}>
+		<div className='flex gap-2'>
 			<If condition={isMobile}>
 				<If.Then>
 					<RadioInputGroupProvider
@@ -76,7 +72,7 @@ const TradeDetailsCollectionSelector = () => {
 					/>
 				</If.Else>
 			</If>
-		</Flex>
+		</div>
 	)
 }
 
@@ -91,20 +87,12 @@ const TradeDetailsForm = () => {
 		formState: { errors },
 	} = useFormContext<TradeFormStepsProps>()
 
-	const networkName = getNetworkName()
-
 	const { remove } = useFieldArray({
 		control,
 		name: 'collections',
 	})
 
-	const { data: verifiedCollections } = useQuery(
-		[VERIFIED_COLLECTIONS],
-		async () => SupportedCollectionsService.getSupportedCollections(networkName),
-		{
-			retry: true,
-		}
-	)
+	const { data: verifiedCollections } = useVerifiedCollections()
 
 	return (
 		<FormWrapper>

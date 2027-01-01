@@ -3,6 +3,7 @@ import { SUPPORTED_CURRENCIES } from 'constants/useQueryKeys'
 import { SupportedCurrenciesService } from 'services/api/supportedCurrenciesService'
 import { getChainId } from 'utils/blockchain/terraUtils'
 
+/** Loads supported currencies for the active chain. */
 export default function useSupportedCurrencies() {
 	const chainId = getChainId()
 
@@ -10,7 +11,7 @@ export default function useSupportedCurrencies() {
 		[SUPPORTED_CURRENCIES, chainId],
 		async () => SupportedCurrenciesService.getSupportedCurrencies(chainId),
 		{
-			enabled: !!chainId,
+			enabled: Boolean(chainId),
 			retry: 5,
 		}
 	)

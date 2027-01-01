@@ -2,24 +2,9 @@ import { InputSearchIcon } from 'assets/icons/mixed'
 import InputDismissIcon from 'assets/icons/mixed/components/InputDismissIcon'
 import { noop } from 'lodash'
 import React from 'react'
-import { Flex } from 'theme-ui'
-import { useOnClickOutside } from 'utils/react/useOnClickOutside'
+import { useOnClickOutside } from 'hooks/react/useOnClickOutside'
+import { cn } from 'utils/cn'
 import { Checkbox } from '../checkbox'
-import {
-	AccordionCard,
-	AccordionItem,
-	AccordionTitle,
-	CheckboxContainer,
-	Container,
-	ContentWrapper,
-	DismissIconContainer,
-	DividerLine,
-	ExtraLabel,
-	IconContainer,
-	Label,
-	MultiSelectAccordionInputStyled,
-	SearchIconContainer,
-} from './MultiSelectAccordionInput.styled'
 
 export type MultiSelectAccordionInputOption = {
 	label: string
@@ -121,51 +106,79 @@ const MultiSelectAccordionInput = React.forwardRef<
 	useOnClickOutside(containerRef, () => dismissOnOutsideClick && _onDismiss())
 
 	return (
-		<AccordionCard style={style} ref={containerRef}>
-			<Flex sx={{ mx: '6px' }}>
-				<Container
-					disabled={props.disabled}
-					error={props.error}
+		<div
+			style={style}
+			ref={containerRef}
+			className='flex-1 px-3 py-[18px] flex flex-col gap-4 bg-dark300 border-2 border-dark500 rounded-button'
+		>
+			<div className='flex mx-1.5'>
+				<div
+					className={cn(
+						'inline-flex w-full border-2 px-[14px] py-[10px] bg-dark400 rounded-button',
+						props.error ? 'border-error100' : 'border-dark500',
+						props.disabled && 'cursor-not-allowed border-2 border-dark500',
+						'hover:m-0 hover:outline-none',
+						props.error ? 'hover:border-error100' : 'hover:border-primary100',
+						'focus-within:shadow-[0px_1px_2px_rgba(16,24,40,0.05),0px_0px_0px_4px_rgba(63,138,224,0.18)] focus-within:outline-0',
+						props.error
+							? 'focus-within:border-error100'
+							: 'focus-within:border-primary100',
+						'active:outline-none active:m-0 active:shadow-[rgba(0,0,0,0.8)_0_1px]',
+						props.error ? 'active:border-error100' : 'active:border-primary100'
+					)}
 					onClick={handleClick}
 				>
-					<IconContainer
-						sx={{ mr: '10px' }}
+					<div
+						className='flex min-w-5 min-h-5 hover:opacity-80 mr-2.5'
 						onClick={() => inputRef.current?.focus()}
 					>
-						<SearchIconContainer>
+						<div className='flex-1 flex items-center justify-center hover:cursor-pointer'>
 							<InputSearchIcon />
-						</SearchIconContainer>
-					</IconContainer>
-					<MultiSelectAccordionInputStyled
+						</div>
+					</div>
+					<input
 						{...inputProps}
 						placeholder={placeholder}
 						value={search}
 						onChange={e => setSearch(e.target.value)}
 						ref={inputRef}
+						className="w-full font-[Inter] not-italic font-medium text-sm bg-dark400 border-0 text-natural50 placeholder:text-gray600 placeholder:opacity-100 disabled:cursor-not-allowed focus:outline-none"
 					>
 						{children}
-					</MultiSelectAccordionInputStyled>
-					<IconContainer>
+					</input>
+					<div className='flex min-w-5 min-h-5 hover:opacity-80'>
 						{search && (
-							<DismissIconContainer onClick={_onDismiss}>
+							<div
+								className='flex-1 rounded-full flex items-center justify-center hover:cursor-pointer bg-dark300'
+								onClick={_onDismiss}
+							>
 								<InputDismissIcon />
-							</DismissIconContainer>
+							</div>
 						)}
-					</IconContainer>
-				</Container>
-			</Flex>
-			<Flex>
-				<DividerLine />
-			</Flex>
-			<Flex sx={{ overflow: 'scroll' }}>
-				<ContentWrapper style={dropdownStyle}>
-					<Flex sx={{ width: '100%', flexDirection: 'column' }}>
-						<AccordionTitle>{accordionTitle}</AccordionTitle>
+					</div>
+				</div>
+			</div>
+			<div className='flex'>
+				<div className='ml-1.5 mr-1.5 flex-1 h-px bg-dark500' />
+			</div>
+			<div className='flex overflow-scroll'>
+				<div
+					style={dropdownStyle}
+					className='w-full max-h-[172px] transition-all duration-[0.35s] ease-in-out flex mx-1.5 justify-start'
+				>
+					<div className='flex w-full flex-col'>
+						<div className='not-italic font-medium text-base leading-6 text-[rgba(255,255,255,0.5)]'>
+							{accordionTitle}
+						</div>
 						{filteredOptions.map(({ value: inputValue, label, extraLabel }) => {
 							const checked = value.some(o => o.value === inputValue)
 							return (
-								<AccordionItem checked={checked} key={inputValue}>
-									<Flex
+								<div
+									className='flex-1 py-[14px] flex items-center justify-between'
+									key={inputValue}
+								>
+									<div
+										className='flex'
 										onClick={() =>
 											handleCheck({
 												value: inputValue,
@@ -173,19 +186,23 @@ const MultiSelectAccordionInput = React.forwardRef<
 											})
 										}
 									>
-										<CheckboxContainer>
+										<div className='flex items-center justify-center mr-2.5'>
 											<Checkbox onChange={noop} checked={checked} />
-										</CheckboxContainer>
-										<Label>{label}</Label>
-									</Flex>
-									<ExtraLabel>{extraLabel}</ExtraLabel>
-								</AccordionItem>
+										</div>
+										<div className='cursor-pointer not-italic font-medium text-base leading-6'>
+											{label}
+										</div>
+									</div>
+									<div className='text-end flex-1 not-italic font-normal text-sm leading-6 text-secondary300'>
+										{extraLabel}
+									</div>
+								</div>
 							)
 						})}
-					</Flex>
-				</ContentWrapper>
-			</Flex>
-		</AccordionCard>
+					</div>
+				</div>
+			</div>
+		</div>
 	)
 })
 

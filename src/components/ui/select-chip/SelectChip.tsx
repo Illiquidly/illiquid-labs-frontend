@@ -1,47 +1,27 @@
-import { useTheme } from '@emotion/react'
-import styled from '@emotion/styled'
 import { ModalCloseIcon } from 'assets/icons/modal'
-import { Flex, IconButton, ThemeUIStyleObject } from 'theme-ui'
-
-const Container = styled(Flex)`
-	display: flex;
-	height: 32px;
-	background: ${props => props.theme.colors.dark100};
-	border: 1px solid transparent;
-	border-radius: 6px;
-`
-
-const Text = styled(Flex)`
-	font-family: Heebo;
-	font-size: 14px;
-	line-height: 20px;
-	justify-content: center;
-	align-items: center;
-`
 
 interface SelectChipProps {
 	text: string
 	onRemove: () => void
-	sx?: ThemeUIStyleObject
 }
 
-function SelectChip({ text, onRemove, sx }: SelectChipProps) {
-	const theme = useTheme()
-
+function SelectChip({ text, onRemove }: SelectChipProps) {
 	return (
-		<Container sx={sx}>
-			<Flex sx={{ padding: '12px 4px', alignItems: 'center' }}>
-				<Text>{text}</Text>
-				<IconButton sx={{ alignItems: 'center' }} onClick={() => onRemove()}>
-					<ModalCloseIcon fill={theme.colors.dark500} width='20px' height='20px' />
-				</IconButton>
-			</Flex>
-		</Container>
+		<div className='flex h-8 bg-dark100 border border-transparent rounded-md'>
+			<div className='flex px-1 py-3 items-center'>
+				<div className='flex font-[Heebo] text-sm leading-5 justify-center items-center'>
+					{text}
+				</div>
+				<button
+					type='button'
+					className='flex items-center'
+					onClick={() => onRemove()}
+				>
+					<ModalCloseIcon fill='#395E71' width='20px' height='20px' />
+				</button>
+			</div>
+		</div>
 	)
-}
-
-SelectChip.defaultProps = {
-	sx: {},
 }
 
 export default SelectChip

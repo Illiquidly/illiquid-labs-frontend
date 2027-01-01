@@ -6,7 +6,6 @@ import { DevTool } from '@hookform/devtools'
 import { useTranslation } from 'next-i18next/pages'
 import NiceModal from '@ebay/nice-modal-react'
 import { yupResolver } from '@hookform/resolvers/yup'
-import { Text } from 'theme-ui'
 import * as yup from 'yup'
 
 import SendBackgroundBlob from 'assets/images/TradeBackgroundBlob'
@@ -50,7 +49,8 @@ import { AirdropDetails } from 'components/send/AirdropDetails'
 import { TxBroadcastingModal } from 'components/shared'
 import { LayoutContainer, Page } from 'components/layout'
 import { MobileSteps, Steps } from 'components/ui'
-import { ExitSend } from 'components/shared/header-actions/exit-send'
+import { ExitHeaderButton } from 'components/shared/header-actions/ExitHeaderButton'
+import * as ROUTES from 'constants/routes'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 import { asStringArray } from 'utils/js/asStringArray'
 
@@ -59,7 +59,7 @@ const getStaticPaths = makeStaticPaths()
 export { getStaticPaths, getStaticProps }
 
 export default function Send() {
-	useHeaderActions(<ExitSend />)
+	useHeaderActions(<ExitHeaderButton href={ROUTES.SEND_TRANSACTIONS} labelKey='common:exit-send' />)
 
 	const networkName = getNetworkName()
 
@@ -231,9 +231,9 @@ export default function Send() {
 						</HeaderTitleContainer>
 						{/* Only Mobile And Tablet */}
 						<HeaderSubtitleContainer>
-							<Text color='gray1000' variant='textMdBold'>
+							<span className='text-gray1000 text-base font-bold leading-6'>
 								{`${step}/${steps.length}`}
-							</Text>
+							</span>
 						</HeaderSubtitleContainer>
 					</HeaderContainer>
 

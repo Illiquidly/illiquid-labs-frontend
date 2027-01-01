@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
 import { useTranslation } from 'next-i18next/pages'
-import { Box, Flex } from 'theme-ui'
 
 import { WalletIcon } from 'assets/icons/mixed'
 import {
@@ -32,7 +31,7 @@ const ChooseVisibilityCollectionSelector = () => {
 	const { register } = useFormContext<TradeFormStepsProps>()
 
 	return (
-		<Flex sx={{ gap: '8px' }}>
+		<div className='flex gap-2'>
 			<RadioCardSelector
 				value={VISIBILITY_TYPE.PUBLIC}
 				title={t('trade:choose-visibility.option-1')}
@@ -47,7 +46,7 @@ const ChooseVisibilityCollectionSelector = () => {
 				Image={<PrivateTradeListing />}
 				{...register('visibilityType')}
 			/>
-		</Flex>
+		</div>
 	)
 }
 
@@ -103,7 +102,7 @@ const ChooseVisibilityForm = () => {
 					</RadioCard>
 				</RadioWrapper>
 			</RadioInputGroupProvider>
-			<Box pt='24px'>
+			<div className='pt-6'>
 				{getValues('visibilityType') === VISIBILITY_TYPE.PUBLIC && (
 					<MessageBox>{t('trade:choose-visibility.public-message')}</MessageBox>
 				)}
@@ -121,7 +120,7 @@ const ChooseVisibilityForm = () => {
 						placeholder={t('trade:choose-visibility.wallet-address-placeholder')}
 					/>
 				)}
-			</Box>
+			</div>
 		</FormWrapper>
 	)
 }

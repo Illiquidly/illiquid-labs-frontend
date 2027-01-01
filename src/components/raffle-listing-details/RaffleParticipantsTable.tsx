@@ -1,5 +1,3 @@
-import styled from '@emotion/styled'
-
 import {
 	Table,
 	TableHead,
@@ -14,8 +12,6 @@ import {
 import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 
-import { Flex } from 'theme-ui'
-
 import { Raffle } from 'services/api/rafflesService'
 import { AvatarIcon, ConfettiIcon } from 'assets/icons/mixed'
 import moment from 'moment'
@@ -25,11 +21,6 @@ import { fromIPFSImageURLtoImageURL } from 'utils/blockchain/ipfs'
 import { ImagePlaceholder, NameLabel, NameServiceImage } from './styled'
 import { asStringArray } from 'utils/js/asStringArray'
 
-const Container = styled(Flex)`
-	flex-direction: column;
-	padding-bottom: 45px;
-	width: 100%;
-`
 interface RaffleParticipantsTableProps {
 	raffle?: Raffle
 	excludeTopBorder?: boolean
@@ -70,7 +61,7 @@ function RaffleParticipantsTable({
 	const nameServiceResolutions = useNameService(participants.map(p => p.user))
 
 	return (
-		<Container>
+		<div className='flex flex-col pb-[45px] w-full'>
 			<Table
 				style={
 					excludeTopBorder ? { borderTopRightRadius: 0, borderTopLeftRadius: 0 } : {}
@@ -92,7 +83,7 @@ function RaffleParticipantsTable({
 						return (
 							<TableBodyRow key={raffleParticipant.id}>
 								<TableBodyRowCell style={{ verticalAlign: 'top' }}>
-									<Flex sx={{ gap: '12px' }}>
+									<div className='flex gap-3'>
 										<ImagePlaceholder>
 											{profileImage ? (
 												<NameServiceImage src={fromIPFSImageURLtoImageURL(profileImage)} />
@@ -108,52 +99,37 @@ function RaffleParticipantsTable({
 												<div>{raffleParticipant?.user ?? ''}</div>
 											</OverflowTip>
 										</div>
-									</Flex>
+									</div>
 								</TableBodyRowCell>
 								<TableBodyRowCell>
-									<Flex
-										sx={{
-											justifyContent: 'flex-start',
-										}}
-									>
+									<div className='flex justify-start'>
 										{raffleParticipant?.ticketNumber ?? ''}
-									</Flex>
+									</div>
 								</TableBodyRowCell>
 
 								<TableBodyRowCell>
-									<Flex
-										sx={{
-											justifyContent: 'flex-start',
-											minWidth: '160px',
-										}}
-									>
+									<div className='flex justify-start min-w-[160px]'>
 										{moment(raffleParticipant?.updatedAt).fromNow()}
-									</Flex>
+									</div>
 								</TableBodyRowCell>
 								<TableBodyRowCell>
-									<Flex
-										sx={{
-											gap: '12px',
-											justifyContent: 'flex-end',
-											minWidth: '160px',
-										}}
-									>
+									<div className='flex gap-3 justify-end min-w-[160px]'>
 										{raffleParticipant.isWinner && (
-											<Button sx={{ pointerEvents: 'none' }} variant='primary'>
-												<Flex sx={{ mr: 10 }}>
+											<Button className='pointer-events-none' variant='primary'>
+												<div className='flex mr-[10px]'>
 													<ConfettiIcon />
-												</Flex>
+												</div>
 												{t('raffle-listings:raffle-winner')}
 											</Button>
 										)}
-									</Flex>
+									</div>
 								</TableBodyRowCell>
 							</TableBodyRow>
 						)
 					})}
 				</TableBody>
 			</Table>
-		</Container>
+		</div>
 	)
 }
 

@@ -1,9 +1,7 @@
 import React from 'react'
-import { Box, Flex, IconButton } from 'theme-ui'
 import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
-import { useTheme } from '@emotion/react'
 
 import { ModalCloseIcon } from 'assets/icons/modal'
 
@@ -32,8 +30,6 @@ const DenySuccessModal = NiceModal.create(
 
 		const { t } = useTranslation(['common', 'trade-listings'])
 
-		const theme = useTheme()
-
 		const router = useRouter()
 
 		return (
@@ -43,32 +39,24 @@ const DenySuccessModal = NiceModal.create(
 						<ModalContent>
 							<ModalHeader>
 								{t('trade-listings:deny-success-modal.title')}
-								<IconButton
-									sx={{
-										borderRadius: '32px',
-										backgroundColor: theme.colors.dark500,
-									}}
+								<button
+									type='button'
+									className='inline-flex items-center justify-center rounded-[32px] bg-dark500 p-1'
 									onClick={modal.remove}
 								>
 									<ModalCloseIcon />
-								</IconButton>
+								</button>
 							</ModalHeader>
 							<ModalBody>
-								<Box>
+								<div>
 									<Title>
 										{t('trade-listings:deny-success-modal.answer', {
 											username: getShortText(counterTrade?.tradeInfo?.owner ?? '', 8),
 										})}
 									</Title>
 									<Subtitle>{t('trade-listings:deny-success-modal.note')}</Subtitle>
-								</Box>
-								<Flex
-									sx={{
-										justifyContent: 'space-between',
-										gap: '12px',
-										marginTop: '24px',
-									}}
-								>
+								</div>
+								<div className='mt-6 flex justify-between gap-3'>
 									<Button
 										variant='secondary'
 										fullWidth
@@ -88,7 +76,7 @@ const DenySuccessModal = NiceModal.create(
 									>
 										{t('trade-listings:deny-success-modal.go-to-listing')}
 									</Button>
-								</Flex>
+								</div>
 							</ModalBody>
 						</ModalContent>
 					</ModalLayoutContainer>

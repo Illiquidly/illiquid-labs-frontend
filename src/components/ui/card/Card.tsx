@@ -1,14 +1,35 @@
-import styled from '@emotion/styled'
-import { Flex } from 'theme-ui'
+import React from 'react'
+import { cn } from 'utils/cn'
+import { SxStyleObject, useSx } from '../sx'
 
-const Card = styled(Flex)`
-	flex: 1;
-	flex-direction: column;
-	background: ${props => props.theme.colors.dark300};
-	border: 1px solid ${props => props.theme.colors.dark500};
+export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+	sx?: SxStyleObject
+}
 
-	box-shadow: ${props => props.theme.shadows.small};
-	border-radius: 8px;
-`
+const Card = React.forwardRef<HTMLDivElement, CardProps>(
+	({ className, sx, style, children, ...props }, ref) => {
+		const sxProps = useSx(sx)
+
+		return (
+			<>
+				{sxProps.styleTag}
+				<div
+					ref={ref}
+					className={cn(
+						'flex flex-1 flex-col bg-dark300 border border-dark500 shadow-small rounded-button',
+						className,
+						sxProps.className
+					)}
+					style={style}
+					{...props}
+				>
+					{children}
+				</div>
+			</>
+		)
+	}
+)
+
+Card.displayName = 'Card'
 
 export default Card
