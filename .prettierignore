@@ -1,0 +1,6 @@
+vendor
+patches
+.next
+out
+next-env.d.ts
+yarn.lock

@@ -1,10 +1,13 @@
+node_modules/
 .next/
 out/
 build/
-node_modules/
+*.tsbuildinfo
+next-env.d.ts
+yarn-error.log
 .DS_Store
-.env
+.env*
+!.env.example
 .idea
-tsconfig.tsbuildinfo
 .vscode
 *.code-workspace
