@@ -1,5 +1,4 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
@@ -8,7 +7,6 @@ import {
 	ModalErrorCircleIcon,
 	ModalSuccessCircleIcon,
 } from 'assets/icons/modal'
-import { noop } from 'lodash'
 
 import { Button, Loader, Modal } from 'components/ui'
 
@@ -18,6 +16,7 @@ import { TxReceipt } from 'services/blockchain/blockchain.interface'
 import { asyncAction } from 'utils/js/asyncAction'
 import getShortText from 'utils/js/getShortText'
 import { AxiosError } from 'axios'
+import { noop } from 'utils/js/noop'
 
 export interface TxBroadcastingModalProps {
 	transactionAction: Promise<TxReceipt>
@@ -36,9 +35,8 @@ const txCloseButtonClassName =
 const TxBroadcastingError = ({
 	errorMessage,
 	// onTryAgain,
-	onClose,
+	onClose = noop,
 }: TxBroadcastingErrorProps) => {
-	const { t } = useTranslation(['common'])
 	return (
 		<div className='flex flex-col'>
 			<div className='flex items-center justify-between'>
@@ -51,7 +49,7 @@ const TxBroadcastingError = ({
 			</div>
 			<div className='mt-2 flex'>
 				<div className="font-['Inter'] text-2xl font-semibold not-italic leading-[34px] text-gray1000">
-					{t('common:failed')}
+					{"Failed"}
 				</div>
 			</div>
 			<div className='mt-3 flex'>
@@ -61,7 +59,7 @@ const TxBroadcastingError = ({
 			</div>
 			{/* <Flex sx={{ mt: '20px' }}>
 				<Button fullWidth onClick={onTryAgain}>
-					{t('common:try-again')}
+					{"Try again"}
 				</Button>
 			</Flex> */}
 		</div>
@@ -75,11 +73,10 @@ interface TxBroadcastingProcessingProps {
 }
 
 const TxBroadcastingProcessing = ({
-	txHash,
-	terraFinderUrl,
-	onClose,
+	txHash = '',
+	terraFinderUrl = '',
+	onClose = noop,
 }: TxBroadcastingProcessingProps) => {
-	const { t } = useTranslation(['common'])
 	return (
 		<div className='flex flex-col'>
 			{!txHash && (
@@ -93,7 +90,7 @@ const TxBroadcastingProcessing = ({
 				<Loader
 					size={28}
 					loadingText={
-						txHash ? t('common:processing') : t('common:waiting-for-terra-station')
+						txHash ? "Processing..." : "Waiting for Terra Station..."
 					}
 				/>
 			</div>
@@ -113,11 +110,6 @@ const TxBroadcastingProcessing = ({
 	)
 }
 
-TxBroadcastingProcessing.defaultProps = {
-	txHash: '',
-	terraFinderUrl: '',
-	onClose: noop,
-}
 
 interface TxBroadcastingCompleteProps {
 	txHash: string
@@ -132,7 +124,6 @@ const TxBroadcastingComplete = ({
 	terraFinderUrl,
 	fee,
 }: TxBroadcastingCompleteProps) => {
-	const { t } = useTranslation(['common'])
 	return (
 		<div className='flex flex-col'>
 			<div className='flex items-center justify-between'>
@@ -145,7 +136,7 @@ const TxBroadcastingComplete = ({
 			</div>
 			<div className='mt-2 flex'>
 				<div className="font-['Inter'] text-2xl font-semibold not-italic leading-[34px] text-gray1000">
-					{t('common:complete')}
+					{"Complete"}
 				</div>
 			</div>
 
@@ -155,7 +146,7 @@ const TxBroadcastingComplete = ({
 
 			<div className='mt-2 flex justify-between'>
 				<div className="font-['Inter'] text-base font-medium not-italic leading-6 text-dark500">
-					{t('common:tx-hash')}
+					{"Tx Hash"}
 				</div>
 				<div
 					className="cursor-pointer font-['Inter'] text-base font-normal not-italic leading-6 text-primary100 underline"
@@ -167,7 +158,7 @@ const TxBroadcastingComplete = ({
 
 			<div className='mt-2 flex justify-between'>
 				<div className="font-['Inter'] text-base font-medium not-italic leading-6 text-gray1000">
-					{t('common:fee')}
+					{"Fee"}
 				</div>
 				<div className="font-['Inter'] text-base font-medium not-italic leading-6 text-gray1000">
 					{fee}
@@ -176,7 +167,7 @@ const TxBroadcastingComplete = ({
 
 			<div className='mt-5 flex'>
 				<Button fullWidth onClick={onDone}>
-					{t('common:done')}
+					{"Done"}
 				</Button>
 			</div>
 		</div>

@@ -7,7 +7,7 @@ export const SendSelectNFTStepSchema = yup.object().shape({
 		.of(yup.object())
 		.test(
 			'isSelectedNFTValid',
-			'selected-nfts-invalid',
+			"Invalid data.",
 			value => (value ?? [])?.length > 0
 		),
 })
@@ -17,7 +17,7 @@ export const SendMultiSendRecipientSchema = yup.object().shape({
 		.string()
 		.test(
 			'valid-wallet-address',
-			'send-form-steps-wallet-address-not-valid',
+			"Wallet address is not valid",
 			value => (value ? isValidTerraAddress(value) : false)
 		),
 })
@@ -25,8 +25,8 @@ export const SendMultiSendRecipientSchema = yup.object().shape({
 export const SendAirdropDetailsSchema = yup.object().shape({
 	selectedNFTs: yup
 		.array()
-		.of(yup.object())
-		.test('hasRecipientDefined', 'selected-nfts-invalid', value =>
-			(value ?? []).every(x => isValidTerraAddress(x.recipient))
+		.of(yup.object({ recipient: yup.string() }))
+		.test('hasRecipientDefined', "Invalid data.", value =>
+			(value ?? []).every(x => isValidTerraAddress(x.recipient ?? ''))
 		),
 })

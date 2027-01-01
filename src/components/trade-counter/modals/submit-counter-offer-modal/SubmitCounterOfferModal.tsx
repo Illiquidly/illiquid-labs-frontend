@@ -1,5 +1,4 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
@@ -53,8 +52,6 @@ const SubmitCounterOfferModal = NiceModal.create(
 	}: SubmitCounterOfferModalProps) => {
 		const modal = useModal()
 
-		const { t } = useTranslation(['common', 'trade-listings'])
-
 
 		const router = useRouter()
 
@@ -72,20 +69,20 @@ const SubmitCounterOfferModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{t('trade-listings:submit-counter-offer-modal.title')}
+								{"Submit counter offer"}
 								<ModalCloseButton onClick={modal.remove}>
 								<ModalCloseIcon />
 							</ModalCloseButton>
 							</ModalHeader>
 							<ModalBody>
 								<div>
-									<Title>{t('trade-listings:submit-counter-offer-modal.answer')}</Title>
+									<Title>{"You’ll be able to remove your offer but only if its not accepted by the listing owner."}</Title>
 								</div>
 
 								<div className='flex flex-col sm:flex-col md:flex-row'>
 									<div className='flex-1'>
 										<Title>
-											{t('trade-listings:submit-counter-offer-modal.your-offer')}
+											{"Your offer"}
 										</Title>
 										<Grid>
 											{counterTradeNFTs.map(nft => (
@@ -119,9 +116,7 @@ const SubmitCounterOfferModal = NiceModal.create(
 									</OnlyOnDesktop>
 									<div className='flex flex-col flex-1'>
 										<Title>
-											{t('trade-listings:submit-counter-offer-modal.offer', {
-												username: getShortText(trade?.tradeInfo?.owner, 6),
-											})}
+											{`${getShortText(trade?.tradeInfo?.owner, 6)}'s listing`}
 										</Title>
 										<Grid>
 											{tradeNFTs.map(nft => (
@@ -143,14 +138,11 @@ const SubmitCounterOfferModal = NiceModal.create(
 
 								<div className='flex flex-col'>
 									<Title>
-										{t('trade-listings:submit-counter-offer-modal.withdrawal-fees')}
+										{"Withdrawal fees if accepted"}
 									</Title>
 									<CoinCard>
 										<LunaIcon />
-										{t('common:total-fees', {
-											amount: fees.amount,
-											currency: fees.currency,
-										})}
+										{`${fees.amount} ${fees.currency}`}
 									</CoinCard>
 								</div>
 								<div className='flex md:justify-between flex-col sm:flex-col md:flex-row mt-6 sm:mt-6 md:mt-12'>
@@ -165,14 +157,14 @@ const SubmitCounterOfferModal = NiceModal.create(
 												modal.remove()
 											}}
 										>
-											{t('trade-listings:submit-counter-offer-modal.back-to-listing')}
+											{"Back to Listing"}
 										</Button>
 									</div>
 
 									<div className='flex justify-between gap-3 mt-3 sm:mt-3 md:mt-0'>
 										<div className='flex flex-1 sm:flex-1 md:flex-[unset] sm:flex md:block'>
 											<Button variant='secondary' fullWidth onClick={modal.remove}>
-												{t('trade-listings:submit-counter-offer-modal.edit-offer')}
+												{"Edit offer"}
 											</Button>
 										</div>
 										<div className='flex flex-1 sm:flex-1 md:flex-[unset] sm:flex md:block'>
@@ -184,7 +176,7 @@ const SubmitCounterOfferModal = NiceModal.create(
 													modal.remove()
 												}}
 											>
-												{t('trade-listings:submit-counter-offer-modal.submit-offer')}
+												{"Submit offer"}
 											</Button>
 										</div>
 									</div>

@@ -1,4 +1,4 @@
-import { RequestQueryBuilder } from '@nestjsx/crud-request'
+import { CrudQueryBuilder } from 'utils/api/crudQuery'
 import { NetworkName } from 'types'
 
 /** Builds the shared nestjsx search query used by favorite listing endpoints. */
@@ -6,7 +6,7 @@ export const buildFavoritesQuery = (
 	network: NetworkName,
 	users?: string[]
 ) => {
-	const queryBuilder = RequestQueryBuilder.create()
+	const queryBuilder = CrudQueryBuilder.create()
 
 	queryBuilder.search({
 		$and: [

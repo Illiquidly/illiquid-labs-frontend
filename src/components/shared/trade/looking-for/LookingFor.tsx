@@ -1,6 +1,5 @@
-import Tooltip from 'rc-tooltip'
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
+import { Tooltip } from 'components/ui'
 
 import { Collection } from 'services/api/walletNFTsService'
 import { LunaIcon } from 'assets/icons/mixed'
@@ -54,7 +53,6 @@ export default function LookingFor({
 	primary = true,
 	secondary = false,
 }: LookingForProps) {
-	const { t } = useTranslation('common')
 	return (
 		<div
 			className={cn(
@@ -63,12 +61,12 @@ export default function LookingFor({
 			)}
 		>
 			<div className="text-left font-['Inter'] text-xs font-semibold uppercase not-italic leading-[30px] tracking-[-0.02em] text-natural300">
-				{t('common:looking-for')}
+				{"looking for"}
 			</div>
 			<div className='flex flex-wrap gap-[4.3px]'>
 				{!lookingFor?.length ? (
 					<LookingForChip primary={primary} secondary={secondary}>
-						{t('common:any-offer')}
+						{"Any offer"}
 					</LookingForChip>
 				) : null}
 				{(lookingFor || []).map((value, index) =>
@@ -118,8 +116,3 @@ export default function LookingFor({
 	)
 }
 
-LookingFor.defaultProps = {
-	lookingFor: [],
-	lookingForItemsLimit: 4,
-	variant: 'primary',
-}

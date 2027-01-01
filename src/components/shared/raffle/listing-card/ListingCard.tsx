@@ -2,10 +2,8 @@ import { AvatarIcon, LunaIcon } from 'assets/icons/mixed'
 import { Link } from 'components/link'
 import { Badge } from 'components/ui'
 import useNameService from 'hooks/useNameService'
-import moment from 'moment'
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
-import { Img } from 'react-image'
+import { FallbackImage as Img } from 'components/ui/fallback-image'
 import { RAFFLE_STATE } from 'services/api/rafflesService'
 import { NFT } from 'services/api/walletNFTsService'
 import { fromIPFSImageURLtoImageURL } from 'utils/blockchain/ipfs'
@@ -21,6 +19,7 @@ import {
 	ListingCardNameRow,
 } from '../../listing-card'
 import RaffleStateBadge from './RaffleStateBadge'
+import { fromNow, isAfter } from 'utils/js/date'
 
 interface ListingCardProps extends NFT {
 	liked?: boolean
@@ -44,13 +43,13 @@ interface ListingCardProps extends NFT {
 }
 
 function ListingCard({
-	winner,
-	liked,
-	verified,
+	winner = '',
+	liked = false,
+	verified = false,
 	nfts,
 	href,
 	onLike,
-	disabled,
+	disabled = false,
 	previewItemsLimit = 4,
 	ticketPrice,
 	ticketCurrency,
@@ -58,12 +57,11 @@ function ListingCard({
 	totalVolume,
 	ticketsRemaining,
 	endsIn,
-	isSmall,
+	isSmall = false,
 	state,
 	...NFTProps
 }: ListingCardProps) {
-	const { name, collectionName, imageUrl } = NFTProps
-	const { t } = useTranslation(['common', 'raffle-listings'])
+	const { name = '', collectionName, imageUrl } = NFTProps
 
 	const [nameServiceResolution] = useNameService(winner ? [winner] : [])
 
@@ -73,7 +71,7 @@ function ListingCard({
 		onLike(NFTProps)
 	}
 
-	const endsInLabel = moment().isAfter(endsIn) ? 'ended' : 'ends-in'
+	const endsInLabel = isAfter(new Date(), endsIn) ? 'ended' : 'ends-in'
 
 	return (
 		<div className='overflow-hidden'>
@@ -98,7 +96,7 @@ function ListingCard({
 								<div className='ml-1 flex max-h-[18px]'>
 									<OverflowTip>
 										<Badge className='bg-primary200'>
-											{t('common:more-nfts', { count: nfts.length })}
+											{`${nfts.length} NFTs`}
 										</Badge>
 									</OverflowTip>
 								</div>
@@ -112,7 +110,7 @@ function ListingCard({
 								<div className='flex w-full justify-between'>
 									<div className='flex flex-col'>
 										<ListingAttributeName isSmall={isSmall}>
-											{t('raffle-listings:price-ticket')}
+											{"Price/Ticket"}
 										</ListingAttributeName>
 										<ListingAttributeValue isSmall={isSmall}>
 											<OverflowTip>
@@ -125,7 +123,7 @@ function ListingCard({
 									</div>
 									<div className='flex flex-col'>
 										<ListingAttributeName isSmall={isSmall} alignEnd>
-											{t('raffle-listings:remaining')}
+											{"Remaining"}
 										</ListingAttributeName>
 										<ListingAttributeValue isSmall={isSmall}>
 											<OverflowTip>
@@ -139,15 +137,15 @@ function ListingCard({
 								<div className='flex w-full justify-between'>
 									<div className='flex flex-col'>
 										<ListingAttributeName isSmall={isSmall}>
-											{t(`raffle-listings:${endsInLabel}`)}
+											{(endsInLabel === 'ended' ? 'Ended' : 'Ends in')}
 										</ListingAttributeName>
 										<ListingAttributeValue isSmall={isSmall}>
-											{moment(endsIn).fromNow()}
+											{fromNow(endsIn)}
 										</ListingAttributeValue>
 									</div>
 									<div className='flex flex-col'>
 										<ListingAttributeName isSmall={isSmall} alignEnd>
-											{t(`raffle-listings:total-volume`)}
+											{"Volume"}
 										</ListingAttributeName>
 										<ListingAttributeValue isSmall={isSmall}>
 											{`${totalVolume.toFixed(2)} ${ticketCurrency}`}
@@ -164,7 +162,7 @@ function ListingCard({
 							<div>🎊</div>
 							<div>🥳</div>
 							<div className="text-center font-['Inter'] text-base font-semibold not-italic leading-[19px]">
-								{t('raffle-listings:raffle-winner')}
+								{"Raffler Winner!"}
 							</div>
 							<div>🥳</div>
 							<div>🎊</div>
@@ -198,15 +196,5 @@ function ListingCard({
 	)
 }
 
-ListingCard.defaultProps = {
-	liked: false,
-	verified: false,
-	name: '',
-	disabled: false,
-	lookingForItemsLimit: 4,
-	previewItemsLimit: 4,
-	winner: '',
-	isSmall: false,
-}
 
 export default ListingCard

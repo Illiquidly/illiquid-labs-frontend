@@ -5,9 +5,9 @@ import * as ROUTES from 'constants/routes'
 import { Raffle } from 'services/api/rafflesService'
 import { FavoriteRaffleResponse } from 'services/api/favoriteRafflesService'
 import useFavoriteRaffleMutations from 'hooks/query/useFavoriteRaffleMutations'
-import moment from 'moment'
 import { GRID_TYPE, ListingGrid } from '../listing-grid'
 import { ListingCard } from './listing-card'
+import { addSeconds } from 'utils/js/date'
 
 export { GRID_TYPE }
 
@@ -23,8 +23,8 @@ function GridController({
 	raffles,
 	gridType = GRID_TYPE.SMALL,
 	verifiedCollections = [],
-	isLoading,
-	favoriteRaffles,
+	isLoading = false,
+	favoriteRaffles = [],
 }: GridControllerProps) {
 	const { toggleFavoriteRaffle } = useFavoriteRaffleMutations()
 
@@ -106,9 +106,10 @@ function GridController({
 								ticketNumber={raffleOptions.maxParticipantNumber}
 								totalVolume={totalVolume}
 								ticketsRemaining={ticketsRemaining}
-								endsIn={moment(raffleOptions?.raffleStartDate)
-									.add(raffleOptions?.raffleDuration ?? 0, 'seconds')
-									.toDate()}
+								endsIn={addSeconds(
+									raffleOptions?.raffleStartDate,
+									raffleOptions?.raffleDuration ?? 0
+								)}
 								isSmall={gridType === GRID_TYPE.BIG}
 							/>
 						</div>
@@ -119,11 +120,5 @@ function GridController({
 	)
 }
 
-GridController.defaultProps = {
-	gridType: GRID_TYPE.SMALL,
-	verifiedCollections: [],
-	isLoading: false,
-	favoriteRaffles: [],
-}
 
 export default GridController

@@ -12,11 +12,11 @@ interface CheckboxCardProps
 }
 
 function CheckboxCard({
-	title,
-	extra,
+	title = '',
+	extra = '',
 	style,
 	forwardedRef,
-	variant,
+	variant = 'small',
 	...inputProps
 }: CheckboxCardProps) {
 	const inputRef = React.useRef<HTMLInputElement>(null)
@@ -73,11 +73,5 @@ function CheckboxCard({
 	)
 }
 
-CheckboxCard.defaultProps = {
-	forwardedRef: undefined,
-	title: '',
-	extra: '',
-	variant: 'small',
-}
 
 export default withForwardRef<HTMLInputElement, CheckboxCardProps>(CheckboxCard)

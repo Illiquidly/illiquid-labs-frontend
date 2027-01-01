@@ -1,5 +1,4 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
@@ -57,8 +56,6 @@ const SubmitLoanOfferModal = NiceModal.create(
 	}: SubmitLoanOfferModalProps) => {
 		const modal = useModal()
 
-		const { t } = useTranslation(['common', 'loan-listings'])
-
 
 		const router = useRouter()
 
@@ -76,46 +73,41 @@ const SubmitLoanOfferModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{t('loan-listings:submit-loan-offer-modal.title')}
+								{"Send Loan Offer"}
 								<ModalCloseButton onClick={modal.remove}>
 								<ModalCloseIcon />
 							</ModalCloseButton>
 							</ModalHeader>
 							<ModalBody>
 								<div>
-									<Title>{t('loan-listings:submit-loan-offer-modal.question')}</Title>
+									<Title>{"Are you sure you’d like to offer the items below?"}</Title>
 									<Subtitle>
-										{t('loan-listings:submit-loan-offer-modal.answer')}
+										{"You’ll be able to remove your offer but only if its not accepted by the listing owner."}
 									</Subtitle>
 								</div>
 
 								<div className='flex flex-col sm:flex-col md:flex-row'>
 									<div className='flex-1'>
 										<Title>
-											{t('loan-listings:submit-loan-offer-modal.counter-offer')}
+											{"Counter Offer"}
 										</Title>
 										<div className='flex flex-col gap-2'>
 											<OfferCard>
 												<OfferCardTitle>
-													{t('loan-listings:submit-loan-offer-modal.loan-period')}
+													{"Loan Period"}
 												</OfferCardTitle>
 												<OfferCardSubtitle>
-													{t('loan-listings:days', {
-														count: +loanPeriod,
-													})}
+													{(Number(+loanPeriod) === 1 ? `${+loanPeriod} day` : `${+loanPeriod} days`)}
 												</OfferCardSubtitle>
 											</OfferCard>
 
 											<OfferCard>
 												<OfferCardTitle>
-													{t('loan-listings:submit-loan-offer-modal.loan-amount')}
+													{"Loan Amount"}
 												</OfferCardTitle>
 												<OfferCardSubtitle>
 													<div className='flex'>
-														{t('loan-listings:submit-loan-offer-modal.loan-currency', {
-															tokenAmount: Number(tokenAmount).toFixed(3),
-															tokenName,
-														})}
+														{`${Number(tokenAmount).toFixed(3)} ${tokenName}`}
 														<div className='ml-2'>
 															<LunaIcon />
 														</div>
@@ -125,14 +117,10 @@ const SubmitLoanOfferModal = NiceModal.create(
 
 											<OfferCard>
 												<OfferCardTitle>
-													{t('loan-listings:submit-loan-offer-modal.interest')}
+													{"Interest"}
 												</OfferCardTitle>
 												<OfferCardSubtitle>
-													{t('loan-listings:submit-loan-offer-modal.interest-description', {
-														apr: interestRate,
-														amount: (+interestRate / 100) * +tokenAmount,
-														tokenName,
-													})}
+													{`${interestRate}% (${(+interestRate / 100) * +tokenAmount} ${tokenName})`}
 												</OfferCardSubtitle>
 											</OfferCard>
 										</div>
@@ -145,7 +133,7 @@ const SubmitLoanOfferModal = NiceModal.create(
 									</OnlyOnDesktop>
 									<div className='flex flex-col flex-1'>
 										<Title>
-											{t('loan-listings:submit-loan-offer-modal.nft-collateral')}
+											{"NFT Collateral"}
 										</Title>
 										<Grid>
 											{loanNFTs.map(nft => (
@@ -177,14 +165,14 @@ const SubmitLoanOfferModal = NiceModal.create(
 												modal.remove()
 											}}
 										>
-											{t('loan-listings:submit-loan-offer-modal.back-to-listing')}
+											{"Back to Listing"}
 										</Button>
 									</div>
 
 									<div className='flex justify-between gap-3 mt-3 sm:mt-3 md:mt-0'>
 										<div className='flex flex-1 sm:flex-1 md:flex-[unset] sm:flex md:block'>
 											<Button variant='secondary' fullWidth onClick={modal.remove}>
-												{t('loan-listings:submit-loan-offer-modal.edit-offer')}
+												{"Edit Offer"}
 											</Button>
 										</div>
 										<div className='flex flex-1 sm:flex-1 md:flex-[unset] sm:flex md:block'>
@@ -196,7 +184,7 @@ const SubmitLoanOfferModal = NiceModal.create(
 													modal.remove()
 												}}
 											>
-												{t('loan-listings:submit-loan-offer-modal.submit-offer')}
+												{"Submit Offer"}
 											</Button>
 										</div>
 									</div>

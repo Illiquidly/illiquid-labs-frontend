@@ -2,11 +2,10 @@ import { VerifiedIcon } from 'assets/icons/16pt'
 import CheckedOutlineIcon from 'assets/icons/32pt/CheckedOutlineIcon'
 import ImagePlaceholder from 'assets/images/ImagePlaceholder'
 import { OverflowTip } from 'components/ui'
-import { noop } from 'lodash'
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
-import { Img } from 'react-image'
+import { FallbackImage as Img } from 'components/ui/fallback-image'
 import { cn } from 'utils/cn'
+import { noop } from 'utils/js/noop'
 
 type SizeVariants = 'small' | 'medium'
 
@@ -39,17 +38,16 @@ const verifiedMarginTopBySizeVariant = {
 }
 
 function NFTCard({
-	checked,
-	verified,
-	onCardClick,
-	hasCoverSelector,
-	name,
-	collectionName,
+	checked = false,
+	verified = false,
+	onCardClick = noop,
+	hasCoverSelector = false,
+	name = '',
+	collectionName = '',
 	size = 'medium',
-	isCover,
-	imageUrl,
+	isCover = false,
+	imageUrl = [],
 }: NFTCardProps) {
-	const { t } = useTranslation('common')
 	const isSmall = size === 'small'
 
 	return (
@@ -85,7 +83,7 @@ function NFTCard({
 							'group-hover:block'
 						)}
 					>
-						{isCover ? t('common:cover') : t('common:set-as-cover')}
+						{isCover ? "cover" : "set as cover"}
 					</div>
 				)}
 			</div>
@@ -132,16 +130,5 @@ function NFTCard({
 	)
 }
 
-NFTCard.defaultProps = {
-	isCover: false,
-	checked: false,
-	hasCoverSelector: false,
-	verified: false,
-	onCardClick: noop,
-	name: '',
-	collectionName: '',
-	size: 'medium',
-	imageUrl: [],
-}
 
 export default NFTCard

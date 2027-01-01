@@ -1,4 +1,3 @@
-import { useTranslation } from 'next-i18next/pages'
 import { useFormContext } from 'react-hook-form'
 import NiceModal from '@ebay/nice-modal-react'
 import SendAssetImage from 'assets/images/TradeAsset'
@@ -29,20 +28,19 @@ interface ListOfSelectedNFTsProps {
 
 export const SelectedNFTs = () => {
 	const { setValue, watch } = useFormContext<SendFormStepsProps>()
-	const { t } = useTranslation(['common', 'send'])
 
 	return (
 		<>
 			<ListOfSelectedNFTsHeader>
 				<div>
 					<ContentCardTitle className='text-left'>
-						{t('send:select-NFTs.selected-nfts')}
+						{"Selected NFT's"}
 						<ContentCardTitleChip>
-							{t('common:nft', { count: watch('selectedNFTs').length })}
+							{(Number(watch('selectedNFTs').length) === 1 ? `${watch('selectedNFTs').length} NFT` : `${watch('selectedNFTs').length} NFTs`)}
 						</ContentCardTitleChip>
 					</ContentCardTitle>
 					<ContentCardSubtitle className='text-left'>
-						{t('send:select-NFTs.selected-nfts-description')}
+						{"These items will be included in the send transaction"}
 					</ContentCardSubtitle>
 				</div>
 				<Button
@@ -54,8 +52,8 @@ export const SelectedNFTs = () => {
 						const [, NFTs] = await asyncAction<NFT[]>(
 							NiceModal.show(MyNFTsModal, {
 								selectedNFTs: watch('selectedNFTs'),
-								title: t('common:my-nfts'),
-								addNFTsButtonLabel: t('send:select-NFTs.add-nfts-to-send'),
+								title: "My NFTs",
+								addNFTsButtonLabel: "Add NFTs to Send",
 							} as MyNFTsModalProps)
 						)
 
@@ -70,7 +68,7 @@ export const SelectedNFTs = () => {
 						}
 					}}
 				>
-					{t('common:buttons.select-more')}
+					{"Select More"}
 				</Button>
 			</ListOfSelectedNFTsHeader>
 			<NFTCardsContainer>
@@ -109,7 +107,6 @@ const ListOfSelectedNFTs = ({
 }
 
 export const SelectNFTsEmpty = () => {
-	const { t } = useTranslation(['common', 'send'])
 	const { setValue, getValues } = useFormContext<TradeFormStepsProps>()
 
 	return (
@@ -119,11 +116,11 @@ export const SelectNFTsEmpty = () => {
 			</SendAssetImageContainer>
 
 			<div className='mb-0.5'>
-				<ContentCardTitle>{t('send:select-NFTs:question')}</ContentCardTitle>
+				<ContentCardTitle>{"Which NFTs are you looking to send"}</ContentCardTitle>
 			</div>
 			<div className='mb-4'>
 				<ContentCardSubtitle>
-					{t('send:select-NFTs:add-instruction')}
+					{"Add them here by clicking below"}
 				</ContentCardSubtitle>
 			</div>
 
@@ -134,8 +131,8 @@ export const SelectNFTsEmpty = () => {
 					const [, NFTs] = await asyncAction<NFT[]>(
 						NiceModal.show(MyNFTsModal, {
 							selectedNFTs: getValues('selectedNFTs'),
-							title: t('common:my-nfts'),
-							addNFTsButtonLabel: t('send:select-NFTs.add-nfts-to-send'),
+							title: "My NFTs",
+							addNFTsButtonLabel: "Add NFTs to Send",
 						} as MyNFTsModalProps)
 					)
 
@@ -149,7 +146,7 @@ export const SelectNFTsEmpty = () => {
 				variant='gradient'
 			>
 				<span className='text-sm font-medium text-gray900'>
-					{t('send:select-NFTs.select-nfts')}
+					{"Select NFTs"}
 				</span>
 			</Button>
 		</>

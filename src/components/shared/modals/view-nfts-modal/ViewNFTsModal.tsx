@@ -1,6 +1,4 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
-import { uniqBy } from 'lodash'
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 import { ModalCloseIcon } from 'assets/icons/modal'
 import {
@@ -29,6 +27,7 @@ import {
 	PickerNFTCardsGrid,
 	PickerSearchContainer,
 } from '../common'
+import { uniqBy } from 'utils/js/collections'
 
 export interface ViewNFTsModalProps {
 	title?: string
@@ -41,8 +40,7 @@ export interface ViewNFTsModalResult {
 }
 
 export const ViewNFTsModal = NiceModal.create(
-	({ title, nfts }: ViewNFTsModalProps) => {
-		const { t } = useTranslation()
+	({ title = 'All NFTs', nfts }: ViewNFTsModalProps) => {
 		const modal = useModal()
 
 		const { data: verifiedCollections } = useVerifiedCollections()
@@ -104,7 +102,7 @@ export const ViewNFTsModal = NiceModal.create(
 											<SearchInput
 												onChange={e => setSearchName(e.target.value)}
 												value={searchName}
-												placeholder={t('common:search')}
+												placeholder={"Search"}
 											/>
 										</PickerSearchContainer>
 									</div>
@@ -207,6 +205,3 @@ export const ViewNFTsModal = NiceModal.create(
 	}
 )
 
-ViewNFTsModal.defaultProps = {
-	title: 'All NFTs',
-}

@@ -5,8 +5,6 @@ import { Link } from 'components/link'
 import { LoanOffersTable } from 'components/loan-listing-details'
 import { LoanStateBadge } from 'components/shared/loan/listing-card'
 import { Badge, Button, OverflowTip } from 'components/ui'
-import { clamp } from 'lodash'
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { Loan, LOAN_STATE } from 'services/api/loansService'
 import { NFT } from 'services/api/walletNFTsService'
@@ -27,6 +25,7 @@ import {
 	OfferCardSubtitle,
 	OfferCardTitle,
 } from './offer-card'
+import { clamp } from 'utils/js/collections'
 
 interface LoanOfferCardProps extends NFT {
 	verified?: boolean
@@ -68,25 +67,24 @@ function ProgressBar({ progress, threshold }: ProgressBarProps) {
 }
 
 function LoanOfferCard({
-	verified,
+	verified = false,
 	nfts,
 	href,
-	disabled,
-	previewItemsLimit,
+	disabled = false,
+	previewItemsLimit = 4,
 	borrowAmount,
 	apr,
 	timeFrame,
-	isSmall,
+	isSmall = false,
 	refetchLoan,
 	loan,
 	daysUntilDefault,
-	defaultThreshold,
-	defaultPercentage,
+	defaultThreshold = 0,
+	defaultPercentage = 0,
 	state,
 	...NFTProps
 }: LoanOfferCardProps) {
-	const { name, collectionName, imageUrl } = NFTProps
-	const { t } = useTranslation(['common', 'loan-listings', 'dashboard'])
+	const { name = '', collectionName, imageUrl } = NFTProps
 	const [showingOffers, setShowingOffers] = React.useState(false)
 	const previewNfts = nfts || []
 	const extraPreviewCount = previewNfts.slice(previewItemsLimit).length
@@ -158,7 +156,7 @@ function LoanOfferCard({
 										<div className='ml-1 flex max-h-[18px]'>
 											<OverflowTip>
 												<Badge bg='primary200'>
-													{t('common:more-nfts', { count: nfts.length })}
+													{`${nfts.length} NFTs`}
 												</Badge>
 											</OverflowTip>
 										</div>
@@ -178,7 +176,7 @@ function LoanOfferCard({
 								<div className='flex w-full justify-between'>
 									<div className='flex flex-col'>
 										<OfferCardAttributeName isSmall={isSmall}>
-											{t('dashboard:loans.borrow')}
+											{"Borrow"}
 										</OfferCardAttributeName>
 
 										<OfferCardAttributeValue isSmall={isSmall}>
@@ -193,12 +191,12 @@ function LoanOfferCard({
 									</div>
 									<div className='flex flex-col'>
 										<OfferCardAttributeName isSmall={isSmall}>
-											{t('dashboard:loans.earn')}
+											{"Earn"}
 										</OfferCardAttributeName>
 
 										<OfferCardAttributeValue isSmall={isSmall}>
 											<OverflowTip>
-												<div>{t('dashboard:loans.apr', { apr })}</div>
+												<div>{`${apr}%`}</div>
 											</OverflowTip>
 										</OfferCardAttributeValue>
 									</div>
@@ -208,20 +206,20 @@ function LoanOfferCard({
 								<div className='flex w-full justify-between'>
 									<div className='flex flex-col'>
 										<OfferCardAttributeName isSmall={isSmall}>
-											{t('dashboard:loans.time-frame')}
+											{"Timeframe"}
 										</OfferCardAttributeName>
 
 										<OfferCardAttributeValue isSmall={isSmall}>
 											<OverflowTip>
 												<div>
-													{t('dashboard:loans.days', { count: timeFrame })}
+													{(Number(timeFrame) === 1 ? `${timeFrame} day` : `${timeFrame} days`)}
 												</div>
 											</OverflowTip>
 										</OfferCardAttributeValue>
 									</div>
 									<div className='flex flex-col'>
 										<OfferCardAttributeName isSmall={isSmall}>
-											{t('dashboard:loans.days-until-default')}
+											{"Days Until Default"}
 										</OfferCardAttributeName>
 
 										<OfferCardAttributeValue
@@ -231,9 +229,7 @@ function LoanOfferCard({
 											<OverflowTip>
 												<div>
 													{daysUntilDefault
-														? t('dashboard:loans.days-estimated', {
-																estimated: daysUntilDefault,
-														  })
+														? `~ ${daysUntilDefault} days`
 														: '-'}
 												</div>
 											</OverflowTip>
@@ -256,7 +252,7 @@ function LoanOfferCard({
 					variant={showingOffers ? 'dark' : 'primary'}
 					onClick={() => setShowingOffers(prev => !prev)}
 				>
-					{t(`dashboard:loans:${showingOffers ? 'hide-offers' : 'see-offers'}`)}
+					{(showingOffers ? 'Hide offers' : 'See offers')}
 				</Button>
 			</div>
 			{showingOffers && (
@@ -266,16 +262,5 @@ function LoanOfferCard({
 	)
 }
 
-LoanOfferCard.defaultProps = {
-	verified: false,
-	name: '',
-	disabled: false,
-	previewItemsLimit: 4,
-	isSmall: false,
-	loan: undefined,
-	defaultPercentage: 0,
-	defaultThreshold: 0,
-	daysUntilDefault: undefined,
-}
 
 export default LoanOfferCard

@@ -1,10 +1,10 @@
 import { InputSearchIcon } from 'assets/icons/mixed'
 import InputDismissIcon from 'assets/icons/mixed/components/InputDismissIcon'
-import { noop } from 'lodash'
 import React from 'react'
 import { useOnClickOutside } from 'hooks/react/useOnClickOutside'
 import { cn } from 'utils/cn'
 import { Checkbox } from '../checkbox'
+import { noop } from 'utils/js/noop'
 
 export type MultiSelectAccordionInputOption = {
 	label: string
@@ -93,7 +93,7 @@ const MultiSelectAccordionInput = React.forwardRef<
 		onDismiss()
 	}
 
-	const handleCheck = (option: { value: string | number; label: string }) => {
+	const handleCheck = (option: MultiSelectAccordionInputOption) => {
 		const checked = value.some(o => o.value === option.value)
 
 		if (checked) {

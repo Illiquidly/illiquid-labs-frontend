@@ -1,6 +1,6 @@
 import { CheckCircleIcon, CloseIcon, DocumentIcon } from 'assets/icons/mixed'
-import { noop } from 'lodash'
 import React from 'react'
+import { noop } from 'utils/js/noop'
 
 interface UploadProgressBarProps {
 	title?: string
@@ -9,9 +9,9 @@ interface UploadProgressBarProps {
 }
 
 function UploadProgressBar({
-	title,
-	progress,
-	onDismiss,
+	title = '',
+	progress = 0,
+	onDismiss = noop,
 }: UploadProgressBarProps) {
 	return (
 		<div className='flex flex-1 items-center px-5 py-[18px] bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.1)] shadow-[0px_1px_2px_rgba(0,0,0,0.06),0px_1px_3px_rgba(0,0,0,0.1)] rounded-button'>
@@ -54,10 +54,5 @@ function UploadProgressBar({
 	)
 }
 
-UploadProgressBar.defaultProps = {
-	title: '',
-	progress: 0,
-	onDismiss: noop,
-}
 
 export default UploadProgressBar

@@ -1,18 +1,9 @@
-/* eslint-disable react/no-this-in-sfc */
-/* eslint-disable react/destructuring-assignment */
-/* eslint-disable no-underscore-dangle */
 import Document, { Head, Html, Main, NextScript } from 'next/document'
-import i18nextConfig from '../../next-i18next.config'
 
 export default class extends Document {
 	render() {
-		const currentLocale =
-			typeof this.props.__NEXT_DATA__.query.locale === 'string'
-				? this.props.__NEXT_DATA__.query.locale
-				: i18nextConfig.i18n.defaultLocale
-
 		return (
-			<Html lang={currentLocale}>
+			<Html lang='en'>
 				<Head>
 					<meta charSet='utf-8' />
 					<meta name='terra-wallet' />

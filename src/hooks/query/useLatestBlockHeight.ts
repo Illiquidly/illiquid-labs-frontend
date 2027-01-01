@@ -8,12 +8,10 @@ const BLOCK_HEIGHT_REFETCH_MS = 60 * 1000
 export default function useLatestBlockHeight() {
 	const networkName = getNetworkName()
 
-	return useQuery(
-		[LATEST_BLOCK, networkName],
-		async () => terraUtils.getLatestBlockHeight(),
-		{
-			retry: true,
-			refetchInterval: BLOCK_HEIGHT_REFETCH_MS,
-		}
-	)
+	return useQuery({
+		queryKey: [LATEST_BLOCK, networkName],
+		queryFn: async () => terraUtils.getLatestBlockHeight(),
+		retry: true,
+		refetchInterval: BLOCK_HEIGHT_REFETCH_MS,
+	})
 }

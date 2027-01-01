@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import useAddress from 'hooks/useAddress'
 import { LoansService } from 'services/api'
@@ -9,13 +8,11 @@ import { MultiSelectAccordionInputOption } from 'components/ui/multi-select-acco
 import { LOAN_STATE } from 'services/api/loansService'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 import LoanOffers from './LoanOffers'
-import { asStringArray } from 'utils/js/asStringArray'
 
 function OutgoingLoanOffers() {
 	const networkName = getNetworkName()
 	const [page, setPage] = React.useState(1)
 	const myAddress = useAddress()
-	const { t } = useTranslation(['common', 'dashboard'])
 
 	const [
 		activeStatusLabel,
@@ -25,9 +22,7 @@ function OutgoingLoanOffers() {
 		defaultedStatusLabel,
 		endedStatusLabel,
 		withdrawnLabel,
-	]: Array<string> = asStringArray(t('dashboard:loans.statuses', {
-		returnObjects: true,
-	}))
+	]: Array<string> = ["Active","Inactive","Published","Funded","Defaulted","Ended","Withdrawn"]
 
 	const statusOptions = [
 		{
@@ -72,9 +67,9 @@ function OutgoingLoanOffers() {
 		MultiSelectAccordionInputOption[]
 	>([])
 
-	const { data: allLoans, isFetched: allFetched } = useQuery(
-		[ALL_LOANS, networkName, myAddress],
-		async () =>
+	const { data: allLoans, isFetched: allFetched } = useQuery({
+		queryKey: [ALL_LOANS, networkName, myAddress],
+		queryFn: async () =>
 			LoansService.getAllLoans(
 				networkName,
 				{
@@ -86,19 +81,25 @@ function OutgoingLoanOffers() {
 					limit: 1,
 				}
 			),
-		{
-			retry: true,
-		}
-	)
+		retry: true,
+	})
 
 	const {
 		data: loans,
 		isLoading,
 		refetch,
 		isFetched: loansFetched,
-	} = useQuery(
-		[LOANS, networkName, myAddress, page, statuses, collections, allFetched],
-		async () =>
+	} = useQuery({
+		queryKey: [
+			LOANS,
+			networkName,
+			myAddress,
+			page,
+			statuses,
+			collections,
+			allFetched,
+		],
+		queryFn: async () =>
 			LoansService.getAllLoans(
 				networkName,
 				{
@@ -112,11 +113,9 @@ function OutgoingLoanOffers() {
 					limit: 3,
 				}
 			),
-		{
-			enabled: allFetched,
-			retry: true,
-		}
-	)
+		enabled: allFetched,
+		retry: true,
+	})
 
 	return (
 		<LoanOffers

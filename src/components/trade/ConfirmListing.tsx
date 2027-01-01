@@ -5,12 +5,10 @@ import { Button } from 'components/ui/button'
 import { Chip, VisibilityChip } from 'components/ui/chip'
 import { CopyField } from 'components/shared'
 import { NFTCard } from 'components/shared/nft-card'
-import { useTranslation } from 'next-i18next/pages'
 import { Dispatch, ReactNode, SetStateAction } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { noop } from 'lodash'
 
-import { TwitterShareButton } from 'react-share'
+import { XShareButton } from 'react-share'
 import { CREATE_TRADE_LISTING_FORM_STEPS } from 'constants/steps'
 import { TradeFormStepsProps } from 'types'
 import { NavigationFooter } from 'components/shared/navigation-footer'
@@ -28,6 +26,7 @@ import {
 	SuccessMessage,
 	SuccessTitle,
 } from './ConfirmListing.styled'
+import { noop } from 'utils/js/noop'
 
 interface StepHeaderProps {
 	children: ReactNode
@@ -44,18 +43,16 @@ interface Props {
 }
 
 const StepHeader = ({ children, onEditClick }: StepHeaderProps) => {
-	const { t } = useTranslation(['common'])
 
 	return (
 		<div className='flex justify-between items-baseline'>
 			{children}
-			<EditButton onClick={onEditClick}>{t('common:edit')}</EditButton>
+			<EditButton onClick={onEditClick}>{"Edit"}</EditButton>
 		</div>
 	)
 }
 
 const SuccessScreen = ({ setStep }: SuccessScreenProps) => {
-	const { t } = useTranslation(['common', 'trade'])
 	const { reset, watch, getValues } = useFormContext<TradeFormStepsProps>()
 	const tradeDetailsUrl = getValues('tradeDetailsUrl')
 
@@ -64,9 +61,9 @@ const SuccessScreen = ({ setStep }: SuccessScreenProps) => {
 			<ContentCard className='px-3 pt-4 pb-8 sm:pt-6 sm:pb-10'>
 				<div className='m-auto flex items-center flex-col max-w-[314px]'>
 					<ConfirmListingSuccessImage />
-					<SuccessTitle>{t('trade:confirm-listing.congratulations')}</SuccessTitle>
+					<SuccessTitle>{"Congratulations!"}</SuccessTitle>
 					<SuccessMessage>
-						{t('trade:confirm-listing.congratulations-message')}
+						{"Your listing has been successfully created! Check the activity feed on \"My Dashboard\" for incoming offers"}
 					</SuccessMessage>
 					<div className='flex justify-center gap-3'>
 						<Button
@@ -76,29 +73,29 @@ const SuccessScreen = ({ setStep }: SuccessScreenProps) => {
 								setStep(CREATE_TRADE_LISTING_FORM_STEPS.SELECT_NFTS)
 							}}
 						>
-							{t('common:create-another')}
+							{"Create Another"}
 						</Button>
-						<TwitterShareButton
-							title={t('common:checkout-my-trade')}
+						<XShareButton
+							text={"Checkout my trade on Illiquid Labs"}
 							url={tradeDetailsUrl}
 						>
 							<Button onClick={e => e.preventDefault()} variant='dark'>
 								<div className='pr-2'>
 									<TwitterIcon fill='#F9FAFB' />
 								</div>
-								{t('common:tweet')}
+								{"Tweet"}
 							</Button>
-						</TwitterShareButton>
+						</XShareButton>
 					</div>
 				</div>
 			</ContentCard>
 			<ContentCard className='px-4 pt-4 pb-7 sm:px-6 sm:pt-6 sm:pb-9 flex flex-col gap-9'>
 				<div>
-					<SuccessLabel>{t('trade:confirm-listing.your-listing-url')}</SuccessLabel>
+					<SuccessLabel>{"Your Listing URL"}</SuccessLabel>
 					<CopyField data={`${watch('tradeDetailsUrl')}`} />
 				</div>
 				<div>
-					<SuccessLabel>{t('trade:confirm-listing.transaction-id')}</SuccessLabel>
+					<SuccessLabel>{"Transaction ID"}</SuccessLabel>
 					<CopyField data={`${watch('terraFinderUrl')}`} />
 				</div>
 			</ContentCard>
@@ -111,7 +108,6 @@ export const ConfirmListing = ({
 	setStep,
 	canGoToNextStep,
 }: Props) => {
-	const { t } = useTranslation(['common', 'trade'])
 	const { getValues, setValue, watch, handleSubmit } =
 		useFormContext<TradeFormStepsProps>()
 
@@ -132,10 +128,10 @@ export const ConfirmListing = ({
 				<If.Else>
 					<ContentCard>
 						<ContentCardTitle>
-							{t('trade:confirm-listing.title-message')}
+							{"Let’s double check everything looks good"}
 						</ContentCardTitle>
 						<ContentCardSubtitle>
-							{t('trade:confirm-listing.instruction')}
+							{"Review the details below and make any adjustments"}
 						</ContentCardSubtitle>
 
 						{/* WHAT YOU ARE OFFERING */}
@@ -144,8 +140,8 @@ export const ConfirmListing = ({
 								onEditClick={() => setStep(CREATE_TRADE_LISTING_FORM_STEPS.SELECT_NFTS)}
 							>
 								<StepTitle>
-									{t('trade:confirm-listing.what-are-you-offering')}
-									<span>{t('common:nft', { count: selectedNFTs.length })}</span>
+									{"What you’re offering"}
+									<span>{(Number(selectedNFTs.length) === 1 ? `${selectedNFTs.length} NFT` : `${selectedNFTs.length} NFTs`)}</span>
 								</StepTitle>
 							</StepHeader>
 
@@ -176,7 +172,7 @@ export const ConfirmListing = ({
 								}
 							>
 								<StepTitle>
-									{t('trade:confirm-listing.what-are-you-looking-for')}
+									{"What you’re looking for"}
 								</StepTitle>
 							</StepHeader>
 							<div className='flex pb-6 flex-wrap gap-x-1 gap-y-2'>
@@ -191,7 +187,7 @@ export const ConfirmListing = ({
 
 									<If.Else>
 										<NoContent>
-											{t('trade:confirm-listing.no-content-what-are-you-looking-for')}
+											{"Any offer"}
 										</NoContent>
 									</If.Else>
 								</If>
@@ -205,13 +201,13 @@ export const ConfirmListing = ({
 									setStep(CREATE_TRADE_LISTING_FORM_STEPS.TRADE_DETAILS)
 								}
 							>
-								<StepTitle>{t('trade:confirm-listing.comments')}</StepTitle>
+								<StepTitle>{"Comments"}</StepTitle>
 							</StepHeader>
 							<div className='pb-6 w-fit'>
 								{selectedComment ? (
 									<Chip isViewMode>{`"${selectedComment}"`}</Chip>
 								) : (
-									<NoContent>{t('trade:confirm-listing.no-content-comments')}</NoContent>
+									<NoContent>{"No comments specified"}</NoContent>
 								)}
 							</div>
 						</div>
@@ -223,19 +219,19 @@ export const ConfirmListing = ({
 									setStep(CREATE_TRADE_LISTING_FORM_STEPS.CHOOSE_VISIBILITY)
 								}
 							>
-								<StepTitle>{t('trade:confirm-listing.trade-visibility')}</StepTitle>
+								<StepTitle>{"Trade visibility"}</StepTitle>
 							</StepHeader>
 							<div className='pb-6'>
 								{selectedVisibilityType === VISIBILITY_TYPE.PUBLIC ? (
 									<VisibilityChip
 										icon={<PublicIcon />}
-										leftText={t('trade:confirm-listing.public')}
-										rightText={t('trade:confirm-listing.public-message')}
+										leftText={"Public"}
+										rightText={"Everyone will see this listing"}
 									/>
 								) : (
 									<VisibilityChip
 										icon={<PrivateIcon />}
-										leftText={t('trade:confirm-listing.private')}
+										leftText={"Private"}
 										rightText={selectedWalletAddress}
 									/>
 								)}

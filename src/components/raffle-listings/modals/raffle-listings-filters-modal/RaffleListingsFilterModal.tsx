@@ -6,7 +6,6 @@ import Modal from 'components/ui/modal/Modal'
 import MultiSelectAccordionInput, {
 	MultiSelectAccordionInputOption,
 } from 'components/ui/multi-select-accordion-input/MultiSelectAccordionInput'
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { SupportedCollectionGetResponse } from 'services/api/supportedCollectionsService'
 import { FilterIconButton } from 'components/listings-filters'
@@ -46,8 +45,6 @@ const RaffleListingsFilterModal = NiceModal.create(
 		verifiedCollections,
 	}: RaffleListingsFilterModalProps) => {
 		const modal = useModal()
-
-		const { t } = useTranslation(['common', 'raffle-listings'])
 
 		const [viewType, setViewType] = React.useState<VIEW_TYPES>(VIEW_TYPES.MAIN)
 
@@ -102,9 +99,9 @@ const RaffleListingsFilterModal = NiceModal.create(
 									dropdownStyle={{ flex: 1, maxHeight: '400px' }}
 									value={statuses}
 									onChange={v => setStatuses(v)}
-									accordionTitle={t('raffle-listings:filters:status-label')}
+									accordionTitle={"Status"}
 									options={statusOptions}
-									placeholder={t('raffle-listings:filters:search-status-placeholder')}
+									placeholder={"Search status..."}
 								/>
 							</FiltersContainer>
 						)}
@@ -115,16 +112,14 @@ const RaffleListingsFilterModal = NiceModal.create(
 									dropdownStyle={{ flex: 1, maxHeight: '400px' }}
 									value={collections}
 									onChange={v => setCollections(v)}
-									accordionTitle={t('raffle-listings:filters:collections-label')}
+									accordionTitle={"Collections"}
 									options={(verifiedCollections ?? [])?.map(
 										({ collectionAddress, collectionName }) => ({
 											label: collectionName,
 											value: collectionAddress,
 										})
 									)}
-									placeholder={t(
-										'raffle-listings:filters:search-collections-placeholder'
-									)}
+									placeholder={"Search collections..."}
 								/>
 							</FiltersContainer>
 						)}
@@ -142,7 +137,7 @@ const RaffleListingsFilterModal = NiceModal.create(
 								modal.hide()
 							}}
 						>
-							{t('common:apply')}
+							{"Apply"}
 						</Button>
 					</ModalBody>
 				</ModalContainer>

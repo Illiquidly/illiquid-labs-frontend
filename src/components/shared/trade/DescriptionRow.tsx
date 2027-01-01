@@ -1,5 +1,4 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 
 import { OverflowTip, Tooltip } from 'components/ui'
 import {
@@ -12,7 +11,6 @@ import { VerifiedIcon } from 'assets/icons/16pt'
 import TradeIcon from 'assets/icons/mixed/components/TradeIcon'
 
 function DescriptionRow({ name, isPrivate, collectionName, verified }) {
-	const { t } = useTranslation()
 	return (
 		<div className='mt-3 flex flex-1 flex-col'>
 			<div className='flex flex-1'>
@@ -23,7 +21,7 @@ function DescriptionRow({ name, isPrivate, collectionName, verified }) {
 				</div>
 				<div className='flex items-center gap-1'>
 					{isPrivate && (
-						<Tooltip overlay={<div>{t('common:private-trade')}</div>}>
+						<Tooltip overlay={<div>{"Private trade"}</div>}>
 							<StatusIconContainer>
 								<TradeIcon />
 							</StatusIconContainer>

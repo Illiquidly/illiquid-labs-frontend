@@ -7,7 +7,7 @@ import { DatePicker, DatePickerProps } from 'components/ui'
 
 import { withForwardRef } from 'hoc'
 import React from 'react'
-import DatePickerRef from 'react-flatpickr'
+import { DateTimePickerHandle as DatePickerRef } from 'react-flatpickr'
 
 export interface DatePickerFieldProps extends DatePickerProps {
 	error?: boolean
@@ -17,7 +17,7 @@ export interface DatePickerFieldProps extends DatePickerProps {
 }
 
 const DatePickerField = ({ fieldError, forwardedRef, label, ...props }) => {
-	const inputRef = React.useRef<DatePickerRef>(null)
+	const inputRef = React.useRef<DatePickerRef | null>(null)
 
 	React.useImperativeHandle(
 		forwardedRef,

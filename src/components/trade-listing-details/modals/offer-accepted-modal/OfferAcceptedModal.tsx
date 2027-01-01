@@ -1,5 +1,4 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
@@ -30,8 +29,6 @@ const OfferAcceptedModal = NiceModal.create(
 	({ counterTrade }: OfferAcceptedModalProps) => {
 		const modal = useModal()
 
-		const { t } = useTranslation(['common', 'trade-listings'])
-
 		const router = useRouter()
 
 		return (
@@ -40,7 +37,7 @@ const OfferAcceptedModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{t('trade-listings:offer-accepted-modal.title')}
+								{"Offer Accepted"}
 								<button
 									type='button'
 									className='inline-flex items-center justify-center rounded-[32px] bg-dark500 p-1'
@@ -56,9 +53,7 @@ const OfferAcceptedModal = NiceModal.create(
 									</div>
 									<div>
 										<Title>
-											{t('trade-listings:offer-accepted-modal.answer', {
-												username: getShortText(counterTrade?.tradeInfo?.owner ?? '', 8),
-											})}
+											{`Congratulations! You’ve accepted ${getShortText(counterTrade?.tradeInfo?.owner ?? '', 8)} offer!`}
 										</Title>
 									</div>
 								</div>
@@ -71,7 +66,7 @@ const OfferAcceptedModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{t('trade-listings:offer-accepted-modal.back-to-listing')}
+										{"Back to Listing"}
 									</Button>
 									<Button
 										variant='gradient'
@@ -81,7 +76,7 @@ const OfferAcceptedModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{t('trade-listings:offer-accepted-modal.go-to-dashboard')}
+										{"Go to Dashboard"}
 									</Button>
 								</div>
 							</ModalBody>

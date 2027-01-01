@@ -5,7 +5,6 @@ import { ListingsYouMightLike } from 'components/listing-details/ListingsYouMigh
 import { LOAN } from 'constants/useQueryKeys'
 import useAddress from 'hooks/useAddress'
 import useVerifiedCollections from 'hooks/query/useVerifiedCollections'
-import { useTranslation } from 'next-i18next/pages'
 import { LoansService } from 'services/api'
 import { Loan, LOAN_STATE } from 'services/api/loansService'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
@@ -20,13 +19,12 @@ function LoanListingsYouMightLike({
 	loan,
 }: LoanListingsYouMightLikeProps) {
 	const networkName = getNetworkName()
-	const { t } = useTranslation(['common', 'loan-listings'])
 	const myAddress = useAddress()
 	const { data: verifiedCollections } = useVerifiedCollections()
 
-	const { data: loans, isLoading } = useQuery(
-		[LOAN, networkName, search, myAddress],
-		async () =>
+	const { data: loans, isLoading } = useQuery({
+		queryKey: [LOAN, networkName, search, myAddress],
+		queryFn: async () =>
 			LoansService.getAllLoans(
 				networkName,
 				{
@@ -41,13 +39,11 @@ function LoanListingsYouMightLike({
 					limit: 15,
 				}
 			),
-		{
-			retry: true,
-		}
-	)
+		retry: true,
+	})
 
 	return (
-		<ListingsYouMightLike title={t('loan-listings:you-might-like')}>
+		<ListingsYouMightLike title={"Loan Listings You Might Like"}>
 			<LoansGridController
 				loans={loans?.data ?? []}
 				isLoading={isLoading}

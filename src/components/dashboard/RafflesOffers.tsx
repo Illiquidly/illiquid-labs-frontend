@@ -14,13 +14,12 @@ import {
 } from 'components/ui'
 import { CollectionsBoxesIcon, TargetIcon } from 'assets/icons/mixed'
 import { NFT } from 'services/api/walletNFTsService'
-import { useTranslation } from 'next-i18next/pages'
 import { useWallet, WalletStatus } from '@terra-money/wallet-kit'
 import { MultiSelectAccordionInputOption } from 'components/ui/multi-select-accordion-input/MultiSelectAccordionInput'
 import { RafflesResponse } from 'services/api/rafflesService'
-import moment from 'moment'
 import useVerifiedCollections from 'hooks/query/useVerifiedCollections'
 import { ConnectWalletModal } from 'components/shared/modals/connect-wallet-modal/ConnectWalletModal'
+import { addSeconds } from 'utils/js/date'
 import {
 	AccordionContentWrapper,
 	ActivityCard,
@@ -62,7 +61,6 @@ function RaffleOffers({
 	setCollections,
 	statusOptions,
 }: RaffleOffersProps) {
-	const { t } = useTranslation()
 	const wallet = useWallet()
 
 	const { data: verifiedCollections } = useVerifiedCollections()
@@ -76,7 +74,7 @@ function RaffleOffers({
 
 	return (
 		<div className='flex flex-col gap-6 pb-12'>
-			<SectionTitle>{t('dashboard:raffles:title')}</SectionTitle>
+			<SectionTitle>{"Raffles"}</SectionTitle>
 
 			{hasNoRaffles ? (
 				<ActivityCard>
@@ -85,15 +83,15 @@ function RaffleOffers({
 
 						<div className='max-w-[524px]'>
 							<ActivityCardEmptyTitle>
-								{t('dashboard:raffles:no-offers')}
+								{"You don't have any offers yet."}
 								<br />
-								{t('dashboard:raffles:make-offer-to-appear')}
+								{"Make an offer on a raffle for it to appear here."}
 							</ActivityCardEmptyTitle>
 						</div>
 
 						{isWalletDisconnected ? (
 							<Button onClick={connectWallet} variant='gradient' size='large'>
-								{t('common:connect-wallet')}
+								{"Connect Wallet"}
 							</Button>
 						) : (
 							<LinkButton
@@ -101,7 +99,7 @@ function RaffleOffers({
 								variant='gradient'
 								size='large'
 							>
-								{t('dashboard:raffles:explore-listings')}
+								{"Explore Raffle Listings"}
 							</LinkButton>
 						)}
 					</ActivityCardEmptyContainer>
@@ -115,7 +113,7 @@ function RaffleOffers({
 									icon={<TargetIcon />}
 									title={
 										<AccordionTitle>
-											{t('dashboard:raffles:filters:status-label')}
+											{"Status"}
 										</AccordionTitle>
 									}
 								>
@@ -123,7 +121,7 @@ function RaffleOffers({
 										<MultiSelectAccordionInput
 											value={statuses}
 											onChange={v => setStatuses(v)}
-											accordionTitle={t('dashboard:raffles:filters:status-label')}
+											accordionTitle={"Status"}
 											options={statusOptions}
 										/>
 									</AccordionContentWrapper>
@@ -134,7 +132,7 @@ function RaffleOffers({
 									icon={<CollectionsBoxesIcon />}
 									title={
 										<AccordionTitle>
-											{t('dashboard:raffles:filters:collections-label')}
+											{"Collections"}
 										</AccordionTitle>
 									}
 								>
@@ -142,18 +140,14 @@ function RaffleOffers({
 										<MultiSelectAccordionInput
 											value={collections}
 											onChange={v => setCollections(v)}
-											accordionTitle={t(
-												'dashboard:raffles:filters:nft-collections-search-label'
-											)}
+											accordionTitle={"NFT Collection"}
 											options={(verifiedCollections ?? [])?.map(
 												({ collectionAddress, collectionName }) => ({
 													label: collectionName,
 													value: collectionAddress,
 												})
 											)}
-											placeholder={t(
-												'dashboard:raffles:filters:search-collections-placeholder'
-											)}
+											placeholder={"Search collections..."}
 										/>
 									</AccordionContentWrapper>
 								</Accordion>
@@ -227,9 +221,10 @@ function RaffleOffers({
 													}
 													ticketNumber={raffleOptions.maxParticipantNumber}
 													ticketsSold={ticketsSold}
-													endsIn={moment(raffleOptions?.raffleStartDate)
-														.add(raffleOptions?.raffleDuration ?? 0, 'seconds')
-														.toDate()}
+													endsIn={addSeconds(
+														raffleOptions?.raffleStartDate,
+														raffleOptions?.raffleDuration ?? 0
+													)}
 												/>
 											</div>
 										)
@@ -250,9 +245,5 @@ function RaffleOffers({
 	)
 }
 
-RaffleOffers.defaultProps = {
-	allRaffles: undefined,
-	raffles: undefined,
-}
 
 export default RaffleOffers

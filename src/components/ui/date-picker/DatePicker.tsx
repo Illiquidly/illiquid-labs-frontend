@@ -1,13 +1,16 @@
 import 'flatpickr/dist/flatpickr.min.css'
 import React from 'react'
-import Flatpickr, { DateTimePickerProps } from 'react-flatpickr'
+import Flatpickr, {
+	DateTimePickerHandle,
+	DateTimePickerProps,
+} from 'react-flatpickr'
 
 import { AlertCircleIcon } from 'assets/icons/16pt'
 import { CalendarIcon } from 'assets/icons/mixed'
 import { DateOption } from 'flatpickr/dist/types/options'
 import { cn } from 'utils/cn'
 
-export interface DatePickerProps extends DateTimePickerProps {
+export interface DatePickerProps extends Omit<DateTimePickerProps, 'ref'> {
 	disabled?: boolean
 	error?: boolean
 	fieldError?: string
@@ -31,14 +34,19 @@ const pickerContainerClass = (error?: boolean, disabled?: boolean) =>
 		error ? 'active:border-error100' : 'active:border-primary100'
 	)
 
-export const DatePicker = React.forwardRef<Flatpickr, DatePickerProps>(
-	(props, ref) => {
+export const DatePicker = React.forwardRef<
+	DateTimePickerHandle | null,
+	DatePickerProps
+>((props, ref) => {
 		const { iconLeft, minDate, maxDate, ...rest } = props
-		const inputRef = React.useRef<Flatpickr>(null)
+		const inputRef = React.useRef<DateTimePickerHandle | null>(null)
 
 		const handleClick = () => inputRef?.current?.flatpickr?.open()
 
-		React.useImperativeHandle(ref, () => inputRef.current as Flatpickr)
+		React.useImperativeHandle(
+			ref,
+			() => inputRef.current as DateTimePickerHandle
+		)
 
 		return (
 			<div

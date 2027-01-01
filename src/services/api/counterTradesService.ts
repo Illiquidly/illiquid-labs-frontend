@@ -1,4 +1,4 @@
-import { RequestQueryBuilder } from '@nestjsx/crud-request'
+import { CrudQueryBuilder } from 'utils/api/crudQuery'
 import { axios } from 'services/axios'
 import { LookingFor, NetworkName } from 'types'
 import {
@@ -73,7 +73,7 @@ export class CounterTradesService {
 		pagination?: APIPagination,
 		sort: 'ASC' | 'DESC' = 'DESC'
 	): Promise<CounterTradesResponse> {
-		const queryBuilder = RequestQueryBuilder.create()
+		const queryBuilder = CrudQueryBuilder.create()
 
 		queryBuilder.search({
 			$and: [

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Img } from 'react-image'
+import { FallbackImage as Img } from 'components/ui/fallback-image'
 
 import ImagePlaceholder from 'assets/images/ImagePlaceholder'
 import { NFT } from 'services/api/walletNFTsService'
@@ -42,8 +42,5 @@ function NFTPreviewImages({
 	)
 }
 
-NFTPreviewImages.defaultProps = {
-	previewItemsLimit: 4,
-}
 
 export default NFTPreviewImages

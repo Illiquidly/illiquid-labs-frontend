@@ -1,9 +1,8 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal from '@ebay/nice-modal-react'
 import { IconButton } from 'components/trade-listing-details'
-import { TwitterShareButton } from 'react-share'
+import { XShareButton } from 'react-share'
 import {
 	DeleteOutlineIcon,
 	PenOutlineIcon,
@@ -23,7 +22,6 @@ import { fromUpdateTradeToBlockchain } from 'utils/mappers/fromUpdateTradeToBloc
 
 import { Trade, TRADE_STATE } from 'services/api/tradesService'
 import { useRouter } from 'next/router'
-import { noop } from 'lodash'
 import { TxBroadcastingModal } from 'components/shared'
 import { useQueryClient } from '@tanstack/react-query'
 import useAddress from 'hooks/useAddress'
@@ -32,6 +30,7 @@ import { P2PTradingContract } from 'services/blockchain'
 import { Button } from 'components/ui'
 
 import * as ROUTES from 'constants/routes'
+import { noop } from 'utils/js/noop'
 
 interface TradeHeaderActionsRowProps {
 	trade?: Trade
@@ -91,7 +90,7 @@ export const TradeHeaderActionsRow = ({
 			})
 
 			if (response) {
-				await queryClient.invalidateQueries([TRADE])
+				await queryClient.invalidateQueries({ queryKey: [TRADE] })
 			}
 		}
 	}
@@ -115,7 +114,7 @@ export const TradeHeaderActionsRow = ({
 			})
 
 			if (cancelTradeResponse) {
-				await queryClient.invalidateQueries([TRADE])
+				await queryClient.invalidateQueries({ queryKey: [TRADE] })
 			}
 
 			if (cancelTradeResponse) {
@@ -125,8 +124,6 @@ export const TradeHeaderActionsRow = ({
 			}
 		}
 	}
-
-	const { t } = useTranslation(['common', 'trade-listings'])
 
 	const origin =
 		typeof window !== 'undefined' && window.location.origin
@@ -142,36 +139,33 @@ export const TradeHeaderActionsRow = ({
 					variant='secondary'
 					startIcon={<ArrowLeftIcon />}
 				>
-					{t('trade-listings:back-to-listings')}
+					{"Back to Listings"}
 				</Button>
 			</div>
 			{isMyTradeListing && (
 				<div className='flex gap-1.5 justify-end'>
 					<IconButton disabled={editDisabled} onClick={handleEditClick}>
 						<PenOutlineIcon />
-						<div className='ml-[9px] hidden md:block'>{t('common:edit')}</div>
+						<div className='ml-[9px] hidden md:block'>{"Edit"}</div>
 					</IconButton>
 					<IconButton disabled={removeDisabled} onClick={handleRemoveClick}>
 						<DeleteOutlineIcon />
-						<div className='ml-[9px] hidden md:block'>{t('common:remove')}</div>
+						<div className='ml-[9px] hidden md:block'>{"Remove"}</div>
 					</IconButton>
-					<TwitterShareButton
-						title={t('common:checkout-my-trade')}
+					<XShareButton
+						text={"Checkout my trade on Illiquid Labs"}
 						url={`${origin}${router.asPath}`}
 					>
 						<IconButton onClick={noop}>
 							<ShareOutlineIcon />
-							<div className='ml-[9px] hidden md:block'>{t('common:share')}</div>
+							<div className='ml-[9px] hidden md:block'>{"Share"}</div>
 						</IconButton>
-					</TwitterShareButton>
+					</XShareButton>
 				</div>
 			)}
 		</div>
 	)
 }
 
-TradeHeaderActionsRow.defaultProps = {
-	trade: undefined,
-}
 
 export default TradeHeaderActionsRow

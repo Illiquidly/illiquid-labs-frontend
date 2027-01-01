@@ -1,4 +1,4 @@
-import { RequestQueryBuilder } from '@nestjsx/crud-request'
+import { CrudQueryBuilder } from 'utils/api/crudQuery'
 import { axios } from 'services/axios'
 import { APIGetAllResponse, APIPagination, HumanCoin } from 'types'
 import { keysToCamel } from 'utils/js/keysToCamel'
@@ -82,7 +82,7 @@ export class LoansService {
 		pagination?: APIPagination,
 		sort: 'ASC' | 'DESC' = 'DESC'
 	): Promise<LoansResponse> {
-		const queryBuilder = RequestQueryBuilder.create()
+		const queryBuilder = CrudQueryBuilder.create()
 
 		queryBuilder.search({
 			$and: [

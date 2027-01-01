@@ -88,10 +88,5 @@ const AccordionCard = React.forwardRef<AccordionCardRef, AccordionCardProps>(
 	}
 )
 
-AccordionCard.defaultProps = {
-	children: undefined,
-	title: undefined,
-	icon: undefined,
-}
 
 export default AccordionCard

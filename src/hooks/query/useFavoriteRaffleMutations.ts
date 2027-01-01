@@ -22,19 +22,15 @@ export default function useFavoriteRaffleMutations() {
 			]
 		)
 
-	const { mutate: addFavoriteRaffle } = useMutation(
-		FavoriteRafflesService.addFavoriteRaffle,
-		{
-			onSuccess: updateFavoriteRaffleState,
-		}
-	)
+	const { mutate: addFavoriteRaffle } = useMutation({
+		mutationFn: FavoriteRafflesService.addFavoriteRaffle,
+		onSuccess: updateFavoriteRaffleState,
+	})
 
-	const { mutate: removeFavoriteRaffle } = useMutation(
-		FavoriteRafflesService.removeFavoriteRaffle,
-		{
-			onSuccess: updateFavoriteRaffleState,
-		}
-	)
+	const { mutate: removeFavoriteRaffle } = useMutation({
+		mutationFn: FavoriteRafflesService.removeFavoriteRaffle,
+		onSuccess: updateFavoriteRaffleState,
+	})
 
 	const toggleFavoriteRaffle = (raffleId: string | number, liked: boolean) => {
 		const mutate = liked ? removeFavoriteRaffle : addFavoriteRaffle

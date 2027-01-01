@@ -1,5 +1,4 @@
 import { Badge, OverflowTip } from 'components/ui'
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { RAFFLE_STATE } from 'services/api/rafflesService'
 
@@ -8,38 +7,37 @@ export default function RaffleStateBadge({
 }: {
 	raffleState: RAFFLE_STATE
 }) {
-	const { t } = useTranslation()
 	const badge = {
 		[RAFFLE_STATE.Started]: {
 			className: 'bg-primary200',
-			translation: 'common:started',
+			label: 'Started',
 		},
 		[RAFFLE_STATE.Cancelled]: {
 			className: 'bg-error200',
-			translation: 'common:cancelled',
+			label: 'Cancelled',
 		},
 		[RAFFLE_STATE.Claimed]: {
 			className: 'bg-success200',
-			translation: 'common:claimed',
+			label: 'Claimed',
 		},
 		[RAFFLE_STATE.Closed]: {
 			className: 'bg-warning200',
-			translation: 'common:closed',
+			label: 'Closed',
 		},
 		[RAFFLE_STATE.Finished]: {
 			className: 'bg-success200',
-			translation: 'common:finished',
+			label: 'Finished',
 		},
 		[RAFFLE_STATE.Created]: {
 			className: 'bg-primary200',
-			translation: 'common:created',
+			label: 'Created',
 		},
 	}[raffleState]
 
 	return (
 		<div className='ml-1 flex max-h-[18px]'>
 			<OverflowTip>
-				<Badge className={badge.className}>{t(badge.translation)}</Badge>
+				<Badge className={badge.className}>{badge.label}</Badge>
 			</OverflowTip>
 		</div>
 	)

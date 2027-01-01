@@ -9,18 +9,16 @@ export default function useFavoriteRaffles() {
 	const networkName = getNetworkName()
 	const myAddress = useAddress()
 
-	return useQuery(
-		[FAVORITES_RAFFLES, networkName, myAddress],
-		async () =>
+	return useQuery({
+		queryKey: [FAVORITES_RAFFLES, networkName, myAddress],
+		queryFn: async () =>
 			FavoriteRafflesService.getFavoriteRaffles(
 				{ network: networkName },
 				{
 					users: [myAddress],
 				}
 			),
-		{
-			enabled: Boolean(myAddress),
-			retry: true,
-		}
-	)
+		enabled: Boolean(myAddress),
+		retry: true,
+	})
 }

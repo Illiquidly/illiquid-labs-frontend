@@ -14,7 +14,6 @@ import {
 } from 'components/ui'
 import { CollectionsBoxesIcon, TargetIcon } from 'assets/icons/mixed'
 import { NFT } from 'services/api/walletNFTsService'
-import { useTranslation } from 'next-i18next/pages'
 import { useWallet, WalletStatus } from '@terra-money/wallet-kit'
 import { MultiSelectAccordionInputOption } from 'components/ui/multi-select-accordion-input/MultiSelectAccordionInput'
 import { LoansResponse, LOAN_STATE } from 'services/api/loansService'
@@ -66,7 +65,6 @@ function LoanOffers({
 	setCollections,
 	statusOptions,
 }: LoanOffersProps) {
-	const { t } = useTranslation()
 	const wallet = useWallet()
 
 	const { data: verifiedCollections } = useVerifiedCollections()
@@ -82,7 +80,7 @@ function LoanOffers({
 
 	return (
 		<div className='flex flex-col gap-6 pb-12'>
-			<SectionTitle>{t('dashboard:loans:title')}</SectionTitle>
+			<SectionTitle>{"Loans"}</SectionTitle>
 
 			{hasNoLoans ? (
 				<ActivityCard>
@@ -91,19 +89,19 @@ function LoanOffers({
 
 						<div className='max-w-[524px]'>
 							<ActivityCardEmptyTitle>
-								{t('dashboard:loans:no-offers')}
+								{"You don't have any offers yet."}
 								<br />
-								{t('dashboard:loans:make-offer-to-appear')}
+								{"Make an offer on a trade for it to appear here."}
 							</ActivityCardEmptyTitle>
 						</div>
 
 						{isWalletDisconnected ? (
 							<Button onClick={connectWallet} variant='gradient' size='large'>
-								{t('common:connect-wallet')}
+								{"Connect Wallet"}
 							</Button>
 						) : (
 							<LinkButton href={ROUTES.LOAN_LISTINGS} variant='gradient' size='large'>
-								{t('dashboard:loans:explore-listings')}
+								{"Explore Loan Listings"}
 							</LinkButton>
 						)}
 					</ActivityCardEmptyContainer>
@@ -117,7 +115,7 @@ function LoanOffers({
 									icon={<TargetIcon />}
 									title={
 										<AccordionTitle>
-											{t('dashboard:loans:filters:status-label')}
+											{"Status"}
 										</AccordionTitle>
 									}
 								>
@@ -125,7 +123,7 @@ function LoanOffers({
 										<MultiSelectAccordionInput
 											value={statuses}
 											onChange={v => setStatuses(v)}
-											accordionTitle={t('dashboard:loans:filters:status-label')}
+											accordionTitle={"Status"}
 											options={statusOptions}
 										/>
 									</AccordionContentWrapper>
@@ -136,7 +134,7 @@ function LoanOffers({
 									icon={<CollectionsBoxesIcon />}
 									title={
 										<AccordionTitle>
-											{t('dashboard:loans:filters:collections-label')}
+											{"Collections"}
 										</AccordionTitle>
 									}
 								>
@@ -144,18 +142,14 @@ function LoanOffers({
 										<MultiSelectAccordionInput
 											value={collections}
 											onChange={v => setCollections(v)}
-											accordionTitle={t(
-												'dashboard:loans:filters:nft-collections-search-label'
-											)}
+											accordionTitle={"NFT Collection"}
 											options={(verifiedCollections ?? [])?.map(
 												({ collectionAddress, collectionName }) => ({
 													label: collectionName,
 													value: collectionAddress,
 												})
 											)}
-											placeholder={t(
-												'dashboard:loans:filters:search-collections-placeholder'
-											)}
+											placeholder={"Search collections..."}
 										/>
 									</AccordionContentWrapper>
 								</Accordion>
@@ -265,9 +259,5 @@ function LoanOffers({
 	)
 }
 
-LoanOffers.defaultProps = {
-	allLoans: undefined,
-	loans: undefined,
-}
 
 export default LoanOffers

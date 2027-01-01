@@ -1,5 +1,4 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
@@ -7,7 +6,7 @@ import { ModalCloseIcon } from 'assets/icons/modal'
 
 import { Button, Modal } from 'components/ui'
 
-import { FormProvider, useForm } from 'react-hook-form'
+import { FormProvider, Resolver, useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { TextAreaField, TextInputField, TokenInputField } from 'components/form'
 import { ModalLayoutContainer } from 'components/layout'
@@ -56,12 +55,10 @@ const EditModal = NiceModal.create(
 	}: EditModalProps) => {
 		const modal = useModal()
 
-		const { t } = useTranslation(['common', 'loan-listings'])
-
 
 		const formMethods = useForm<EditModalPropsState>({
 			mode: 'all',
-			resolver: yupResolver(LoanDetailsStepSchema),
+			resolver: yupResolver(LoanDetailsStepSchema) as unknown as Resolver<EditModalPropsState>,
 			defaultValues: {
 				tokenAmount: initialTokenAmount,
 				tokenName: initialTokenName,
@@ -105,7 +102,7 @@ const EditModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{t('loan-listings:edit-modal.title')}
+								{"Edit listing"}
 								<ModalCloseButton onClick={modal.remove}>
 								<ModalCloseIcon />
 							</ModalCloseButton>
@@ -114,62 +111,58 @@ const EditModal = NiceModal.create(
 								<form onSubmit={formMethods.handleSubmit(onSubmit)}>
 									<ModalBody>
 										<TokenInputField
-											label={t('loan-listings:edit-modal.token-label')}
+											label={"Tokens I'm interested in"}
 											id='tokenAmount'
 											{...register('tokenAmount')}
 											fieldError={
 												errors.tokenAmount &&
-												t(`common:errors.${errors.tokenAmount.message}`)
+												errors.tokenAmount.message
 											}
 											error={!!errors.tokenAmount}
-											placeholder={t('loan-listings:edit-modal.tokens-placeholder', {
-												token: getValues('tokenName'),
-											})}
+											placeholder={`Enter amount for ${getValues('tokenName')}`}
 											tokenName={getValues('tokenName')}
 										/>
 
 										<div className='flex flex-col sm:flex-row gap-0 sm:gap-4'>
 											<TextInputField
-												label={t('loan-listings:edit-modal.interest-rate-label')}
+												label={"Interest rate offered"}
 												id='interestRate'
 												{...register('interestRate')}
 												fieldError={
 													errors.interestRate &&
-													t(`common:errors.${errors?.interestRate?.message}`)
+													errors?.interestRate?.message
 												}
 												iconRight={<div>%</div>}
 												error={!!errors.interestRate}
-												placeholder={t(
-													'loan-listings:edit-modal.interest-rate-placeholder'
-												)}
+												placeholder={"Enter interest rate"}
 											/>
 
 											<TextInputField
-												label={t('loan-listings:edit-modal.loan-period-label')}
+												label={"Load period"}
 												id='loanPeriod'
 												{...register('loanPeriod')}
 												fieldError={
 													errors.loanPeriod &&
-													t(`common:errors.${errors?.loanPeriod?.message}`)
+													errors?.loanPeriod?.message
 												}
 												error={!!errors.loanPeriod}
-												placeholder={t('loan-listings:edit-modal.loan-period-placeholder')}
+												placeholder={"Enter loan period in days"}
 											/>
 										</div>
 
 										<TextAreaField
-											label={t('loan-listings:edit-modal:write-comment')}
+											label={"Write a comment"}
 											id='comment'
 											style={{ height: '128px' }}
 											{...register('comment')}
-											placeholder={t('loan-listings:edit-modal:write-comment')}
+											placeholder={"Write a comment"}
 										/>
 										<ModalActions>
 											<Button variant='secondary' fullWidth onClick={modal.remove}>
-												{t('loan-listings:edit-modal.discard-changes')}
+												{"Discard Changes"}
 											</Button>
 											<Button variant='gradient' fullWidth type='submit'>
-												{t('loan-listings:edit-modal.update-listing')}
+												{"Update Listing"}
 											</Button>
 										</ModalActions>
 									</ModalBody>

@@ -1,9 +1,7 @@
-/* eslint-disable no-param-reassign */
-import { ModifierPhases } from '@popperjs/core'
 import { AccordionChevronDownIcon } from 'assets/icons/mixed'
 import React from 'react'
-import { usePopper } from 'react-popper'
 import { useOnClickOutside } from 'hooks/react/useOnClickOutside'
+import { useAnchoredDropdown } from 'hooks/react/useAnchoredDropdown'
 import { cn } from 'utils/cn'
 import { Button } from '../button'
 import { MultiSelectAccordionInput } from '../multi-select-accordion-input'
@@ -19,52 +17,24 @@ interface DropdownMultiselectProps extends MultiSelectAccordionInputProps {
 
 function DropdownMultiselect(props: DropdownMultiselectProps) {
 	const {
-		label,
-		dismissOnOutsideClick,
-		defaultExpanded,
+		label = '',
+		dismissOnOutsideClick = true,
+		defaultExpanded = false,
 		dropdownReferenceElement,
 		...rest
 	} = props
 
 	const [_referenceElement, _setReferenceElement] =
 		React.useState<HTMLButtonElement | null>(null)
-	const [popperElement, setPopperElement] =
+	const [dropdownElement, setDropdownElement] =
 		React.useState<HTMLDivElement | null>(null)
 
 	const containerRef = React.useRef<HTMLDivElement>(null)
 
 	const [expanded, setExpanded] = React.useState(defaultExpanded)
-
-	const modifiers = React.useMemo(
-		() => [
-			{
-				name: 'sameWidth',
-				enabled: true,
-				phase: 'beforeWrite' as ModifierPhases,
-				requires: ['computeStyles'],
-				fn({ state }) {
-					state.styles.popper.minWidth = `${state.rects.reference.width}px`
-				},
-				effect({ state }) {
-					state.elements.popper.style.minWidth = `${state.elements.reference.offsetWidth}px`
-				},
-			},
-			{
-				name: 'offset',
-				options: {
-					offset: () => [0, 6],
-				},
-			},
-		],
-		[]
-	)
-
-	const { styles, attributes } = usePopper(
+	const dropdownStyle = useAnchoredDropdown(
 		dropdownReferenceElement ?? _referenceElement,
-		popperElement,
-		{
-			modifiers,
-		}
+		dropdownElement
 	)
 
 	useOnClickOutside(
@@ -94,11 +64,7 @@ function DropdownMultiselect(props: DropdownMultiselectProps) {
 				</div>
 			</Button>
 			{expanded && (
-				<div
-					ref={setPopperElement}
-					style={{ ...styles.popper, zIndex: 3000 }}
-					{...attributes.popper}
-				>
+				<div ref={setDropdownElement} style={dropdownStyle}>
 					<MultiSelectAccordionInput {...rest} />
 				</div>
 			)}
@@ -107,13 +73,3 @@ function DropdownMultiselect(props: DropdownMultiselectProps) {
 }
 
 export default DropdownMultiselect
-
-DropdownMultiselect.defaultProps = {
-	defaultExpanded: false,
-	disabled: false,
-	label: '',
-	children: undefined,
-	dropdownReferenceElement: undefined,
-	// eslint-disable-next-line react/default-props-match-prop-types
-	dismissOnOutsideClick: true,
-}

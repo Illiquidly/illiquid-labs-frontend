@@ -8,7 +8,7 @@ interface Props extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 export const RadioCard = forwardRef<HTMLInputElement, Props>((props, ref) => {
-	const { value, subtitle, title, Image } = props
+	const { value, subtitle = '', title, Image } = props
 
 	const inputRef = React.useRef<HTMLInputElement>(null)
 
@@ -39,6 +39,3 @@ export const RadioCard = forwardRef<HTMLInputElement, Props>((props, ref) => {
 	)
 })
 
-RadioCard.defaultProps = {
-	subtitle: '',
-}

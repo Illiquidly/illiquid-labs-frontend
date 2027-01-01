@@ -1,7 +1,7 @@
 import ImagePlaceholder from 'assets/images/ImagePlaceholder'
 import NotificationsEmptyImage from 'assets/images/NotificationsEmptyImage'
 import React from 'react'
-import { Img } from 'react-image'
+import { FallbackImage as Img } from 'components/ui/fallback-image'
 import { cn } from 'utils/cn'
 
 type NotificationStatus = 'unread' | 'read'
@@ -28,13 +28,13 @@ interface NotificationCardProps<T> {
 }
 
 export default function NotificationCard<T>({
-	title,
-	newNotificationsTitle,
-	oldNotificationsTitle,
+	title = '',
+	newNotificationsTitle = '',
+	oldNotificationsTitle = '',
 	newNotifications,
 	oldNotifications,
 	onNotificationClick,
-	fullWidth,
+	fullWidth = false,
 }: NotificationCardProps<T>) {
 	return (
 		<div className='flex flex-1 flex-col gap-2.5 rounded-[10px] border border-dark500 bg-dark400 px-0 pb-2 pt-[13px] shadow-[0px_25px_50px_-12px_rgba(48,69,113,0.25)]'>
@@ -200,9 +200,3 @@ export default function NotificationCard<T>({
 	)
 }
 
-NotificationCard.defaultProps = {
-	title: '',
-	newNotificationsTitle: '',
-	oldNotificationsTitle: '',
-	fullWidth: false,
-}

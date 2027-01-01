@@ -1,4 +1,4 @@
-import { RequestQueryBuilder } from '@nestjsx/crud-request'
+import { CrudQueryBuilder } from 'utils/api/crudQuery'
 import { axios } from 'services/axios'
 import { keysToCamel } from 'utils/js/keysToCamel'
 import { APIGetAllResponse, LookingFor, NetworkName } from 'types'
@@ -96,7 +96,7 @@ export class TradesService {
 		pagination?: APIPagination,
 		sort: 'ASC' | 'DESC' = 'DESC'
 	): Promise<TradesResponse> {
-		const queryBuilder = RequestQueryBuilder.create()
+		const queryBuilder = CrudQueryBuilder.create()
 		queryBuilder.setJoin({ field: 'counterTrades.tradeInfo' })
 
 		queryBuilder.search({

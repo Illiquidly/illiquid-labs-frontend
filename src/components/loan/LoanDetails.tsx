@@ -1,6 +1,5 @@
 import { TextAreaField, TextInputField, TokenInputField } from 'components/form'
 import { NavigationFooter } from 'components/shared/navigation-footer'
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { useFormContext } from 'react-hook-form'
 import { LoanFormStepsProps } from 'types'
@@ -17,7 +16,6 @@ type LoanDetailsProps = {
 }
 
 export const LoanDetails = ({ goNextStep, goBackStep }: LoanDetailsProps) => {
-	const { t } = useTranslation(['common', 'loan'])
 	const {
 		getValues,
 		register,
@@ -27,55 +25,53 @@ export const LoanDetails = ({ goNextStep, goBackStep }: LoanDetailsProps) => {
 	return (
 		<ContentCardWrapper>
 			<ContentCard>
-				<ContentCardTitle>{t('loan:loan-details.title')}</ContentCardTitle>
-				<ContentCardSubtitle>{t('loan:loan-details.subtitle')}</ContentCardSubtitle>
+				<ContentCardTitle>{"What are you looking for?"}</ContentCardTitle>
+				<ContentCardSubtitle>{"Define your ideal terms for the loan that people can view and accept, or counter offer."}</ContentCardSubtitle>
 
 				<TokenInputField
-					label={t('loan:loan-details.token-label')}
+					label={"Tokens I'm interested in"}
 					id='tokenAmount'
 					{...register('tokenAmount')}
 					fieldError={
-						errors.tokenAmount && t(`common:errors.${errors.tokenAmount.message}`)
+						errors.tokenAmount && errors.tokenAmount.message
 					}
 					error={!!errors.tokenAmount}
-					placeholder={t('loan:loan-details.tokens-placeholder', {
-						token: getValues('tokenName'),
-					})}
+					placeholder={`Enter amount for ${getValues('tokenName')}`}
 					tokenName={getValues('tokenName')}
 				/>
 
 				<div className='flex flex-col sm:flex-row gap-0 sm:gap-4'>
 					<TextInputField
-						label={t('loan:loan-details.interest-rate-label')}
+						label={"Interest rate offered"}
 						id='interestRate'
 						{...register('interestRate')}
 						fieldError={
 							errors.interestRate &&
-							t(`common:errors.${errors?.interestRate?.message}`)
+							errors?.interestRate?.message
 						}
 						iconRight={<div>%</div>}
 						error={!!errors.interestRate}
-						placeholder={t('loan:loan-details.interest-rate-placeholder')}
+						placeholder={"Enter interest rate"}
 					/>
 
 					<TextInputField
-						label={t('loan:loan-details.loan-period-label')}
+						label={"Load period"}
 						id='loanPeriod'
 						{...register('loanPeriod')}
 						fieldError={
-							errors.loanPeriod && t(`common:errors.${errors?.loanPeriod?.message}`)
+							errors.loanPeriod && errors?.loanPeriod?.message
 						}
 						error={!!errors.loanPeriod}
-						placeholder={t('loan:loan-details.loan-period-placeholder')}
+						placeholder={"Enter loan period in days"}
 					/>
 				</div>
 
 				<TextAreaField
-					label={t('loan:loan-details.text-area-label')}
+					label={"Write a comment"}
 					id='comment'
 					{...register('comment')}
 					style={{ height: '128px' }}
-					placeholder={t('loan:loan-details.text-area-placeholder')}
+					placeholder={"Enter text"}
 				/>
 			</ContentCard>
 

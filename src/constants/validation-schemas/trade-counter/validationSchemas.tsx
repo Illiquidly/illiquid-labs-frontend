@@ -19,11 +19,11 @@ export const TradeCounterValidationSchema = yup.object().shape({
 		.transform((value: string, originalValue: string) =>
 			originalValue.trim() === '' ? null : value
 		)
-		.typeError('trade-form-steps-token-must-be-number')
-		.positive('trade-forms-steps-token-must-be-positive')
+		.typeError("Token amount must be a number")
+		.positive("Token amount must be a positive number")
 		.test(
 			'isTokenAmountSpecified',
-			'trade-form-steps-token-must-be-number',
+			"Token amount must be a number",
 			function (value) {
 				const { selectedNFTs } = this.parent
 

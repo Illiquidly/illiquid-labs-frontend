@@ -1,5 +1,4 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
@@ -14,7 +13,7 @@ import { fromIPFSImageURLtoImageURL } from 'utils/blockchain/ipfs'
 import { WalletIcon } from 'assets/icons/mixed'
 import useAddress from 'hooks/useAddress'
 import getShortText from 'utils/js/getShortText'
-import { Img } from 'react-image'
+import { FallbackImage as Img } from 'components/ui/fallback-image'
 import {
 	CompactModalBody,
 	CompactModalCloseButton,
@@ -33,8 +32,6 @@ export interface ViewUserProfileResultProps {
 const ViewUserProfileModal = NiceModal.create(
 	({ user }: ViewUserProfileModalProps) => {
 		const modal = useModal()
-
-		const { t } = useTranslation(['common'])
 
 		const myAddress = useAddress()
 
@@ -56,7 +53,7 @@ const ViewUserProfileModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<CompactModalContent>
 							<CompactModalHeader>
-								{t('common:user-profile-modal.title')}
+								{"Your Profile"}
 								<CompactModalCloseButton onClick={modal.remove}>
 									<ModalCloseIcon />
 								</CompactModalCloseButton>
@@ -74,7 +71,7 @@ const ViewUserProfileModal = NiceModal.create(
 										<div className='flex flex-1 flex-col items-center gap-2 sm:items-start'>
 											<div className='mt-4'>
 												<div className="font-['Inter'] text-[21px] font-bold not-italic leading-[30px] tracking-[-0.02em] text-natural50 [font-feature-settings:'salt'_on]">
-													{name ?? t('common:unnamed')}
+													{name ?? "Unnamed"}
 												</div>
 											</div>
 											<div className='flex items-center'>
@@ -87,11 +84,11 @@ const ViewUserProfileModal = NiceModal.create(
 											</div>
 											<div className='flex flex-row gap-2.5'>
 												<Button variant='gradient' disabled>
-													{t('common:user-profile-modal.view-collection')}
+													{"View Collection"}
 												</Button>
 
 												<Button variant='secondary' disabled>
-													{t('common:user-profile-modal.edit-profile')}
+													{"Edit Profile"}
 												</Button>
 											</div>
 										</div>
@@ -101,10 +98,10 @@ const ViewUserProfileModal = NiceModal.create(
 								<div className='rounded-lg bg-dark400 p-4'>
 									<div className='flex flex-col gap-1'>
 										<div className="font-['Heebo'] text-base font-medium not-italic leading-6 text-gray1000 [font-feature-settings:'salt'_on]">
-											{t('common:user-profile-modal.bio')}
+											{"Bio"}
 										</div>
 										<div className="font-['Heebo'] text-sm font-normal not-italic leading-5 text-gray600 [font-feature-settings:'salt'_on]">
-											{bio ?? t('common:user-profile-modal.no-bio')}
+											{bio ?? "-"}
 										</div>
 									</div>
 								</div>
@@ -122,7 +119,7 @@ const ViewUserProfileModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{t('common:user-profile-modal.discard')}
+										{"Discard"}
 									</Button>
 									<Button
 										variant='gradient'
@@ -131,7 +128,7 @@ const ViewUserProfileModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{t('common:user-profile-modal.update')}
+										{"Update"}
 									</Button>
 								</Flex> */}
 							</CompactModalBody>

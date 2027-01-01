@@ -14,12 +14,11 @@ export default function useRaffleDetail(
 ) {
 	const networkName = getNetworkName()
 
-	return useQuery(
-		[RAFFLE, raffleId, networkName],
-		async () => RafflesService.getRaffle(networkName, raffleId as string),
-		{
-			retry: true,
-			...options,
-		}
-	)
+	return useQuery({
+		queryKey: [RAFFLE, raffleId, networkName],
+		queryFn: async () =>
+			RafflesService.getRaffle(networkName, raffleId as string),
+		retry: true,
+		...options,
+	})
 }

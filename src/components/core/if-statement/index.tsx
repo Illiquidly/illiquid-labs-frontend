@@ -1,9 +1,5 @@
 import React from 'react'
 
-const defaultProps = {
-	condition: undefined,
-}
-
 interface IfProps {
 	children: React.ReactNode
 	condition: any
@@ -35,7 +31,6 @@ export function If({ children, condition }: IfProps): any & StaticComponents {
 	})
 }
 
-If.defaultProps = defaultProps
 
 export function Then({ children }: { children: any }) {
 	return children

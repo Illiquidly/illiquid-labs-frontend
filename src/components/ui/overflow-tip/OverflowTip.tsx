@@ -7,7 +7,7 @@ function OverflowTip({
 	children: ReactElement<any, string | JSXElementConstructor<any>>
 }) {
 	const [isOverflowed, setIsOverflow] = React.useState(false)
-	const elementRef = useRef<any>()
+	const elementRef = useRef<any>(null)
 
 	const compareSize = () => {
 		setIsOverflow(elementRef.current.scrollWidth > elementRef.current.clientWidth)
@@ -29,7 +29,7 @@ function OverflowTip({
 		<Tooltip
 			placement='top'
 			overlay={React.cloneElement(children, {
-				style: { background: 'transparent', color: '#000' },
+				style: { background: 'transparent', color: 'inherit' },
 			})}
 			{...(!isOverflowed ? { visible: false } : {})}
 		>

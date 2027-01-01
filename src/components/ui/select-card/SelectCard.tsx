@@ -1,5 +1,5 @@
 import { ModalCloseIcon } from 'assets/icons/modal'
-import { Img } from 'react-image'
+import { FallbackImage as Img } from 'components/ui/fallback-image'
 import { NFT } from 'services/api/walletNFTsService'
 
 interface SelectCardProps {

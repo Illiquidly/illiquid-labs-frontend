@@ -1,6 +1,5 @@
 import React from 'react'
 import { cn } from 'utils/cn'
-import { resolveThemeColor } from '../sx'
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
 	bg?: string
@@ -17,8 +16,7 @@ const BADGE_BG_CLASS: Record<string, string> = {
 export const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
 	({ className, bg, style, children, ...props }, ref) => {
 		const tokenBgClass = bg ? BADGE_BG_CLASS[bg] : undefined
-		const backgroundColor =
-			bg && !tokenBgClass ? resolveThemeColor(bg) : undefined
+		const backgroundColor = bg && !tokenBgClass ? bg : undefined
 
 		return (
 			<div

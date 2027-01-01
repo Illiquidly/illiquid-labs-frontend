@@ -17,7 +17,7 @@ interface ImageRowProps extends Partial<NFT> {
 	onLike: (nft?: NFT) => void
 }
 
-function ImageRow({ imageUrl, nft, onLike, liked }: ImageRowProps) {
+function ImageRow({ imageUrl, nft, onLike, liked = false }: ImageRowProps) {
 	return (
 		<ImageSection>
 			{imageUrl?.every(img => img === '') ? (
@@ -44,9 +44,5 @@ function ImageRow({ imageUrl, nft, onLike, liked }: ImageRowProps) {
 	)
 }
 
-ImageRow.defaultProps = {
-	liked: false,
-	nft: undefined,
-}
 
 export default ImageRow

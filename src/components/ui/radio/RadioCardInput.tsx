@@ -93,8 +93,5 @@ const RadioCardInput = React.forwardRef<HTMLInputElement, RadioCardProps>(
 	}
 )
 
-RadioCardInput.defaultProps = {
-	inputGroup: undefined,
-}
 
 export default withRadioInputGroup(RadioCardInput)

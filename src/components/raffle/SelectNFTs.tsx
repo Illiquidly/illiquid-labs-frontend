@@ -10,7 +10,7 @@ export const SelectNFTs = ({ goNextStep, goBackStep }: Props) => (
 	<CreateListingSelectNFTs
 		goNextStep={goNextStep}
 		goBackStep={goBackStep}
-		translationNamespace='raffle'
-		addNFTsButtonLabel='raffle:select-NFTs.add-nfts-to-raffle'
+		listingType='raffle'
+		addNFTsButtonLabel='Add NFTs to Raffle'
 	/>
 )

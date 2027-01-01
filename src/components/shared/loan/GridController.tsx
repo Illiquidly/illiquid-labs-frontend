@@ -26,8 +26,8 @@ function GridController({
 	loans,
 	gridType = GRID_TYPE.SMALL,
 	verifiedCollections = [],
-	isLoading,
-	favoriteLoans,
+	isLoading = false,
+	favoriteLoans = [],
 }: GridControllerProps) {
 	const { data: latestBlockHeight } = useLatestBlockHeight()
 
@@ -117,11 +117,5 @@ function GridController({
 	)
 }
 
-GridController.defaultProps = {
-	gridType: GRID_TYPE.SMALL,
-	verifiedCollections: [],
-	isLoading: false,
-	favoriteLoans: [],
-}
 
 export default GridController

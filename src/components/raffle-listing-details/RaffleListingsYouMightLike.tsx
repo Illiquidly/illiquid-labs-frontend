@@ -5,8 +5,6 @@ import { ListingsYouMightLike } from 'components/listing-details/ListingsYouMigh
 import { RAFFLES } from 'constants/useQueryKeys'
 import useAddress from 'hooks/useAddress'
 import useVerifiedCollections from 'hooks/query/useVerifiedCollections'
-import { isNil } from 'lodash'
-import { useTranslation } from 'next-i18next/pages'
 import { RafflesService, RAFFLE_STATE } from 'services/api/rafflesService'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 
@@ -20,13 +18,12 @@ function RaffleListingsYouMightLike({
 	raffleId,
 }: RaffleListingsYouMightLikeProps) {
 	const networkName = getNetworkName()
-	const { t } = useTranslation(['common', 'raffle-listings'])
 	const myAddress = useAddress()
 	const { data: verifiedCollections } = useVerifiedCollections()
 
-	const { data: raffles, isLoading } = useQuery(
-		[RAFFLES, networkName, search, myAddress],
-		async () =>
+	const { data: raffles, isLoading } = useQuery({
+		queryKey: [RAFFLES, networkName, search, myAddress],
+		queryFn: async () =>
 			RafflesService.getAllRaffles(
 				networkName,
 				{
@@ -34,20 +31,18 @@ function RaffleListingsYouMightLike({
 					search,
 					states: [RAFFLE_STATE.Created, RAFFLE_STATE.Started],
 					excludeMyRaffles: true,
-					...(!isNil(raffleId) ? { excludeRaffles: [raffleId] } : {}),
+					...(raffleId != null ? { excludeRaffles: [raffleId] } : {}),
 				},
 				{
 					page: 1,
 					limit: 15,
 				}
 			),
-		{
-			retry: true,
-		}
-	)
+		retry: true,
+	})
 
 	return (
-		<ListingsYouMightLike title={t('raffle-listings:you-might-like')}>
+		<ListingsYouMightLike title={"Raffles You Might Like"}>
 			<RaffleGridController
 				raffles={raffles?.data ?? []}
 				isLoading={isLoading}

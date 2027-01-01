@@ -1,5 +1,5 @@
 import React from 'react'
-import { Img } from 'react-image'
+import { FallbackImage as Img } from 'components/ui/fallback-image'
 import { cn } from 'utils/cn'
 
 type DivProps = React.HTMLAttributes<HTMLDivElement>

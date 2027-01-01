@@ -15,13 +15,11 @@ export default function useLoanDetail(
 ) {
 	const networkName = getNetworkName()
 
-	return useQuery(
-		[LOAN, loanId, networkName],
-		async () =>
+	return useQuery({
+		queryKey: [LOAN, loanId, networkName],
+		queryFn: async () =>
 			LoansService.getLoan(networkName, loanId as string, borrower as string),
-		{
-			retry: true,
-			...options,
-		}
-	)
+		retry: true,
+		...options,
+	})
 }

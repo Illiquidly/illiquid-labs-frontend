@@ -1,4 +1,3 @@
-import { take } from 'lodash'
 import { useCallback, useEffect, useState } from 'react'
 
 type UseInfiniteDataArgs<T> = {
@@ -12,11 +11,11 @@ export default function useInfiniteData<T>({
 	perPage,
 }: UseInfiniteDataArgs<T>) {
 	const [page, setPage] = useState(1)
-	const [resultData, setResultData] = useState(() => take(data, perPage))
+	const [resultData, setResultData] = useState(() => data.slice(0, perPage))
 
 	useEffect(() => {
 		setPage(1)
-		setResultData(take(data, perPage))
+		setResultData(data.slice(0, perPage))
 	}, [perPage, data])
 
 	const loadMore = useCallback(() => {

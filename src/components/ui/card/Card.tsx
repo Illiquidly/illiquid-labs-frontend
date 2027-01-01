@@ -1,31 +1,22 @@
 import React from 'react'
 import { cn } from 'utils/cn'
-import { SxStyleObject, useSx } from '../sx'
 
-export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-	sx?: SxStyleObject
-}
+export type CardProps = React.HTMLAttributes<HTMLDivElement>
 
 const Card = React.forwardRef<HTMLDivElement, CardProps>(
-	({ className, sx, style, children, ...props }, ref) => {
-		const sxProps = useSx(sx)
-
+	({ className, style, children, ...props }, ref) => {
 		return (
-			<>
-				{sxProps.styleTag}
-				<div
-					ref={ref}
-					className={cn(
-						'flex flex-1 flex-col bg-dark300 border border-dark500 shadow-small rounded-button',
-						className,
-						sxProps.className
-					)}
-					style={style}
-					{...props}
-				>
-					{children}
-				</div>
-			</>
+			<div
+				ref={ref}
+				className={cn(
+					'flex flex-1 flex-col bg-dark300 border border-dark500 shadow-small rounded-button',
+					className
+				)}
+				style={style}
+				{...props}
+			>
+				{children}
+			</div>
 		)
 	}
 )

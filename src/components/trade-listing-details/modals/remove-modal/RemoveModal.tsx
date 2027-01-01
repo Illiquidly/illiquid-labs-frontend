@@ -16,7 +16,7 @@ const RemoveModal = NiceModal.create(({ tradeId }: RemoveModalProps) => {
 
 	return (
 		<RemoveListingModal
-			translationNamespace='trade-listings'
+			listingType='trade-listings'
 			onRemove={onRemove}
 		/>
 	)

@@ -102,8 +102,5 @@ export const RadioInput = React.forwardRef<HTMLInputElement, RadioProps>(
 	}
 )
 
-RadioInput.defaultProps = {
-	inputGroup: undefined,
-}
 
 export default withRadioInputGroup(RadioInput)

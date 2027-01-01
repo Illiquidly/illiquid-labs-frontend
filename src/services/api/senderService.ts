@@ -1,4 +1,4 @@
-import { RequestQueryBuilder } from '@nestjsx/crud-request'
+import { CrudQueryBuilder } from 'utils/api/crudQuery'
 import { axios } from 'services/axios'
 import { APIGetAllResponse, APIPagination, NetworkName } from 'types'
 import { NFT } from './walletNFTsService'
@@ -35,7 +35,7 @@ export class SenderService {
 		pagination?: APIPagination,
 		sort: 'ASC' | 'DESC' = 'DESC'
 	): Promise<SendTransactionResponse> {
-		const queryBuilder = RequestQueryBuilder.create()
+		const queryBuilder = CrudQueryBuilder.create()
 
 		queryBuilder.search({
 			$and: [

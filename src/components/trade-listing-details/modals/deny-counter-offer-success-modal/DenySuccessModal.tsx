@@ -1,5 +1,4 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
@@ -28,8 +27,6 @@ const DenySuccessModal = NiceModal.create(
 	({ counterTrade }: DenySuccessModalProps) => {
 		const modal = useModal()
 
-		const { t } = useTranslation(['common', 'trade-listings'])
-
 		const router = useRouter()
 
 		return (
@@ -38,7 +35,7 @@ const DenySuccessModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{t('trade-listings:deny-success-modal.title')}
+								{"Offer denial sent"}
 								<button
 									type='button'
 									className='inline-flex items-center justify-center rounded-[32px] bg-dark500 p-1'
@@ -50,11 +47,9 @@ const DenySuccessModal = NiceModal.create(
 							<ModalBody>
 								<div>
 									<Title>
-										{t('trade-listings:deny-success-modal.answer', {
-											username: getShortText(counterTrade?.tradeInfo?.owner ?? '', 8),
-										})}
+										{`${getShortText(counterTrade?.tradeInfo?.owner ?? '', 8)} has been notified that you’ve denied their offer. `}
 									</Title>
-									<Subtitle>{t('trade-listings:deny-success-modal.note')}</Subtitle>
+									<Subtitle>{"They may follow-up with another counter, so keep your eyes peeled!"}</Subtitle>
 								</div>
 								<div className='mt-6 flex justify-between gap-3'>
 									<Button
@@ -65,7 +60,7 @@ const DenySuccessModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{t('trade-listings:deny-success-modal.view-all-listings')}
+										{"View All Listings"}
 									</Button>
 									<Button
 										variant='gradient'
@@ -74,7 +69,7 @@ const DenySuccessModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{t('trade-listings:deny-success-modal.go-to-listing')}
+										{"Go To Listing"}
 									</Button>
 								</div>
 							</ModalBody>

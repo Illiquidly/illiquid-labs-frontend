@@ -1,73 +1,70 @@
 import { Button } from 'components/ui'
 import { CARD_BASE } from 'components/create-listing'
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { useFormContext } from 'react-hook-form'
 import { TextAreaField, TextInputField, TokenInputField } from 'components/form'
+import { LoanOfferForm } from 'types/loan/types'
 import { cn } from 'utils/cn'
 import { Title, Subtitle } from './styled'
 
 export default function Offer() {
-	const { t } = useTranslation(['common', 'loan', 'loan-listings'])
 	const {
 		getValues,
 		register,
 		formState: { isValid, errors },
-	} = useFormContext()
+	} = useFormContext<LoanOfferForm>()
 
 	return (
 		<div className={cn(CARD_BASE, 'flex-col p-4 gap-4')}>
 			<div className='flex flex-col gap-0.5'>
-				<Title>{t('loan-listings:loan-counter.offer-title')}</Title>
-				<Subtitle>{t('loan-listings:loan-counter.offer-subtitle')}</Subtitle>
+				<Title>{"What would you like to do?"}</Title>
+				<Subtitle>{"Enter the details here and we’ll send it to the user."}</Subtitle>
 			</div>
 
 			<div className='flex flex-col'>
 				<TokenInputField
-					label={t('loan-listings:loan-counter.token-label')}
+					label={"Loan amount"}
 					id='tokenAmount'
 					{...register('tokenAmount')}
 					fieldError={
-						errors.tokenAmount && t(`common:errors.${errors.tokenAmount.message}`)
+						errors.tokenAmount && errors.tokenAmount.message
 					}
 					error={!!errors.tokenAmount}
-					placeholder={t('loan:loan-details.tokens-placeholder', {
-						token: getValues('tokenName'),
-					})}
+					placeholder={`Enter amount for ${getValues('tokenName')}`}
 					tokenName={getValues('tokenName')}
 				/>
 
 				<div className='flex flex-col sm:flex-row gap-0 sm:gap-4'>
 					<TextInputField
-						label={t('loan:loan-details.interest-rate-label')}
+						label={"Interest rate offered"}
 						id='interestRate'
 						{...register('interestRate')}
 						fieldError={
 							errors.interestRate &&
-							t(`common:errors.${errors?.interestRate?.message}`)
+							errors?.interestRate?.message
 						}
 						iconRight={<div>%</div>}
 						error={!!errors.interestRate}
-						placeholder={t('loan:loan-details.interest-rate-placeholder')}
+						placeholder={"Enter interest rate"}
 					/>
 
 					<TextInputField
-						label={t('loan:loan-details.loan-period-label')}
+						label={"Load period"}
 						id='loanPeriod'
 						{...register('loanPeriod')}
 						fieldError={
-							errors.loanPeriod && t(`common:errors.${errors?.loanPeriod?.message}`)
+							errors.loanPeriod && errors?.loanPeriod?.message
 						}
 						error={!!errors.loanPeriod}
-						placeholder={t('loan:loan-details.loan-period-placeholder')}
+						placeholder={"Enter loan period in days"}
 					/>
 				</div>
 				<TextAreaField
-					label={t('loan:loan-details.text-area-label')}
+					label={"Write a comment"}
 					id='comment'
 					{...register('comment')}
 					style={{ height: '128px' }}
-					placeholder={t('loan:loan-details.text-area-placeholder')}
+					placeholder={"Enter text"}
 				/>
 			</div>
 
@@ -77,7 +74,7 @@ export default function Offer() {
 				variant='gradient'
 				size='extraLarge'
 			>
-				{t('loan-listings:loan-counter.review-offer')}
+				{"Review Offer"}
 			</Button>
 		</div>
 	)

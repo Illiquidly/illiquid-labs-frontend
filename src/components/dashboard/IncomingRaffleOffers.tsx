@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import useAddress from 'hooks/useAddress'
 import { OUTGOING_RAFFLES, RAFFLES } from 'constants/useQueryKeys'
@@ -8,14 +7,11 @@ import { MultiSelectAccordionInputOption } from 'components/ui/multi-select-acco
 import { RafflesService, RAFFLE_STATE } from 'services/api/rafflesService'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 import RaffleOffers from './RafflesOffers'
-import { asStringArray } from 'utils/js/asStringArray'
 
 function IncomingRaffleOffers() {
 	const [page, setPage] = React.useState(1)
 	const myAddress = useAddress()
 	const networkName = getNetworkName()
-
-	const { t } = useTranslation(['common', 'dashboard'])
 
 	const [
 		startedStatusLabel,
@@ -23,9 +19,7 @@ function IncomingRaffleOffers() {
 		finishedStatusLabel,
 		cancelledStatusLabel,
 		claimedStatusLabel,
-	]: Array<string> = asStringArray(t('raffle-listings:statuses', {
-		returnObjects: true,
-	}))
+	]: Array<string> = ["Started","Closed","Finished","Cancelled","Claimed"]
 
 	const statusOptions = [
 		{
@@ -58,9 +52,9 @@ function IncomingRaffleOffers() {
 		MultiSelectAccordionInputOption[]
 	>([])
 
-	const { data: allRaffles, isFetched: allFetched } = useQuery(
-		[OUTGOING_RAFFLES, networkName, myAddress],
-		async () =>
+	const { data: allRaffles, isFetched: allFetched } = useQuery({
+		queryKey: [OUTGOING_RAFFLES, networkName, myAddress],
+		queryFn: async () =>
 			RafflesService.getAllRaffles(
 				networkName,
 				{
@@ -73,18 +67,24 @@ function IncomingRaffleOffers() {
 					limit: 1,
 				}
 			),
-		{
-			retry: true,
-		}
-	)
+		retry: true,
+	})
 
 	const {
 		data: raffles,
 		isLoading,
 		isFetched: rafflesFetched,
-	} = useQuery(
-		[RAFFLES, networkName, myAddress, page, statuses, collections, allFetched],
-		async () =>
+	} = useQuery({
+		queryKey: [
+			RAFFLES,
+			networkName,
+			myAddress,
+			page,
+			statuses,
+			collections,
+			allFetched,
+		],
+		queryFn: async () =>
 			RafflesService.getAllRaffles(
 				networkName,
 				{
@@ -100,11 +100,9 @@ function IncomingRaffleOffers() {
 				},
 				'DESC'
 			),
-		{
-			enabled: allFetched,
-			retry: true,
-		}
-	)
+		enabled: allFetched,
+		retry: true,
+	})
 
 	return (
 		<RaffleOffers

@@ -3,7 +3,7 @@ import { HeartFilledIcon, HeartIcon } from 'assets/icons/mixed'
 import ImagePlaceholder from 'assets/images/ImagePlaceholder'
 import { OverflowTip } from 'components/ui/overflow-tip'
 import React from 'react'
-import { Img } from 'react-image'
+import { FallbackImage as Img } from 'components/ui/fallback-image'
 import { NFT } from 'services/api/walletNFTsService'
 import { cn } from 'utils/cn'
 

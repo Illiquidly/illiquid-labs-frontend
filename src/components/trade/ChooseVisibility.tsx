@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { useTranslation } from 'next-i18next/pages'
 
 import { WalletIcon } from 'assets/icons/mixed'
 import {
@@ -27,22 +26,21 @@ import {
 } from './ChooseVisibility.styled'
 
 const ChooseVisibilityCollectionSelector = () => {
-	const { t } = useTranslation(['common', 'trade'])
 	const { register } = useFormContext<TradeFormStepsProps>()
 
 	return (
 		<div className='flex gap-2'>
 			<RadioCardSelector
 				value={VISIBILITY_TYPE.PUBLIC}
-				title={t('trade:choose-visibility.option-1')}
-				subtitle={t('trade:choose-visibility.option-1-subtitle')}
+				title={"Public"}
+				subtitle={"Listing visible to all users"}
 				Image={<PublicTradeListing />}
 				{...register('visibilityType')}
 			/>
 			<RadioCardSelector
 				value={VISIBILITY_TYPE.PRIVATE}
-				title={t('trade:choose-visibility.option-2')}
-				subtitle={t('trade:choose-visibility.option-2-subtitle')}
+				title={"Private"}
+				subtitle={"Trade privately, whitelist a wallet"}
 				Image={<PrivateTradeListing />}
 				{...register('visibilityType')}
 			/>
@@ -51,7 +49,6 @@ const ChooseVisibilityCollectionSelector = () => {
 }
 
 const ChooseVisibilityForm = () => {
-	const { t } = useTranslation(['common', 'trade'])
 	const isMobile = useIsMobile()
 	const {
 		register,
@@ -81,10 +78,10 @@ const ChooseVisibilityForm = () => {
 				<RadioWrapper>
 					<RadioCard value={VISIBILITY_TYPE.PUBLIC}>
 						<RadioCardText>
-							{t('trade:choose-visibility.option-1')}
+							{"Public"}
 							{isMobile && (
 								<RadioWrapperSubtitle>
-									{t('trade:choose-visibility.option-1-subtitle-mobile')}
+									{"All users will be able to view the listing"}
 								</RadioWrapperSubtitle>
 							)}
 						</RadioCardText>
@@ -92,10 +89,10 @@ const ChooseVisibilityForm = () => {
 
 					<RadioCard value={VISIBILITY_TYPE.PRIVATE}>
 						<RadioCardText>
-							{t('trade:choose-visibility.option-2')}
+							{"Private"}
 							{isMobile && (
 								<RadioWrapperSubtitle>
-									{t('trade:choose-visibility.option-2-subtitle-mobile')}
+									{"Share with a specific peer's wallet address"}
 								</RadioWrapperSubtitle>
 							)}
 						</RadioCardText>
@@ -104,20 +101,20 @@ const ChooseVisibilityForm = () => {
 			</RadioInputGroupProvider>
 			<div className='pt-6'>
 				{getValues('visibilityType') === VISIBILITY_TYPE.PUBLIC && (
-					<MessageBox>{t('trade:choose-visibility.public-message')}</MessageBox>
+					<MessageBox>{"Whoohoo! This listing will be available for everyone :)"}</MessageBox>
 				)}
 				{getValues('visibilityType') === VISIBILITY_TYPE.PRIVATE && (
 					<TextInputField
-						label={t('trade:choose-visibility.wallet-address-label')}
+						label={"Enter a peer wallet address"}
 						id='walletAddress'
 						iconLeft={<WalletIcon />}
 						{...register('walletAddress')}
 						fieldError={
 							errors.walletAddress &&
-							t(`common:errors.${errors.walletAddress.message}`)
+							errors.walletAddress.message
 						}
 						error={!!errors.walletAddress}
-						placeholder={t('trade:choose-visibility.wallet-address-placeholder')}
+						placeholder={"Enter a wallet address"}
 					/>
 				)}
 			</div>
@@ -131,7 +128,6 @@ interface Props {
 }
 
 export const ChooseVisibility = ({ goNextStep, goBackStep }: Props) => {
-	const { t } = useTranslation(['common', 'trade'])
 	const {
 		getValues,
 		watch,
@@ -144,9 +140,9 @@ export const ChooseVisibility = ({ goNextStep, goBackStep }: Props) => {
 	return (
 		<ContentCardWrapper>
 			<ContentCard>
-				<ContentCardTitle>{t('trade:choose-visibility.question')}</ContentCardTitle>
+				<ContentCardTitle>{"What's the listing's visibility?"}</ContentCardTitle>
 				<ContentCardSubtitle>
-					{t('trade:choose-visibility.instruction')}
+					{"Define if you'd this to be available to the public or just for a specific user"}
 				</ContentCardSubtitle>
 				{!watchVisibilityType && !isMobile ? (
 					<ChooseVisibilityCollectionSelector />

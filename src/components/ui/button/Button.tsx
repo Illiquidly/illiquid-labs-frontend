@@ -1,8 +1,6 @@
 import { withForwardRef } from 'hoc'
-import { noop } from 'lodash'
 import React, { MouseEventHandler } from 'react'
 import { cn } from 'utils/cn'
-import { SxStyleObject, useSx } from '../sx'
 import {
 	BUTTON_BASE_CLASS,
 	BUTTON_SIZE_CLASS,
@@ -24,7 +22,6 @@ export interface ButtonProps
 	extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
 	fullWidth?: boolean
 	disabled?: boolean
-	sx?: SxStyleObject
 	forwardedRef?: React.LegacyRef<HTMLButtonElement | HTMLAnchorElement>
 
 	variant?: ButtonTypeVariants
@@ -67,7 +64,6 @@ const Button = (props: ButtonProps) => {
 		children,
 		size = 'medium',
 		forwardedRef,
-		sx,
 		variant = 'primary',
 		fullWidth = false,
 		className,
@@ -76,46 +72,25 @@ const Button = (props: ButtonProps) => {
 		...attrs
 	} = props
 
-	const sxProps = useSx(sx)
-
 	return (
-		<>
-			{sxProps.styleTag}
-			<button
-				{...attrs}
-				type={type}
-				ref={forwardedRef as React.Ref<HTMLButtonElement>}
-				className={cn(
-					BUTTON_BASE_CLASS,
-					BUTTON_SIZE_CLASS[size],
-					BUTTON_VARIANT_CLASS[variant],
-					fullWidth && 'flex-1',
-					className,
-					sxProps.className
-				)}
-				style={style}
-			>
-				{startIcon && <StartIconContainer>{startIcon}</StartIconContainer>}
-				{children}
-				{endIcon && <EndIconContainer>{endIcon}</EndIconContainer>}
-			</button>
-		</>
+		<button
+			{...attrs}
+			type={type}
+			ref={forwardedRef as React.Ref<HTMLButtonElement>}
+			className={cn(
+				BUTTON_BASE_CLASS,
+				BUTTON_SIZE_CLASS[size],
+				BUTTON_VARIANT_CLASS[variant],
+				fullWidth && 'flex-1',
+				className
+			)}
+			style={style}
+		>
+			{startIcon && <StartIconContainer>{startIcon}</StartIconContainer>}
+			{children}
+			{endIcon && <EndIconContainer>{endIcon}</EndIconContainer>}
+		</button>
 	)
-}
-
-Button.defaultProps = {
-	fullWidth: false,
-	disabled: false,
-
-	// Style variant
-	variant: 'primary',
-
-	// Size variants
-	size: 'medium',
-	type: 'button',
-
-	onClick: noop,
-	sx: {},
 }
 
 export default withForwardRef<HTMLButtonElement, ButtonProps>(Button)

@@ -9,11 +9,9 @@ import {
 	OverflowTip,
 	Button,
 } from 'components/ui'
-import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal from '@ebay/nice-modal-react'
 import { AvatarIcon, LunaIcon } from 'assets/icons/mixed'
-import moment from 'moment'
 import { Loan, LOAN_STATE } from 'services/api/loansService'
 import {
 	LoanOffer,
@@ -34,7 +32,7 @@ import {
 	NameServiceImagePlaceholder,
 	TokenChip,
 } from './styled'
-import { asStringArray } from 'utils/js/asStringArray'
+import { fromNow } from 'utils/js/date'
 
 interface LoanOffersTableProps {
 	loan?: Loan
@@ -43,16 +41,13 @@ interface LoanOffersTableProps {
 }
 function LoanOffersTable({
 	loan,
-	excludeTopBorder,
+	excludeTopBorder = false,
 	refetchLoan,
 }: LoanOffersTableProps) {
-	const { t } = useTranslation(['common', 'loan-listings'])
 	const networkName = getNetworkName()
 	const myAddress = useAddress()
 
-	const columns: Array<string> = asStringArray(t('loan-listings:loan-offers.table.columns', {
-		returnObjects: true,
-	}))
+	const columns: Array<string> = ["User","Tokens","Interest Rate (%)","Loan Period","Status","Date"]
 
 	const { loanId, borrower } = loan ?? {}
 
@@ -187,18 +182,18 @@ function LoanOffersTable({
 								</TableBodyRowCell>
 								<TableBodyRowCell>
 									<div className='flex min-w-[40px]'>
-										{t('common:percentage', {
-											value: offer?.offerInfo?.terms?.interestRate,
-										})}
+										{`${offer?.offerInfo?.terms?.interestRate} %`}
 									</div>
 								</TableBodyRowCell>
 								<TableBodyRowCell>
 									<div className='flex min-w-[80px]'>
-										{t('loan-listings:days', {
-											count: Math.floor(
+										{(Number(Math.floor(
 												offer?.offerInfo?.terms?.durationInBlocks / BLOCKS_PER_DAY
-											),
-										})}
+											)) === 1 ? `${Math.floor(
+												offer?.offerInfo?.terms?.durationInBlocks / BLOCKS_PER_DAY
+											)} day` : `${Math.floor(
+												offer?.offerInfo?.terms?.durationInBlocks / BLOCKS_PER_DAY
+											)} days`)}
 									</div>
 								</TableBodyRowCell>
 
@@ -207,7 +202,7 @@ function LoanOffersTable({
 								</TableBodyRowCell>
 								<TableBodyRowCell>
 									<div className='flex justify-start min-w-[90px]'>
-										{moment(offer?.offerInfo.listDate).fromNow()}
+										{fromNow(offer?.offerInfo.listDate)}
 									</div>
 								</TableBodyRowCell>
 								<TableBodyRowCell>
@@ -220,7 +215,7 @@ function LoanOffersTable({
 										[OFFER_STATE.Refused].includes(offer?.offerInfo?.state) &&
 										offer?.offerInfo?.depositedFunds && (
 											<Button onClick={async () => withdrawOffer(offer)}>
-												{t('common:withdraw')}
+												{"Withdraw"}
 											</Button>
 										)}
 
@@ -238,11 +233,11 @@ function LoanOffersTable({
 										[OFFER_STATE.Published].includes(offer?.offerInfo.state) && (
 											<div className='flex gap-2'>
 												<Button variant='primary' onClick={() => handleApprove(offer)}>
-													{t('loan-listings:loan-offers.table.approve')}
+													{"Approve"}
 												</Button>
 
 												<Button onClick={() => handleDeny(offer)} variant='secondary'>
-													{t('loan-listings:loan-offers.table.deny')}
+													{"Deny"}
 												</Button>
 											</div>
 										)}
@@ -255,7 +250,7 @@ function LoanOffersTable({
 										isMyOffer &&
 										[OFFER_STATE.Published].includes(offer?.offerInfo?.state) && (
 											<Button onClick={async () => cancelOffer(offer)}>
-												{t('common:remove')}
+												{"Remove"}
 											</Button>
 										)}
 								</TableBodyRowCell>
@@ -272,7 +267,7 @@ function LoanOffersTable({
 						variant='dark'
 						onClick={loadMore}
 					>
-						{t('common:show-more')}
+						{"Show more"}
 					</Button>
 				)}
 			</div>
@@ -280,9 +275,5 @@ function LoanOffersTable({
 	)
 }
 
-LoanOffersTable.defaultProps = {
-	loan: undefined,
-	excludeTopBorder: false,
-}
 
 export default LoanOffersTable

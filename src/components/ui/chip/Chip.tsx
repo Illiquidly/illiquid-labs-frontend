@@ -12,8 +12,8 @@ interface Props {
 export const Chip = ({
 	children,
 	onClick,
-	isViewMode,
-	flexGrowItems,
+	isViewMode = false,
+	flexGrowItems = false,
 }: Props) => {
 	return (
 		<div
@@ -44,8 +44,3 @@ export const Chip = ({
 	)
 }
 
-Chip.defaultProps = {
-	onClick: undefined,
-	isViewMode: false,
-	flexGrowItems: false,
-}

@@ -1,7 +1,5 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
-import { uniqBy } from 'lodash'
 
 import { ModalCloseIcon } from 'assets/icons/modal'
 import {
@@ -32,6 +30,7 @@ import {
 	SearchContainer,
 	Wallet,
 } from './ViewCounterOfferModal.styled'
+import { uniqBy } from 'utils/js/collections'
 
 export interface ViewCounterOfferModalProps {
 	title?: string
@@ -40,8 +39,7 @@ export interface ViewCounterOfferModalProps {
 }
 
 export const ViewCounterOfferModal = NiceModal.create(
-	({ title, counterTrade }: ViewCounterOfferModalProps) => {
-		const { t } = useTranslation()
+	({ title = 'All NFTs', counterTrade }: ViewCounterOfferModalProps) => {
 		const modal = useModal()
 		const nfts = React.useMemo(
 			() =>
@@ -141,7 +139,7 @@ export const ViewCounterOfferModal = NiceModal.create(
 											<SearchInput
 												onChange={e => setSearchName(e.target.value)}
 												value={searchName}
-												placeholder={t('common:search')}
+												placeholder={"Search"}
 											/>
 										</SearchContainer>
 									</div>
@@ -244,6 +242,3 @@ export const ViewCounterOfferModal = NiceModal.create(
 	}
 )
 
-ViewCounterOfferModal.defaultProps = {
-	title: 'All NFTs',
-}

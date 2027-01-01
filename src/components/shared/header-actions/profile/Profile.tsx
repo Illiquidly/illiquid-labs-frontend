@@ -1,8 +1,7 @@
 import NiceModal from '@ebay/nice-modal-react'
 import React from 'react'
-import { Img } from 'react-image'
+import { FallbackImage as Img } from 'components/ui/fallback-image'
 import { useWallet, WalletStatus } from '@terra-money/wallet-kit'
-import { useTranslation } from 'next-i18next/pages'
 
 import {
 	ChevronDownSmallIcon,
@@ -35,8 +34,6 @@ export default function Profile() {
 
 	const [nameServiceInfo] = useNameService([myAddress])
 
-	const { t } = useTranslation(['common'])
-
 	const disconnectWallet = () => {
 		wallet.disconnect()
 
@@ -64,7 +61,7 @@ export default function Profile() {
 
 		await NiceModal.show(MyNFTsModal, {
 			selectedNFTs: [],
-			title: t('common:my-nfts'),
+			title: "My NFTs",
 			inViewMode: true,
 		})
 	}
@@ -94,12 +91,12 @@ export default function Profile() {
 					<div className='hidden flex-col items-start gap-0.5 overflow-hidden sm:flex sm:w-[107px]'>
 						<OverflowTip>
 							<div className="font-['Inter'] text-xs font-bold not-italic leading-3 text-gray1000">
-								{publicName ?? t('common:unnamed')}
+								{publicName ?? "Unnamed"}
 							</div>
 						</OverflowTip>
 						<div className="font-['Inter'] text-xs font-bold not-italic leading-3 text-[#b8bac1]">
 							{myAddress === NO_WALLET
-								? t(`common:${NO_WALLET}`)
+								? 'No Wallet'
 								: getShortText(myAddress, 6)}
 						</div>
 					</div>
@@ -123,19 +120,19 @@ export default function Profile() {
 							{wallet.status === WalletStatus.CONNECTED ? (
 								<>
 									<div className={dropdownItemClassName} onClick={viewMyProfile}>
-										{t('common:profile.view-profile')}
+										{"View Profile"}
 									</div>
 									<div className={dropdownItemClassName} onClick={viewMyCollections}>
-										{t('common:profile.my-nft-collections')}
+										{"My NFT Collections"}
 									</div>
 									<div className={dropdownItemClassName} onClick={disconnectWallet}>
-										{t('common:profile.disconnect')}
+										{"Disconnect"}
 									</div>
 								</>
 							) : (
 								<>
 									<div className={dropdownItemClassName} onClick={connectWallet}>
-										{t('common:profile.connect')}
+										{"Connect"}
 									</div>
 								</>
 							)}

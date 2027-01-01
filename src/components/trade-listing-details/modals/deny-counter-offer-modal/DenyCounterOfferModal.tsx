@@ -1,5 +1,4 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
@@ -49,8 +48,6 @@ const DenyCounterOfferModal = NiceModal.create(
 	({ counterTrade }: DenyCounterOfferModalProps) => {
 		const modal = useModal()
 
-		const { t } = useTranslation(['common', 'trade-listings'])
-
 
 		const formMethods = useForm<DenyCounterOfferModalState>({
 			mode: 'all',
@@ -75,7 +72,7 @@ const DenyCounterOfferModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{t('trade-listings:deny-counter-offer-modal.title')}
+								{"Deny counter offer"}
 								<ModalCloseButton onClick={modal.remove}>
 								<ModalCloseIcon />
 							</ModalCloseButton>
@@ -86,12 +83,10 @@ const DenyCounterOfferModal = NiceModal.create(
 										<div className='flex flex-col gap-6'>
 											<div className='flex flex-col'>
 												<Title>
-													{t('trade-listings:deny-counter-offer-modal.question', {
-														username: getShortText(counterTrade?.tradeInfo.owner ?? '', 8),
-													})}
+													{`Are you sure you’d like to deny the offer from ${getShortText(counterTrade?.tradeInfo.owner ?? '', 8)} ?`}
 												</Title>
 												<Subtitle>
-													{t('trade-listings:deny-counter-offer-modal.note')}
+													{"If you’d like the user to revise their offer, include a message below. They’ll be notified and be able to submit a new offer."}
 												</Subtitle>
 											</div>
 											<div className='flex'>
@@ -107,7 +102,7 @@ const DenyCounterOfferModal = NiceModal.create(
 												>
 													<RadioCardInput value={CONFIRM_STATUS_TYPE.CONFIRMED}>
 														<RadioText>
-															{t('trade-listings:deny-counter-offer-modal.radio-text')}
+															{"Yes, I’m sure I’d like to deny the offer"}
 														</RadioText>
 													</RadioCardInput>
 												</RadioInputGroupProvider>
@@ -115,18 +110,16 @@ const DenyCounterOfferModal = NiceModal.create(
 
 											<div className='flex'>
 												<TextAreaField
-													label={t('trade-listings:deny-counter-offer-modal:send-message')}
+													label={"Send Message"}
 													id='comment'
 													style={{ height: '128px' }}
 													{...register('comment')}
-													placeholder={t(
-														'trade-listings:deny-counter-offer-modal:enter-text'
-													)}
+													placeholder={"Enter text"}
 												/>
 											</div>
 											<div className='flex gap-3 mt-6'>
 												<Button onClick={modal.remove} variant='secondary' fullWidth>
-													{t('trade-listings:deny-counter-offer-modal.back-to-listing')}
+													{"Back to Listing"}
 												</Button>
 												<Button
 													variant='gradient'
@@ -136,7 +129,7 @@ const DenyCounterOfferModal = NiceModal.create(
 													}
 													type='submit'
 												>
-													{t('trade-listings:deny-counter-offer-modal.deny-offer')}
+													{"Deny Offer"}
 												</Button>
 											</div>
 										</div>

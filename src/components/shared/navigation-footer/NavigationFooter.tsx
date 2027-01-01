@@ -1,4 +1,3 @@
-import { useTranslation } from 'next-i18next/pages'
 
 import { Button } from 'components/ui'
 
@@ -13,11 +12,10 @@ interface Props {
 const NavigationFooter = ({
 	goBackStep,
 	goNextStep,
-	isNextButtonDisabled,
-	isBackButtonDisabled,
-	canGoToNextStep,
+	isNextButtonDisabled = false,
+	isBackButtonDisabled = false,
+	canGoToNextStep = true,
 }: Props) => {
-	const { t } = useTranslation('common')
 
 	return (
 		<div className='flex justify-between py-3'>
@@ -26,7 +24,7 @@ const NavigationFooter = ({
 				variant='secondary'
 				disabled={isBackButtonDisabled}
 			>
-				{t('common:buttons.previous-step')}
+				{"Previous Step"}
 			</Button>
 			<Button
 				type={canGoToNextStep ? 'button' : 'submit'}
@@ -34,16 +32,11 @@ const NavigationFooter = ({
 				onClick={() => goNextStep()}
 				disabled={isNextButtonDisabled}
 			>
-				{t('common:buttons.save-and-continue')}
+				{"Save & Continue"}
 			</Button>
 		</div>
 	)
 }
 
-NavigationFooter.defaultProps = {
-	isBackButtonDisabled: false,
-	isNextButtonDisabled: false,
-	canGoToNextStep: true,
-}
 
 export default NavigationFooter

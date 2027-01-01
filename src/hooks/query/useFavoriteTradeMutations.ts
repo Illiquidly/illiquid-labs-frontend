@@ -22,19 +22,15 @@ export default function useFavoriteTradeMutations() {
 			]
 		)
 
-	const { mutate: addFavoriteTrade } = useMutation(
-		FavoriteTradesService.addFavoriteTrade,
-		{
-			onSuccess: updateFavoriteTradeState,
-		}
-	)
+	const { mutate: addFavoriteTrade } = useMutation({
+		mutationFn: FavoriteTradesService.addFavoriteTrade,
+		onSuccess: updateFavoriteTradeState,
+	})
 
-	const { mutate: removeFavoriteTrade } = useMutation(
-		FavoriteTradesService.removeFavoriteTrade,
-		{
-			onSuccess: updateFavoriteTradeState,
-		}
-	)
+	const { mutate: removeFavoriteTrade } = useMutation({
+		mutationFn: FavoriteTradesService.removeFavoriteTrade,
+		onSuccess: updateFavoriteTradeState,
+	})
 
 	const toggleFavoriteTrade = (tradeId: string | number, liked: boolean) => {
 		const mutate = liked ? removeFavoriteTrade : addFavoriteTrade

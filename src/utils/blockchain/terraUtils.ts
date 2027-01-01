@@ -64,11 +64,15 @@ function setLcdClient(lcdClient: LCDClient) {
 }
 
 export function getNetworkName(): NetworkName {
-	const chainIds = Object.keys(connectedWallet?.addresses ?? {})
+	if (connectedWallet?.network === 'testnet') {
+		return 'testnet'
+	}
 
-	if (chainIds.includes('phoenix-1')) {
+	if (connectedWallet?.network === 'mainnet') {
 		return 'mainnet'
 	}
+
+	const chainIds = Object.keys(connectedWallet?.addresses ?? {})
 
 	if (chainIds.includes('pisco-1')) {
 		return 'testnet'

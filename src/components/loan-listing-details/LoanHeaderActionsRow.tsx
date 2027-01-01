@@ -1,10 +1,9 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 import NiceModal from '@ebay/nice-modal-react'
 import { useQueryClient } from '@tanstack/react-query'
 
 import { IconButton } from 'components/listing-details'
-import { TwitterShareButton } from 'react-share'
+import { XShareButton } from 'react-share'
 import {
 	DeleteOutlineIcon,
 	PenOutlineIcon,
@@ -13,7 +12,6 @@ import {
 } from 'assets/icons/mixed'
 
 import { useRouter } from 'next/router'
-import { noop } from 'lodash'
 import useAddress from 'hooks/useAddress'
 import { Loan, LOAN_STATE } from 'services/api/loansService'
 import { asyncAction } from 'utils/js/asyncAction'
@@ -30,6 +28,7 @@ import {
 	RemoveSuccessModal,
 } from './modals'
 import { EditModalProps, EditModalResult } from './modals/edit-modal/EditModal'
+import { noop } from 'utils/js/noop'
 
 interface LoanHeaderActionsRowProps {
 	loan?: Loan
@@ -67,7 +66,7 @@ export const LoanHeaderActionsRow = ({ loan }: LoanHeaderActionsRowProps) => {
 			})
 
 			if (cancelLoanResponse) {
-				await queryClient.invalidateQueries([LOAN])
+				await queryClient.invalidateQueries({ queryKey: [LOAN] })
 
 				NiceModal.show(RemoveSuccessModal)
 			}
@@ -114,7 +113,7 @@ export const LoanHeaderActionsRow = ({ loan }: LoanHeaderActionsRowProps) => {
 			})
 
 			if (modifyRaffleResponse) {
-				await queryClient.invalidateQueries([LOAN])
+				await queryClient.invalidateQueries({ queryKey: [LOAN] })
 			}
 		}
 	}
@@ -122,8 +121,6 @@ export const LoanHeaderActionsRow = ({ loan }: LoanHeaderActionsRowProps) => {
 	const myAddress = useAddress()
 
 	const isMyLoanListing = borrower === myAddress
-
-	const { t } = useTranslation(['common', 'loan-listings'])
 
 	const origin =
 		typeof window !== 'undefined' && window.location.origin
@@ -139,36 +136,33 @@ export const LoanHeaderActionsRow = ({ loan }: LoanHeaderActionsRowProps) => {
 					variant='secondary'
 					startIcon={<ArrowLeftIcon />}
 				>
-					{t('loan-listings:back-to-listings')}
+					{"Back to Listings"}
 				</Button>
 			</div>
 			{isMyLoanListing && (
 				<div className='flex gap-1.5 justify-end'>
 					<IconButton disabled={editDisabled} onClick={handleEditClick}>
 						<PenOutlineIcon />
-						<div className='ml-[9px] hidden md:block'>{t('common:edit')}</div>
+						<div className='ml-[9px] hidden md:block'>{"Edit"}</div>
 					</IconButton>
 					<IconButton disabled={removeDisabled} onClick={handleRemoveClick}>
 						<DeleteOutlineIcon />
-						<div className='ml-[9px] hidden md:block'>{t('common:remove')}</div>
+						<div className='ml-[9px] hidden md:block'>{"Remove"}</div>
 					</IconButton>
-					<TwitterShareButton
-						title={t('common:checkout-my-loan')}
+					<XShareButton
+						text={"Checkout my loan on Illiquid Labs"}
 						url={`${origin}${router.asPath}`}
 					>
 						<IconButton onClick={noop}>
 							<ShareOutlineIcon />
-							<div className='ml-[9px] hidden md:block'>{t('common:share')}</div>
+							<div className='ml-[9px] hidden md:block'>{"Share"}</div>
 						</IconButton>
-					</TwitterShareButton>
+					</XShareButton>
 				</div>
 			)}
 		</div>
 	)
 }
 
-LoanHeaderActionsRow.defaultProps = {
-	loan: undefined,
-}
 
 export default LoanHeaderActionsRow

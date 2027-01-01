@@ -3,7 +3,6 @@ import TradeAssetImage from 'assets/images/TradeAsset'
 import { Button } from 'components/ui'
 import { CARD_BASE } from 'components/create-listing'
 import useAddress from 'hooks/useAddress'
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import NiceModal from '@ebay/nice-modal-react'
 import { asyncAction } from 'utils/js/asyncAction'
@@ -12,6 +11,7 @@ import { NFT } from 'services/api/walletNFTsService'
 import { useFormContext } from 'react-hook-form'
 import ImagePlaceholder from 'assets/images/ImagePlaceholder'
 import { TextAreaField, TokenInputField } from 'components/form'
+import { TradeCounterForm } from 'types/trade-counter'
 import { cn } from 'utils/cn'
 import {
 	AttributeCard,
@@ -25,7 +25,6 @@ import {
 } from './styled'
 
 export default function SelectNFTs() {
-	const { t } = useTranslation(['common', 'trade-listings'])
 	const myAddress = useAddress()
 	const {
 		setValue,
@@ -34,14 +33,14 @@ export default function SelectNFTs() {
 		watch,
 		formState: { isValid, errors },
 		trigger,
-	} = useFormContext()
+	} = useFormContext<TradeCounterForm>()
 
 	const handleSelectMyNFTs = async () => {
 		const [, NFTs] = await asyncAction<NFT[]>(
 			NiceModal.show(MyNFTsModal, {
 				selectedNFTs: getValues('selectedNFTs'),
-				title: t('common:my-nfts'),
-				addNFTsButtonLabel: t('common:add-nfts-to-offer'),
+				title: "My NFTs",
+				addNFTsButtonLabel: "Add NFTs to Offer",
 			})
 		)
 
@@ -56,7 +55,7 @@ export default function SelectNFTs() {
 			<AttributeCard>
 				<div className='w-full'>
 					<AttributeName>
-						{t('trade-listings:trade-counter.you-offer-as')}
+						{"You offer as"}
 					</AttributeName>
 					<AttributeValue>
 						<WalletIcon width='20px' height='20px' color='#FFFFFF' />
@@ -70,19 +69,17 @@ export default function SelectNFTs() {
 						<div className='flex w-full justify-between'>
 							<div className='flex flex-1 flex-col self-start'>
 								<div className='flex'>
-									<Title>{t('trade-listings:trade-counter.selected-nfts')}</Title>
+									<Title>{"Selected NFT's"}</Title>
 								</div>
 								{/* <div className='mt-2 self-start'>
 									<Subtitle>
-										{t(
-											'trade-listings:trade-counter.explain-what-sets-you-and-your-nfts-apart'
-										)}
+										{"Explain what sets you and your NFTs apart"}
 									</Subtitle>
 								</div> */}
 							</div>
 							<div className='ml-auto flex items-center'>
 								<Button onClick={handleSelectMyNFTs} variant='dark'>
-									{t('trade-listings:trade-counter.select-more')}
+									{"Select more"}
 								</Button>
 							</div>
 						</div>
@@ -107,14 +104,12 @@ export default function SelectNFTs() {
 						<TradeAssetImage height='99.84px' width='91.59px' />
 						<div className='text-center'>
 							<Title>
-								{t('trade-listings:trade-counter.select-at-least-one-item')}
+								{"Select at least one item"}
 							</Title>
 						</div>
 						{/* <div className='mt-2 text-center'>
 							<Subtitle>
-								{t(
-									'trade-listings:trade-counter.explain-what-sets-you-and-your-nfts-apart'
-								)}
+								{"Explain what sets you and your NFTs apart"}
 							</Subtitle>
 						</div> */}
 
@@ -124,7 +119,7 @@ export default function SelectNFTs() {
 								className='min-w-[140px]'
 								variant='gradient'
 							>
-								{t('trade-listings:trade-counter.pick-nfts')}
+								{"Pick NFTs"}
 							</Button>
 						</div>
 					</>
@@ -133,14 +128,12 @@ export default function SelectNFTs() {
 
 			<div>
 				<TokenInputField
-					label={t('trade-listings:trade-counter.tokens-i-would-like-to-offer')}
+					label={"Token I’d like to offer"}
 					id='tokenAmount'
 					{...register('tokenAmount')}
-					placeholder={t('trade-listings:trade-counter.enter-amount', {
-						currency: getValues('tokenName'),
-					})}
+					placeholder={`Enter amount for ${getValues('tokenName')}`}
 					fieldError={
-						errors.tokenAmount && t(`common:errors.${errors.tokenAmount.message}`)
+						errors.tokenAmount && errors.tokenAmount.message
 					}
 					error={!!errors.tokenAmount}
 					tokenName={getValues('tokenName')}
@@ -148,11 +141,11 @@ export default function SelectNFTs() {
 
 				<div className='flex flex-col'>
 					<TextAreaField
-						label={t('trade-listings:trade-counter.write-a-comment')}
+						label={"Write a comment"}
 						id='comment'
 						style={{ height: '128px' }}
 						{...register('comment')}
-						placeholder={t('trade-listings:trade-counter.enter-text')}
+						placeholder={"Enter text"}
 					/>
 				</div>
 			</div>
@@ -163,7 +156,7 @@ export default function SelectNFTs() {
 				variant='gradient'
 				size='extraLarge'
 			>
-				{t('trade-listings:trade-counter.review-offer')}
+				{"Review Offer"}
 			</Button>
 		</div>
 	)

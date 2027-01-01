@@ -5,7 +5,6 @@ import { Link } from 'components/link'
 import { LookingFor, TradeStateBadge } from 'components/shared/trade'
 import { CounterOffersTable } from 'components/trade-listing-details'
 import { Badge, Button, OverflowTip } from 'components/ui'
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { Trade, TRADE_STATE } from 'services/api/tradesService'
 import { Collection, NFT } from 'services/api/walletNFTsService'
@@ -44,22 +43,21 @@ interface TradeOfferCardProps extends NFT {
 }
 
 function TradeOfferCard({
-	verified,
+	verified = false,
 	lookingFor,
 	nfts,
 	href,
-	disabled,
+	disabled = false,
 	lookingForItemsLimit = 3,
 	previewItemsLimit = 4,
-	isPrivate,
+	isPrivate = false,
 	hasLookingFor = true,
 	trade,
 	state,
 	refetchTrade,
 	...NFTProps
 }: TradeOfferCardProps) {
-	const { name, collectionName, imageUrl } = NFTProps
-	const { t } = useTranslation('common')
+	const { name = '', collectionName, imageUrl } = NFTProps
 	const [showingCounterTrades, setShowingCounterTrades] = React.useState(false)
 	const previewNfts = nfts || []
 	const extraPreviewCount = previewNfts.slice(previewItemsLimit).length
@@ -131,7 +129,7 @@ function TradeOfferCard({
 										<div className='ml-1 flex max-h-[18px]'>
 											<OverflowTip>
 												<Badge bg='primary200'>
-													{t('common:more-nfts', { count: nfts.length })}
+													{`${nfts.length} NFTs`}
 												</Badge>
 											</OverflowTip>
 										</div>
@@ -141,7 +139,7 @@ function TradeOfferCard({
 							</div>
 						</OfferCardDescriptionSection>
 						<LookingFor
-							lookingFor={lookingFor}
+							lookingFor={lookingFor ?? []}
 							lookingForItemsLimit={lookingForItemsLimit}
 							hasLookingFor={hasLookingFor}
 						/>
@@ -158,9 +156,7 @@ function TradeOfferCard({
 					variant={showingCounterTrades ? 'dark' : 'primary'}
 					onClick={() => setShowingCounterTrades(prev => !prev)}
 				>
-					{t(
-						`dashboard:trades:${showingCounterTrades ? 'hide-offers' : 'see-offers'}`
-					)}
+					{(showingCounterTrades ? 'Hide offers' : 'See offers')}
 				</Button>
 			</div>
 			{showingCounterTrades && (
@@ -174,15 +170,5 @@ function TradeOfferCard({
 	)
 }
 
-TradeOfferCard.defaultProps = {
-	verified: false,
-	name: '',
-	lookingFor: undefined,
-	disabled: false,
-	lookingForItemsLimit: 4,
-	previewItemsLimit: 4,
-	isPrivate: false,
-	hasLookingFor: true,
-}
 
 export default TradeOfferCard

@@ -10,19 +10,15 @@ import {
 } from '@terra-money/wallet-kit'
 import TerraStationMobileWallet from '@terra-money/terra-station-mobile'
 
-import { appWithTranslation } from 'next-i18next/pages'
 import { AppProps } from 'next/app'
 import { NextComponentType, NextPageContext } from 'next/types'
-import { GoogleAnalytics } from 'nextjs-google-analytics'
 import { NuqsAdapter } from 'nuqs/adapters/next/pages'
 
+import { GoogleAnalytics } from 'components/analytics/GoogleAnalytics'
 import blockchain from 'utils/blockchain/terraUtils'
 import './styles.css'
 
-import 'rc-tooltip/assets/bootstrap_white.css'
-
 import React, { useEffect, useState } from 'react'
-import i18nConfig from '../../next-i18next.config'
 
 const queryClient = new QueryClient({
 	defaultOptions: {
@@ -30,7 +26,7 @@ const queryClient = new QueryClient({
 			refetchOnWindowFocus: false,
 			refetchOnReconnect: false,
 			staleTime: 0,
-			cacheTime: 0,
+			gcTime: 0,
 		},
 	},
 })
@@ -54,7 +50,7 @@ const Main = ({
 		<NuqsAdapter>
 			<QueryClientProvider client={queryClient}>
 				<NiceModal.Provider>
-					<GoogleAnalytics trackPageViews />
+					<GoogleAnalytics />
 					<Component {...pageProps} />
 				</NiceModal.Provider>
 			</QueryClientProvider>
@@ -84,4 +80,4 @@ const App = (props: AppProps) => {
 	)
 }
 
-export default appWithTranslation(App, i18nConfig)
+export default App

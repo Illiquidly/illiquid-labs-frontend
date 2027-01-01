@@ -1,4 +1,3 @@
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { SupportedCollectionGetResponse } from 'services/api/supportedCollectionsService'
 import { Trade } from 'services/api/tradesService'
@@ -23,10 +22,9 @@ function GridController({
 	trades,
 	gridType = GRID_TYPE.SMALL,
 	verifiedCollections = [],
-	isLoading,
-	favoriteTrades,
+	isLoading = false,
+	favoriteTrades = [],
 }: GridControllerProps) {
-	const { t } = useTranslation()
 
 	const { toggleFavoriteTrade } = useFavoriteTradeMutations()
 
@@ -52,7 +50,7 @@ function GridController({
 						<div key={tradeId}>
 							<ListingCard
 								onLike={toggleLike}
-								unavailableText={t('trade-listings:listing-unavailable')}
+								unavailableText={"We’re sorry, but this listing is no longer available"}
 								description={additionalInfo?.tradePreview?.cw721Coin?.description ?? ''}
 								attributes={additionalInfo?.tradePreview?.cw721Coin?.attributes ?? []}
 								tokenId={additionalInfo?.tradePreview?.cw721Coin?.tokenId ?? ''}
@@ -87,11 +85,5 @@ function GridController({
 	)
 }
 
-GridController.defaultProps = {
-	gridType: GRID_TYPE.SMALL,
-	verifiedCollections: [],
-	isLoading: false,
-	favoriteTrades: [],
-}
 
 export default GridController

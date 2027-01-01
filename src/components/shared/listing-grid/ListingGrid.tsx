@@ -1,5 +1,4 @@
 import { Loader } from 'components/ui'
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { cn } from 'utils/cn'
 
@@ -27,12 +26,11 @@ export function ListingGrid({
 	isLoading,
 	children,
 }: ListingGridProps) {
-	const { t } = useTranslation()
 
 	if (isLoading) {
 		return (
 			<div className='mt-[240px] flex items-center justify-center'>
-				<Loader loadingText={t('common:loading')} />
+				<Loader loadingText={"loading..."} />
 			</div>
 		)
 	}

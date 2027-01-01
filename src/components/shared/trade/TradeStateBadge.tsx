@@ -1,41 +1,38 @@
 import { Badge, OverflowTip } from 'components/ui'
-import { useTranslation } from 'next-i18next/pages'
 import { TRADE_STATE } from 'services/api/tradesService'
 
 const TradeStateBadge = ({ tradeState }: { tradeState: TRADE_STATE }) => {
-	const { t } = useTranslation()
-
 	const badge = {
 		[TRADE_STATE.Published]: {
 			bg: 'primary200',
-			translation: 'common:published',
+			label: 'Published',
 		},
 		[TRADE_STATE.Refused]: {
 			bg: 'error200',
-			translation: 'common:refused',
+			label: 'Refused',
 		},
 		[TRADE_STATE.Created]: {
 			bg: 'primary200',
-			translation: 'common:created',
+			label: 'Created',
 		},
 		[TRADE_STATE.Countered]: {
 			bg: 'success200',
-			translation: 'common:countered',
+			label: 'Countered',
 		},
 		[TRADE_STATE.Accepted]: {
 			bg: 'error200',
-			translation: 'common:accepted',
+			label: 'Accepted',
 		},
 		[TRADE_STATE.Cancelled]: {
 			bg: 'error200',
-			translation: 'common:cancelled',
+			label: 'Cancelled',
 		},
 	}[tradeState]
 
 	return (
 		<div className='ml-1 flex max-h-[18px]'>
 			<OverflowTip>
-				<Badge bg={badge.bg}>{t(badge.translation)}</Badge>
+				<Badge bg={badge.bg}>{badge.label}</Badge>
 			</OverflowTip>
 		</div>
 	)

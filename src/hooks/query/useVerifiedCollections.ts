@@ -7,11 +7,10 @@ import { getNetworkName } from 'utils/blockchain/terraUtils'
 export default function useVerifiedCollections() {
 	const networkName = getNetworkName()
 
-	return useQuery(
-		[VERIFIED_COLLECTIONS, networkName],
-		async () => SupportedCollectionsService.getSupportedCollections(networkName),
-		{
-			retry: true,
-		}
-	)
+	return useQuery({
+		queryKey: [VERIFIED_COLLECTIONS, networkName],
+		queryFn: async () =>
+			SupportedCollectionsService.getSupportedCollections(networkName),
+		retry: true,
+	})
 }

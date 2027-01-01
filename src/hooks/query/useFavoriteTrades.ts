@@ -9,18 +9,16 @@ export default function useFavoriteTrades() {
 	const networkName = getNetworkName()
 	const myAddress = useAddress()
 
-	return useQuery(
-		[FAVORITES_TRADES, networkName, myAddress],
-		async () =>
+	return useQuery({
+		queryKey: [FAVORITES_TRADES, networkName, myAddress],
+		queryFn: async () =>
 			FavoriteTradesService.getFavoriteTrades(
 				{ network: networkName },
 				{
 					users: [myAddress],
 				}
 			),
-		{
-			enabled: Boolean(myAddress),
-			retry: true,
-		}
-	)
+		enabled: Boolean(myAddress),
+		retry: true,
+	})
 }

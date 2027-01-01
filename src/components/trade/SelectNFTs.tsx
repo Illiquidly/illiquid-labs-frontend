@@ -10,7 +10,7 @@ export const SelectNFTs = ({ goNextStep, goBackStep }: Props) => (
 	<CreateListingSelectNFTs
 		goNextStep={goNextStep}
 		goBackStep={goBackStep}
-		translationNamespace='trade'
-		addNFTsButtonLabel='common:add-nfts-to-trade'
+		listingType='trade'
+		addNFTsButtonLabel='Add NFTs to Trade'
 	/>
 )

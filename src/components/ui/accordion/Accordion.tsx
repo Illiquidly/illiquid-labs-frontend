@@ -76,10 +76,5 @@ const Accordion = React.forwardRef<AccordionRef, AccordionProps>(
 	}
 )
 
-Accordion.defaultProps = {
-	children: undefined,
-	title: undefined,
-	icon: undefined,
-}
 
 export default Accordion

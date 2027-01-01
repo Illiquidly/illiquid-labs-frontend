@@ -55,21 +55,24 @@ export function useMyNFTs(filters: UseMyNFTsFilters) {
 		data: partialData,
 		isLoading: partiallyLoading,
 		refetch: refetchPartial,
-	} = useQuery([PARTIAL_WALLET_NFTS, myAddress, modal.visible], async () => {
-		const [error, data] = await asyncAction(
-			WalletNFTsService.requestUpdateNFTs(networkName, myAddress)
-		)
+	} = useQuery({
+		queryKey: [PARTIAL_WALLET_NFTS, myAddress, modal.visible],
+		queryFn: async () => {
+			const [error, data] = await asyncAction(
+				WalletNFTsService.requestUpdateNFTs(networkName, myAddress)
+			)
 
-		if (error) {
-			return WalletNFTsService.requestNFTs(networkName, myAddress)
-		}
+			if (error) {
+				return WalletNFTsService.requestNFTs(networkName, myAddress)
+			}
 
-		return data
+			return data
+		},
 	})
 
-	const { data: fullData, isLoading: fullyLoading } = useQuery(
-		[FULL_WALLET_NFTS, myAddress, partialData],
-		async () => {
+	const { data: fullData, isLoading: fullyLoading } = useQuery({
+		queryKey: [FULL_WALLET_NFTS, myAddress, partialData],
+		queryFn: async () => {
 			const data = await WalletNFTsService.requestNFTs(networkName, myAddress)
 			const isUpdating = data.state === WALLET_NFT_STATE.isUpdating
 			const isPartial = data.state === WALLET_NFT_STATE.Partial
@@ -85,11 +88,9 @@ export function useMyNFTs(filters: UseMyNFTsFilters) {
 
 			return data
 		},
-		{
-			enabled: Boolean(partialData) && Boolean(myAddress),
-			retry: true,
-		}
-	)
+		enabled: Boolean(partialData) && Boolean(myAddress),
+		retry: true,
+	})
 
 	const data = useMemo(() => fullData ?? partialData, [fullData, partialData])
 

@@ -1,5 +1,4 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
@@ -7,7 +6,7 @@ import { ModalCloseIcon } from 'assets/icons/modal'
 
 import { Button, Modal } from 'components/ui'
 
-import { FormProvider, useForm } from 'react-hook-form'
+import { FormProvider, Resolver, useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { ModalLayoutContainer } from 'components/layout'
 
@@ -37,12 +36,10 @@ export interface BuyTicketModalPropsState {
 const BuyTicketModal = NiceModal.create(() => {
 	const modal = useModal()
 
-	const { t } = useTranslation(['common', 'raffle-listings'])
-
 
 	const formMethods = useForm<BuyTicketModalPropsState>({
 		mode: 'all',
-		resolver: yupResolver(RaffleBuyTicketSchema),
+		resolver: yupResolver(RaffleBuyTicketSchema) as unknown as Resolver<BuyTicketModalPropsState>,
 		defaultValues: {
 			ticketNumber: '',
 		},
@@ -71,7 +68,7 @@ const BuyTicketModal = NiceModal.create(() => {
 				<ModalLayoutContainer>
 					<ModalContent>
 						<ModalHeader>
-							<div>{t('raffle-listings:buy-ticket-modal.title')}</div>
+							<div>{""}</div>
 							<ModalCloseButton onClick={modal.remove}>
 								<ModalCloseIcon />
 							</ModalCloseButton>
@@ -85,26 +82,24 @@ const BuyTicketModal = NiceModal.create(() => {
 										</div>
 										<div>
 											<Title>
-												{t('raffle-listings:buy-ticket-modal.selecting-amount-of-tickets')}
+												{"Selecting amount of tickets"}
 											</Title>
 											<Subtitle>
-												{t(
-													'raffle-listings:buy-ticket-modal.feel-free-to-add-amount-of-tickets'
-												)}
+												{"Feel free to add amount of tickets you want"}
 											</Subtitle>
 										</div>
 									</div>
 									<div className='flex mt-3 flex-col'>
 										<TextInputField
-											label={t('raffle-listings:buy-ticket-modal:ticket-number')}
+											label={"Amount of tickets"}
 											id='ticketNumber'
 											{...register('ticketNumber')}
 											fieldError={
 												errors.ticketNumber &&
-												t(`common:errors.${errors.ticketNumber.message}`)
+												errors.ticketNumber.message
 											}
 											error={!!errors.ticketNumber}
-											placeholder={t('raffle-listings:buy-ticket-modal:enter-amount')}
+											placeholder={"Enter amount"}
 										/>
 									</div>
 
@@ -115,7 +110,7 @@ const BuyTicketModal = NiceModal.create(() => {
 											fullWidth
 											type='submit'
 										>
-											{t('raffle-listings:buy-ticket-modal.preview-purchase')}
+											{"Preview Purchase"}
 										</Button>
 									</ModalActions>
 								</ModalBody>

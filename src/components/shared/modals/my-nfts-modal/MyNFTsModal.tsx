@@ -1,7 +1,5 @@
 import React, { useState } from 'react'
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
-import { isEmpty } from 'lodash'
-import { useTranslation } from 'next-i18next/pages'
 
 import { ModalCloseIcon } from 'assets/icons/modal'
 import {
@@ -48,8 +46,8 @@ export interface MyNFTsModalProps {
 
 export const MyNFTsModal = NiceModal.create(
 	({
-		title,
-		addNFTsButtonLabel,
+		title = 'My NFTs',
+		addNFTsButtonLabel = 'Add NFTs to Trade',
 		selectedNFTs: defaultSelectedNFTs = [],
 		inViewMode = false,
 	}: MyNFTsModalProps) => {
@@ -58,16 +56,14 @@ export const MyNFTsModal = NiceModal.create(
 			MultiSelectInputOption[]
 		>([])
 
-		const { t } = useTranslation(['common', 'trade', 'raffle'])
-
 		const sortOptions: SelectOption[] = [
 			{
 				value: NFTS_SORT_VALUE.ASCENDING,
-				label: t('common:select-NFTs.a-to-z'),
+				label: "A to Z",
 			},
 			{
 				value: NFTS_SORT_VALUE.DESCENDING,
-				label: t('common:select-NFTs.z-to-a'),
+				label: "Z to A",
 			},
 		]
 
@@ -91,7 +87,7 @@ export const MyNFTsModal = NiceModal.create(
 
 		const { data: verifiedCollections } = useVerifiedCollections()
 
-		const { selectedNFTs, addSelectedNFT, removeSelectedNFT } =
+		const { selectedNFTs = [], addSelectedNFT, removeSelectedNFT } =
 			useSelectedNFTs(defaultSelectedNFTs)
 
 		React.useEffect(() => {
@@ -150,7 +146,7 @@ export const MyNFTsModal = NiceModal.create(
 									<div className='flex min-h-[50px] gap-3 md:pr-2.5'>
 										<PickerSearchContainer>
 											<SearchInput
-												placeholder={t('common:select-NFTs.search')}
+												placeholder={"Search"}
 												onChange={e => setSearchName(e.target.value)}
 												value={searchName}
 											/>
@@ -170,7 +166,7 @@ export const MyNFTsModal = NiceModal.create(
 												<DropdownMultiselect
 													dropdownReferenceElement={dropdownRefElement}
 													label='Collections'
-													placeholder={t('common:select-NFTs.type-here-to-search')}
+													placeholder={"Type here to search..."}
 													value={selectedCollections}
 													onChange={collections => setSelectedCollections(collections)}
 													options={ownedCollections.map(
@@ -213,9 +209,9 @@ export const MyNFTsModal = NiceModal.create(
 										</div>
 									</div>
 
-									{partiallyLoading || (fullyLoading && isEmpty(ownedNFTs)) ? (
+									{partiallyLoading || (fullyLoading && !ownedNFTs?.length) ? (
 										<div className='flex flex-1 items-center justify-center'>
-											<Loader loadingText={t('common:loading')} />
+											<Loader loadingText={"loading..."} />
 										</div>
 									) : (
 										<div className='flex gap-[34px] overflow-[initial] md:mt-9 md:overflow-auto'>
@@ -300,9 +296,3 @@ export const MyNFTsModal = NiceModal.create(
 	}
 )
 
-MyNFTsModal.defaultProps = {
-	title: 'My NFTs',
-	addNFTsButtonLabel: 'Add NFTs to Trade',
-	selectedNFTs: [],
-	inViewMode: false,
-}

@@ -6,7 +6,6 @@ import Modal from 'components/ui/modal/Modal'
 import MultiSelectAccordionInput, {
 	MultiSelectAccordionInputOption,
 } from 'components/ui/multi-select-accordion-input/MultiSelectAccordionInput'
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { SupportedCollectionGetResponse } from 'services/api/supportedCollectionsService'
 import { FilterIconButton } from 'components/listings-filters'
@@ -48,8 +47,6 @@ const TradeListingsFilterModal = NiceModal.create(
 		verifiedCollections,
 	}: TradeListingsFilterModalProps) => {
 		const modal = useModal()
-
-		const { t } = useTranslation(['common', 'trade-listings'])
 
 		const [viewType, setViewType] = React.useState<VIEW_TYPES>(VIEW_TYPES.MAIN)
 
@@ -108,9 +105,9 @@ const TradeListingsFilterModal = NiceModal.create(
 									dropdownStyle={{ flex: 1, maxHeight: '400px' }}
 									value={statuses}
 									onChange={v => setStatuses(v)}
-									accordionTitle={t('trade-listings:filters:status-label')}
+									accordionTitle={"Status"}
 									options={statusOptions}
-									placeholder={t('trade-listings:filters:search-status-placeholder')}
+									placeholder={"Search status..."}
 								/>
 							</FiltersContainer>
 						)}
@@ -121,16 +118,14 @@ const TradeListingsFilterModal = NiceModal.create(
 									dropdownStyle={{ flex: 1, maxHeight: '400px' }}
 									value={collections}
 									onChange={v => setCollections(v)}
-									accordionTitle={t('trade-listings:filters:collections-label')}
+									accordionTitle={"Collections"}
 									options={(verifiedCollections ?? [])?.map(
 										({ collectionAddress, collectionName }) => ({
 											label: collectionName,
 											value: collectionAddress,
 										})
 									)}
-									placeholder={t(
-										'trade-listings:filters:search-collections-placeholder'
-									)}
+									placeholder={"Search collections..."}
 								/>
 							</FiltersContainer>
 						)}
@@ -141,16 +136,14 @@ const TradeListingsFilterModal = NiceModal.create(
 									dropdownStyle={{ flex: 1, maxHeight: '400px' }}
 									value={lookingForCollections}
 									onChange={v => setLookingForCollections(v)}
-									accordionTitle={t('trade-listings:filters:looking-for-label')}
+									accordionTitle={"Looking for"}
 									options={(verifiedCollections ?? [])?.map(
 										({ collectionAddress, collectionName }) => ({
 											label: collectionName,
 											value: collectionAddress,
 										})
 									)}
-									placeholder={t(
-										'trade-listings:filters:search-looking-for-placeholder'
-									)}
+									placeholder={"Search collections..."}
 								/>
 							</FiltersContainer>
 						)}
@@ -168,7 +161,7 @@ const TradeListingsFilterModal = NiceModal.create(
 								modal.hide()
 							}}
 						>
-							{t('common:apply')}
+							{"Apply"}
 						</Button>
 					</ModalBody>
 				</ModalContainer>

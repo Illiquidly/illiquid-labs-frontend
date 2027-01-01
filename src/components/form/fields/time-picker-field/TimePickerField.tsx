@@ -10,13 +10,13 @@ import TimePicker, {
 } from 'components/ui/time-picker/TimePicker'
 import { withForwardRef } from 'hoc'
 import React from 'react'
-import TimePickerRef from 'react-flatpickr'
+import { DateTimePickerHandle as TimePickerRef } from 'react-flatpickr'
 
 export interface TimePickerFieldProps extends TimePickerProps {
 	error?: boolean
 	fieldError?: string
 	iconLeft?: React.ReactNode
-	forwardedRef?: React.RefObject<TimePickerRef>
+	forwardedRef?: React.Ref<TimePickerRef>
 	label: string
 	help?: string
 }
@@ -28,7 +28,7 @@ const TimePickerField = ({
 	help,
 	...props
 }: TimePickerFieldProps) => {
-	const inputRef = React.useRef<TimePickerRef>(null)
+	const inputRef = React.useRef<TimePickerRef | null>(null)
 
 	React.useImperativeHandle(
 		forwardedRef,

@@ -1,4 +1,3 @@
-import numeral from 'numeral'
 import big, { BigSource } from 'big.js'
 
 export const LUNA_MAX_DECIMALS_POINTS = 6
@@ -18,10 +17,12 @@ export const toDecimal = (num: BigSource, decimalPoints = 2): string => {
 
 export const formatDecimal = (num: BigSource) => {
 	const decimalNum = toDecimal(num)
-
 	const [integer, decimal] = decimalNum.split('.')
+	const formattedInteger = new Intl.NumberFormat('en-US', {
+		maximumFractionDigits: 0,
+	}).format(Number(integer))
 
-	return `${numeral(integer).format('0,0')}${decimal ? `.${decimal}` : ''}`
+	return `${formattedInteger}${decimal ? `.${decimal}` : ''}`
 }
 
 export const formatUSTDecimal = (num: BigSource) => `${formatDecimal(num)} UST`

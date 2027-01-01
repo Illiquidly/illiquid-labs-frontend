@@ -15,7 +15,6 @@ import {
 import { CollectionsBoxesIcon, TargetIcon } from 'assets/icons/mixed'
 import { NFT } from 'services/api/walletNFTsService'
 import { TradesResponse } from 'services/api/tradesService'
-import { useTranslation } from 'next-i18next/pages'
 import { WalletStatus, useWallet } from '@terra-money/wallet-kit'
 import { MultiSelectAccordionInputOption } from 'components/ui/multi-select-accordion-input/MultiSelectAccordionInput'
 import useVerifiedCollections from 'hooks/query/useVerifiedCollections'
@@ -63,7 +62,6 @@ function TradeOffers({
 	setCollections,
 	statusOptions,
 }: TradeOffersProps) {
-	const { t } = useTranslation()
 	const wallet = useWallet()
 
 	const { data: verifiedCollections } = useVerifiedCollections()
@@ -77,7 +75,7 @@ function TradeOffers({
 
 	return (
 		<div className='flex flex-col gap-6 pb-12'>
-			<SectionTitle>{t('dashboard:trades:title')}</SectionTitle>
+			<SectionTitle>{"Trades"}</SectionTitle>
 
 			{hasNoTrades ? (
 				<ActivityCard>
@@ -86,19 +84,19 @@ function TradeOffers({
 
 						<div className='max-w-[524px]'>
 							<ActivityCardEmptyTitle>
-								{t('dashboard:trades:no-offers')}
+								{"You don't have any offers yet."}
 								<br />
-								{t('dashboard:trades:make-offer-to-appear')}
+								{"Make an offer on a trade for it to appear here."}
 							</ActivityCardEmptyTitle>
 						</div>
 
 						{isWalletDisconnected ? (
 							<Button onClick={connectWallet} variant='gradient' size='large'>
-								{t('common:connect-wallet')}
+								{"Connect Wallet"}
 							</Button>
 						) : (
 							<LinkButton href={ROUTES.TRADE_LISTINGS} variant='gradient' size='large'>
-								{t('dashboard:trades:explore-listings')}
+								{"Explore Trade Listings"}
 							</LinkButton>
 						)}
 					</ActivityCardEmptyContainer>
@@ -112,7 +110,7 @@ function TradeOffers({
 									icon={<TargetIcon />}
 									title={
 										<AccordionTitle>
-											{t('dashboard:trades:filters:status-label')}
+											{"Status"}
 										</AccordionTitle>
 									}
 								>
@@ -120,7 +118,7 @@ function TradeOffers({
 										<MultiSelectAccordionInput
 											value={statuses}
 											onChange={v => setStatuses(v)}
-											accordionTitle={t('dashboard:trades:filters:status-label')}
+											accordionTitle={"Status"}
 											options={statusOptions}
 										/>
 									</AccordionContentWrapper>
@@ -131,7 +129,7 @@ function TradeOffers({
 									icon={<CollectionsBoxesIcon />}
 									title={
 										<AccordionTitle>
-											{t('dashboard:trades:filters:collections-label')}
+											{"Collections"}
 										</AccordionTitle>
 									}
 								>
@@ -139,18 +137,14 @@ function TradeOffers({
 										<MultiSelectAccordionInput
 											value={collections}
 											onChange={v => setCollections(v)}
-											accordionTitle={t(
-												'dashboard:trades:filters:nft-collections-search-label'
-											)}
+											accordionTitle={"NFT Collection"}
 											options={(verifiedCollections ?? [])?.map(
 												({ collectionAddress, collectionName }) => ({
 													label: collectionName,
 													value: collectionAddress,
 												})
 											)}
-											placeholder={t(
-												'dashboard:trades:filters:search-collections-placeholder'
-											)}
+											placeholder={"Search collections..."}
 										/>
 									</AccordionContentWrapper>
 								</Accordion>
@@ -228,9 +222,5 @@ function TradeOffers({
 	)
 }
 
-TradeOffers.defaultProps = {
-	allTrades: undefined,
-	trades: undefined,
-}
 
 export default TradeOffers

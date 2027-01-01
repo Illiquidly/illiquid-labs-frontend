@@ -63,10 +63,5 @@ const Checkbox = (props: CheckboxProps) => {
 	)
 }
 
-Checkbox.defaultProps = {
-	backgroundStyle: undefined,
-	label: undefined,
-	forwardedRef: undefined,
-}
 
 export default withForwardRef<HTMLInputElement, CheckboxProps>(Checkbox)

@@ -1,5 +1,4 @@
 import { withForwardRef } from 'hoc'
-import { uniqueId } from 'lodash'
 import React from 'react'
 import { cn } from 'utils/cn'
 
@@ -20,9 +19,9 @@ const GridSwitch = (props: GridSwitchProps) => {
 
 	const renderBoxes = React.useCallback(
 		(count: number, isChecked) =>
-			Array.from({ length: count }).map(() => (
+			Array.from({ length: count }).map((_, index) => (
 				<div
-					key={uniqueId('boxes')}
+					key={`${isChecked ? 'checked' : 'idle'}-${count}-${index}`}
 					className={cn(
 						'flex-1 rounded-[1.58px] w-full h-full',
 						isChecked ? 'bg-white' : 'bg-dark100'
@@ -83,8 +82,5 @@ const GridSwitch = (props: GridSwitchProps) => {
 	)
 }
 
-GridSwitch.defaultProps = {
-	forwardedRef: undefined,
-}
 
 export default withForwardRef<HTMLInputElement, GridSwitchProps>(GridSwitch)

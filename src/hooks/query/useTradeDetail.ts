@@ -14,12 +14,10 @@ export default function useTradeDetail(
 ) {
 	const networkName = getNetworkName()
 
-	return useQuery(
-		[TRADE, tradeId, networkName],
-		async () => TradesService.getTrade(networkName, tradeId as string),
-		{
-			retry: true,
-			...options,
-		}
-	)
+	return useQuery({
+		queryKey: [TRADE, tradeId, networkName],
+		queryFn: async () => TradesService.getTrade(networkName, tradeId as string),
+		retry: true,
+		...options,
+	})
 }

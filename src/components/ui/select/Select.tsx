@@ -1,14 +1,11 @@
 import React from 'react'
 
-/* eslint-disable no-param-reassign */
-import { ModifierPhases } from '@popperjs/core'
-
-import { noop, omit } from 'lodash'
-import { usePopper } from 'react-popper'
 import { useOnClickOutside } from 'hooks/react/useOnClickOutside'
+import { useAnchoredDropdown } from 'hooks/react/useAnchoredDropdown'
 import { AccordionChevronDownIcon } from 'assets/icons/mixed'
 import { cn } from 'utils/cn'
 import { Button } from '../button'
+import { noop } from 'utils/js/noop'
 
 export type SelectOption = {
 	label: string
@@ -25,27 +22,6 @@ export interface SelectInputProps {
 	dropdownReferenceElement?: HTMLDivElement | null
 }
 
-const popperModifiers = [
-	{
-		name: 'sameWidth',
-		enabled: true,
-		phase: 'beforeWrite' as ModifierPhases,
-		requires: ['computeStyles'],
-		fn({ state }) {
-			state.styles.popper.minWidth = `${state.rects.reference.width}px`
-		},
-		effect({ state }) {
-			state.elements.popper.style.minWidth = `${state.elements.reference.offsetWidth}px`
-		},
-	},
-	{
-		name: 'offset',
-		options: {
-			offset: () => [0, 6],
-		},
-	},
-]
-
 const Select = (props: SelectInputProps) => {
 	const {
 		value = [],
@@ -55,26 +31,20 @@ const Select = (props: SelectInputProps) => {
 		dismissOnOutsideClick = true,
 		dropdownReferenceElement,
 		...inputProps
-	} = omit(props, ['children'])
+	} = props
 
 	const [isDropdownOpen, setIsDropDownOpen] = React.useState(
 		inputProps.disabled ? false : defaultOpen
 	)
 	const [referenceElement, setReferenceElement] =
 		React.useState<HTMLButtonElement | null>(null)
-	const [popperElement, setPopperElement] =
+	const [dropdownElement, setDropdownElement] =
 		React.useState<HTMLDivElement | null>(null)
 
 	const containerRef = React.useRef<HTMLDivElement>(null)
-
-	const modifiers = React.useMemo(() => popperModifiers, [])
-
-	const { styles, attributes } = usePopper(
+	const dropdownStyle = useAnchoredDropdown(
 		dropdownReferenceElement ?? referenceElement,
-		popperElement,
-		{
-			modifiers,
-		}
+		dropdownElement
 	)
 
 	const handleDropdown = () => {
@@ -111,11 +81,7 @@ const Select = (props: SelectInputProps) => {
 				</div>
 			</Button>
 			{isDropdownOpen && (
-				<div
-					ref={setPopperElement}
-					style={{ ...styles.popper, zIndex: 3000 }}
-					{...attributes.popper}
-				>
+				<div ref={setDropdownElement} style={dropdownStyle}>
 					<div className='z-dropdown flex flex-col overflow-hidden bg-dark100 max-h-[208px] border border-dark500 rounded-button'>
 						<div className='overflow-y-auto'>
 							{options.map(({ value: inputValue, label }) => {
@@ -141,10 +107,6 @@ const Select = (props: SelectInputProps) => {
 			)}
 		</div>
 	)
-}
-
-Select.defaultProps = {
-	dropdownReferenceElement: undefined,
 }
 
 export default Select

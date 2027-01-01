@@ -7,14 +7,13 @@ import { getChainId } from 'utils/blockchain/terraUtils'
 export default function useSupportedCurrencies() {
 	const chainId = getChainId()
 
-	const { data: supportedCurrencies } = useQuery(
-		[SUPPORTED_CURRENCIES, chainId],
-		async () => SupportedCurrenciesService.getSupportedCurrencies(chainId),
-		{
-			enabled: Boolean(chainId),
-			retry: 5,
-		}
-	)
+	const { data: supportedCurrencies } = useQuery({
+		queryKey: [SUPPORTED_CURRENCIES, chainId],
+		queryFn: async () =>
+			SupportedCurrenciesService.getSupportedCurrencies(chainId),
+		enabled: Boolean(chainId),
+		retry: 5,
+	})
 
 	return supportedCurrencies
 }

@@ -11,8 +11,6 @@ import {
 	Button,
 	OverflowTip,
 } from 'components/ui'
-import moment from 'moment'
-import { useTranslation } from 'next-i18next/pages'
 import {
 	CounterTrade,
 	CounterTradesService,
@@ -54,7 +52,7 @@ import {
 	ViewCounterOfferModalProps,
 } from './modals/view-counter-offer-modal'
 import WithdrawCancelledCounterModal from './modals/withdraw-cancelled-counter-modal/WithdrawCancelledCounterModal'
-import { asStringArray } from 'utils/js/asStringArray'
+import { fromNow } from 'utils/js/date'
 
 interface CounterOffersTableProps {
 	trade?: Trade
@@ -62,7 +60,7 @@ interface CounterOffersTableProps {
 	excludeTopBorder?: boolean
 }
 function CounterOffersTable({
-	excludeTopBorder,
+	excludeTopBorder = false,
 	trade,
 	refetchTrade,
 }: CounterOffersTableProps) {
@@ -225,14 +223,7 @@ function CounterOffersTable({
 
 		await updateCounterTrade(counterTrade)
 	}
-
-	const { t } = useTranslation(['common', 'trade-listings'])
-	const columns: Array<string> = asStringArray(t(
-		'trade-listings:counter-offers.table.columns',
-		{
-			returnObjects: true,
-		}
-	))
+	const columns: Array<string> = ["User","NFTs","Tokens","Status","Date"]
 
 	const myAddress = useAddress()
 	const isMyTrade = trade?.tradeInfo?.owner === myAddress
@@ -244,7 +235,7 @@ function CounterOffersTable({
 	const viewCounterTrade = async (counterTrade: CounterTrade) => {
 		await NiceModal.show(ViewCounterOfferModal, {
 			counterTrade,
-			title: t('trade-listings:view-counter-offer-modal.title'),
+			title: "Counter Offer",
 		} as ViewCounterOfferModalProps)
 	}
 
@@ -351,7 +342,7 @@ function CounterOffersTable({
 								</TableBodyRowCell>
 								<TableBodyRowCell>
 									<div className='flex min-w-[100px] justify-start'>
-										{moment(counterTradeInfo?.additionalInfo?.time).fromNow()}
+										{fromNow(counterTradeInfo?.additionalInfo?.time)}
 									</div>
 								</TableBodyRowCell>
 
@@ -378,7 +369,7 @@ function CounterOffersTable({
 														variant='primary'
 														onClick={() => handleApprove(counterTrade)}
 													>
-														{t('trade-listings:counter-offers.table.approve')}
+														{"Approve"}
 													</Button>
 
 													<Button
@@ -386,7 +377,7 @@ function CounterOffersTable({
 														variant='secondary'
 														fullWidth
 													>
-														{t('trade-listings:counter-offers.table.deny')}
+														{"Deny"}
 													</Button>
 												</>
 											)}
@@ -401,7 +392,7 @@ function CounterOffersTable({
 												counterTrade?.tradeInfo?.state
 											) && (
 												<Button onClick={async () => withdrawCounterTrade(counterTrade)}>
-													{t('common:withdraw')}
+													{"Withdraw"}
 												</Button>
 											)}
 
@@ -412,7 +403,7 @@ function CounterOffersTable({
 											isMyCounterTrade &&
 											[TRADE_STATE.Published].includes(counterTrade?.tradeInfo?.state) && (
 												<Button onClick={async () => cancelCounterTrade(counterTrade)}>
-													{t('common:remove')}
+													{"Remove"}
 												</Button>
 											)}
 
@@ -422,7 +413,7 @@ function CounterOffersTable({
 											[TRADE_STATE.Accepted].includes(counterTrade?.tradeInfo?.state) &&
 											!counterTrade?.tradeInfo?.assetsWithdrawn && (
 												<Button onClick={() => withdrawAccepted(counterTrade)}>
-													{t('common:withdraw')}
+													{"Withdraw"}
 												</Button>
 											)}
 
@@ -432,7 +423,7 @@ function CounterOffersTable({
 											![TRADE_STATE.Accepted].includes(tradeInfo?.state as TRADE_STATE) &&
 											[TRADE_STATE.Created].includes(counterTrade?.tradeInfo?.state) && (
 												<Button onClick={async () => confirmCounter(counterTrade)}>
-													{t('common:publish')}
+													{"Publish"}
 												</Button>
 											)}
 									</div>
@@ -450,7 +441,7 @@ function CounterOffersTable({
 						variant='dark'
 						onClick={loadMore}
 					>
-						{t('common:show-more')}
+						{"Show more"}
 					</Button>
 				)}
 			</div>
@@ -458,9 +449,5 @@ function CounterOffersTable({
 	)
 }
 
-CounterOffersTable.defaultProps = {
-	trade: undefined,
-	excludeTopBorder: false,
-}
 
 export default CounterOffersTable

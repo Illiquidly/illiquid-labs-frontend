@@ -1,6 +1,5 @@
 import { MouseEvent } from 'react'
 import NiceModal from '@ebay/nice-modal-react'
-import { useTranslation } from 'next-i18next/pages'
 import { FieldValues, useFormContext } from 'react-hook-form'
 
 import TradeAssetImage from 'assets/images/TradeAsset'
@@ -28,14 +27,41 @@ export interface SelectNFTsFormValues extends FieldValues {
 	selectedNFTs: NFT[]
 }
 
-/** Translation namespaces used by trade, loan, and raffle create flows. */
-export type CreateListingTranslationNamespace = 'trade' | 'loan' | 'raffle'
+/** Create-listing flows that share the NFT selection step. */
+export type CreateListingType = 'trade' | 'loan' | 'raffle'
+
+const SELECT_NFTS_COPY = {
+	trade: {
+		question: 'Which NFTs are you looking to trade',
+		addInstruction: 'Add them here by clicking below',
+		selectNfts: 'Select NFTs',
+		selectedNfts: "Selected NFT's",
+		selectedNftsDescription:
+			'These items will be included in the trade listing',
+	},
+	loan: {
+		question: 'Which NFTs are you looking to provide as collateral',
+		addInstruction: 'Add them here by clicking below',
+		selectNfts: 'Select NFTs',
+		selectedNfts: "Selected NFT's",
+		selectedNftsDescription:
+			'These items will be included in the loan listing',
+	},
+	raffle: {
+		question: 'Which NFTs are you looking to raffle',
+		addInstruction: 'Add them here by clicking below',
+		selectNfts: 'Select NFTs',
+		selectedNfts: "Selected NFT's",
+		selectedNftsDescription:
+			'These items will be included in the raffle listing',
+	},
+} as const
 
 /** Props for the shared create-listing NFT selection step. */
 export interface SelectNFTsProps {
 	goNextStep: () => void
 	goBackStep: () => void
-	translationNamespace: CreateListingTranslationNamespace
+	listingType: CreateListingType
 	addNFTsButtonLabel: string
 }
 
@@ -44,13 +70,13 @@ interface ListOfSelectedNFTsProps extends SelectNFTsProps {}
 const ListOfSelectedNFTs = ({
 	goBackStep,
 	goNextStep,
-	translationNamespace,
+	listingType,
 	addNFTsButtonLabel,
 }: ListOfSelectedNFTsProps) => {
 	const { setValue, getValues, watch } = useFormContext<SelectNFTsFormValues>()
-	const { t } = useTranslation(['common', translationNamespace])
 	const selectedCoverNFT = watch('coverNFT') || getValues('selectedNFTs')[0]
 	const selectedNFTs = getValues('selectedNFTs')
+	const copy = SELECT_NFTS_COPY[listingType]
 
 	const handleSelectMore = async (e: MouseEvent<HTMLButtonElement>) => {
 		e.preventDefault()
@@ -58,8 +84,8 @@ const ListOfSelectedNFTs = ({
 		const [, NFTs] = await asyncAction<NFT[]>(
 			NiceModal.show(MyNFTsModal, {
 				selectedNFTs,
-				title: t('common:my-nfts'),
-				addNFTsButtonLabel: t(addNFTsButtonLabel),
+				title: 'My NFTs',
+				addNFTsButtonLabel,
 			} as MyNFTsModalProps)
 		)
 
@@ -78,13 +104,15 @@ const ListOfSelectedNFTs = ({
 				<ListOfSelectedNFTsHeader>
 					<div>
 						<SelectNFTsContentCardTitle className='text-left'>
-							{t(`${translationNamespace}:select-NFTs.selected-nfts`)}
+							{copy.selectedNfts}
 							<ContentCardTitleChip>
-								{t('common:nft', { count: selectedNFTs.length })}
+								{Number(selectedNFTs.length) === 1
+									? `${selectedNFTs.length} NFT`
+									: `${selectedNFTs.length} NFTs`}
 							</ContentCardTitleChip>
 						</SelectNFTsContentCardTitle>
 						<SelectNFTsContentCardSubtitle className='text-left'>
-							{t(`${translationNamespace}:select-NFTs.selected-nfts-description`)}
+							{copy.selectedNftsDescription}
 						</SelectNFTsContentCardSubtitle>
 					</div>
 					<Button
@@ -92,7 +120,7 @@ const ListOfSelectedNFTs = ({
 						variant='dark'
 						onClick={handleSelectMore}
 					>
-						{t('common:buttons.select-more')}
+						Select More
 					</Button>
 				</ListOfSelectedNFTsHeader>
 				<SelectNFTsCardsContainer>
@@ -124,24 +152,24 @@ const ListOfSelectedNFTs = ({
 }
 
 interface SelectNFTsEmptyProps {
-	translationNamespace: CreateListingTranslationNamespace
+	listingType: CreateListingType
 	addNFTsButtonLabel: string
 }
 
 const SelectNFTsEmpty = ({
-	translationNamespace,
+	listingType,
 	addNFTsButtonLabel,
 }: SelectNFTsEmptyProps) => {
-	const { t } = useTranslation(['common', translationNamespace])
 	const { setValue, getValues } = useFormContext<SelectNFTsFormValues>()
+	const copy = SELECT_NFTS_COPY[listingType]
 
 	const handleSelectNFTs = async (e: MouseEvent<HTMLButtonElement>) => {
 		e.preventDefault()
 		const [, NFTs] = await asyncAction<NFT[]>(
 			NiceModal.show(MyNFTsModal, {
 				selectedNFTs: getValues('selectedNFTs'),
-				title: t('common:my-nfts'),
-				addNFTsButtonLabel: t(addNFTsButtonLabel),
+				title: 'My NFTs',
+				addNFTsButtonLabel,
 			} as MyNFTsModalProps)
 		)
 
@@ -161,13 +189,11 @@ const SelectNFTsEmpty = ({
 			</AssetImageContainer>
 
 			<div className='mb-0.5'>
-				<SelectNFTsContentCardTitle>
-					{t(`${translationNamespace}:select-NFTs.question`)}
-				</SelectNFTsContentCardTitle>
+				<SelectNFTsContentCardTitle>{copy.question}</SelectNFTsContentCardTitle>
 			</div>
 			<div className='mb-4'>
 				<SelectNFTsContentCardSubtitle>
-					{t(`${translationNamespace}:select-NFTs.add-instruction`)}
+					{copy.addInstruction}
 				</SelectNFTsContentCardSubtitle>
 			</div>
 
@@ -178,7 +204,7 @@ const SelectNFTsEmpty = ({
 				variant='gradient'
 			>
 				<span className='text-sm font-medium text-gray900'>
-					{t(`${translationNamespace}:select-NFTs.select-nfts`)}
+					{copy.selectNfts}
 				</span>
 			</Button>
 		</SelectNFTsContentCard>
@@ -189,7 +215,7 @@ const SelectNFTsEmpty = ({
 export const SelectNFTs = ({
 	goNextStep,
 	goBackStep,
-	translationNamespace,
+	listingType,
 	addNFTsButtonLabel,
 }: SelectNFTsProps) => {
 	const { watch } = useFormContext<SelectNFTsFormValues>()
@@ -198,7 +224,7 @@ export const SelectNFTs = ({
 	if (watchSelectedNFTs.length === 0) {
 		return (
 			<SelectNFTsEmpty
-				translationNamespace={translationNamespace}
+				listingType={listingType}
 				addNFTsButtonLabel={addNFTsButtonLabel}
 			/>
 		)
@@ -208,7 +234,7 @@ export const SelectNFTs = ({
 		<ListOfSelectedNFTs
 			goBackStep={goBackStep}
 			goNextStep={goNextStep}
-			translationNamespace={translationNamespace}
+			listingType={listingType}
 			addNFTsButtonLabel={addNFTsButtonLabel}
 		/>
 	)

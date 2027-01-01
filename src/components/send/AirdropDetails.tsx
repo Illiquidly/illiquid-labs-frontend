@@ -1,5 +1,4 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 import { useFormContext } from 'react-hook-form'
 import { mapWithConcurrency } from 'utils/js/mapWithConcurrency'
 import {
@@ -39,7 +38,6 @@ import {
 import { SelectedNFTs, SelectNFTsEmpty } from './SelectNFTs'
 
 const AirdropDetailsSelector = () => {
-	const { t } = useTranslation(['common', 'send'])
 	const { register, setValue, getValues } = useFormContext<SendFormStepsProps>()
 	const isMobile = useIsMobile()
 
@@ -54,11 +52,11 @@ const AirdropDetailsSelector = () => {
 					>
 						<RadioWrapper>
 							<RadioCard value={AIRDROP_TYPE.CSV}>
-								<RadioCardText>{t('send:airdrop-details.option-1')}</RadioCardText>
+								<RadioCardText>{"Upload a CSV file"}</RadioCardText>
 							</RadioCard>
 
 							<RadioCard value={AIRDROP_TYPE.PARTICIPANTS}>
-								<RadioCardText>{t('send:airdrop-details.option-2')}</RadioCardText>
+								<RadioCardText>{"Choose NFT’s and recipients"}</RadioCardText>
 							</RadioCard>
 						</RadioWrapper>
 					</RadioInputGroupProvider>
@@ -67,13 +65,13 @@ const AirdropDetailsSelector = () => {
 				<If.Else>
 					<RadioCardSelector
 						value={AIRDROP_TYPE.CSV}
-						title={t('send:airdrop-details.option-1')}
+						title={"Upload a CSV file"}
 						Image={<AirdropFolderImg />}
 						{...register('airdropType')}
 					/>
 					<RadioCardSelector
 						value={AIRDROP_TYPE.PARTICIPANTS}
-						title={t('send:airdrop-details.option-2')}
+						title={"Choose NFT’s and recipients"}
 						Image={<AirdropRecipientsImage />}
 						{...register('airdropType')}
 					/>
@@ -84,7 +82,6 @@ const AirdropDetailsSelector = () => {
 }
 
 const AirdropDetailsForm = () => {
-	const { t } = useTranslation(['common', 'send'])
 
 	const {
 		watch,
@@ -146,7 +143,7 @@ const AirdropDetailsForm = () => {
 			return [
 				{
 					file: csvFile,
-					errors: [{ message: t('common:csv-is-empty'), code: 400 }],
+					errors: [{ message: 'CSV contains no values', code: 400 }],
 				},
 			]
 		}
@@ -159,7 +156,7 @@ const AirdropDetailsForm = () => {
 			return [
 				{
 					file: csvFile,
-					errors: [{ message: t('common:csv-contains-invalid-fields'), code: 400 }],
+					errors: [{ message: 'CSV contains invalid fields.', code: 400 }],
 				},
 			]
 		}
@@ -175,7 +172,7 @@ const AirdropDetailsForm = () => {
 				{
 					file: csvFile,
 					errors: [
-						{ message: t('common:csv-contains-invalid-addresses'), code: 400 },
+						{ message: 'CSV contains invalid addresses', code: 400 },
 					],
 				},
 			]
@@ -186,20 +183,20 @@ const AirdropDetailsForm = () => {
 
 	return (
 		<FormWrapper>
-			<ContentCardTitle>{t('send:airdrop-details.question-2')}</ContentCardTitle>
+			<ContentCardTitle>{"What happens next?"}</ContentCardTitle>
 			<ContentCardSubtitle>
-				{t(`send:airdrop-details.answer-${airdropType}`)}
+				{airdropType === 'csv' ? 'Simply upload a CSV file with all of the correct information and we’ll take care of the rest. Download the sample file below if you need help knowing how to format the CSV file.' : 'We’ll take you through everything in the Wizard. Choose the NFT in your wallet you want to include in the airdrop and then enter the wallet addresses that you want to send the NFT to.'}
 			</ContentCardSubtitle>
 			{airdropType === AIRDROP_TYPE.CSV && (
 				<div>
 					<div className='flex mt-5'>
 						<LinkButton href={ROUTES.SENDER_CSV_TEMPLATE} variant='secondary'>
-							{t('common:download-csv-template-file')}
+							{"Download a template CSV file"}
 						</LinkButton>
 					</div>
 
 					<div className='mt-7'>
-						<ContentCardTitle>{t('common:upload-csv-file')}</ContentCardTitle>
+						<ContentCardTitle>{"Upload CSV file"}</ContentCardTitle>
 					</div>
 
 					{watch('selectedNFTs').length ? (
@@ -226,11 +223,11 @@ const AirdropDetailsForm = () => {
 										<UploadIcon />
 									</UploadCircle>
 									<div className='flex flex-col items-center gap-2'>
-										<UploadLabel>{t('common:upload-label')}</UploadLabel>
-										<UploadMaxSize>{t('common:max-csv-file-size-label')}</UploadMaxSize>
+										<UploadLabel>{"Click or drag a file to upload"}</UploadLabel>
+										<UploadMaxSize>{"CSV (max. 5MB)"}</UploadMaxSize>
 										{errors.selectedNFTs?.message && (
 											<div className='text-sm text-error100'>
-												{t(`common:errors.${errors.selectedNFTs?.message}`)}
+												{errors.selectedNFTs?.message}
 											</div>
 										)}
 									</div>
@@ -263,7 +260,6 @@ export const AirdropDetails = ({ goNextStep, goBackStep }: Props) => {
 		watch,
 		formState: { isValid },
 	} = useFormContext<SendFormStepsProps>()
-	const { t } = useTranslation(['send'])
 	const airdropType = watch('airdropType', undefined)
 
 	return (
@@ -271,9 +267,9 @@ export const AirdropDetails = ({ goNextStep, goBackStep }: Props) => {
 			<ContentCard>
 				{!airdropType ? (
 					<>
-						<ContentCardTitle>{t('send:airdrop-details.question')}</ContentCardTitle>
+						<ContentCardTitle>{"What do you want to do?"}</ContentCardTitle>
 						<ContentCardSubtitle>
-							{t('send:airdrop-details.instructions')}
+							{"You can upload a CSV of NFT ID’s and wallet addresses, or you can use our Airdrop Wizard to enter the information here."}
 						</ContentCardSubtitle>
 						<AirdropDetailsSelector />
 					</>

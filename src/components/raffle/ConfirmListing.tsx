@@ -5,16 +5,13 @@ import { Button } from 'components/ui/button'
 import { Chip } from 'components/ui/chip'
 import { CopyField } from 'components/shared'
 import { NFTCard } from 'components/shared/nft-card'
-import { useTranslation } from 'next-i18next/pages'
 import { Dispatch, ReactNode, SetStateAction } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { noop } from 'lodash'
 
-import { TwitterShareButton } from 'react-share'
+import { XShareButton } from 'react-share'
 import { NavigationFooter } from 'components/shared/navigation-footer'
 import { RaffleFormStepsProps } from 'types/raffle'
 import { CREATE_RAFFLE_LISTING_FORM_STEPS } from 'constants/steps'
-import moment from 'moment'
 import { TicketOutlineIcon } from 'assets/icons/20ptOutline'
 import {
 	ContentCard,
@@ -29,6 +26,8 @@ import {
 	SuccessMessage,
 	SuccessTitle,
 } from './ConfirmListing.styled'
+import { noop } from 'utils/js/noop'
+import { combineDateAndTime } from 'utils/js/date'
 
 interface StepHeaderProps {
 	children: ReactNode
@@ -45,18 +44,16 @@ interface Props {
 }
 
 const StepHeader = ({ children, onEditClick }: StepHeaderProps) => {
-	const { t } = useTranslation(['common'])
 
 	return (
 		<div className='flex justify-between items-baseline'>
 			{children}
-			<EditButton onClick={onEditClick}>{t('common:edit')}</EditButton>
+			<EditButton onClick={onEditClick}>{"Edit"}</EditButton>
 		</div>
 	)
 }
 
 const SuccessScreen = ({ setStep }: SuccessScreenProps) => {
-	const { t } = useTranslation(['common', 'raffle'])
 	const { reset, watch, getValues } = useFormContext<RaffleFormStepsProps>()
 	const raffleDetailsUrl = getValues('raffleDetailsUrl')
 
@@ -65,9 +62,9 @@ const SuccessScreen = ({ setStep }: SuccessScreenProps) => {
 			<ContentCard className='px-3 pt-4 pb-8 sm:pt-6 sm:pb-10'>
 				<div className='m-auto flex items-center flex-col max-w-[314px]'>
 					<ConfirmListingSuccessImage />
-					<SuccessTitle>{t('raffle:confirm-listing.congratulations')}</SuccessTitle>
+					<SuccessTitle>{"Congratulations!"}</SuccessTitle>
 					<SuccessMessage>
-						{t('raffle:confirm-listing.congratulations-message')}
+						{"Your Raffle has been successfully created!"}
 					</SuccessMessage>
 					<div className='flex justify-center gap-3'>
 						<Button
@@ -77,29 +74,29 @@ const SuccessScreen = ({ setStep }: SuccessScreenProps) => {
 								setStep(CREATE_RAFFLE_LISTING_FORM_STEPS.SELECT_NFTS)
 							}}
 						>
-							{t('common:create-another')}
+							{"Create Another"}
 						</Button>
-						<TwitterShareButton
-							title={t('common:checkout-my-raffle')}
+						<XShareButton
+							text={"Checkout my raffle on Illiquid Labs"}
 							url={raffleDetailsUrl}
 						>
 							<Button onClick={e => e.preventDefault()} variant='dark'>
 								<div className='pr-2'>
 									<TwitterIcon fill='#F9FAFB' />
 								</div>
-								{t('common:tweet')}
+								{"Tweet"}
 							</Button>
-						</TwitterShareButton>
+						</XShareButton>
 					</div>
 				</div>
 			</ContentCard>
 			<ContentCard className='px-4 pt-4 pb-7 sm:px-6 sm:pt-6 sm:pb-9 flex flex-col gap-9'>
 				<div>
-					<SuccessLabel>{t('raffle:confirm-listing.your-listing-url')}</SuccessLabel>
+					<SuccessLabel>{"Your Raffle URL"}</SuccessLabel>
 					<CopyField data={`${watch('raffleDetailsUrl')}`} />
 				</div>
 				<div>
-					<SuccessLabel>{t('raffle:confirm-listing.transaction-id')}</SuccessLabel>
+					<SuccessLabel>{"Transaction ID"}</SuccessLabel>
 					<CopyField data={`${watch('terraFinderUrl')}`} />
 				</div>
 			</ContentCard>
@@ -112,7 +109,6 @@ export const ConfirmListing = ({
 	setStep,
 	canGoToNextStep,
 }: Props) => {
-	const { t } = useTranslation(['common', 'raffle'])
 	const { getValues, setValue, watch, handleSubmit } =
 		useFormContext<RaffleFormStepsProps>()
 
@@ -135,10 +131,10 @@ export const ConfirmListing = ({
 				<If.Else>
 					<ContentCard>
 						<ContentCardTitle>
-							{t('raffle:confirm-listing.title-message')}
+							{"Confirm Raffle"}
 						</ContentCardTitle>
 						<ContentCardSubtitle>
-							{t('raffle:confirm-listing.instruction')}
+							{"Review the details below and make any adjustments"}
 						</ContentCardSubtitle>
 
 						{/* WHAT YOU ARE RAFFLING */}
@@ -149,8 +145,8 @@ export const ConfirmListing = ({
 								}
 							>
 								<StepTitle>
-									{t('raffle:confirm-listing.what-are-you-raffling')}
-									<span>{t('common:nft', { count: selectedNFTs.length })}</span>
+									{"What you’re raffling"}
+									<span>{(Number(selectedNFTs.length) === 1 ? `${selectedNFTs.length} NFT` : `${selectedNFTs.length} NFTs`)}</span>
 								</StepTitle>
 							</StepHeader>
 
@@ -181,16 +177,12 @@ export const ConfirmListing = ({
 								}
 							>
 								<StepTitle>
-									{t('raffle:confirm-listing.raffle-end-time-and-start-time')}
+									{"Raffle end date and end time"}
 								</StepTitle>
 							</StepHeader>
 							<div className='pb-6 w-fit'>
 								<Chip isViewMode>
-									{moment(
-										`${moment(endDate).format('YYYY-MM-DD')} ${moment(endTime).format(
-											'HH:mm'
-										)}`
-									).toLocaleString()}
+									{combineDateAndTime(endDate, endTime).toLocaleString()}
 								</Chip>
 							</div>
 						</div>
@@ -202,7 +194,7 @@ export const ConfirmListing = ({
 								}
 							>
 								<StepTitle>
-									{t('raffle:confirm-listing.raffle-ticket-supply-label')}
+									{"Ticket supply"}
 								</StepTitle>
 							</StepHeader>
 							<div className='pb-6 w-fit'>
@@ -220,7 +212,7 @@ export const ConfirmListing = ({
 								}
 							>
 								<StepTitle>
-									{t('raffle:confirm-listing.raffle-ticket-price-label')}
+									{"Ticket price"}
 								</StepTitle>
 							</StepHeader>
 							<div className='pb-6 w-fit'>
@@ -238,14 +230,14 @@ export const ConfirmListing = ({
 									setStep(CREATE_RAFFLE_LISTING_FORM_STEPS.RAFFLE_DETAILS)
 								}
 							>
-								<StepTitle>{t('raffle:confirm-listing.comments')}</StepTitle>
+								<StepTitle>{"Comments"}</StepTitle>
 							</StepHeader>
 							<div className='pb-6 w-fit'>
 								{comment ? (
 									<Chip isViewMode>{`"${comment}"`}</Chip>
 								) : (
 									<NoContent>
-										{t('raffle:confirm-listing.no-content-comments')}
+										{"No comments specified"}
 									</NoContent>
 								)}
 							</div>

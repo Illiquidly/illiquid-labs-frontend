@@ -1,4 +1,4 @@
-import { RequestQueryBuilder } from '@nestjsx/crud-request'
+import { CrudQueryBuilder } from 'utils/api/crudQuery'
 import { axios } from 'services/axios'
 import { APIGetAllResponse, NetworkName } from 'types'
 import { APIPagination } from 'types/common'
@@ -45,7 +45,7 @@ export class TradeNotificationsService {
 		pagination?: APIPagination,
 		sort: 'ASC' | 'DESC' = 'DESC'
 	): Promise<TradeNotificationsResponse> {
-		const queryBuilder = RequestQueryBuilder.create()
+		const queryBuilder = CrudQueryBuilder.create()
 
 		queryBuilder.setFilter({
 			field: 'network',

@@ -60,8 +60,5 @@ const Tab = React.forwardRef<HTMLInputElement, TabProps>((props, ref) => {
 	)
 })
 
-Tab.defaultProps = {
-	inputGroup: undefined,
-}
 
 export default withRadioInputGroup(Tab)

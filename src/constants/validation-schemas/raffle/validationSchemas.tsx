@@ -16,16 +16,16 @@ export const RaffleDetailsStepSchema = yup.object().shape({
 		.transform((value: string, originalValue: string) =>
 			originalValue.trim() === '' ? null : value
 		)
-		.typeError('raffle-form-steps-ticket-price-must-be-number')
-		.positive('raffle-form-steps-ticket-price-must-be-positive'),
+		.typeError("Token amount must be a number")
+		.positive("Token amount must be a positive number"),
 	ticketSupply: yup
 		.number()
-		.integer('raffle-form-steps-ticket-supply-must-be-integer')
+		.integer("Ticket supply must be an integer")
 		.transform((value: string, originalValue: string) =>
 			originalValue.trim() === '' ? null : value
 		)
-		.typeError('raffle-form-steps-ticket-supply-must-be-number')
-		.positive('raffle-form-steps-ticket-supply-must-be-positive'),
+		.typeError("Ticket supply must be a number")
+		.positive("Ticket supply must be a positive number"),
 })
 
 export const RaffleBuyTicketSchema = yup.object().shape({
@@ -34,6 +34,6 @@ export const RaffleBuyTicketSchema = yup.object().shape({
 		.transform((value: string, originalValue: string) =>
 			originalValue.trim() === '' ? null : value
 		)
-		.typeError('raffle-form-steps-ticket-number-must-be-number')
+		.typeError("Ticket number must be a number")
 		.positive('raffle-form-steps-ticket-number-must-be-positive'),
 })

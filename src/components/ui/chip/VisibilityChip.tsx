@@ -18,7 +18,7 @@ export const VisibilityChip = ({
 	icon,
 	leftText,
 	rightText,
-	isViewMode,
+	isViewMode = true,
 }: Props) => {
 	return (
 		<div className='flex [&>div:first-of-type]:rounded-tr-none [&>div:first-of-type]:rounded-br-none [&>div:last-of-type]:rounded-tl-none [&>div:last-of-type]:rounded-bl-none [&>div:last-of-type]:-ml-px [&>div:last-of-type]:break-all [&>div:last-of-type]:shrink max-sm:[&>div:last-of-type]:ml-0.5'>
@@ -38,7 +38,3 @@ export const VisibilityChip = ({
 	)
 }
 
-VisibilityChip.defaultProps = {
-	icon: undefined,
-	isViewMode: true,
-}

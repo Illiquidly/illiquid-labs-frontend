@@ -16,7 +16,7 @@ const RemoveModal = NiceModal.create(({ raffleId }: RemoveModalProps) => {
 
 	return (
 		<RemoveListingModal
-			translationNamespace='raffle-listings'
+			listingType='raffle-listings'
 			onRemove={onRemove}
 		/>
 	)

@@ -1,5 +1,4 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
@@ -30,8 +29,6 @@ const SubmitLoanOfferSuccessModal = NiceModal.create(
 	({ loan }: SubmitLoanOfferSuccessModalProps) => {
 		const modal = useModal()
 
-		const { t } = useTranslation(['common', 'loan-listings'])
-
 
 		const router = useRouter()
 
@@ -41,7 +38,7 @@ const SubmitLoanOfferSuccessModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{t('loan-listings:submit-loan-offer-success-modal.title')}
+								{"Submit counter offer"}
 								<ModalCloseButton onClick={modal.remove}>
 								<ModalCloseIcon />
 							</ModalCloseButton>
@@ -53,12 +50,10 @@ const SubmitLoanOfferSuccessModal = NiceModal.create(
 									</div>
 									<div>
 										<Title>
-											{t('loan-listings:submit-loan-offer-success-modal.question', {
-												username: getShortText(loan?.borrower ?? '', 8),
-											})}
+											{`You’ve successfully sent ${getShortText(loan?.borrower ?? '', 8)} your offer!`}
 										</Title>
 										<Subtitle>
-											{t('loan-listings:submit-loan-offer-success-modal.note')}
+											{"We’ve sent them a message, so hang tight as they take a look."}
 										</Subtitle>
 									</div>
 								</div>
@@ -72,7 +67,7 @@ const SubmitLoanOfferSuccessModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{t('loan-listings:submit-loan-offer-success-modal.view-all-listings')}
+										{"View All Listings"}
 									</Button>
 									<Button
 										variant='gradient'
@@ -84,7 +79,7 @@ const SubmitLoanOfferSuccessModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{t('loan-listings:submit-loan-offer-success-modal.go-to-listing')}
+										{"Go To Listing"}
 									</Button>
 								</div>
 							</ModalBody>

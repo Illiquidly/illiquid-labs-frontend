@@ -113,8 +113,5 @@ const Pagination: React.FC<PaginationProps> = ({
 	)
 }
 
-Pagination.defaultProps = {
-	pageCount: 1,
-}
 
 export default Pagination

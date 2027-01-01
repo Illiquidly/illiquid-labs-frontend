@@ -4,7 +4,6 @@ import {
 	CollectionsBoxesIcon,
 } from 'assets/icons/mixed'
 import { Checkbox } from 'components/ui/checkbox'
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { FilterIconButton } from 'components/listings-filters'
 
@@ -37,14 +36,13 @@ function MainView({
 	onNavigateStatuses,
 	onNavigateCollections,
 }: MainViewProps) {
-	const { t } = useTranslation(['common', 'raffle-listings'])
 
 	return (
 		<>
 			<FiltersContainer>
 				<FilterSection onClick={onNavigateStatuses}>
 					<TargetIcon />
-					<FilterText>{t('raffle-listings:filters:status-label')}</FilterText>
+					<FilterText>{"Status"}</FilterText>
 					<FilterAction>
 						<FilterIconButton className='py-[5.59px] px-[8.30px]'>
 							<FilterArrowRightIcon width='100%' height='100%' />
@@ -53,7 +51,7 @@ function MainView({
 				</FilterSection>
 				<FilterSection onClick={onNavigateCollections}>
 					<CollectionsBoxesIcon />
-					<FilterText>{t('raffle-listings:filters:collections-label')}</FilterText>
+					<FilterText>{"Collections"}</FilterText>
 					<FilterAction>
 						<FilterIconButton className='py-[5.59px] px-[8.30px]'>
 							<FilterArrowRightIcon width='100%' height='100%' />
@@ -68,7 +66,7 @@ function MainView({
 						onChange={e => setMyFavoritesChecked(e.target.checked)}
 						label={
 							<FilterText>
-								{t('raffle-listings:filters:my-favorites-label')}
+								{"My favorites"}
 							</FilterText>
 						}
 					/>
@@ -81,7 +79,7 @@ function MainView({
 						onChange={e => setParticipatedByMeChecked(e.target.checked)}
 						label={
 							<FilterText>
-								{t('raffle-listings:filters:participated-by-me-label')}
+								{"Purchased tickets"}
 							</FilterText>
 						}
 					/>
@@ -93,7 +91,7 @@ function MainView({
 						checked={wonByMeChecked}
 						onChange={e => setWonByMeChecked(e.target.checked)}
 						label={
-							<FilterText>{t('raffle-listings:filters:won-by-me-label')}</FilterText>
+							<FilterText>{"Won by me"}</FilterText>
 						}
 					/>
 					<div className='flex-1' />

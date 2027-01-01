@@ -1,5 +1,4 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 import { useModal } from '@ebay/nice-modal-react'
 
 import { ModalCloseIcon, ModalErrorCircleIcon } from 'assets/icons/modal'
@@ -24,15 +23,44 @@ import {
 	Title,
 } from 'components/listing-modals'
 
-/** Translation namespaces used by listing remove confirmation modals. */
-export type RemoveListingTranslationNamespace =
+/** Listing types that share the remove confirmation modal. */
+export type RemoveListingType =
 	| 'trade-listings'
 	| 'loan-listings'
 	| 'raffle-listings'
 
+const REMOVE_LISTING_COPY = {
+	'trade-listings': {
+		title: 'Remove listing',
+		question: 'Are you sure you’d like to remove this listing?',
+		answer:
+			'This action cannot be undone and you will lose any current counter offers! To proceed with the removal, make a selection below.',
+		radioText: 'Yes, I’m absolutely sure. Please remove my listing!',
+		backToListing: 'Back to Listing',
+		removeListing: 'Remove Listing',
+	},
+	'loan-listings': {
+		title: 'Remove listing',
+		question: 'Are you sure you’d like to remove this listing?',
+		answer:
+			'This action cannot be undone and you will lose any current counter offers! To proceed with the removal, make a selection below.',
+		radioText: 'Yes, I’m absolutely sure. Please remove my listing!',
+		backToListing: 'Back to Listing',
+		removeListing: 'Remove Listing',
+	},
+	'raffle-listings': {
+		title: 'Remove listing',
+		question: 'Are you sure you’d like to remove this listing?',
+		answer: 'To proceed with the removal, make a selection below.',
+		radioText: 'Yes, I’m absolutely sure. Please remove my listing!',
+		backToListing: 'Back to Listing',
+		removeListing: 'Remove Listing',
+	},
+} as const
+
 /** Props for the shared remove-listing confirmation modal. */
 export interface RemoveListingModalProps {
-	translationNamespace: RemoveListingTranslationNamespace
+	listingType: RemoveListingType
 	onRemove: () => void
 }
 
@@ -43,14 +71,14 @@ enum CONFIRM_STATUS_TYPE {
 
 /** Shared confirmation UI for removing a published listing. */
 export const RemoveListingModal = ({
-	translationNamespace,
+	listingType,
 	onRemove,
 }: RemoveListingModalProps) => {
 	const [confirmStatus, setConfirmStatus] = React.useState(
 		CONFIRM_STATUS_TYPE.DEFAULT
 	)
 	const modal = useModal()
-	const { t } = useTranslation(['common', translationNamespace])
+	const copy = REMOVE_LISTING_COPY[listingType]
 
 	return (
 		<Modal isOverHeader isOpen={modal.visible} onCloseModal={modal.remove}>
@@ -58,7 +86,7 @@ export const RemoveListingModal = ({
 				<ModalLayoutContainer>
 					<ModalContent>
 						<ModalHeader>
-							{t(`${translationNamespace}:remove-modal.title`)}
+							{copy.title}
 							<ModalCloseButton onClick={modal.remove}>
 								<ModalCloseIcon />
 							</ModalCloseButton>
@@ -70,12 +98,8 @@ export const RemoveListingModal = ({
 										<ModalErrorCircleIcon />
 									</div>
 									<div className='flex flex-1 flex-col'>
-										<Title>
-											{t(`${translationNamespace}:remove-modal.question`)}
-										</Title>
-										<Subtitle>
-											{t(`${translationNamespace}:remove-modal.answer`)}
-										</Subtitle>
+										<Title>{copy.question}</Title>
+										<Subtitle>{copy.answer}</Subtitle>
 									</div>
 								</div>
 								<RadioInputGroupProvider
@@ -86,14 +110,12 @@ export const RemoveListingModal = ({
 									}
 								>
 									<RadioCard value={CONFIRM_STATUS_TYPE.CONFIRMED}>
-										<RadioText>
-											{t(`${translationNamespace}:remove-modal.radio-text`)}
-										</RadioText>
+										<RadioText>{copy.radioText}</RadioText>
 									</RadioCard>
 								</RadioInputGroupProvider>
 								<ModalActions>
 									<Button variant='secondary' fullWidth onClick={modal.remove}>
-										{t(`${translationNamespace}:remove-modal.back-to-listing`)}
+										{copy.backToListing}
 									</Button>
 									<Button
 										variant='destructive'
@@ -101,7 +123,7 @@ export const RemoveListingModal = ({
 										disabled={confirmStatus === CONFIRM_STATUS_TYPE.DEFAULT}
 										onClick={onRemove}
 									>
-										{t(`${translationNamespace}:remove-modal.remove-listing`)}
+										{copy.removeListing}
 									</Button>
 								</ModalActions>
 							</ModalBodySpaced>

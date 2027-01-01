@@ -1,12 +1,11 @@
-import { useTranslation } from 'next-i18next/pages'
 import IlliquidlyFooterLogo from 'assets/images/IlliquidLabsLogo'
 import * as ROUTES from 'constants/routes'
 import { DiscordIcon, TwitterIcon } from 'assets/icons/mixed'
-import moment from 'moment'
 import { Link } from '../../link'
 import { Button } from '../../ui/button'
 import { cn } from 'utils/cn'
 import { LayoutContainer } from '../layout'
+import { currentYear } from 'utils/js/date'
 
 const lightTextClassName =
 	'font-body text-base font-medium leading-6 text-gray600'
@@ -14,7 +13,6 @@ const linkTextClassName =
 	'font-body text-base font-medium leading-6 hover:cursor-pointer'
 
 function Footer() {
-	const { t } = useTranslation('common')
 
 	return (
 		<div className='mt-auto hidden w-full bg-dark200 pt-12 pb-[34px] md:block'>
@@ -27,7 +25,7 @@ function Footer() {
 							</Link>
 						</div>
 						<div className={cn(lightTextClassName, 'mt-4 mb-10')}>
-							{t('description')}
+							{"The first NFT P2P trading platform and tooling to enter the Cosmos! Trade, Raffle & Collateralise your NFTs to unlock new potential for your collections."}
 						</div>
 
 						<div className='mt-auto flex items-center gap-5'>
@@ -36,7 +34,7 @@ function Footer() {
 								variant='primary'
 								size='small'
 							>
-								<span className='text-sm'>{t('litepaper')}</span>
+								<span className='text-sm'>{"Litepaper"}</span>
 							</Button>
 							<button
 								type='button'
@@ -58,42 +56,42 @@ function Footer() {
 					<div className='flex flex-1 flex-col items-end justify-between'>
 						<div className='mr-4 flex gap-8'>
 							<Link href={ROUTES.DASHBOARD}>
-								<div className={linkTextClassName}>{t('links.dashboard')}</div>
+								<div className={linkTextClassName}>{"Dashboard"}</div>
 							</Link>
 							<Link href={ROUTES.TRADE_LISTINGS}>
-								<div className={linkTextClassName}>{t('links.trade')}</div>
+								<div className={linkTextClassName}>{"Trade"}</div>
 							</Link>
 							<Link href={ROUTES.SEND_TRANSACTIONS}>
-								<div className={linkTextClassName}>{t('links.send')}</div>
+								<div className={linkTextClassName}>{"Send"}</div>
 							</Link>
 							<Link href={ROUTES.LOAN_LISTINGS}>
-								<div className={linkTextClassName}>{t('links.loans')}</div>
+								<div className={linkTextClassName}>{"Loans"}</div>
 							</Link>
 							<Link href={ROUTES.RAFFLE_LISTINGS}>
-								<div className={linkTextClassName}>{t('links.raffles')}</div>
+								<div className={linkTextClassName}>{"Raffles"}</div>
 							</Link>
 							<Link href={ROUTES.MIGRATION}>
-								<div className={linkTextClassName}>{t('links.migrate')}</div>
+								<div className={linkTextClassName}>{"Migrate"}</div>
 							</Link>
 						</div>
 
 						<div className='flex flex-col justify-end text-end'>
-							<div className={lightTextClassName}>{t('audit')}</div>
+							<div className={lightTextClassName}>{"Illiquid Labs tooling is audited for your safety"}</div>
 							<div className={lightTextClassName}>
-								{`${t('click')} `}
+								{`${"Click"} `}
 								<span
 									onClick={() => window.open(ROUTES.AUDIT, '_blank')}
 									className='cursor-pointer text-primary200'
 								>
-									{t('here')}
+									{"here"}
 								</span>
-								{` ${t('to-see-reports')}`}
+								{` ${"to see reports"}`}
 							</div>
 						</div>
 
 						<div className='mb-2 flex'>
 							<div className={lightTextClassName}>
-								{t('trademark', { year: moment().year().toString() })}
+								{`© ${currentYear().toString()} Illiquid Labs`}
 							</div>
 						</div>
 					</div>

@@ -1,4 +1,4 @@
-import { RequestQueryBuilder } from '@nestjsx/crud-request'
+import { CrudQueryBuilder } from 'utils/api/crudQuery'
 import { axios } from 'services/axios'
 import {
 	APIGetAllResponse,
@@ -82,7 +82,7 @@ export class RafflesService {
 		pagination?: APIPagination,
 		sort: 'ASC' | 'DESC' = 'ASC'
 	): Promise<RafflesResponse> {
-		const queryBuilder = RequestQueryBuilder.create()
+		const queryBuilder = CrudQueryBuilder.create()
 
 		queryBuilder.search({
 			$and: [

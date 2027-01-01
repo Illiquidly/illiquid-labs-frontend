@@ -12,20 +12,18 @@ const NAME_SERVICE_CONCURRENCY = 5
 export default function useNameService(addresses: string[]) {
 	const hasAddresses = addresses.length > 0
 
-	const { data: reverseRecords } = useQuery(
-		[NAME_SERVICE_REGISTERED_DOMAINS, addresses],
-		async () => NameServiceContract.reverseRecords(addresses),
-		{
-			enabled: hasAddresses,
-			retry: 5,
-		}
-	)
+	const { data: reverseRecords } = useQuery({
+		queryKey: [NAME_SERVICE_REGISTERED_DOMAINS, addresses],
+		queryFn: async () => NameServiceContract.reverseRecords(addresses),
+		enabled: hasAddresses,
+		retry: 5,
+	})
 
 	const reverseRecordCount = reverseRecords?.records.length ?? 0
 
-	const { data: nameServiceInfo } = useQuery(
-		[NAME_SERVICE_REGISTERED_DOMAIN_INFO, addresses, reverseRecords],
-		async () =>
+	const { data: nameServiceInfo } = useQuery({
+		queryKey: [NAME_SERVICE_REGISTERED_DOMAIN_INFO, addresses, reverseRecords],
+		queryFn: async () =>
 			mapWithConcurrency(
 				reverseRecords?.records ?? [],
 				async record => {
@@ -39,11 +37,9 @@ export default function useNameService(addresses: string[]) {
 				},
 				NAME_SERVICE_CONCURRENCY
 			),
-		{
-			enabled: reverseRecordCount > 0,
-			retry: 5,
-		}
-	)
+		enabled: reverseRecordCount > 0,
+		retry: 5,
+	})
 
 	return nameServiceInfo ?? []
 }

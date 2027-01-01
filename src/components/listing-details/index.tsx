@@ -1,5 +1,5 @@
 import { ButtonHTMLAttributes, ComponentProps, HTMLAttributes } from 'react'
-import { Img } from 'react-image'
+import { FallbackImage as Img } from 'components/ui/fallback-image'
 import TradeIcon from 'assets/icons/mixed/components/TradeIcon'
 import { Button, ButtonTypeVariants } from 'components/ui'
 import {

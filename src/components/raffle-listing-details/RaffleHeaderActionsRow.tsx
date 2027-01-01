@@ -1,8 +1,7 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 
 import { IconButton } from 'components/listing-details'
-import { TwitterShareButton } from 'react-share'
+import { XShareButton } from 'react-share'
 import {
 	DeleteOutlineIcon,
 	PenOutlineIcon,
@@ -11,7 +10,6 @@ import {
 } from 'assets/icons/mixed'
 
 import { useRouter } from 'next/router'
-import { noop } from 'lodash'
 import useAddress from 'hooks/useAddress'
 import { Raffle, RAFFLE_STATE } from 'services/api/rafflesService'
 import { asyncAction } from 'utils/js/asyncAction'
@@ -20,7 +18,6 @@ import { TxBroadcastingModal } from 'components/shared'
 import { RafflesContract } from 'services/blockchain'
 import { useQueryClient } from '@tanstack/react-query'
 import { RAFFLE } from 'constants/useQueryKeys'
-import moment from 'moment'
 import { Button } from 'components/ui'
 import * as ROUTES from 'constants/routes'
 import RemoveModal, {
@@ -28,6 +25,8 @@ import RemoveModal, {
 } from './modals/remove-modal/RemoveModal'
 import RemoveSuccessModal from './modals/remove-success-modal/RemoveSuccessModal'
 import EditModal, { EditModalResult } from './modals/edit-modal/EditModal'
+import { noop } from 'utils/js/noop'
+import { addSeconds, combineDateAndTime, diffSeconds, parseDate } from 'utils/js/date'
 
 interface RaffleHeaderActionsRowProps {
 	raffle?: Raffle
@@ -60,16 +59,13 @@ export const RaffleHeaderActionsRow = ({
 			return
 		}
 
-		const initialEnd = moment(raffleOptions?.raffleStartDate).add(
-			raffleOptions?.raffleDuration ?? 0,
-			'seconds'
-		)
+		const initialEnd = addSeconds(raffleOptions?.raffleStartDate, raffleOptions?.raffleDuration ?? 0)
 
-		const startDate = moment(raffleOptions?.raffleStartDate).toDate()
+		const startDate = (parseDate(raffleOptions?.raffleStartDate) ?? new Date(NaN))
 
 		const initialComment = raffleOptions?.comment ?? ''
-		const initialEndDate = initialEnd.toDate()
-		const initialEndTime = initialEnd.toDate()
+		const initialEndDate = initialEnd
+		const initialEndTime = initialEnd
 		const initialTicketSupply = `${raffleOptions?.maxParticipantNumber ?? 0}`
 
 		const initialTicketPrice = `${
@@ -99,18 +95,15 @@ export const RaffleHeaderActionsRow = ({
 				ticketPriceCurrency = 'Luna',
 			} = result
 
-			const end = moment(
-				`${moment(endDate).format('YYYY-MM-DD')} ${moment(endTime).format('HH:mm')}`
-			)
-
-			const duration = moment.duration(end.diff(startDate))
+			const end = combineDateAndTime(endDate, endTime)
+			const duration = diffSeconds(end, startDate)
 
 			const response = await NiceModal.show(TxBroadcastingModal, {
 				transactionAction: RafflesContract.modifyRaffleListing(
 					raffle.raffleId,
 					{
 						maxParticipantNumber: +(ticketSupply ?? 0),
-						raffleDuration: Math.floor(duration.asSeconds()),
+						raffleDuration: Math.floor(duration),
 						comment,
 					},
 					Number(ticketPrice),
@@ -120,7 +113,7 @@ export const RaffleHeaderActionsRow = ({
 			})
 
 			if (response) {
-				await queryClient.invalidateQueries([RAFFLE])
+				await queryClient.invalidateQueries({ queryKey: [RAFFLE] })
 			}
 		}
 	}
@@ -144,14 +137,12 @@ export const RaffleHeaderActionsRow = ({
 			})
 
 			if (cancelRaffleResponse) {
-				await queryClient.invalidateQueries([RAFFLE])
+				await queryClient.invalidateQueries({ queryKey: [RAFFLE] })
 
 				NiceModal.show(RemoveSuccessModal)
 			}
 		}
 	}
-
-	const { t } = useTranslation(['common', 'raffle-listings'])
 
 	const origin =
 		typeof window !== 'undefined' && window.location.origin
@@ -167,36 +158,33 @@ export const RaffleHeaderActionsRow = ({
 					variant='secondary'
 					startIcon={<ArrowLeftIcon />}
 				>
-					{t('raffle-listings:back-to-listings')}
+					{"Back to Listings"}
 				</Button>
 			</div>
 			{isMyRaffleListing && (
 				<div className='flex gap-1.5 justify-end'>
 					<IconButton disabled={editDisabled} onClick={handleEditClick}>
 						<PenOutlineIcon />
-						<div className='ml-[9px] hidden md:block'>{t('common:edit')}</div>
+						<div className='ml-[9px] hidden md:block'>{"Edit"}</div>
 					</IconButton>
 					<IconButton disabled={removeDisabled} onClick={handleRemoveClick}>
 						<DeleteOutlineIcon />
-						<div className='ml-[9px] hidden md:block'>{t('common:remove')}</div>
+						<div className='ml-[9px] hidden md:block'>{"Remove"}</div>
 					</IconButton>
-					<TwitterShareButton
-						title={t('common:checkout-my-raffle')}
+					<XShareButton
+						text={"Checkout my raffle on Illiquid Labs"}
 						url={`${origin}${router.asPath}`}
 					>
 						<IconButton onClick={noop}>
 							<ShareOutlineIcon />
-							<div className='ml-[9px] hidden md:block'>{t('common:share')}</div>
+							<div className='ml-[9px] hidden md:block'>{"Share"}</div>
 						</IconButton>
-					</TwitterShareButton>
+					</XShareButton>
 				</div>
 			)}
 		</div>
 	)
 }
 
-RaffleHeaderActionsRow.defaultProps = {
-	raffle: undefined,
-}
 
 export default RaffleHeaderActionsRow

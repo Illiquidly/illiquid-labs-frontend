@@ -1,5 +1,4 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
@@ -9,7 +8,6 @@ import { Button, Modal } from 'components/ui'
 
 import { ModalLayoutContainer } from 'components/layout'
 import { Raffle } from 'services/api/rafflesService'
-import moment from 'moment'
 import {
 	ModalBody,
 	ModalContainer,
@@ -20,6 +18,7 @@ import {
 	DescriptionCardContent,
 } from './BuyRaffleReviewModal.styled'
 import { ModalCloseButton } from 'components/listing-modals'
+import { addSeconds, formatDate, fromNow, parseDate } from 'utils/js/date'
 
 export interface BuyRaffleReviewModalProps {
 	raffle: Raffle
@@ -30,15 +29,10 @@ const BuyRaffleReviewModal = NiceModal.create(
 	({ raffle, ticketNumber }: BuyRaffleReviewModalProps) => {
 		const modal = useModal()
 
-		const { t } = useTranslation(['common', 'raffle-listings'])
 
+		const endsIn = addSeconds(raffle?.raffleInfo?.raffleOptions?.raffleStartDate, raffle?.raffleInfo?.raffleOptions?.raffleDuration ?? 0)
 
-		const endsIn = moment(raffle?.raffleInfo?.raffleOptions?.raffleStartDate).add(
-			raffle?.raffleInfo?.raffleOptions?.raffleDuration ?? 0,
-			'seconds'
-		)
-
-		const raffleStartDate = moment(
+		const raffleStartDate = parseDate(
 			raffle?.raffleInfo?.raffleOptions?.raffleStartDate
 		)
 
@@ -48,7 +42,7 @@ const BuyRaffleReviewModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{t('raffle-listings:buy-raffle-review-modal.title')}
+								{"Raffle Preview"}
 								<ModalCloseButton onClick={modal.remove}>
 								<ModalCloseIcon />
 							</ModalCloseButton>
@@ -57,38 +51,38 @@ const BuyRaffleReviewModal = NiceModal.create(
 								<div className='flex flex-col gap-3'>
 									<DescriptionCard>
 										<DescriptionCardLabel>
-											{t('raffle-listings:buy-raffle-review-modal.raffle-start-date')}
+											{"Raffle Started"}
 										</DescriptionCardLabel>
 										<DescriptionCardContent>
-											{`${raffleStartDate.format(
+											{`${formatDate(
+												raffleStartDate,
 												'MMMM Do YYYY'
-											)} (${raffleStartDate.fromNow()})`}
+											)} (${fromNow(raffleStartDate)})`}
 										</DescriptionCardContent>
 									</DescriptionCard>
 
 									<DescriptionCard>
 										<DescriptionCardLabel>
-											{t('raffle-listings:buy-raffle-review-modal.raffle-ends-in')}
+											{"Ticket End in"}
 										</DescriptionCardLabel>
-										<DescriptionCardContent>{`${endsIn.format(
+										<DescriptionCardContent>{`${formatDate(
+											endsIn,
 											'MMMM Do YYYY'
-										)} (${endsIn.fromNow()})`}</DescriptionCardContent>
+										)} (${fromNow(endsIn)})`}</DescriptionCardContent>
 									</DescriptionCard>
 
 									<DescriptionCard>
 										<DescriptionCardLabel>
-											{t('raffle-listings:buy-raffle-review-modal.amount-of-tickets')}
+											{"Amount of Tickets"}
 										</DescriptionCardLabel>
 										<DescriptionCardContent>
-											{t('raffle-listings:buy-raffle-review-modal.tickets', {
-												count: ticketNumber,
-											})}
+											{(Number(ticketNumber) === 1 ? `${ticketNumber} Ticket` : `${ticketNumber} Tickets`)}
 										</DescriptionCardContent>
 									</DescriptionCard>
 
 									<DescriptionCard>
 										<DescriptionCardLabel>
-											{t('raffle-listings:buy-raffle-review-modal.ticket-cost')}
+											{"Ticket Cost"}
 										</DescriptionCardLabel>
 										<DescriptionCardContent>
 											{`${
@@ -104,7 +98,7 @@ const BuyRaffleReviewModal = NiceModal.create(
 
 									<DescriptionCard>
 										<DescriptionCardLabel>
-											{t('raffle-listings:buy-raffle-review-modal.total-cost')}
+											{"Total Cost"}
 										</DescriptionCardLabel>
 										<DescriptionCardContent>
 											{`${(
@@ -129,7 +123,7 @@ const BuyRaffleReviewModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{t('raffle-listings:buy-raffle-review-modal.buy-ticket')}
+										{"Buy Ticket"}
 									</Button>
 								</div>
 							</ModalBody>

@@ -31,14 +31,12 @@ export default function usePaginatedListings<T>({
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, resetDeps)
 
-	const { data, isLoading } = useQuery(
-		[...queryKey, page],
-		async () => queryFn(page),
-		{
-			enabled,
-			retry: true,
-		}
-	)
+	const { data, isLoading } = useQuery({
+		queryKey: [...queryKey, page],
+		queryFn: async () => queryFn(page),
+		enabled,
+		retry: true,
+	})
 
 	useEffect(() => {
 		if (!data) {

@@ -2,7 +2,6 @@ import IlliquidlyFooterLogo from 'assets/images/IlliquidLabsLogo'
 import { Link } from 'components/link'
 import * as ROUTES from 'constants/routes'
 import useHeaderActions from 'hooks/useHeaderActions'
-import { useTranslation } from 'next-i18next/pages'
 import {
 	ArrowShapeRightOutlineIcon,
 	DoorArrowRightOutlineIcon,
@@ -50,7 +49,6 @@ function LinkContent({ active, className, style, children }: LinkContentProps) {
 
 function Header() {
 	const headerActions = useHeaderActions()
-	const { t } = useTranslation(['common'])
 	const isTablet = useIsTablet()
 	const [isMenuOpen, setMenuOpen] = React.useState<boolean>(false)
 	const router = useRouter()
@@ -117,15 +115,13 @@ function Header() {
 					</div>
 					<div className='ml-6 hidden items-center justify-start gap-2 md:flex'>
 						{navigationRoutes.map(({ name, route, icon }) => {
-							const isActive = (router.route ?? '')
-								.replace('/[locale]/', '')
-								.startsWith(name)
+							const isActive = (router.route ?? '').startsWith(`/${name}`)
 
 							return (
 								<Link href={route} key={name}>
 									<LinkContent active={isActive}>
 										<div className='font-body text-sm font-semibold leading-6'>
-											{t(`links.${name}`)}
+											{{ dashboard: 'Dashboard', trade: 'Trade', send: 'Send', loans: 'Loans', raffles: 'Raffles', migrate: 'Migrate', notifications: 'Notifications' }[name]}
 										</div>
 										{icon}
 									</LinkContent>
@@ -171,7 +167,7 @@ function Header() {
 										<LinkContent className='h-full w-full px-[25px]'>
 											{icon}
 											<div className='font-body text-sm font-semibold leading-6'>
-												{t(`links.${name}`)}
+												{{ dashboard: 'Dashboard', trade: 'Trade', send: 'Send', loans: 'Loans', raffles: 'Raffles', migrate: 'Migrate', notifications: 'Notifications' }[name]}
 											</div>
 										</LinkContent>
 									</Link>

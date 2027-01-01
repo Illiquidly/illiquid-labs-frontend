@@ -8,7 +8,11 @@ const useAddress = () => {
 	const connectedWallet = useConnectedWallet()
 	const chainId = getChainId()
 
-	return connectedWallet?.addresses[chainId] ?? NO_WALLET
+	if (!connectedWallet?.network) {
+		return NO_WALLET
+	}
+
+	return connectedWallet.addresses[chainId] ?? NO_WALLET
 }
 
 export default useAddress

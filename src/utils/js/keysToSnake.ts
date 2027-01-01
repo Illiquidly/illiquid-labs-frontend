@@ -1,4 +1,4 @@
-import { snakeCase } from 'lodash'
+import { snakeCase } from 'utils/js/collections'
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
 	value === Object(value) && !Array.isArray(value) && typeof value !== 'function'

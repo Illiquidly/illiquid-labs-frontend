@@ -1,5 +1,4 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
@@ -22,8 +21,6 @@ import {
 const RemoveSuccessModal = NiceModal.create(() => {
 	const modal = useModal()
 
-	const { t } = useTranslation(['common', 'raffle-listings'])
-
 	const router = useRouter()
 
 	return (
@@ -32,7 +29,7 @@ const RemoveSuccessModal = NiceModal.create(() => {
 				<ModalLayoutContainer>
 					<ModalContent>
 						<ModalHeader>
-							{t('raffle-listings:remove-modal.title')}
+							{"Remove listing"}
 							<button
 								type='button'
 								className='inline-flex items-center justify-center rounded-[32px] bg-dark500 p-1'
@@ -47,9 +44,9 @@ const RemoveSuccessModal = NiceModal.create(() => {
 									<ModalSuccessCircleIcon />
 								</div>
 								<div>
-									<Title>{t('raffle-listings:remove-modal.removal-successful')}</Title>
+									<Title>{"Your listing has been successfully removed!"}</Title>
 									<Subtitle>
-										{t('raffle-listings:remove-modal.create-listing-suggestion')}
+										{"Feel free to create another listing at any time"}
 									</Subtitle>
 								</div>
 							</div>
@@ -62,7 +59,7 @@ const RemoveSuccessModal = NiceModal.create(() => {
 										modal.remove()
 									}}
 								>
-									{t('raffle-listings:remove-modal.create-new-listing')}
+									{"Create New Listing"}
 								</Button>
 								<Button
 									variant='gradient'
@@ -72,7 +69,7 @@ const RemoveSuccessModal = NiceModal.create(() => {
 										modal.remove()
 									}}
 								>
-									{t('raffle-listings:remove-modal.go-to-dashboard')}
+									{"Go to Dashboard"}
 								</Button>
 							</div>
 						</ModalBody>

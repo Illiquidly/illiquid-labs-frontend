@@ -4,7 +4,7 @@ import {
 	HTMLAttributes,
 	LabelHTMLAttributes,
 } from 'react'
-import { Img } from 'react-image'
+import { FallbackImage as Img } from 'components/ui/fallback-image'
 import { RadioCardText } from 'components/ui/radio/RadioCardInput'
 import { cn } from 'utils/cn'
 

@@ -11,7 +11,6 @@ import {
 	Tabs,
 	Tab,
 } from 'components/ui'
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 
 import { useQuery } from '@tanstack/react-query'
@@ -19,8 +18,6 @@ import NiceModal from '@ebay/nice-modal-react'
 import useAddress from 'hooks/useAddress'
 import { SendTransaction, SenderService } from 'services/api/senderService'
 import { SEND_TRANSACTIONS } from 'constants/useQueryKeys'
-import { first, groupBy, last, omit } from 'lodash'
-import moment from 'moment'
 import {
 	getNetworkName,
 	getTransactionExplorer,
@@ -49,7 +46,8 @@ import {
 	PreviewNFTsSection,
 	TabsSection,
 } from './styled'
-import { asStringArray } from 'utils/js/asStringArray'
+import { first, groupBy, last, omit } from 'utils/js/collections'
+import { fromNow } from 'utils/js/date'
 
 export enum SEND_TYPE_TABS {
 	MULTISENDER = 'MULTISENDER',
@@ -61,13 +59,7 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 	const [sendType, setSendType] = React.useState<SEND_TYPE_TABS>(
 		SEND_TYPE_TABS.ALL
 	)
-	const { t } = useTranslation(['common', 'send-transactions'])
-	const columns: Array<string> = asStringArray(t(
-		'send-transactions:transactions.table.columns',
-		{
-			returnObjects: true,
-		}
-	))
+	const columns: Array<string> = ["Recipient","NFTs","Transaction id","Sent",""]
 
 	const [page, setPage] = React.useState(1)
 	const [infiniteData, setInfiniteData] = React.useState<SendTransaction[]>([])
@@ -77,7 +69,7 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 		await asyncAction<ViewNFTsModalResult>(
 			NiceModal.show(ViewNFTsModal, {
 				nfts,
-				title: t('common:all-nfts'),
+				title: "All NFTs",
 			} as ViewNFTsModalProps)
 		)
 	}
@@ -87,9 +79,9 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 		setPage(1)
 	}, [networkName, sendType])
 
-	const { data: transactions, isLoading } = useQuery(
-		[SEND_TRANSACTIONS, networkName, page, sendType, myAddress],
-		async () =>
+	const { data: transactions, isLoading } = useQuery({
+		queryKey: [SEND_TRANSACTIONS, networkName, page, sendType, myAddress],
+		queryFn: async () =>
 			SenderService.getAllTransactions(
 				networkName,
 				{
@@ -105,11 +97,9 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 					page,
 				}
 			),
-		{
-			enabled: !!myAddress,
-			retry: true,
-		}
-	)
+		enabled: !!myAddress,
+		retry: true,
+	})
 
 	const getUniqueTransferred = React.useCallback((data: SendTransaction[]) => {
 		const parsed = (data ?? []).flatMap(transaction =>
@@ -123,7 +113,7 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 		return Object.values(
 			groupBy(parsed, tx => `${tx.recipient}_${tx.txHash}`)
 		).map(assets => ({
-			...omit(first(assets), 'cw721Token'),
+			...omit(assets[0], 'cw721Token'),
 			sentAssets: assets,
 		}))
 	}, [])
@@ -148,13 +138,13 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 					value={sendType}
 					name='listings'
 				>
-					<Tab value={SEND_TYPE_TABS.ALL}>{t('send-transactions:tabs:all')}</Tab>
+					<Tab value={SEND_TYPE_TABS.ALL}>{"All"}</Tab>
 
 					<Tab value={SEND_TYPE_TABS.MULTISENDER}>
-						{t('send-transactions:tabs:multisender')}
+						{"Multisender"}
 					</Tab>
 					<Tab value={SEND_TYPE_TABS.AIRDROPPER}>
-						{t('send-transactions:tabs:airdropper')}
+						{"Airdropper"}
 					</Tab>
 				</Tabs>
 			</TabsSection>
@@ -230,7 +220,7 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 									<TableBodyRowCell>
 										<div className='capitalize'>
 											<div className='flex min-w-[100px] justify-start'>
-												{moment(transaction.date).fromNow()}
+												{fromNow(transaction.date)}
 											</div>
 										</div>
 									</TableBodyRowCell>
@@ -247,7 +237,7 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 												}
 												variant='secondary'
 											>
-												{t('common:view-transaction')}
+												{"View Transaction"}
 											</Button>
 										</div>
 									</TableBodyRowCell>
@@ -260,7 +250,7 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 				<div className='flex w-full h-[287px] items-center justify-center flex-col bg-dark400 rounded-[20px]'>
 					<EmptyBox />
 					<div className="font-['Inter'] font-medium text-2xl leading-8">
-						{t('send-transactions:no-previous-transactions')}
+						{"No previous transactions."}
 					</div>
 				</div>
 			)}
@@ -272,7 +262,7 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 						variant='dark'
 						onClick={() => setPage(prev => prev + 1)}
 					>
-						{t('common:show-more')}
+						{"Show more"}
 					</Button>
 				)}
 			</div>
@@ -280,8 +270,5 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 	)
 }
 
-SendTransactionsTable.defaultProps = {
-	raffle: undefined,
-}
 
 export default SendTransactionsTable

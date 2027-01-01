@@ -9,18 +9,16 @@ export default function useFavoriteLoans() {
 	const networkName = getNetworkName()
 	const myAddress = useAddress()
 
-	return useQuery(
-		[FAVORITES_LOANS, networkName, myAddress],
-		async () =>
+	return useQuery({
+		queryKey: [FAVORITES_LOANS, networkName, myAddress],
+		queryFn: async () =>
 			FavoriteLoansService.getFavoriteLoans(
 				{ network: networkName },
 				{
 					users: [myAddress],
 				}
 			),
-		{
-			enabled: Boolean(myAddress),
-			retry: true,
-		}
-	)
+		enabled: Boolean(myAddress),
+		retry: true,
+	})
 }

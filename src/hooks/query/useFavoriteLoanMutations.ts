@@ -22,19 +22,15 @@ export default function useFavoriteLoanMutations() {
 			]
 		)
 
-	const { mutate: addFavoriteLoan } = useMutation(
-		FavoriteLoansService.addFavoriteLoan,
-		{
-			onSuccess: updateFavoriteLoanState,
-		}
-	)
+	const { mutate: addFavoriteLoan } = useMutation({
+		mutationFn: FavoriteLoansService.addFavoriteLoan,
+		onSuccess: updateFavoriteLoanState,
+	})
 
-	const { mutate: removeFavoriteLoan } = useMutation(
-		FavoriteLoansService.removeFavoriteLoan,
-		{
-			onSuccess: updateFavoriteLoanState,
-		}
-	)
+	const { mutate: removeFavoriteLoan } = useMutation({
+		mutationFn: FavoriteLoansService.removeFavoriteLoan,
+		onSuccess: updateFavoriteLoanState,
+	})
 
 	const toggleFavoriteLoan = (
 		loanId: string | number,

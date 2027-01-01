@@ -9,17 +9,15 @@ import {
 	OverflowTip,
 	Button,
 } from 'components/ui'
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 
 import { Raffle } from 'services/api/rafflesService'
 import { AvatarIcon, ConfettiIcon } from 'assets/icons/mixed'
-import moment from 'moment'
 import useAddress from 'hooks/useAddress'
 import useNameService from 'hooks/useNameService'
 import { fromIPFSImageURLtoImageURL } from 'utils/blockchain/ipfs'
 import { ImagePlaceholder, NameLabel, NameServiceImage } from './styled'
-import { asStringArray } from 'utils/js/asStringArray'
+import { fromNow } from 'utils/js/date'
 
 interface RaffleParticipantsTableProps {
 	raffle?: Raffle
@@ -27,15 +25,9 @@ interface RaffleParticipantsTableProps {
 }
 function RaffleParticipantsTable({
 	raffle,
-	excludeTopBorder,
+	excludeTopBorder = false,
 }: RaffleParticipantsTableProps) {
-	const { t } = useTranslation(['common', 'raffle-listings'])
-	const columns: Array<string> = asStringArray(t(
-		'raffle-listings:participants.table.columns',
-		{
-			returnObjects: true,
-		}
-	))
+	const columns: Array<string> = ["User","Tickets","Date"]
 
 	const myAddress = useAddress()
 
@@ -109,7 +101,7 @@ function RaffleParticipantsTable({
 
 								<TableBodyRowCell>
 									<div className='flex justify-start min-w-[160px]'>
-										{moment(raffleParticipant?.updatedAt).fromNow()}
+										{fromNow(raffleParticipant?.updatedAt)}
 									</div>
 								</TableBodyRowCell>
 								<TableBodyRowCell>
@@ -119,7 +111,7 @@ function RaffleParticipantsTable({
 												<div className='flex mr-[10px]'>
 													<ConfettiIcon />
 												</div>
-												{t('raffle-listings:raffle-winner')}
+												{"Raffler Winner!"}
 											</Button>
 										)}
 									</div>
@@ -133,9 +125,5 @@ function RaffleParticipantsTable({
 	)
 }
 
-RaffleParticipantsTable.defaultProps = {
-	raffle: undefined,
-	excludeTopBorder: false,
-}
 
 export default RaffleParticipantsTable

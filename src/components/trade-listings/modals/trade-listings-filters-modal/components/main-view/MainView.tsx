@@ -5,7 +5,6 @@ import {
 	LookingForCompassIcon,
 } from 'assets/icons/mixed'
 import { Checkbox } from 'components/ui/checkbox'
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { FilterIconButton } from 'components/listings-filters'
 
@@ -40,14 +39,13 @@ function MainView({
 	onNavigateCollections,
 	onNavigateLookingFor,
 }: MainViewProps) {
-	const { t } = useTranslation(['common', 'trade-listings'])
 
 	return (
 		<>
 			<FiltersContainer>
 				<FilterSection onClick={onNavigateStatuses}>
 					<TargetIcon />
-					<FilterText>{t('trade-listings:filters:status-label')}</FilterText>
+					<FilterText>{"Status"}</FilterText>
 					<FilterAction>
 						<FilterIconButton className='py-[5.59px] px-[8.30px]'>
 							<FilterArrowRightIcon width='100%' height='100%' />
@@ -56,7 +54,7 @@ function MainView({
 				</FilterSection>
 				<FilterSection onClick={onNavigateCollections}>
 					<CollectionsBoxesIcon />
-					<FilterText>{t('trade-listings:filters:collections-label')}</FilterText>
+					<FilterText>{"Collections"}</FilterText>
 					<FilterAction>
 						<FilterIconButton className='py-[5.59px] px-[8.30px]'>
 							<FilterArrowRightIcon width='100%' height='100%' />
@@ -65,7 +63,7 @@ function MainView({
 				</FilterSection>
 				<FilterSection onClick={onNavigateLookingFor}>
 					<LookingForCompassIcon />
-					<FilterText>{t('trade-listings:filters:looking-for-label')}</FilterText>
+					<FilterText>{"Looking for"}</FilterText>
 					<FilterAction>
 						<FilterIconButton className='py-[5.59px] px-[8.30px]'>
 							<FilterArrowRightIcon width='100%' height='100%' />
@@ -79,7 +77,7 @@ function MainView({
 						checked={myFavoritesChecked}
 						onChange={e => setMyFavoritesChecked(e.target.checked)}
 						label={
-							<FilterText>{t('trade-listings:filters:my-favorites-label')}</FilterText>
+							<FilterText>{"My favorites"}</FilterText>
 						}
 					/>
 
@@ -91,7 +89,7 @@ function MainView({
 						onChange={e => setCounteredByMeChecked(e.target.checked)}
 						label={
 							<FilterText>
-								{t('trade-listings:filters:countered-by-me-label')}
+								{"Countered by me"}
 							</FilterText>
 						}
 					/>
@@ -104,7 +102,7 @@ function MainView({
 						onChange={e => setLookingForLiquidAssetsChecked(e.target.checked)}
 						label={
 							<FilterText>
-								{t('trade-listings:filters:looking-for-liquid-assets-label')}
+								{"Looking for liquid assets"}
 							</FilterText>
 						}
 					/>

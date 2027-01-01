@@ -1,0 +1,160 @@
+diff --git a/node_modules/@terra-money/terra-station-mobile/_commonjs/index.js b/node_modules/@terra-money/terra-station-mobile/_commonjs/index.js
+index 16a2ef2..b0ce9d6 100644
+--- a/node_modules/@terra-money/terra-station-mobile/_commonjs/index.js
++++ b/node_modules/@terra-money/terra-station-mobile/_commonjs/index.js
+@@ -35,6 +35,23 @@ const modal_1 = require("./utils/modal");
+ const axios_1 = __importDefault(require("axios"));
+ const browser_check_1 = require("./utils/browser-check");
+ const chainIDs = ["pisco-1", "phoenix-1", "columbus-5"];
++const networkFromChainID = (chainID) => {
++    if (chainID === "pisco-1") {
++        return "testnet";
++    }
++    if (chainID === "columbus-5") {
++        return "classic";
++    }
++    return "mainnet";
++};
++const connectResponse = (chainID, address, name) => ({
++    addresses: {
++        [chainID]: address,
++    },
++    network: networkFromChainID(chainID),
++    name,
++    ledger: false,
++});
+ class TerraStationMobileWallet {
+     constructor() {
+         this._address = null;
+@@ -77,11 +94,7 @@ class TerraStationMobileWallet {
+             const newChainID = chainIDs[Number(payload.params[0].chainId)];
+             if (newAddress !== this._address) {
+                 this._address = newAddress;
+-                this._triggerListener(wallet_interface_1.EventTypes.WalletChange, {
+-                    addresses: {
+-                        [newChainID]: newAddress,
+-                    },
+-                });
++                this._triggerListener(wallet_interface_1.EventTypes.WalletChange, connectResponse(newChainID, newAddress, this.details.name));
+             }
+             if (newChainID !== this._chainID) {
+                 this._chainID = newChainID;
+@@ -119,11 +132,7 @@ class TerraStationMobileWallet {
+     }
+     async connect() {
+         if (this._address && this._chainID) {
+-            return {
+-                addresses: {
+-                    [this._chainID]: this._address,
+-                },
+-            };
++            return connectResponse(this._chainID, this._address, this.details.name);
+         }
+         this._qrcodeModal = new modal_1.TerraWalletconnectQrcodeModal();
+         const connectorOpts = {
+@@ -154,11 +163,7 @@ class TerraStationMobileWallet {
+             this._initEvents();
+             this._address = draftConnector.accounts[0];
+             this._chainID = chainIDs[Number(draftConnector.chainId)];
+-            return {
+-                addresses: {
+-                    [this._chainID]: this._address,
+-                },
+-            };
++            return connectResponse(this._chainID, this._address, this.details.name);
+         }
+         else {
+             const clientId = (0, utils_1.uuid)();
+@@ -196,11 +201,7 @@ class TerraStationMobileWallet {
+                 else {
+                     const address = payload.params[0].accounts[0];
+                     const chainID = chainIDs[Number(payload.params[0].chainId)];
+-                    resolve({
+-                        addresses: {
+-                            [chainID]: address,
+-                        },
+-                    });
++                    resolve(connectResponse(chainID, address, this.details.name));
+                 }
+             });
+         });
+diff --git a/node_modules/@terra-money/terra-station-mobile/index.js b/node_modules/@terra-money/terra-station-mobile/index.js
+index 1ea9c62..e8363e7 100644
+--- a/node_modules/@terra-money/terra-station-mobile/index.js
++++ b/node_modules/@terra-money/terra-station-mobile/index.js
+@@ -7,6 +7,23 @@ import { TerraWalletconnectQrcodeModal } from "./utils/modal";
+ import axios from "axios";
+ import { isMobile } from "./utils/browser-check";
+ const chainIDs = ["pisco-1", "phoenix-1", "columbus-5"];
++const networkFromChainID = (chainID) => {
++    if (chainID === "pisco-1") {
++        return "testnet";
++    }
++    if (chainID === "columbus-5") {
++        return "classic";
++    }
++    return "mainnet";
++};
++const connectResponse = (chainID, address, name) => ({
++    addresses: {
++        [chainID]: address,
++    },
++    network: networkFromChainID(chainID),
++    name,
++    ledger: false,
++});
+ export default class TerraStationMobileWallet {
+     constructor() {
+         this._address = null;
+@@ -49,11 +66,7 @@ export default class TerraStationMobileWallet {
+             const newChainID = chainIDs[Number(payload.params[0].chainId)];
+             if (newAddress !== this._address) {
+                 this._address = newAddress;
+-                this._triggerListener(EventTypes.WalletChange, {
+-                    addresses: {
+-                        [newChainID]: newAddress,
+-                    },
+-                });
++                this._triggerListener(EventTypes.WalletChange, connectResponse(newChainID, newAddress, this.details.name));
+             }
+             if (newChainID !== this._chainID) {
+                 this._chainID = newChainID;
+@@ -91,11 +104,7 @@ export default class TerraStationMobileWallet {
+     }
+     async connect() {
+         if (this._address && this._chainID) {
+-            return {
+-                addresses: {
+-                    [this._chainID]: this._address,
+-                },
+-            };
++            return connectResponse(this._chainID, this._address, this.details.name);
+         }
+         this._qrcodeModal = new TerraWalletconnectQrcodeModal();
+         const connectorOpts = {
+@@ -126,11 +135,7 @@ export default class TerraStationMobileWallet {
+             this._initEvents();
+             this._address = draftConnector.accounts[0];
+             this._chainID = chainIDs[Number(draftConnector.chainId)];
+-            return {
+-                addresses: {
+-                    [this._chainID]: this._address,
+-                },
+-            };
++            return connectResponse(this._chainID, this._address, this.details.name);
+         }
+         else {
+             const clientId = uuid();
+@@ -168,11 +173,7 @@ export default class TerraStationMobileWallet {
+                 else {
+                     const address = payload.params[0].accounts[0];
+                     const chainID = chainIDs[Number(payload.params[0].chainId)];
+-                    resolve({
+-                        addresses: {
+-                            [chainID]: address,
+-                        },
+-                    });
++                    resolve(connectResponse(chainID, address, this.details.name));
+                 }
+             });
+         });

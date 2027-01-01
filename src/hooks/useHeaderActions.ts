@@ -5,7 +5,9 @@ import { ReactNode, useEffect } from 'react'
 /** Publishes the right-side header actions for the current page. */
 export default function useHeaderActions(headerComponent: ReactNode = null) {
 	const queryClient = useQueryClient()
-	const { data } = useQuery([HEADER_ACTIONS], () => headerComponent, {
+	const { data } = useQuery({
+		queryKey: [HEADER_ACTIONS],
+		queryFn: () => headerComponent,
 		initialData: headerComponent,
 		staleTime: Infinity,
 	})

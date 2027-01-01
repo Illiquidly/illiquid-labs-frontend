@@ -1,5 +1,5 @@
-import { noop } from 'lodash'
 import { RefObject, useCallback, useLayoutEffect, useState } from 'react'
+import { noop } from 'utils/js/noop'
 
 type UseIsOverflow = [boolean, () => void]
 

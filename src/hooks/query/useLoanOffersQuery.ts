@@ -1,4 +1,3 @@
-import { isNil } from 'lodash'
 import { LOAN_OFFERS } from 'constants/useQueryKeys'
 import usePaginatedListings from 'hooks/query/usePaginatedListings'
 import { LoanOffer, LoanOffersService } from 'services/api/loansOffersService'
@@ -15,7 +14,7 @@ export default function useLoanOffersQuery(
 
 	return usePaginatedListings<LoanOffer>({
 		queryKey: [LOAN_OFFERS, networkName, borrower, loanId],
-		enabled: !isNil(loanId) && !isNil(borrower),
+		enabled: loanId != null && borrower != null,
 		resetDeps: [networkName, loanId, borrower],
 		queryFn: page =>
 			LoanOffersService.getAllLoanOffers(

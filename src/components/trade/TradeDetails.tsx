@@ -1,5 +1,4 @@
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form'
-import { useTranslation } from 'next-i18next/pages'
 
 import TradeDetailsOpenToOffers from 'assets/images/TradeDetailsOpenToOffers'
 import TradeDetailsSpecifiedCollection from 'assets/images/TradeDetailsSpecifiedCollection'
@@ -30,7 +29,6 @@ import {
 } from './TradeDetails.styled'
 
 const TradeDetailsCollectionSelector = () => {
-	const { t } = useTranslation(['common', 'trade'])
 	const { register, setValue, getValues } = useFormContext<TradeFormStepsProps>()
 	const isMobile = useIsMobile()
 
@@ -47,11 +45,11 @@ const TradeDetailsCollectionSelector = () => {
 					>
 						<RadioWrapper>
 							<RadioCard value={LOOKING_FOR_TYPE.SPECIFIC}>
-								<RadioCardText>{t('trade:trade-details.option-1')}</RadioCardText>
+								<RadioCardText>{"Specify collections & tokens"}</RadioCardText>
 							</RadioCard>
 
 							<RadioCard value={LOOKING_FOR_TYPE.ANY}>
-								<RadioCardText>{t('trade:trade-details.option-2')}</RadioCardText>
+								<RadioCardText>{"Open to any offers"}</RadioCardText>
 							</RadioCard>
 						</RadioWrapper>
 					</RadioInputGroupProvider>
@@ -60,13 +58,13 @@ const TradeDetailsCollectionSelector = () => {
 				<If.Else>
 					<RadioCardSelector
 						value={LOOKING_FOR_TYPE.SPECIFIC}
-						title={t('trade:trade-details.option-1')}
+						title={"Specify collections & tokens"}
 						Image={<TradeDetailsSpecifiedCollection />}
 						{...register('lookingForType')}
 					/>
 					<RadioCardSelector
 						value={LOOKING_FOR_TYPE.ANY}
-						title={t('trade:trade-details.option-2')}
+						title={"Open to any offers"}
 						Image={<TradeDetailsOpenToOffers />}
 						{...register('lookingForType')}
 					/>
@@ -77,7 +75,6 @@ const TradeDetailsCollectionSelector = () => {
 }
 
 const TradeDetailsForm = () => {
-	const { t } = useTranslation(['common', 'trade'])
 	const {
 		register,
 		setValue,
@@ -105,11 +102,11 @@ const TradeDetailsForm = () => {
 			>
 				<RadioWrapper>
 					<RadioCard value={LOOKING_FOR_TYPE.SPECIFIC}>
-						<RadioCardText>{t('trade:trade-details.option-1')}</RadioCardText>
+						<RadioCardText>{"Specify collections & tokens"}</RadioCardText>
 					</RadioCard>
 
 					<RadioCard value={LOOKING_FOR_TYPE.ANY}>
-						<RadioCardText>{t('trade:trade-details.option-2')}</RadioCardText>
+						<RadioCardText>{"Open to any offers"}</RadioCardText>
 					</RadioCard>
 				</RadioWrapper>
 			</RadioInputGroupProvider>
@@ -117,11 +114,11 @@ const TradeDetailsForm = () => {
 			{getValues('lookingForType') === LOOKING_FOR_TYPE.ANY && (
 				<div style={{ paddingTop: '48px' }}>
 					<TextAreaField
-						label={t('trade:trade-details.text-area-label')}
+						label={"Write a comment"}
 						id='comment'
 						style={{ height: '128px' }}
 						{...register('comment')}
-						placeholder={t('trade:trade-details.text-area-placeholder')}
+						placeholder={"Enter text"}
 					/>
 				</div>
 			)}
@@ -130,7 +127,7 @@ const TradeDetailsForm = () => {
 				<>
 					<div style={{ paddingTop: '24px' }}>
 						<FieldLabel htmlFor='collections'>
-							{t('trade:trade-details.collections-label')}
+							{"Collections I'm interested in"}
 						</FieldLabel>
 						<Controller
 							name='collections'
@@ -138,8 +135,8 @@ const TradeDetailsForm = () => {
 							render={({ field: { value, onChange, onBlur } }) => (
 								<MultiSelectInput
 									error={!!errors.collections}
-									placeholder={t('trade:trade-details.collections-placeholder')}
-									dropdownTitle={t('trade:trade-details.nft-name')}
+									placeholder={"Search collections..."}
+									dropdownTitle={"NFT name"}
 									value={value}
 									onBlur={onBlur}
 									onChange={onChange}
@@ -165,24 +162,22 @@ const TradeDetailsForm = () => {
 
 					<div style={{ paddingTop: '8px' }}>
 						<TokenInputField
-							label={t('trade:trade-details.tokens-label')}
+							label={"Tokens I'm interested in"}
 							id='tokenAmount'
 							{...register('tokenAmount')}
 							fieldError={
-								errors.tokenAmount && t(`common:errors.${errors.tokenAmount.message}`)
+								errors.tokenAmount && errors.tokenAmount.message
 							}
 							error={!!errors.tokenAmount}
-							placeholder={t('trade:trade-details.tokens-placeholder', {
-								token: getValues('tokenName'),
-							})}
+							placeholder={`Enter amount for ${getValues('tokenName')}`}
 							tokenName={getValues('tokenName')}
 						/>
 					</div>
 					<TextInputField
-						label={t('trade:trade-details.text-area-label')}
+						label={"Write a comment"}
 						id='comment'
 						{...register('comment')}
-						placeholder={t('trade:trade-details.text-area-placeholder')}
+						placeholder={"Enter text"}
 					/>
 				</>
 			)}
@@ -196,7 +191,6 @@ interface Props {
 }
 
 export const TradeDetails = ({ goNextStep, goBackStep }: Props) => {
-	const { t } = useTranslation(['common', 'trade'])
 	const {
 		getValues,
 		watch,
@@ -208,11 +202,11 @@ export const TradeDetails = ({ goNextStep, goBackStep }: Props) => {
 	return (
 		<ContentCardWrapper>
 			<ContentCard>
-				<ContentCardTitle>{t('trade:trade-details.question')}</ContentCardTitle>
+				<ContentCardTitle>{"What are you looking for?"}</ContentCardTitle>
 				<ContentCardSubtitle>
 					{!watchLookingForType
-						? t('trade:trade-details.instructions')
-						: t('trade:trade-details.instruction-2')}
+						? "Define if you'd like any specific items or if you are open to any offers"
+						: "Select the collections or coins you'd like to receive in an offer"}
 				</ContentCardSubtitle>
 				{!watchLookingForType ? (
 					<TradeDetailsCollectionSelector />

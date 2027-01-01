@@ -1,12 +1,10 @@
-/* eslint-disable no-param-reassign */
-import { ModifierPhases } from '@popperjs/core'
 import { CheckboxCheckedIcon } from 'assets/icons/mixed'
 import InputDismissIcon from 'assets/icons/mixed/components/InputDismissIcon'
-import { noop } from 'lodash'
 import React from 'react'
-import { usePopper } from 'react-popper'
 import { useOnClickOutside } from 'hooks/react/useOnClickOutside'
+import { useAnchoredDropdown } from 'hooks/react/useAnchoredDropdown'
 import { cn } from 'utils/cn'
+import { noop } from 'utils/js/noop'
 
 export type MultiSelectInputOption = {
 	label: string
@@ -41,27 +39,6 @@ export interface MultiSelectDropdownInputContainerProps {
 	disabled?: boolean
 }
 
-const popperModifiers = [
-	{
-		name: 'sameWidth',
-		enabled: true,
-		phase: 'beforeWrite' as ModifierPhases,
-		requires: ['computeStyles'],
-		fn({ state }) {
-			state.styles.popper.minWidth = `${state.rects.reference.width}px`
-		},
-		effect({ state }) {
-			state.elements.popper.style.minWidth = `${state.elements.reference.offsetWidth}px`
-		},
-	},
-	{
-		name: 'offset',
-		options: {
-			offset: () => [0, 6],
-		},
-	},
-]
-
 const MultiSelectDropdownInput = React.forwardRef<
 	HTMLInputElement,
 	Spread<
@@ -89,20 +66,15 @@ const MultiSelectDropdownInput = React.forwardRef<
 	)
 	const [referenceElement, setReferenceElement] =
 		React.useState<HTMLDivElement | null>(null)
-	const [popperElement, setPopperElement] =
+	const [dropdownElement, setDropdownElement] =
 		React.useState<HTMLDivElement | null>(null)
 
 	const inputRef = React.useRef<HTMLInputElement>(null)
 
 	const containerRef = React.useRef<HTMLDivElement>(null)
-
-	const modifiers = React.useMemo(() => popperModifiers, [])
+	const dropdownStyle = useAnchoredDropdown(referenceElement, dropdownElement)
 
 	React.useImperativeHandle(ref, () => inputRef.current as HTMLInputElement)
-
-	const { styles, attributes } = usePopper(referenceElement, popperElement, {
-		modifiers,
-	})
 
 	const filteredOptions = React.useMemo(
 		() => options.filter(o => searchStrategy({ ...o, inputValue: search })),
@@ -124,7 +96,7 @@ const MultiSelectDropdownInput = React.forwardRef<
 
 	const onCheck = (
 		checked,
-		option: { value: string | number; label: string }
+		option: MultiSelectInputOption
 	) => {
 		if (checked) {
 			onChange?.(value.filter(o => o.value !== option.value))
@@ -174,11 +146,7 @@ const MultiSelectDropdownInput = React.forwardRef<
 					)}
 				</div>
 				{isDropdownOpen && (
-					<div
-						ref={setPopperElement}
-						style={{ ...styles.popper, zIndex: 3000 }}
-						{...attributes.popper}
-					>
+					<div ref={setDropdownElement} style={dropdownStyle}>
 						<div className='z-dropdown flex flex-col overflow-hidden bg-dark100 max-h-[208px] border border-dark500 rounded-button'>
 							<div className='overflow-scroll'>
 								{dropdownTitle && (

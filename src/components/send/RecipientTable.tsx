@@ -9,23 +9,18 @@ import {
 	TableHeadRow,
 	TableHeadRowCell,
 } from 'components/ui'
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { NFT } from 'services/api/walletNFTsService'
 import getShortText from 'utils/js/getShortText'
 import useInfiniteData from 'hooks/react/useInfiniteData'
-import { asStringArray } from 'utils/js/asStringArray'
 
 interface RecipientTableProps {
 	nfts: (NFT & { recipient: string })[]
 }
 
 export default function RecipientTable({ nfts }: RecipientTableProps) {
-	const { t } = useTranslation(['send'])
 
-	const columns: Array<string> = asStringArray(t('send:recipients.table.columns', {
-		returnObjects: true,
-	}))
+	const columns: Array<string> = ["Recipient","Collection Address","Token Id"]
 
 	const { data, loadMore, hasMore } = useInfiniteData<
 		NFT & { recipient: string }
@@ -71,7 +66,7 @@ export default function RecipientTable({ nfts }: RecipientTableProps) {
 			</Table>
 			<div className='flex mt-2'>
 				<Button disabled={!hasMore} fullWidth variant='dark' onClick={loadMore}>
-					{t('common:show-more')}
+					{"Show more"}
 				</Button>
 			</div>
 		</div>

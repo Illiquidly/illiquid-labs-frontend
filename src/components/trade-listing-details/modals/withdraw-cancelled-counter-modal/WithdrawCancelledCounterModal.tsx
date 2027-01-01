@@ -1,5 +1,4 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
@@ -30,15 +29,13 @@ const WithdrawCancelledCounterModal = NiceModal.create(
 	({ trade, counterTrade }: WithdrawCancelledCounterModalProps) => {
 		const modal = useModal()
 
-		const { t } = useTranslation(['common', 'trade-listings'])
-
 		return (
 			<Modal isOverHeader isOpen={modal.visible} onCloseModal={modal.remove}>
 				<ModalContainer>
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{t('trade-listings:withdraw-cancelled-counter-modal.title')}
+								{"Offer Denied"}
 								<button
 									type='button'
 									className='inline-flex items-center justify-center rounded-[32px] bg-dark500 p-1'
@@ -54,28 +51,24 @@ const WithdrawCancelledCounterModal = NiceModal.create(
 									</div>
 									<div>
 										<Title>
-											{t('trade-listings:withdraw-cancelled-counter-modal.answer', {
-												username: getShortText(trade.tradeInfo.owner ?? '', 8),
-											})}
+											{`${getShortText(trade.tradeInfo.owner ?? '', 8)} denied your offer!`}
 										</Title>
 										<Subtitle>
-											{t('trade-listings:withdraw-cancelled-counter-modal.note')}
+											{"You can withdraw your offer."}
 										</Subtitle>
 									</div>
 								</div>
 
 								<div className='flex'>
 									<TextAreaField
-										label={t('trade-listings:withdraw-cancelled-counter-modal.comment', {
-											username: getShortText(trade.tradeInfo.owner ?? '', 8),
-										})}
+										label={`${getShortText(trade.tradeInfo.owner ?? '', 8)}'s comment`}
 										id='comment'
 										disabled
 										value={
 											counterTrade?.tradeInfo?.additionalInfo?.traderComment?.comment ?? ''
 										}
 										style={{ height: '128px' }}
-										placeholder={t('trade-listings:deny-counter-offer-modal:enter-text')}
+										placeholder={"Enter text"}
 									/>
 								</div>
 
@@ -87,7 +80,7 @@ const WithdrawCancelledCounterModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{t('trade-listings:withdraw-cancelled-counter-modal.back-to-listing')}
+										{"Back to Listing"}
 									</Button>
 									<Button
 										variant='gradient'
@@ -97,7 +90,7 @@ const WithdrawCancelledCounterModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{t('trade-listings:withdraw-cancelled-counter-modal.withdraw-offer')}
+										{"Withdraw offer"}
 									</Button>
 								</div>
 							</ModalBody>

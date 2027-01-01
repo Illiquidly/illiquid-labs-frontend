@@ -1,5 +1,4 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
@@ -7,7 +6,7 @@ import { ModalCloseIcon } from 'assets/icons/modal'
 
 import { Button, Modal } from 'components/ui'
 
-import { FormProvider, useForm } from 'react-hook-form'
+import { FormProvider, Resolver, useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { TextAreaField, TextInputField, TokenInputField } from 'components/form'
 import { ModalLayoutContainer } from 'components/layout'
@@ -15,7 +14,6 @@ import { ModalLayoutContainer } from 'components/layout'
 import { RaffleDetailsStepSchema } from 'constants/validation-schemas/raffle'
 import { DatePickerField } from 'components/form/fields/date-picker-field'
 import { TimePickerField } from 'components/form/fields/time-picker-field'
-import moment from 'moment'
 import {
 	ModalBody,
 	ModalContainer,
@@ -24,6 +22,7 @@ import {
 	ModalActions,
 } from './EditModal.styled'
 import { ModalCloseButton } from 'components/listing-modals'
+import { addDays, startOfDay } from 'utils/js/date'
 
 export interface EditModalProps {
 	initialComment?: string
@@ -63,12 +62,10 @@ const EditModal = NiceModal.create(
 	}: EditModalProps) => {
 		const modal = useModal()
 
-		const { t } = useTranslation(['common', 'raffle-listings'])
-
 
 		const formMethods = useForm<EditModalPropsState>({
 			mode: 'all',
-			resolver: yupResolver(RaffleDetailsStepSchema),
+			resolver: yupResolver(RaffleDetailsStepSchema) as unknown as Resolver<EditModalPropsState>,
 			defaultValues: {
 				comment: initialComment,
 				endDate: initialEndDate,
@@ -116,7 +113,7 @@ const EditModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{t('raffle-listings:edit-modal.title')}
+								{"Edit listing"}
 								<ModalCloseButton onClick={modal.remove}>
 								<ModalCloseIcon />
 							</ModalCloseButton>
@@ -127,7 +124,7 @@ const EditModal = NiceModal.create(
 										<div className='flex flex-col'>
 											<div className='flex flex-col sm:flex-row gap-0 sm:gap-2'>
 												<DatePickerField
-													label={t('raffle-listings:edit-modal.end-date-label')}
+													label={"End date"}
 													id='endDate'
 													value={getValues('endDate')}
 													onChange={([date]) =>
@@ -135,18 +132,18 @@ const EditModal = NiceModal.create(
 															shouldValidate: true,
 														})
 													}
-													minDate={moment().add('1', 'day').startOf('day').toDate()}
+													minDate={startOfDay(addDays(new Date(), 1))}
 													fieldError={
-														errors.endDate && t(`common:errors.${errors?.endDate?.message}`)
+														errors.endDate && errors?.endDate?.message
 													}
 													error={!!errors.endDate}
-													placeholder={t('raffle-listings:edit-modal.enter-date')}
+													placeholder={"DD/MM/YY"}
 												/>
 
 												<TimePickerField
 													id='endTime'
-													label={t('raffle-listings:edit-modal.end-time-label')}
-													help={t('raffle-listings:edit-modal.end-time-help')}
+													label={"End time"}
+													help={"Time in local timezone"}
 													value={getValues('endTime')}
 													onChange={([date]) =>
 														setValue('endTime', date, {
@@ -154,56 +151,52 @@ const EditModal = NiceModal.create(
 														})
 													}
 													fieldError={
-														errors.endTime && t(`common:errors.${errors?.endTime?.message}`)
+														errors.endTime && errors?.endTime?.message
 													}
 													error={!!errors.endTime}
-													placeholder={t('raffle-listings:edit-modal.enter-time')}
+													placeholder={"Enter time"}
 												/>
 											</div>
 											<div className='flex flex-row sm:flex-col'>
 												<TextInputField
-													label={t('raffle-listings:edit-modal.ticket-supply-label')}
+													label={"Ticket supply"}
 													id='ticketSupply'
 													{...register('ticketSupply')}
 													fieldError={
 														errors.ticketSupply &&
-														t(`common:errors.${errors?.ticketSupply?.message}`)
+														errors?.ticketSupply?.message
 													}
 													error={!!errors.ticketSupply}
-													placeholder={t(
-														'raffle-listings:edit-modal.enter-ticket-placeholder'
-													)}
+													placeholder={"Enter ticket"}
 												/>
 												<TokenInputField
-													label={t('raffle-listings:edit-modal.ticket-price-label')}
+													label={"Ticket price"}
 													id='ticketPrice'
 													{...register('ticketPrice')}
 													fieldError={
 														errors.ticketPrice &&
-														t(`common:errors.${errors.ticketPrice.message}`)
+														errors.ticketPrice.message
 													}
 													error={!!errors.ticketPrice}
-													placeholder={t('raffle-listings:edit-modal.tokens-placeholder', {
-														token: getValues('ticketPriceCurrency'),
-													})}
+													placeholder={`Enter amount of ${getValues('ticketPriceCurrency')} per ticket`}
 													tokenName={getValues('ticketPriceCurrency')}
 												/>
 											</div>
 										</div>
 
 										<TextAreaField
-											label={t('raffle-listings:edit-modal:write-comment')}
+											label={"Write a comment"}
 											id='comment'
 											style={{ height: '128px' }}
 											{...register('comment')}
-											placeholder={t('raffle-listings:edit-modal:write-comment')}
+											placeholder={"Write a comment"}
 										/>
 										<ModalActions>
 											<Button variant='secondary' fullWidth onClick={modal.remove}>
-												{t('raffle-listings:edit-modal.discard-changes')}
+												{"Discard Changes"}
 											</Button>
 											<Button variant='gradient' fullWidth type='submit'>
-												{t('raffle-listings:edit-modal.update-listing')}
+												{"Update Listing"}
 											</Button>
 										</ModalActions>
 									</ModalBody>

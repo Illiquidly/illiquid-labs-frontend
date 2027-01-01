@@ -1,13 +1,17 @@
-import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations'
-import { Redirect } from 'lib/redirect'
+import React from 'react'
 
-export async function getStaticProps({ locale = 'en' }) {
-	return {
-		props: {
-			...(await serverSideTranslations(locale, ['common'])),
-			// Will be passed to the page component as props
-		},
-	}
+import { LayoutContainer, Page } from 'components/layout'
+import { Notifications } from 'components/shared'
+
+export default function Dashboard() {
+
+	return (
+		<Page title={"Illiquid Labs | NFT Infrastructure"}>
+			<LayoutContainer>
+				<div className='flex py-12'>
+					<Notifications fullWidth />
+				</div>
+			</LayoutContainer>
+		</Page>
+	)
 }
-
-export default Redirect

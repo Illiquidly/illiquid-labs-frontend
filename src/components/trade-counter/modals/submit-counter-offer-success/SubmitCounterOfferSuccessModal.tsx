@@ -1,5 +1,4 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
@@ -29,8 +28,6 @@ const SubmitCounterOfferSuccessModal = NiceModal.create(
 	({ trade }: SubmitCounterOfferSuccessModalProps) => {
 		const modal = useModal()
 
-		const { t } = useTranslation(['common', 'trade-listings'])
-
 
 		const router = useRouter()
 
@@ -40,7 +37,7 @@ const SubmitCounterOfferSuccessModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{t('trade-listings:submit-counter-offer-success-modal.title')}
+								{"Submit counter offer"}
 								<ModalCloseButton onClick={modal.remove}>
 								<ModalCloseIcon />
 							</ModalCloseButton>
@@ -52,12 +49,10 @@ const SubmitCounterOfferSuccessModal = NiceModal.create(
 									</div>
 									<div>
 										<Title>
-											{t('trade-listings:submit-counter-offer-success-modal.question', {
-												username: getShortText(trade?.tradeInfo?.owner ?? '', 8),
-											})}
+											{`You’ve successfully sent ${getShortText(trade?.tradeInfo?.owner ?? '', 8)} your offer!`}
 										</Title>
 										<Subtitle>
-											{t('trade-listings:submit-counter-offer-success-modal.note')}
+											{"We’ve sent them a message, so hang tight as they take a look."}
 										</Subtitle>
 									</div>
 								</div>
@@ -71,9 +66,7 @@ const SubmitCounterOfferSuccessModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{t(
-											'trade-listings:submit-counter-offer-success-modal.view-all-listings'
-										)}
+										{"View All Listings"}
 									</Button>
 									<Button
 										variant='gradient'
@@ -85,7 +78,7 @@ const SubmitCounterOfferSuccessModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{t('trade-listings:submit-counter-offer-success-modal.go-to-listing')}
+										{"Go To Listing"}
 									</Button>
 								</div>
 							</ModalBody>

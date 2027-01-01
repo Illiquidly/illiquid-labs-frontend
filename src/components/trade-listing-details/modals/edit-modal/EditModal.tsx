@@ -1,5 +1,4 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
@@ -21,6 +20,7 @@ import {
 	Controller,
 	FormProvider,
 	useFieldArray,
+	Resolver,
 	useForm,
 } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
@@ -71,12 +71,10 @@ const EditModal = NiceModal.create(
 		const { data: verifiedCollections } = useVerifiedCollections()
 		const modal = useModal()
 
-		const { t } = useTranslation(['common', 'trade-listings'])
-
 
 		const formMethods = useForm<EditModalPropsState>({
 			mode: 'all',
-			resolver: yupResolver(TradeDetailsStepSchema),
+			resolver: yupResolver(TradeDetailsStepSchema) as unknown as Resolver<EditModalPropsState>,
 			defaultValues: {
 				lookingForType: (initialLookingFor ?? []).length
 					? LOOKING_FOR_TYPE.SPECIFIC
@@ -130,7 +128,7 @@ const EditModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{t('trade-listings:edit-modal.title')}
+								{"Edit listing"}
 								<ModalCloseButton onClick={modal.remove}>
 								<ModalCloseIcon />
 							</ModalCloseButton>
@@ -148,12 +146,12 @@ const EditModal = NiceModal.create(
 											<div className='flex flex-col gap-4 mb-6'>
 												<RadioCard value={LOOKING_FOR_TYPE.SPECIFIC}>
 													<RadioCardText>
-														{t('trade-listings:edit-modal.specific-collections-tokens')}
+														{"Specific collections & tokens"}
 													</RadioCardText>
 												</RadioCard>
 												<RadioCard value={LOOKING_FOR_TYPE.ANY}>
 													<RadioCardText>
-														{t('trade-listings:edit-modal.open-to-any-offers')}
+														{"Open to any offers"}
 													</RadioCardText>
 												</RadioCard>
 											</div>
@@ -163,7 +161,7 @@ const EditModal = NiceModal.create(
 											<div className='flex flex-col gap-6'>
 												<div className='flex flex-col'>
 													<FieldLabel htmlFor='collections'>
-														{t('trade-listings:edit-modal:interested-in')}
+														{"I'm interested in"}
 													</FieldLabel>
 													<Controller
 														name='collections'
@@ -171,8 +169,8 @@ const EditModal = NiceModal.create(
 														render={({ field: { value, onChange, onBlur } }) => (
 															<MultiSelectInput
 																error={!!errors.collections}
-																placeholder={t('trade-listings:edit-modal:interested-in')}
-																dropdownTitle={t('trade-listings:edit-modal:nft-name')}
+																placeholder={"I'm interested in"}
+																dropdownTitle={"Collection name"}
 																value={value}
 																onBlur={onBlur}
 																onChange={onChange}
@@ -198,38 +196,33 @@ const EditModal = NiceModal.create(
 												</div>
 
 												<TokenInputField
-													label={t('trade-listings:edit-modal:tokens-interested-in')}
+													label={"Tokens I'm interested in"}
 													id='tokenAmount'
 													{...register('tokenAmount')}
 													fieldError={
 														errors.tokenAmount &&
-														t(`common:errors.${errors.tokenAmount.message}`)
+														errors.tokenAmount.message
 													}
 													error={!!errors.tokenAmount}
-													placeholder={t(
-														'trade-listings:edit-modal:enter-amount-placeholder',
-														{
-															tokenName: getValues('tokenName'),
-														}
-													)}
+													placeholder={`Enter amount of ${getValues('tokenName')}`}
 													tokenName={getValues('tokenName')}
 												/>
 											</div>
 										)}
 
 										<TextAreaField
-											label={t('trade-listings:edit-modal:write-comment')}
+											label={"Write a comment"}
 											id='comment'
 											style={{ height: '128px' }}
 											{...register('comment')}
-											placeholder={t('trade-listings:edit-modal:write-comment')}
+											placeholder={"Write a comment"}
 										/>
 										<ModalActions>
 											<Button variant='secondary' fullWidth onClick={modal.remove}>
-												{t('trade-listings:edit-modal.discard-changes')}
+												{"Discard Changes"}
 											</Button>
 											<Button variant='gradient' fullWidth type='submit'>
-												{t('trade-listings:edit-modal.update-listing')}
+												{"Update Listing"}
 											</Button>
 										</ModalActions>
 									</ModalBody>

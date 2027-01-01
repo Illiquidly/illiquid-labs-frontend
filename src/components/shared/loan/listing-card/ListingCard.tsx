@@ -1,8 +1,6 @@
 import { LunaIcon } from 'assets/icons/mixed'
 import { Link } from 'components/link'
 import { Badge } from 'components/ui'
-import { clamp } from 'lodash'
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { LOAN_STATE } from 'services/api/loansService'
 import { NFT } from 'services/api/walletNFTsService'
@@ -17,6 +15,7 @@ import {
 	ListingCardNameRow,
 } from '../../listing-card'
 import LoanStateBadge from './LoanStateBadge'
+import { clamp } from 'utils/js/collections'
 
 interface ListingCardProps extends NFT {
 	liked?: boolean
@@ -38,24 +37,23 @@ interface ListingCardProps extends NFT {
 }
 
 function ListingCard({
-	liked,
-	verified,
+	liked = false,
+	verified = false,
 	nfts,
 	href,
 	onLike,
-	disabled,
+	disabled = false,
 	previewItemsLimit = 4,
-	isSmall,
+	isSmall = false,
 	timeFrame,
 	apr,
 	borrowAmount,
 	state,
-	defaultPercentage,
-	defaultThreshold,
+	defaultPercentage = 0,
+	defaultThreshold = 0,
 	...NFTProps
 }: ListingCardProps) {
-	const { name, collectionName, imageUrl } = NFTProps
-	const { t } = useTranslation(['common', 'loans-listings'])
+	const { name = '', collectionName, imageUrl } = NFTProps
 
 	const handleLikeClick = (event: React.MouseEvent<HTMLDivElement>) => {
 		// disable link when clicking on like icon
@@ -97,7 +95,7 @@ function ListingCard({
 								<div className='ml-1 flex max-h-[18px]'>
 									<OverflowTip>
 										<Badge className='bg-primary200'>
-											{t('common:more-nfts', { count: nfts.length })}
+											{`${nfts.length} NFTs`}
 										</Badge>
 									</OverflowTip>
 								</div>
@@ -110,7 +108,7 @@ function ListingCard({
 							<div className='flex w-full justify-between'>
 								<div className='flex flex-col'>
 									<ListingAttributeName isSmall={isSmall}>
-										{t('loan-listings:borrow')}
+										{"Borrow"}
 									</ListingAttributeName>
 									<ListingAttributeValue isSmall={isSmall}>
 										<OverflowTip>
@@ -123,21 +121,21 @@ function ListingCard({
 								</div>
 								<div className='flex flex-col'>
 									<ListingAttributeName isSmall={isSmall}>
-										{t('loan-listings:earn')}
+										{"Earn"}
 									</ListingAttributeName>
 									<ListingAttributeValue isSmall={isSmall}>
 										<OverflowTip>
-											<div>{t('loan-listings:apr', { apr })}</div>
+											<div>{`${apr}%`}</div>
 										</OverflowTip>
 									</ListingAttributeValue>
 								</div>
 								<div className='flex flex-col'>
 									<ListingAttributeName isSmall={isSmall}>
-										{t('loan-listings:time-frame')}
+										{"Timeframe"}
 									</ListingAttributeName>
 									<ListingAttributeValue isSmall={isSmall}>
 										<OverflowTip>
-											<div>{t('loan-listings:days', { count: timeFrame })}</div>
+											<div>{(Number(timeFrame) === 1 ? `${timeFrame} day` : `${timeFrame} days`)}</div>
 										</OverflowTip>
 									</ListingAttributeValue>
 								</div>
@@ -150,16 +148,5 @@ function ListingCard({
 	)
 }
 
-ListingCard.defaultProps = {
-	liked: false,
-	verified: false,
-	name: '',
-	disabled: false,
-	lookingForItemsLimit: 4,
-	previewItemsLimit: 4,
-	isSmall: false,
-	defaultPercentage: 0,
-	defaultThreshold: 0,
-}
 
 export default ListingCard

@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import useAddress from 'hooks/useAddress'
 import { TradesService } from 'services/api'
@@ -9,13 +8,11 @@ import { TRADE_STATE } from 'services/api/tradesService'
 import { MultiSelectAccordionInputOption } from 'components/ui/multi-select-accordion-input/MultiSelectAccordionInput'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 import TradeOffers from './TradeOffers'
-import { asStringArray } from 'utils/js/asStringArray'
 
 function IncomingTradeOffers() {
 	const networkName = getNetworkName()
 	const [page, setPage] = React.useState(1)
 	const myAddress = useAddress()
-	const { t } = useTranslation(['common', 'dashboard'])
 
 	const [
 		activeStatusLabel,
@@ -24,9 +21,7 @@ function IncomingTradeOffers() {
 		publishedStatusLabel,
 		counteredStatusLabel,
 		acceptedStatusLabel,
-	]: Array<string> = asStringArray(t('dashboard:trades:statuses', {
-		returnObjects: true,
-	}))
+	]: Array<string> = ["Active","Inactive","Cancelled","Published","Countered","Accepted"]
 	const statusOptions = [
 		{
 			label: activeStatusLabel,
@@ -62,9 +57,9 @@ function IncomingTradeOffers() {
 		MultiSelectAccordionInputOption[]
 	>([])
 
-	const { data: allTrades, isFetched: allFetched } = useQuery(
-		[ALL_TRADES, networkName, myAddress],
-		async () =>
+	const { data: allTrades, isFetched: allFetched } = useQuery({
+		queryKey: [ALL_TRADES, networkName, myAddress],
+		queryFn: async () =>
 			TradesService.getAllTrades(
 				networkName,
 				{
@@ -77,19 +72,25 @@ function IncomingTradeOffers() {
 					limit: 1,
 				}
 			),
-		{
-			retry: true,
-		}
-	)
+		retry: true,
+	})
 
 	const {
 		data: trades,
 		isLoading,
 		refetch,
 		isFetched: tradesFetched,
-	} = useQuery(
-		[TRADES, networkName, myAddress, page, statuses, collections, allFetched],
-		async () =>
+	} = useQuery({
+		queryKey: [
+			TRADES,
+			networkName,
+			myAddress,
+			page,
+			statuses,
+			collections,
+			allFetched,
+		],
+		queryFn: async () =>
 			TradesService.getAllTrades(
 				networkName,
 				{
@@ -104,11 +105,9 @@ function IncomingTradeOffers() {
 					limit: 3,
 				}
 			),
-		{
-			enabled: allFetched,
-			retry: true,
-		}
-	)
+		enabled: allFetched,
+		retry: true,
+	})
 
 	return (
 		<TradeOffers

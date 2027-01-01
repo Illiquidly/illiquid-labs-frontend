@@ -1,7 +1,6 @@
 import TradeIcon from 'assets/icons/mixed/components/TradeIcon'
 import { Link } from 'components/link'
 import { Badge } from 'components/ui'
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { TRADE_STATE } from 'services/api/tradesService'
 import { Collection, NFT } from 'services/api/walletNFTsService'
@@ -38,24 +37,23 @@ interface ListingCardProps extends NFT {
 }
 
 function ListingCard({
-	liked,
-	verified,
+	liked = false,
+	verified = false,
 	lookingFor,
 	nfts,
 	href,
 	onLike,
-	disabled,
-	unavailable,
-	unavailableText,
+	disabled = false,
+	unavailable = false,
+	unavailableText = '',
 	lookingForItemsLimit = 3,
 	previewItemsLimit = 4,
-	isPrivate,
+	isPrivate = false,
 	hasLookingFor = true,
 	state,
 	...NFTProps
 }: ListingCardProps) {
-	const { name, collectionName, imageUrl } = NFTProps
-	const { t } = useTranslation('common')
+	const { name = '', collectionName, imageUrl } = NFTProps
 
 	const handleLikeClick = (event: React.MouseEvent<HTMLDivElement>) => {
 		// disable link when clicking on like icon
@@ -96,7 +94,7 @@ function ListingCard({
 							<div className='ml-1 flex max-h-[18px]'>
 								<OverflowTip>
 									<Badge className='bg-primary200'>
-										{t('common:more-nfts', { count: nfts.length })}
+										{`${nfts.length} NFTs`}
 									</Badge>
 								</OverflowTip>
 							</div>
@@ -105,7 +103,7 @@ function ListingCard({
 					</ListingCardMetaRow>
 				</div>
 				<LookingFor
-					lookingFor={lookingFor}
+					lookingFor={lookingFor ?? []}
 					lookingForItemsLimit={lookingForItemsLimit}
 					hasLookingFor={hasLookingFor}
 				/>
@@ -114,18 +112,5 @@ function ListingCard({
 	)
 }
 
-ListingCard.defaultProps = {
-	liked: false,
-	verified: false,
-	name: '',
-	lookingFor: undefined,
-	disabled: false,
-	unavailable: false,
-	unavailableText: '',
-	lookingForItemsLimit: 4,
-	previewItemsLimit: 4,
-	isPrivate: false,
-	hasLookingFor: true,
-}
 
 export default ListingCard

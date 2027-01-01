@@ -1,5 +1,4 @@
 import React from 'react'
-import { useTranslation } from 'next-i18next/pages'
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
@@ -49,8 +48,6 @@ const FundLoanOfferModal = NiceModal.create(
 	({ loan }: FundLoanOfferModalProps) => {
 		const modal = useModal()
 
-		const { t } = useTranslation(['common', 'loan-listings'])
-
 		const [confirmStatus, setConfirmStatus] = React.useState(
 			CONFIRM_STATUS_TYPE.DEFAULT
 		)
@@ -78,7 +75,7 @@ const FundLoanOfferModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{t('loan-listings:fund-loan-modal.title')}
+								{"Fund Loan Listing"}
 								<ModalCloseButton onClick={modal.remove}>
 								<ModalCloseIcon />
 							</ModalCloseButton>
@@ -89,11 +86,9 @@ const FundLoanOfferModal = NiceModal.create(
 										<div className='flex flex-col gap-6'>
 											<div className='flex flex-col'>
 												<Title>
-													{t('loan-listings:fund-loan-modal.question', {
-														username: getShortText(loan?.borrower ?? '', 8),
-													})}
+													{`Are you sure you’d like to fund listing from ${getShortText(loan?.borrower ?? '', 8)} ?`}
 												</Title>
-												<Subtitle>{t('loan-listings:fund-loan-modal.note')}</Subtitle>
+												<Subtitle>{"Feel free to send include a message. How exciting!"}</Subtitle>
 											</div>
 
 											<RadioInputGroupProvider
@@ -105,23 +100,23 @@ const FundLoanOfferModal = NiceModal.create(
 											>
 												<RadioCard value={CONFIRM_STATUS_TYPE.CONFIRMED}>
 													<RadioText>
-														{t('loan-listings:fund-loan-modal.radio-text')}
+														{"Yes, I’m absolutely sure. Fund this listing!"}
 													</RadioText>
 												</RadioCard>
 											</RadioInputGroupProvider>
 
 											<div className='flex flex-col'>
 												<TextAreaField
-													label={t('loan-listings:fund-loan-modal:send-message')}
+													label={"Send Message"}
 													id='comment'
 													style={{ height: '128px' }}
 													{...register('comment')}
-													placeholder={t('loan-listings:fund-loan-modal:enter-text')}
+													placeholder={"Enter text"}
 												/>
 											</div>
 											<div className='flex gap-3 mt-6'>
 												<Button onClick={modal.remove} variant='secondary' fullWidth>
-													{t('loan-listings:fund-loan-modal.back-to-listing')}
+													{"Back to Listing"}
 												</Button>
 												<Button
 													variant='gradient'
@@ -129,7 +124,7 @@ const FundLoanOfferModal = NiceModal.create(
 													fullWidth
 													type='submit'
 												>
-													{t('loan-listings:fund-loan-modal.accept-offer')}
+													{"Fund Loan"}
 												</Button>
 											</div>
 										</div>

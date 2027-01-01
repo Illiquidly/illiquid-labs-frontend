@@ -5,8 +5,6 @@ import { Link } from 'components/link'
 import { RaffleParticipantsTable } from 'components/raffle-listing-details'
 import RaffleStateBadge from 'components/shared/raffle/listing-card/RaffleStateBadge'
 import { Badge, Button, OverflowTip } from 'components/ui'
-import moment from 'moment'
-import { useTranslation } from 'next-i18next/pages'
 import React from 'react'
 import { Raffle, RAFFLE_STATE } from 'services/api/rafflesService'
 import { NFT } from 'services/api/walletNFTsService'
@@ -27,6 +25,7 @@ import {
 	OfferCardSubtitle,
 	OfferCardTitle,
 } from './offer-card'
+import { fromNow, isAfter } from 'utils/js/date'
 
 interface RaffleOfferCardProps extends NFT {
 	isSmall?: boolean
@@ -47,11 +46,11 @@ interface RaffleOfferCardProps extends NFT {
 }
 
 function RaffleOfferCard({
-	verified,
+	verified = false,
 	nfts,
 	href,
-	isSmall,
-	disabled,
+	isSmall = false,
+	disabled = false,
 	previewItemsLimit = 4,
 	ticketPrice,
 	ticketCurrency,
@@ -62,14 +61,13 @@ function RaffleOfferCard({
 	state,
 	...NFTProps
 }: RaffleOfferCardProps) {
-	const { name, collectionName, imageUrl } = NFTProps
-	const { t } = useTranslation(['common', 'raffle-listings'])
+	const { name = '', collectionName, imageUrl } = NFTProps
 	const [showingParticipants, setShowingParticipants] = React.useState(false)
 	const previewNfts = nfts || []
 	const extraPreviewCount = previewNfts.slice(previewItemsLimit).length
 	const hasEmptyImage = imageUrl?.every(img => img === '')
 	const hasMultipleNfts = nfts.length > 1
-	const raffleHasEnded = moment().isAfter(endsIn)
+	const raffleHasEnded = isAfter(new Date(), endsIn)
 	const endsInLabel = raffleHasEnded ? 'ended' : 'ends-in'
 
 	return (
@@ -130,7 +128,7 @@ function RaffleOfferCard({
 										<div className='ml-1 flex max-h-[18px]'>
 											<OverflowTip>
 												<Badge bg='primary200'>
-													{t('common:more-nfts', { count: nfts.length })}
+													{`${nfts.length} NFTs`}
 												</Badge>
 											</OverflowTip>
 										</div>
@@ -144,7 +142,7 @@ function RaffleOfferCard({
 								<div className='flex w-full justify-between'>
 									<div className='flex flex-col'>
 										<OfferCardAttributeName isSmall={isSmall}>
-											{t('raffle-listings:price-ticket')}
+											{"Price/Ticket"}
 										</OfferCardAttributeName>
 
 										<OfferCardAttributeValue isSmall={isSmall}>
@@ -159,7 +157,7 @@ function RaffleOfferCard({
 									</div>
 									<div className='flex flex-col'>
 										<OfferCardAttributeName isSmall={isSmall}>
-											{t('raffle-listings:remaining')}
+											{"Remaining"}
 										</OfferCardAttributeName>
 
 										<OfferCardAttributeValue isSmall={isSmall}>
@@ -172,10 +170,10 @@ function RaffleOfferCard({
 							</OfferCardAttributeCard>
 							<OfferCardAttributeCard>
 								<OfferCardAttributeName isSmall={isSmall}>
-									{t(`raffle-listings:${endsInLabel}`)}
+									{(endsInLabel === 'ended' ? 'Ended' : 'Ends in')}
 								</OfferCardAttributeName>
 								<OfferCardAttributeValue isSmall={isSmall}>
-									{moment(endsIn).fromNow()}
+									{fromNow(endsIn)}
 								</OfferCardAttributeValue>
 							</OfferCardAttributeCard>
 						</div>
@@ -193,11 +191,7 @@ function RaffleOfferCard({
 					variant={showingParticipants ? 'dark' : 'primary'}
 					onClick={() => setShowingParticipants(prev => !prev)}
 				>
-					{t(
-						`dashboard:raffles:${
-							showingParticipants ? 'hide-participants' : 'see-participants'
-						}`
-					)}
+					{(showingParticipants ? 'Hide Participants' : 'View Participants')}
 				</Button>
 			</div>
 			{showingParticipants && (
@@ -207,13 +201,5 @@ function RaffleOfferCard({
 	)
 }
 
-RaffleOfferCard.defaultProps = {
-	verified: false,
-	name: '',
-	disabled: false,
-	lookingForItemsLimit: 4,
-	previewItemsLimit: 4,
-	isSmall: false,
-}
 
 export default RaffleOfferCard

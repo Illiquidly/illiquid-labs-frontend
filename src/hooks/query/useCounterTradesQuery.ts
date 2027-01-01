@@ -1,4 +1,3 @@
-import { isNil } from 'lodash'
 import { COUNTER_TRADES } from 'constants/useQueryKeys'
 import usePaginatedListings from 'hooks/query/usePaginatedListings'
 import { CounterTrade, CounterTradesService } from 'services/api/counterTradesService'
@@ -12,7 +11,7 @@ export default function useCounterTradesQuery(tradeId?: string | number) {
 
 	return usePaginatedListings<CounterTrade>({
 		queryKey: [COUNTER_TRADES, networkName, tradeId],
-		enabled: !isNil(tradeId),
+		enabled: tradeId != null,
 		resetDeps: [networkName, tradeId],
 		queryFn: page =>
 			CounterTradesService.getAllCounterTrades(

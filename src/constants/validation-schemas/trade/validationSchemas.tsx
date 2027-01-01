@@ -18,10 +18,8 @@ export const TradeDetailsStepSchema = yup.object().shape(
 			.when(['lookingForType', 'tokenAmount'], {
 				is: (lookingForType: LOOKING_FOR_TYPE, tokenAmount: number | null) =>
 					lookingForType === LOOKING_FOR_TYPE.SPECIFIC && !tokenAmount,
-				then: yup
-					.array()
-					.of(yup.object().shape({ value: yup.string(), label: yup.string() }))
-					.min(1, 'trade-form-steps-min-one-collections-selected'),
+				then: schema =>
+					schema.min(1, "Token or one collection is required"),
 			}),
 		tokenAmount: yup
 			.number()
@@ -29,14 +27,14 @@ export const TradeDetailsStepSchema = yup.object().shape(
 			.transform((value: string, originalValue: string) =>
 				originalValue.trim() === '' ? null : value
 			)
-			.typeError('trade-form-steps-token-must-be-number')
+			.typeError("Token amount must be a number")
 			.when(['lookingForType', 'collections'], {
 				is: (lookingForType: LOOKING_FOR_TYPE, collections: any[]) =>
 					lookingForType === LOOKING_FOR_TYPE.SPECIFIC && collections.length <= 0,
-				then: yup
-					.number()
-					.typeError('trade-form-steps-token-must-be-number')
-					.positive('trade-forms-steps-token-must-be-positive'),
+				then: schema =>
+					schema
+						.typeError("Token amount must be a number")
+						.positive("Token amount must be a positive number"),
 			}),
 		tokenName: yup.string(),
 		comment: yup.string(),
@@ -50,11 +48,10 @@ export const ChooseVisibilityStepSchema = yup.object().shape({
 		.oneOf(Object.values(VISIBILITY_TYPE)),
 	walletAddress: yup.string().when('visibilityType', {
 		is: VISIBILITY_TYPE.PRIVATE,
-		then: yup
-			.string()
-			.test(
+		then: schema =>
+			schema.test(
 				'valid-wallet-address',
-				'trade-form-steps-wallet-address-not-valid',
+				"Wallet address is not valid",
 				value => (value ? isValidTerraAddress(value) : false)
 			),
 	}),

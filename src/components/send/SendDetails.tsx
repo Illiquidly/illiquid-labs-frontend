@@ -1,6 +1,5 @@
 import { useRouter } from 'next/router'
 import { useFieldArray, useFormContext } from 'react-hook-form'
-import { useTranslation } from 'next-i18next/pages'
 import { TextAreaField, TextInputField } from 'components/form'
 
 import { NavigationFooter } from 'components/shared/navigation-footer'
@@ -23,7 +22,6 @@ interface Props {
 }
 
 export const SendDetails = ({ goNextStep, goBackStep }: Props) => {
-	const { t } = useTranslation(['common', 'send'])
 	const router = useRouter()
 
 	const { type: sendType = SEND_TYPE.MULTI_SEND_TYPE } = router.query
@@ -46,37 +44,29 @@ export const SendDetails = ({ goNextStep, goBackStep }: Props) => {
 		<ContentCardWrapper>
 			<ContentCard>
 				<ContentCardTitle>
-					{t(
-						`send:send-details.${
-							sendType === SEND_TYPE.AIRDROP_TYPE &&
-							airdropType === AIRDROP_TYPE.PARTICIPANTS
-								? 'question2'
-								: 'question'
-						}`
-					)}
+					{sendType === SEND_TYPE.AIRDROP_TYPE &&
+					airdropType === AIRDROP_TYPE.PARTICIPANTS
+						? 'Enter the receiving address of the wallets who should receive each NFT. '
+						: 'These items will be included in the send.'}
 				</ContentCardTitle>
 				<ContentCardSubtitle>
-					{t(
-						`send:send-details.${
-							sendType === SEND_TYPE.AIRDROP_TYPE &&
-							airdropType === AIRDROP_TYPE.PARTICIPANTS
-								? 'instructions2'
-								: 'instructions'
-						}`
-					)}
+					{sendType === SEND_TYPE.AIRDROP_TYPE &&
+					airdropType === AIRDROP_TYPE.PARTICIPANTS
+						? 'Fill out the address information below.'
+						: 'Define the details of your send'}
 				</ContentCardSubtitle>
 				<FormWrapper>
 					{sendType === SEND_TYPE.MULTI_SEND_TYPE && (
 						<div className='pt-2'>
 							<TextInputField
-								label={t('send:send-details.recipient-label')}
+								label={"Recipient"}
 								id='recipient'
 								{...register('recipient')}
 								fieldError={
-									errors.recipient && t(`common:errors.${errors?.recipient?.message}`)
+									errors.recipient && errors?.recipient?.message
 								}
 								error={!!errors.recipient}
-								placeholder={t('send:send-details.recipient-placeholder')}
+								placeholder={"Enter recipient address"}
 							/>
 						</div>
 					)}
@@ -86,10 +76,10 @@ export const SendDetails = ({ goNextStep, goBackStep }: Props) => {
 							<div className='flex flex-col gap-4 mt-3 mb-[25px]'>
 								<div className='flex gap-6 items-center'>
 									<div className='w-[90px]'>
-										<NFTDetailsLabel>{t('send:send-details.nft')}</NFTDetailsLabel>
+										<NFTDetailsLabel>{"NFT"}</NFTDetailsLabel>
 									</div>
 									<NFTDetailsLabel>
-										{t('send:send-details.receiving-wallet')}
+										{"Receiving Wallet"}
 									</NFTDetailsLabel>
 								</div>
 								{fields.map((nft, index) => (
@@ -104,7 +94,7 @@ export const SendDetails = ({ goNextStep, goBackStep }: Props) => {
 										<div className='flex flex-1 pt-[26px]'>
 											<TextInputField
 												{...register(`selectedNFTs.${index}.recipient`)}
-												placeholder={t('send:send-details.recipient-placeholder')}
+												placeholder={"Enter recipient address"}
 											/>
 										</div>
 									</div>
@@ -115,12 +105,12 @@ export const SendDetails = ({ goNextStep, goBackStep }: Props) => {
 					<div className='pt-2'>
 						<TextAreaField
 							style={{ height: '128px' }}
-							label={t('send:send-details.memo-label')}
+							label={"Write a comment"}
 							id='memo'
 							{...register('memo')}
-							fieldError={errors.memo && t(`common:errors.${errors?.memo?.message}`)}
+							fieldError={errors.memo && errors?.memo?.message}
 							error={!!errors.memo}
-							placeholder={t('send:send-details.memo-placeholder')}
+							placeholder={""}
 						/>
 					</div>
 				</FormWrapper>
