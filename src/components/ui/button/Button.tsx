@@ -1,98 +1,27 @@
-import { withForwardRef } from 'hoc'
-import React, { MouseEventHandler } from 'react'
-import { cn } from 'utils/cn'
-import {
-	BUTTON_BASE_CLASS,
-	BUTTON_SIZE_CLASS,
-	BUTTON_VARIANT_CLASS,
-} from './buttonStyles'
+import { ComponentProps, ReactNode } from 'react'
 
-export type ButtonTypeVariants =
-	| 'primary'
-	| 'secondary'
-	| 'ghost'
-	| 'destructive'
-	| 'dark'
-	| 'gradient'
-	| 'select'
+import { ButtonStyle, getButtonClass } from './buttonStyles'
 
-type ButtonSizeVariants = 'small' | 'medium' | 'large' | 'extraLarge'
-
-interface ButtonProps extends Omit<
-	React.ButtonHTMLAttributes<HTMLButtonElement>,
-	'children'
-> {
-	fullWidth?: boolean
-	disabled?: boolean
-	forwardedRef?: React.LegacyRef<HTMLButtonElement | HTMLAnchorElement>
-
-	variant?: ButtonTypeVariants
-
-	size?: ButtonSizeVariants
-
-	startIcon?: React.ReactNode
-	endIcon?: React.ReactNode
-
-	children: React.ReactNode
-	onClick?: MouseEventHandler<HTMLButtonElement>
+interface Props extends ComponentProps<'button'>, ButtonStyle {
+	startIcon?: ReactNode
 }
 
-/** Horizontal offset wrapper for a button start icon. */
-const StartIconContainer = ({
+export const Button = ({
+	startIcon,
 	children,
+	size,
+	variant,
+	fullWidth,
 	className,
-	...props
-}: React.HTMLAttributes<HTMLSpanElement>) => (
-	<span className={cn('mr-3', className)} {...props}>
+	type = 'button',
+	...buttonProps
+}: Props) => (
+	<button
+		{...buttonProps}
+		type={type}
+		className={getButtonClass({ size, variant, fullWidth, className })}
+	>
+		{startIcon && <span className='mr-3'>{startIcon}</span>}
 		{children}
-	</span>
+	</button>
 )
-
-/** Horizontal offset wrapper for a button end icon. */
-const EndIconContainer = ({
-	children,
-	className,
-	...props
-}: React.HTMLAttributes<HTMLSpanElement>) => (
-	<span className={cn('ml-3', className)} {...props}>
-		{children}
-	</span>
-)
-
-const Button = (props: ButtonProps) => {
-	const {
-		startIcon,
-		endIcon,
-		children,
-		size = 'medium',
-		forwardedRef,
-		variant = 'primary',
-		fullWidth = false,
-		className,
-		style,
-		type = 'button',
-		...attrs
-	} = props
-
-	return (
-		<button
-			{...attrs}
-			type={type}
-			ref={forwardedRef as React.Ref<HTMLButtonElement>}
-			className={cn(
-				BUTTON_BASE_CLASS,
-				BUTTON_SIZE_CLASS[size],
-				BUTTON_VARIANT_CLASS[variant],
-				fullWidth && 'flex-1',
-				className,
-			)}
-			style={style}
-		>
-			{startIcon && <StartIconContainer>{startIcon}</StartIconContainer>}
-			{children}
-			{endIcon && <EndIconContainer>{endIcon}</EndIconContainer>}
-		</button>
-	)
-}
-
-export default withForwardRef<HTMLButtonElement, ButtonProps>(Button)

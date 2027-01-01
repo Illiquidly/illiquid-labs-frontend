@@ -5,14 +5,13 @@
 	"scripts": {
 		"dev": "next dev --port 4300",
 		"build": "next build",
-		"start": "npx serve out",
-		"type-check": "tsc --noEmit",
+		"start": "next start --port 4300",
+		"type-check": "next typegen && tsc --noEmit",
 		"lint": "eslint .",
-		"postinstall": "patch-package && node scripts/restore-terra-proto-jax.js"
+		"postinstall": "patch-package && node scripts/restore-terra-proto-jax.mjs"
 	},
 	"dependencies": {
 		"@ebay/nice-modal-react": "^1.2.13",
-		"@hookform/devtools": "^4.4.0",
 		"@hookform/resolvers": "^7.1.2",
 		"@next/third-parties": "16.5.3",
 		"@tanstack/react-query": "^5.109.0",
@@ -21,23 +20,20 @@
 		"@terra-money/wallet-kit": "1.1.4",
 		"axios": "0.27.2",
 		"bech32": "^2.0.0",
-		"big.js": "^7.0.1",
-		"flatpickr": "^4.6.13",
 		"next": "16.5.3",
 		"nuqs": "^2.10.3",
 		"papaparse": "^5.7.2",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
 		"react-dropzone": "^21.0.0",
-		"react-flatpickr": "^4.1.0",
 		"react-hook-form": "^7.95.0",
-		"react-share": "^6.1.0",
 		"yup": "^1.7.1"
 	},
 	"devDependencies": {
 		"@tailwindcss/postcss": "4.3.5",
 		"@tailwindcss/turbopack": "4.3.5",
 		"@types/node": "^26.6.12",
+		"@types/papaparse": "^5.5.3",
 		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.3.0",
 		"eslint": "^10.17.0",

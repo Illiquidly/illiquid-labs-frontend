@@ -1,5 +1,3 @@
-import { CONTRACT_NAME } from 'constants/addresses'
-
 export interface APIGetAllResponse<T> {
 	data: T[]
 	count: number
@@ -13,33 +11,7 @@ export interface APIPagination {
 	limit?: number
 }
 
-export interface HumanCw20Coin {
-	amount: string
-	currency: string
-	address: string
-}
-
-export interface HumanCoin {
-	amount: string
-	currency: string
-}
-
-export type Coin = {
-	amount: number | string
-	denom: string
-}
-
-export type Cw721Coin = {
-	address: string
-	tokenId: string
-}
-
-export type Cw1155Coin = {
-	address: string
-	tokenId: string
-}
-
-export type ContractName = keyof typeof CONTRACT_NAME
+export type SortOrder = 'ASC' | 'DESC'
 
 export type ChainId = 'phoenix-1' | 'pisco-1'
 

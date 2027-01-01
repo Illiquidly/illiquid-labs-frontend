@@ -1,0 +1,201 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@layer base {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	button,
+	input[type='submit'],
+	input[type='reset'] {
+		background: none;
+		color: inherit;
+		border: none;
+		padding: 0;
+		font: inherit;
+		cursor: pointer;
+		outline: inherit;
+	}
+
+	a {
+		all: unset;
+		/* `all` also resets this, which would add the padding to fixed heights. */
+		box-sizing: border-box;
+	}
+}
+
+@source '../**/*.{js,ts,jsx,tsx}';
+
+@theme {
+	--breakpoint-sm: 680px;
+	--breakpoint-md: 1024px;
+	--breakpoint-lg: 1280px;
+	--breakpoint-xl: 1600px;
+
+	--font-body: var(--font-inter), sans-serif;
+	--font-heebo: var(--font-heebo-latin), sans-serif;
+
+	--text-xs: 12px;
+	--text-xs--line-height: 16px;
+	--text-sm: 14px;
+	--text-sm--line-height: 20px;
+	--text-base: 16px;
+	--text-base--line-height: 24px;
+	--text-lg: 18px;
+	--text-lg--line-height: 28px;
+	--text-xl: 20px;
+	--text-xl--line-height: 28px;
+	--text-2xl: 24px;
+	--text-2xl--line-height: 32px;
+	--text-3xl: 30px;
+	--text-3xl--line-height: 36px;
+	--text-4xl: 36px;
+	--text-4xl--line-height: 40px;
+	--text-5xl: 48px;
+	--text-5xl--line-height: 1;
+	--text-6xl: 60px;
+	--text-6xl--line-height: 1;
+	--text-7xl: 72px;
+	--text-7xl--line-height: 1;
+
+	--color-dark100: #011d2c;
+	--color-dark200: #013049;
+	--color-dark300: #013049;
+	--color-dark400: #012539;
+	--color-dark500: #395e71;
+	--color-dark600: #0e405a;
+
+	--color-gray100: #000000;
+	--color-gray200: #232530;
+	--color-gray300: #58667e;
+	--color-gray400: #4b5563;
+	--color-gray500: #6b7280;
+	--color-gray600: #9ca3af;
+	--color-gray700: #cfd6e4;
+	--color-gray800: #eff2f5;
+	--color-gray900: #f9fafb;
+	--color-gray1000: #ffffff;
+
+	--color-natural50: #f9fafb;
+	--color-natural200: #e5e7eb;
+	--color-natural300: #d1d5db;
+	--color-natural500: #6b7280;
+	--color-neutral900: #111827;
+
+	--color-primary100: #2463eb;
+	--color-primary200: #4a87ff;
+	--color-primary300: #5995c6;
+	--color-primary400: #f0f6ff;
+	--color-primary500: #f8fafd;
+	--color-primary600: rgba(45, 115, 255, 0.1);
+
+	--color-secondary100: #b3c1c8;
+	--color-secondary200: #8098a4;
+	--color-secondary300: #5a7889;
+	--color-secondary400: #395e71;
+	--color-secondary500: #013049;
+	--color-secondary600: #012539;
+	--color-secondary700: #011d2c;
+
+	--color-success100: #22c55e;
+	--color-success200: #16a34a;
+	--color-success300: #16a34a;
+	--color-success400: rgba(34, 197, 94, 0.2);
+	--color-success600: #16a34a;
+
+	--color-error100: #ea3943;
+	--color-error200: #ff3b30;
+	--color-error300: #dc2626;
+	--color-error400: rgba(255, 59, 48, 0.2);
+
+	--color-warning100: #ff6628;
+	--color-warning200: #f59e0b;
+	--color-warning300: #d97706;
+	--color-warning400: #fde68a;
+
+	--shadow-small: 0px 1px 2px rgba(16, 24, 40, 0.05);
+	--shadow-large: 0px 1px 2px rgba(16, 24, 40, 0.05);
+	--shadow-inset: inset 0px -1px 0px 1px rgba(0, 0, 0, 0.15);
+	--shadow-inset-blue: inset 0px -1px 0px 1px rgba(36, 88, 116, 0.4);
+	--shadow-focus: 0px 0px 0px 4px rgba(63, 138, 224, 0.3);
+	--shadow-focus-error: 0px 0px 0px 4px rgba(224, 63, 63, 0.3);
+
+	--z-index-background: -100;
+	--z-index-listing-img: 100;
+	--z-index-listing-overlay: 110;
+	--z-index-listing-card: 150;
+	--z-index-header: 1000;
+	--z-index-header-dropdown: 1080;
+	--z-index-header-popup-bg: 1090;
+	--z-index-header-popup: 1100;
+	--z-index-modal: 2000;
+	--z-index-dropdown: 3000;
+
+	--radius-button: 8px;
+	--radius-card: 10px;
+	--radius-modal: 12px;
+	--radius-panel: 20px;
+
+	--spacing-control: 42px;
+}
+
+@layer utilities {
+	.bg-primary90 {
+		background: linear-gradient(80.27deg, #1453cd -20.95%, #62cefd 112.08%);
+	}
+}
+
+body {
+	inset: 0;
+	margin: 0;
+	background: #011d2c;
+	color: #f9fafb;
+	position: relative;
+	overflow-y: scroll;
+	font-family: var(--font-body);
+}
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+/* Firefox */
+input[type='number'] {
+	-moz-appearance: textfield;
+}
+
+img {
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+/* Customize website's scrollbar like Mac OS
+Not supports in Firefox and IE */
+
+/* total width */
+::-webkit-scrollbar {
+	background-color: transparent;
+	width: 4px;
+}
+
+/* scrollbar itself */
+::-webkit-scrollbar-thumb {
+	border-radius: 16px;
+	border: 4px solid #9ca3af;
+}
+
+/* set button(top and bottom of the scrollbar) */
+::-webkit-scrollbar-button {
+	display: none;
+}
+
+::-webkit-scrollbar-corner {
+	background-color: transparent;
+}

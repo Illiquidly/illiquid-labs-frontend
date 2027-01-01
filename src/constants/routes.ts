@@ -28,3 +28,15 @@ export const MIGRATION = 'https://migrate.illiquidlabs.io/migrate'
 // SOCIALS
 export const DISCORD = 'https://discord.com/invite/K4P5AKugpg'
 export const TWITTER = 'https://twitter.com/illiquid_labs'
+
+export const getTradeUrl = (tradeId: string | number) =>
+	`${TRADE_LISTING_DETAILS}?tradeId=${tradeId}`
+export const getTradeCounterUrl = (tradeId: string | number) =>
+	`${TRADE_CREATE_COUNTER_LISTING}?tradeId=${tradeId}`
+/** Loan ids are only unique per borrower, so links need both. */
+export const getLoanUrl = (loanId: string | number, borrower: string) =>
+	`${LOAN_LISTING_DETAILS}?loanId=${loanId}&borrower=${borrower}`
+export const getLoanOfferUrl = (loanId: string | number, borrower: string) =>
+	`${LOAN_OFFER}?loanId=${loanId}&borrower=${borrower}`
+export const getRaffleUrl = (raffleId: string | number) =>
+	`${RAFFLE_LISTING_DETAILS}?raffleId=${raffleId}`

@@ -1,0 +1,43 @@
+import {
+	LOAN_CREATE_LISTING,
+	LOAN_LISTING_DETAILS,
+	LOAN_LISTINGS,
+	LOAN_OFFER,
+	RAFFLE_CREATE_LISTING,
+	RAFFLE_LISTING_DETAILS,
+	RAFFLE_LISTINGS,
+	SEND,
+	SEND_TRANSACTIONS,
+	TRADE_CREATE_COUNTER_LISTING,
+	TRADE_CREATE_LISTING,
+	TRADE_LISTING_DETAILS,
+	TRADE_LISTINGS,
+} from 'constants/routes'
+
+/** Pages that offer to create a listing of the same kind. */
+export const CREATE_HREF_BY_PATH: Partial<Record<string, string>> = {
+	[TRADE_LISTINGS]: TRADE_CREATE_LISTING,
+	[TRADE_LISTING_DETAILS]: TRADE_CREATE_LISTING,
+	[TRADE_CREATE_COUNTER_LISTING]: TRADE_CREATE_LISTING,
+	[LOAN_LISTINGS]: LOAN_CREATE_LISTING,
+	[LOAN_LISTING_DETAILS]: LOAN_CREATE_LISTING,
+	[LOAN_OFFER]: LOAN_CREATE_LISTING,
+	[RAFFLE_LISTINGS]: RAFFLE_CREATE_LISTING,
+	[RAFFLE_LISTING_DETAILS]: RAFFLE_CREATE_LISTING,
+}
+
+/** Step-by-step flows, which only offer a way out. */
+export const EXIT_BY_PATH: Partial<
+	Record<string, { href: string; label: string }>
+> = {
+	[TRADE_CREATE_LISTING]: {
+		href: TRADE_LISTINGS,
+		label: 'Exit Create Listing',
+	},
+	[LOAN_CREATE_LISTING]: { href: LOAN_LISTINGS, label: 'Exit Create Listing' },
+	[RAFFLE_CREATE_LISTING]: {
+		href: RAFFLE_LISTINGS,
+		label: 'Exit Create Listing',
+	},
+	[SEND]: { href: SEND_TRANSACTIONS, label: 'Exit Send' },
+}

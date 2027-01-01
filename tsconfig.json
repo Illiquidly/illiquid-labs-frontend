@@ -1,16 +1,9 @@
 {
 	"compilerOptions": {
-		"noImplicitAny": false,
-		"target": "ES2018",
+		"target": "ES2023",
 		"lib": ["dom", "dom.iterable", "esnext"],
-		"downlevelIteration": true,
-		"ignoreDeprecations": "6.0",
-		"allowJs": true,
 		"skipLibCheck": true,
-		"esModuleInterop": true,
-		"allowSyntheticDefaultImports": true,
 		"strict": true,
-		"forceConsistentCasingInFileNames": true,
 		"noFallthroughCasesInSwitch": true,
 		"module": "esnext",
 		"moduleResolution": "bundler",
@@ -18,14 +11,35 @@
 		"isolatedModules": true,
 		"noEmit": true,
 		"jsx": "react-jsx",
-		"baseUrl": "./src",
+		"paths": {
+			"app/*": ["./src/app/*"],
+			"assets/*": ["./src/assets/*"],
+			"components/*": ["./src/components/*"],
+			"modules/*": ["./src/modules/*"],
+			"constants/*": ["./src/constants/*"],
+			"hooks/*": ["./src/hooks/*"],
+			"server/*": ["./src/server/*"],
+			"services/*": ["./src/services/*"],
+			"types": ["./src/types"],
+			"types/*": ["./src/types/*"],
+			"utils/*": ["./src/utils/*"],
+			"wallet/*": ["./src/wallet/*"]
+		},
 		"incremental": true,
 		"plugins": [
 			{
 				"name": "next"
 			}
-		]
+		],
+		"allowJs": true,
+		"esModuleInterop": true
 	},
-	"include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+	"include": [
+		"next-env.d.ts",
+		"**/*.ts",
+		"**/*.tsx",
+		".next/types/**/*.ts",
+		".next/dev/types/**/*.ts"
+	],
 	"exclude": ["node_modules"]
 }

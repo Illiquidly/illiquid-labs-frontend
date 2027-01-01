@@ -1,1 +1,0 @@
-export { MyNFTsModal } from './MyNFTsModal'
