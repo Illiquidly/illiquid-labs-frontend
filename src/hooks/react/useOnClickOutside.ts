@@ -5,7 +5,7 @@ type MouseTouchEvent = MouseEvent | TouchEvent
 /** Calls `handler` when a pointer event lands outside `ref`. */
 export function useOnClickOutside<T extends HTMLElement = HTMLElement>(
 	ref: RefObject<T | null>,
-	handler: (event: MouseTouchEvent) => void
+	handler: (event: MouseTouchEvent) => void,
 ) {
 	useEffect(() => {
 		const listener = (event: MouseTouchEvent) => {

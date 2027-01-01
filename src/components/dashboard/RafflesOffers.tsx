@@ -74,7 +74,7 @@ function RaffleOffers({
 
 	return (
 		<div className='flex flex-col gap-6 pb-12'>
-			<SectionTitle>{"Raffles"}</SectionTitle>
+			<SectionTitle>{'Raffles'}</SectionTitle>
 
 			{hasNoRaffles ? (
 				<ActivityCard>
@@ -85,13 +85,13 @@ function RaffleOffers({
 							<ActivityCardEmptyTitle>
 								{"You don't have any offers yet."}
 								<br />
-								{"Make an offer on a raffle for it to appear here."}
+								{'Make an offer on a raffle for it to appear here.'}
 							</ActivityCardEmptyTitle>
 						</div>
 
 						{isWalletDisconnected ? (
 							<Button onClick={connectWallet} variant='gradient' size='large'>
-								{"Connect Wallet"}
+								{'Connect Wallet'}
 							</Button>
 						) : (
 							<LinkButton
@@ -99,7 +99,7 @@ function RaffleOffers({
 								variant='gradient'
 								size='large'
 							>
-								{"Explore Raffle Listings"}
+								{'Explore Raffle Listings'}
 							</LinkButton>
 						)}
 					</ActivityCardEmptyContainer>
@@ -111,17 +111,13 @@ function RaffleOffers({
 							<div className='sm:flex-1 md:[flex:unset]'>
 								<Accordion
 									icon={<TargetIcon />}
-									title={
-										<AccordionTitle>
-											{"Status"}
-										</AccordionTitle>
-									}
+									title={<AccordionTitle>{'Status'}</AccordionTitle>}
 								>
 									<AccordionContentWrapper>
 										<MultiSelectAccordionInput
 											value={statuses}
 											onChange={v => setStatuses(v)}
-											accordionTitle={"Status"}
+											accordionTitle={'Status'}
 											options={statusOptions}
 										/>
 									</AccordionContentWrapper>
@@ -130,24 +126,20 @@ function RaffleOffers({
 							<div className='sm:flex-1 md:[flex:unset]'>
 								<Accordion
 									icon={<CollectionsBoxesIcon />}
-									title={
-										<AccordionTitle>
-											{"Collections"}
-										</AccordionTitle>
-									}
+									title={<AccordionTitle>{'Collections'}</AccordionTitle>}
 								>
 									<AccordionContentWrapper>
 										<MultiSelectAccordionInput
 											value={collections}
 											onChange={v => setCollections(v)}
-											accordionTitle={"NFT Collection"}
+											accordionTitle={'NFT Collection'}
 											options={(verifiedCollections ?? [])?.map(
 												({ collectionAddress, collectionName }) => ({
 													label: collectionName,
 													value: collectionAddress,
-												})
+												}),
 											)}
-											placeholder={"Search collections..."}
+											placeholder={'Search collections...'}
 										/>
 									</AccordionContentWrapper>
 								</Accordion>
@@ -205,7 +197,7 @@ function RaffleOffers({
 													verified={(verifiedCollections ?? []).some(
 														({ collectionAddress }) =>
 															raffleOptions?.rafflePreview?.cw721Coin?.collectionAddress ===
-															collectionAddress
+															collectionAddress,
 													)}
 													collectionName={
 														raffleOptions?.rafflePreview?.cw721Coin?.collectionName || ''
@@ -223,7 +215,7 @@ function RaffleOffers({
 													ticketsSold={ticketsSold}
 													endsIn={addSeconds(
 														raffleOptions?.raffleStartDate,
-														raffleOptions?.raffleDuration ?? 0
+														raffleOptions?.raffleDuration ?? 0,
 													)}
 												/>
 											</div>
@@ -244,6 +236,5 @@ function RaffleOffers({
 		</div>
 	)
 }
-
 
 export default RaffleOffers

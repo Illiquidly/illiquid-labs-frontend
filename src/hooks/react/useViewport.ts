@@ -18,6 +18,6 @@ export default function useViewport(): Viewport {
 			isMobile: width <= BREAKPOINTS.mobile,
 			isTablet: width <= BREAKPOINTS.tablet,
 		}),
-		[width]
+		[width],
 	)
 }

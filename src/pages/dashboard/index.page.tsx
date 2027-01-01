@@ -32,22 +32,22 @@ export default function Dashboard() {
 	const [activityType, setActivityType] = useQueryState(
 		'activityType',
 		parseAsStringEnum<ACTIVITY_TYPE>(Object.values(ACTIVITY_TYPE)).withDefault(
-			ACTIVITY_TYPE.incomingActivity
-		)
+			ACTIVITY_TYPE.incomingActivity,
+		),
 	)
 
 	const [feature, setFeature] = useQueryState(
 		'featureType',
 		parseAsStringEnum<FEATURE_TYPE>(Object.values(FEATURE_TYPE)).withDefault(
-			FEATURE_TYPE.trade
-		)
+			FEATURE_TYPE.trade,
+		),
 	)
 
 	return (
-		<Page title={"Illiquid Labs | NFT Infrastructure"}>
+		<Page title={'Illiquid Labs | NFT Infrastructure'}>
 			<LayoutContainer>
 				<div className='flex flex-col pt-3 sm:pt-8'>
-					<Title>{"Your Watch List"}</Title>
+					<Title>{'Your Watch List'}</Title>
 					<div className='flex justify-between md:max-w-[410px] my-3 mb-6'>
 						<Tabs
 							onChange={e => setFeature(e.target.value as FEATURE_TYPE)}
@@ -73,7 +73,7 @@ export default function Dashboard() {
 						</If>
 					</div>
 
-					<Title>{"Activity"}</Title>
+					<Title>{'Activity'}</Title>
 					<div className='flex justify-between md:max-w-[410px] my-6'>
 						<Tabs
 							onChange={e => setActivityType(e.target.value as ACTIVITY_TYPE)}

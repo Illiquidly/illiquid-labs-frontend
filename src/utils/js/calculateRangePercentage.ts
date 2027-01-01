@@ -1,7 +1,7 @@
 export function calculateRangePercentage(
 	input: number,
 	min: number,
-	max: number
+	max: number,
 ) {
 	const percentage = ((input - min) * 100) / (max - min)
 

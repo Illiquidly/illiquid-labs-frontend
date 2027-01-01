@@ -43,7 +43,7 @@ export class TradeNotificationsService {
 		network: string,
 		filters: TradeNotificationsFilters,
 		pagination?: APIPagination,
-		sort: 'ASC' | 'DESC' = 'DESC'
+		sort: 'ASC' | 'DESC' = 'DESC',
 	): Promise<TradeNotificationsResponse> {
 		const queryBuilder = CrudQueryBuilder.create()
 
@@ -75,7 +75,7 @@ export class TradeNotificationsService {
 		}
 
 		const response = await axios.get(
-			`trade-notifications?${queryBuilder.query()}`
+			`trade-notifications?${queryBuilder.query()}`,
 		)
 
 		return response.data

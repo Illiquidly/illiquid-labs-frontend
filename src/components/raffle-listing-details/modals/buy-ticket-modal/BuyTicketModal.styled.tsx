@@ -39,7 +39,7 @@ export const Subtitle = ({
 	<p
 		className={cn(
 			"font-['Heebo'] not-italic font-normal text-sm leading-5 m-0 text-gray700",
-			className
+			className,
 		)}
 		{...props}
 	/>

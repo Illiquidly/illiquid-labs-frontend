@@ -12,7 +12,6 @@ import {
 	Loader,
 } from 'components/ui'
 
-
 import {
 	Row,
 	AttributeCard,
@@ -69,9 +68,7 @@ import { LinkButton } from 'components/link'
 import { sample } from 'utils/js/collections'
 import { fromNow } from 'utils/js/date'
 
-
 export default function LoanListingDetails() {
-
 	const route = useRouter()
 
 	const myAddress = useAddress()
@@ -125,8 +122,8 @@ export default function LoanListingDetails() {
 				nfts: (loanInfo?.associatedAssets ?? [])
 					.filter(({ cw721Coin }) => cw721Coin)
 					.map(({ cw721Coin }) => cw721Coin),
-				title: "All NFTs",
-			} as ViewNFTsModalProps)
+				title: 'All NFTs',
+			} as ViewNFTsModalProps),
 		)
 
 		if (result) {
@@ -136,8 +133,8 @@ export default function LoanListingDetails() {
 
 	const liked = Boolean(
 		(favoriteLoans ?? []).find(favoriteLoan =>
-			favoriteLoan.loans.some(favLoan => favLoan.id === Number(id))
-		)
+			favoriteLoan.loans.some(favLoan => favLoan.id === Number(id)),
+		),
 	)
 
 	const fundLoan = async () => {
@@ -148,7 +145,7 @@ export default function LoanListingDetails() {
 		const [, result] = await asyncAction<FundLoanOfferModalResult>(
 			NiceModal.show(FundLoanOfferModal, {
 				loan,
-			})
+			}),
 		)
 
 		if (result) {
@@ -157,7 +154,7 @@ export default function LoanListingDetails() {
 					loan.loanId,
 					borrower as string,
 					loan?.loanInfo?.terms?.principle?.amount,
-					result.comment
+					result.comment,
 				),
 				closeOnFinish: true,
 			})
@@ -181,7 +178,7 @@ export default function LoanListingDetails() {
 		const repayLoanResponse = await NiceModal.show(TxBroadcastingModal, {
 			transactionAction: LoansContract.repayBorrowedFunds(
 				loan.loanId,
-				acceptedLoanOffer?.offerInfo?.terms?.totalAmountToRepay
+				acceptedLoanOffer?.offerInfo?.terms?.totalAmountToRepay,
 			),
 			closeOnFinish: true,
 		})
@@ -199,7 +196,7 @@ export default function LoanListingDetails() {
 		const withdrawDefaultedResponse = await NiceModal.show(TxBroadcastingModal, {
 			transactionAction: LoansContract.withdrawDefaultedLoan(
 				loan.loanId,
-				borrower as string
+				borrower as string,
 			),
 			closeOnFinish: true,
 		})
@@ -219,7 +216,7 @@ export default function LoanListingDetails() {
 	const isMyLoan = loan?.borrower === myAddress
 
 	return (
-		<Page title={"Illiquid Labs | NFT Infrastructure"}>
+		<Page title={'Illiquid Labs | NFT Infrastructure'}>
 			<LayoutContainer>
 				{!isLoading ? (
 					<>
@@ -227,7 +224,7 @@ export default function LoanListingDetails() {
 						<Row>
 							{![LOAN_STATE.Published].includes(loanInfo?.state as LOAN_STATE) && (
 								<BlueWarning className='h-12 w-full'>
-									{"This item is no longer available"}
+									{'This item is no longer available'}
 								</BlueWarning>
 							)}
 						</Row>
@@ -249,7 +246,7 @@ export default function LoanListingDetails() {
 													.filter(asset => asset.cw721Coin)
 													.map(({ cw721Coin }) => cw721Coin as NFT)}
 											/>
-											<div>{"View all NFTs"}</div>
+											<div>{'View all NFTs'}</div>
 										</div>
 									</Button>
 								</Row>
@@ -262,7 +259,7 @@ export default function LoanListingDetails() {
 										collectionName={loanPreview?.cw721Coin?.collectionName ?? ''}
 										verified={(verifiedCollections ?? []).some(
 											({ collectionAddress }) =>
-												loanPreview?.cw721Coin?.collectionAddress === collectionAddress
+												loanPreview?.cw721Coin?.collectionAddress === collectionAddress,
 										)}
 									/>
 								</Row>
@@ -316,56 +313,62 @@ export default function LoanListingDetails() {
 								<Row>
 									<AttributesCard>
 										<AttributeCard>
-											<AttributeName>{"Loan Period"}</AttributeName>
+											<AttributeName>{'Loan Period'}</AttributeName>
 											<AttributeValue>
-												{(Number(Math.floor(
+												{Number(
+													Math.floor(
 														(acceptedLoanOffer?.offerInfo?.terms?.durationInBlocks ??
 															loanInfo?.terms?.durationInBlocks ??
-															0) / BLOCKS_PER_DAY
-													)) === 1 ? `${Math.floor(
-														(acceptedLoanOffer?.offerInfo?.terms?.durationInBlocks ??
-															loanInfo?.terms?.durationInBlocks ??
-															0) / BLOCKS_PER_DAY
-													)} day` : `${Math.floor(
-														(acceptedLoanOffer?.offerInfo?.terms?.durationInBlocks ??
-															loanInfo?.terms?.durationInBlocks ??
-															0) / BLOCKS_PER_DAY
-													)} days`)}
+															0) / BLOCKS_PER_DAY,
+													),
+												) === 1
+													? `${Math.floor(
+															(acceptedLoanOffer?.offerInfo?.terms?.durationInBlocks ??
+																loanInfo?.terms?.durationInBlocks ??
+																0) / BLOCKS_PER_DAY,
+														)} day`
+													: `${Math.floor(
+															(acceptedLoanOffer?.offerInfo?.terms?.durationInBlocks ??
+																loanInfo?.terms?.durationInBlocks ??
+																0) / BLOCKS_PER_DAY,
+														)} days`}
 											</AttributeValue>
 										</AttributeCard>
 										<AttributeCard>
-											<AttributeName>
-												{"Blocks Until Default"}
-											</AttributeName>
+											<AttributeName>{'Blocks Until Default'}</AttributeName>
 											<AttributeValue>
 												{loanInfo?.startBlock
-													? `${(loanInfo?.startBlock ?? 0) +
-																(acceptedLoanOffer?.offerInfo?.terms?.durationInBlocks ?? 0) -
-																(Number(latestBlockHeight) ?? 0)} blocks`
+													? `${
+															(loanInfo?.startBlock ?? 0) +
+															(acceptedLoanOffer?.offerInfo?.terms?.durationInBlocks ?? 0) -
+															(Number(latestBlockHeight) ?? 0)
+														} blocks`
 													: '-'}
 											</AttributeValue>
 										</AttributeCard>
 										<AttributeCard>
-											<AttributeName>
-												{"Days Until Default"}
-											</AttributeName>
+											<AttributeName>{'Days Until Default'}</AttributeName>
 											<AttributeValue>
 												{loanInfo?.startBlock
 													? `~ ${(
-																((loanInfo?.startBlock ?? 0) +
-																	(acceptedLoanOffer?.offerInfo?.terms?.durationInBlocks ?? 0) -
-																	(Number(latestBlockHeight) ?? 0)) /
-																BLOCKS_PER_DAY
-															).toFixed(2)} days`
+															((loanInfo?.startBlock ?? 0) +
+																(acceptedLoanOffer?.offerInfo?.terms?.durationInBlocks ?? 0) -
+																(Number(latestBlockHeight) ?? 0)) /
+															BLOCKS_PER_DAY
+														).toFixed(2)} days`
 													: '-'}
 											</AttributeValue>
 										</AttributeCard>
 										<AttributeCard>
-											<AttributeName>{"Loan Amount"}</AttributeName>
+											<AttributeName>{'Loan Amount'}</AttributeName>
 											<AttributeValue>
-												{`${acceptedLoanOffer?.offerInfo?.terms?.principle?.amount ??
-														loanInfo?.terms?.principle?.amount} ${acceptedLoanOffer?.offerInfo?.terms?.principle?.currency ??
-														loanInfo?.terms?.principle?.currency}`}
+												{`${
+													acceptedLoanOffer?.offerInfo?.terms?.principle?.amount ??
+													loanInfo?.terms?.principle?.amount
+												} ${
+													acceptedLoanOffer?.offerInfo?.terms?.principle?.currency ??
+													loanInfo?.terms?.principle?.currency
+												}`}
 
 												<div className='ml-2'>
 													<LunaIcon />
@@ -373,25 +376,29 @@ export default function LoanListingDetails() {
 											</AttributeValue>
 										</AttributeCard>
 										<AttributeCard>
-											<AttributeName>{"Interest Rate (%)"}</AttributeName>
+											<AttributeName>{'Interest Rate (%)'}</AttributeName>
 											<AttributeValue>
-												{`${acceptedLoanOffer?.offerInfo?.terms?.interestRate ??
-														loanInfo?.terms?.interestRate ??
-														0} %`}
+												{`${
+													acceptedLoanOffer?.offerInfo?.terms?.interestRate ??
+													loanInfo?.terms?.interestRate ??
+													0
+												} %`}
 											</AttributeValue>
 										</AttributeCard>
 										<AttributeCard>
-											<AttributeName>{"Repayment Amount"}</AttributeName>
+											<AttributeName>{'Repayment Amount'}</AttributeName>
 											<AttributeValue>
 												{`${amountConverter.default
-														.blockchainValueToUserFacing(
-															acceptedLoanOffer?.offerInfo?.terms?.totalAmountToRepay ??
-																loanInfo?.terms?.totalAmountToRepay ??
-																0
-														)
-														.toFixed(3)} ${acceptedLoanOffer?.offerInfo?.terms?.principle?.currency ??
-														loanInfo?.terms?.principle?.currency ??
-														''}`}
+													.blockchainValueToUserFacing(
+														acceptedLoanOffer?.offerInfo?.terms?.totalAmountToRepay ??
+															loanInfo?.terms?.totalAmountToRepay ??
+															0,
+													)
+													.toFixed(3)} ${
+													acceptedLoanOffer?.offerInfo?.terms?.principle?.currency ??
+													loanInfo?.terms?.principle?.currency ??
+													''
+												}`}
 												<div className='ml-2'>
 													<LunaIcon />
 												</div>
@@ -403,7 +410,7 @@ export default function LoanListingDetails() {
 								{isMyLoan &&
 									acceptedLoanOffer &&
 									[LOAN_STATE.Started].includes(
-										loan?.loanInfo?.state ?? ('' as LOAN_STATE)
+										loan?.loanInfo?.state ?? ('' as LOAN_STATE),
 									) && (
 										<Row>
 											<Button
@@ -412,14 +419,14 @@ export default function LoanListingDetails() {
 												variant='gradient'
 												onClick={repayLoan}
 											>
-												<div>{"Repay Loan"}</div>
+												<div>{'Repay Loan'}</div>
 											</Button>
 										</Row>
 									)}
 
 								{!isMyLoan &&
 									[LOAN_STATE.PendingDefault].includes(
-										loan?.loanInfo?.state as LOAN_STATE
+										loan?.loanInfo?.state as LOAN_STATE,
 									) &&
 									loan?.loanInfo?.activeOffer?.offerInfo?.lender === myAddress && (
 										<Row>
@@ -429,14 +436,14 @@ export default function LoanListingDetails() {
 												variant='gradient'
 												onClick={withdrawDefaultedLoan}
 											>
-												<div>{"Withdraw Defaulted"}</div>
+												<div>{'Withdraw Defaulted'}</div>
 											</Button>
 										</Row>
 									)}
 
 								{!isMyLoan &&
 									[LOAN_STATE.Published].includes(
-										loan?.loanInfo?.state ?? ('' as LOAN_STATE)
+										loan?.loanInfo?.state ?? ('' as LOAN_STATE),
 									) && (
 										<Row className='gap-2 flex-col md:flex-row'>
 											<Button
@@ -445,7 +452,7 @@ export default function LoanListingDetails() {
 												variant='gradient'
 												onClick={fundLoan}
 											>
-												<div>{"Fund Loan"}</div>
+												<div>{'Fund Loan'}</div>
 											</Button>
 											<LinkButton
 												href={`${ROUTES.LOAN_OFFER}?loanId=${loanId}&borrower=${borrower}`}
@@ -453,7 +460,7 @@ export default function LoanListingDetails() {
 												fullWidth
 												variant='dark'
 											>
-												<div>{"Make Offer"}</div>
+												<div>{'Make Offer'}</div>
 											</LinkButton>
 										</Row>
 									)}
@@ -463,9 +470,7 @@ export default function LoanListingDetails() {
 						<Row>
 							<div className='flex flex-1 flex-col'>
 								<div className='py-2'>
-									<ParticipantsTitle>
-										{"Loan Offers"}
-									</ParticipantsTitle>
+									<ParticipantsTitle>{'Loan Offers'}</ParticipantsTitle>
 								</div>
 								<LoanOffersTable refetchLoan={refetch} loan={loan} />
 							</div>

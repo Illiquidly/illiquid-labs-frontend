@@ -62,10 +62,11 @@ const EditModal = NiceModal.create(
 	}: EditModalProps) => {
 		const modal = useModal()
 
-
 		const formMethods = useForm<EditModalPropsState>({
 			mode: 'all',
-			resolver: yupResolver(RaffleDetailsStepSchema) as unknown as Resolver<EditModalPropsState>,
+			resolver: yupResolver(
+				RaffleDetailsStepSchema,
+			) as unknown as Resolver<EditModalPropsState>,
 			defaultValues: {
 				comment: initialComment,
 				endDate: initialEndDate,
@@ -113,10 +114,10 @@ const EditModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{"Edit listing"}
+								{'Edit listing'}
 								<ModalCloseButton onClick={modal.remove}>
-								<ModalCloseIcon />
-							</ModalCloseButton>
+									<ModalCloseIcon />
+								</ModalCloseButton>
 							</ModalHeader>
 							<FormProvider {...formMethods}>
 								<form onSubmit={formMethods.handleSubmit(onSubmit)}>
@@ -124,7 +125,7 @@ const EditModal = NiceModal.create(
 										<div className='flex flex-col'>
 											<div className='flex flex-col sm:flex-row gap-0 sm:gap-2'>
 												<DatePickerField
-													label={"End date"}
+													label={'End date'}
 													id='endDate'
 													value={getValues('endDate')}
 													onChange={([date]) =>
@@ -133,50 +134,40 @@ const EditModal = NiceModal.create(
 														})
 													}
 													minDate={startOfDay(addDays(new Date(), 1))}
-													fieldError={
-														errors.endDate && errors?.endDate?.message
-													}
+													fieldError={errors.endDate && errors?.endDate?.message}
 													error={!!errors.endDate}
-													placeholder={"DD/MM/YY"}
+													placeholder={'DD/MM/YY'}
 												/>
 
 												<TimePickerField
 													id='endTime'
-													label={"End time"}
-													help={"Time in local timezone"}
+													label={'End time'}
+													help={'Time in local timezone'}
 													value={getValues('endTime')}
 													onChange={([date]) =>
 														setValue('endTime', date, {
 															shouldValidate: true,
 														})
 													}
-													fieldError={
-														errors.endTime && errors?.endTime?.message
-													}
+													fieldError={errors.endTime && errors?.endTime?.message}
 													error={!!errors.endTime}
-													placeholder={"Enter time"}
+													placeholder={'Enter time'}
 												/>
 											</div>
 											<div className='flex flex-row sm:flex-col'>
 												<TextInputField
-													label={"Ticket supply"}
+													label={'Ticket supply'}
 													id='ticketSupply'
 													{...register('ticketSupply')}
-													fieldError={
-														errors.ticketSupply &&
-														errors?.ticketSupply?.message
-													}
+													fieldError={errors.ticketSupply && errors?.ticketSupply?.message}
 													error={!!errors.ticketSupply}
-													placeholder={"Enter ticket"}
+													placeholder={'Enter ticket'}
 												/>
 												<TokenInputField
-													label={"Ticket price"}
+													label={'Ticket price'}
 													id='ticketPrice'
 													{...register('ticketPrice')}
-													fieldError={
-														errors.ticketPrice &&
-														errors.ticketPrice.message
-													}
+													fieldError={errors.ticketPrice && errors.ticketPrice.message}
 													error={!!errors.ticketPrice}
 													placeholder={`Enter amount of ${getValues('ticketPriceCurrency')} per ticket`}
 													tokenName={getValues('ticketPriceCurrency')}
@@ -185,18 +176,18 @@ const EditModal = NiceModal.create(
 										</div>
 
 										<TextAreaField
-											label={"Write a comment"}
+											label={'Write a comment'}
 											id='comment'
 											style={{ height: '128px' }}
 											{...register('comment')}
-											placeholder={"Write a comment"}
+											placeholder={'Write a comment'}
 										/>
 										<ModalActions>
 											<Button variant='secondary' fullWidth onClick={modal.remove}>
-												{"Discard Changes"}
+												{'Discard Changes'}
 											</Button>
 											<Button variant='gradient' fullWidth type='submit'>
-												{"Update Listing"}
+												{'Update Listing'}
 											</Button>
 										</ModalActions>
 									</ModalBody>
@@ -207,6 +198,6 @@ const EditModal = NiceModal.create(
 				</ModalContainer>
 			</Modal>
 		)
-	}
+	},
 )
 export default EditModal

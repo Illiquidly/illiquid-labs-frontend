@@ -50,7 +50,7 @@ export class LoanOffersService {
 		network: string,
 		filters?: LoanOffersFilters,
 		pagination?: APIPagination,
-		sort: 'ASC' | 'DESC' = 'DESC'
+		sort: 'ASC' | 'DESC' = 'DESC',
 	): Promise<LoanOffersResponse> {
 		const queryBuilder = CrudQueryBuilder.create()
 
@@ -66,7 +66,7 @@ export class LoanOffersService {
 									$in: filters?.loanIds,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.globalOfferIds?.length
@@ -76,7 +76,7 @@ export class LoanOffersService {
 									$in: filters?.globalOfferIds,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.states?.length
@@ -86,7 +86,7 @@ export class LoanOffersService {
 									$in: filters?.states,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.collections?.length
@@ -96,7 +96,7 @@ export class LoanOffersService {
 									$in: filters?.collections,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.borrowers?.length
@@ -106,7 +106,7 @@ export class LoanOffersService {
 									$in: filters?.borrowers,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.search?.length
@@ -116,7 +116,7 @@ export class LoanOffersService {
 									$cont: filters?.search,
 								},
 							},
-					  ]
+						]
 					: []),
 			],
 		})
@@ -143,10 +143,10 @@ export class LoanOffersService {
 
 	public static async getLoanOffer(
 		network: string,
-		globalOfferId: string
+		globalOfferId: string,
 	): Promise<LoanOffer> {
 		const response = await axios.patch(
-			`loan-offers?network=${network}&globalOfferId=${globalOfferId}`
+			`loan-offers?network=${network}&globalOfferId=${globalOfferId}`,
 		)
 
 		return keysToCamel(response.data)

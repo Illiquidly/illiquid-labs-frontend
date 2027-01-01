@@ -7,10 +7,10 @@ export type SupportedCollectionGetResponse = {
 
 export class SupportedCollectionsService {
 	static async getSupportedCollections(
-		networkName: string
+		networkName: string,
 	): Promise<SupportedCollectionGetResponse[]> {
 		const response = (await axios.get(
-			`/collections/registered-nfts/${networkName}/`
+			`/collections/registered-nfts/${networkName}/`,
 		)) as { data: { [key: string]: { name: string; contract: string } } }
 
 		return Object.values(response.data).map(({ contract, name }) => ({

@@ -75,7 +75,7 @@ function TradeOffers({
 
 	return (
 		<div className='flex flex-col gap-6 pb-12'>
-			<SectionTitle>{"Trades"}</SectionTitle>
+			<SectionTitle>{'Trades'}</SectionTitle>
 
 			{hasNoTrades ? (
 				<ActivityCard>
@@ -86,17 +86,17 @@ function TradeOffers({
 							<ActivityCardEmptyTitle>
 								{"You don't have any offers yet."}
 								<br />
-								{"Make an offer on a trade for it to appear here."}
+								{'Make an offer on a trade for it to appear here.'}
 							</ActivityCardEmptyTitle>
 						</div>
 
 						{isWalletDisconnected ? (
 							<Button onClick={connectWallet} variant='gradient' size='large'>
-								{"Connect Wallet"}
+								{'Connect Wallet'}
 							</Button>
 						) : (
 							<LinkButton href={ROUTES.TRADE_LISTINGS} variant='gradient' size='large'>
-								{"Explore Trade Listings"}
+								{'Explore Trade Listings'}
 							</LinkButton>
 						)}
 					</ActivityCardEmptyContainer>
@@ -108,17 +108,13 @@ function TradeOffers({
 							<div className='sm:flex-1 md:[flex:unset]'>
 								<Accordion
 									icon={<TargetIcon />}
-									title={
-										<AccordionTitle>
-											{"Status"}
-										</AccordionTitle>
-									}
+									title={<AccordionTitle>{'Status'}</AccordionTitle>}
 								>
 									<AccordionContentWrapper>
 										<MultiSelectAccordionInput
 											value={statuses}
 											onChange={v => setStatuses(v)}
-											accordionTitle={"Status"}
+											accordionTitle={'Status'}
 											options={statusOptions}
 										/>
 									</AccordionContentWrapper>
@@ -127,24 +123,20 @@ function TradeOffers({
 							<div className='sm:flex-1 md:[flex:unset]'>
 								<Accordion
 									icon={<CollectionsBoxesIcon />}
-									title={
-										<AccordionTitle>
-											{"Collections"}
-										</AccordionTitle>
-									}
+									title={<AccordionTitle>{'Collections'}</AccordionTitle>}
 								>
 									<AccordionContentWrapper>
 										<MultiSelectAccordionInput
 											value={collections}
 											onChange={v => setCollections(v)}
-											accordionTitle={"NFT Collection"}
+											accordionTitle={'NFT Collection'}
 											options={(verifiedCollections ?? [])?.map(
 												({ collectionAddress, collectionName }) => ({
 													label: collectionName,
 													value: collectionAddress,
-												})
+												}),
 											)}
-											placeholder={"Search collections..."}
+											placeholder={'Search collections...'}
 										/>
 									</AccordionContentWrapper>
 								</Accordion>
@@ -195,7 +187,7 @@ function TradeOffers({
 													verified={(verifiedCollections ?? []).some(
 														({ collectionAddress }) =>
 															additionalInfo?.tradePreview?.cw721Coin?.collectionAddress ===
-															collectionAddress
+															collectionAddress,
 													)}
 													isPrivate={(whitelistedUsers || []).length > 0}
 													collectionName={
@@ -221,6 +213,5 @@ function TradeOffers({
 		</div>
 	)
 }
-
 
 export default TradeOffers

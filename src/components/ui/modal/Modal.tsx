@@ -19,7 +19,7 @@ const Modal: React.FunctionComponent<ModalProps> = ({
 }) => {
 	const containerRef = useRef(null)
 	useOnClickOutside(containerRef, () =>
-		disableDismissOnOutsideClick ? {} : onCloseModal()
+		disableDismissOnOutsideClick ? {} : onCloseModal(),
 	)
 
 	useEffect(() => {
@@ -45,7 +45,7 @@ const Modal: React.FunctionComponent<ModalProps> = ({
 				ref={containerRef}
 				className={cn(
 					'absolute w-full h-full left-0 right-0 overflow-auto bottom-0',
-					isOverHeader ? 'top-0' : 'top-[80px]'
+					isOverHeader ? 'top-0' : 'top-[80px]',
 				)}
 			>
 				{children}

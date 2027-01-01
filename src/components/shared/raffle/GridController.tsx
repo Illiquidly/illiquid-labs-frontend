@@ -45,8 +45,8 @@ function GridController({
 				}) => {
 					const liked = Boolean(
 						(favoriteRaffles ?? []).find(favoriteRaffle =>
-							favoriteRaffle.raffles.some(raffle => raffle.id === id)
-						)
+							favoriteRaffle.raffles.some(raffle => raffle.id === id),
+						),
 					)
 
 					const toggleLike = () => {
@@ -55,13 +55,13 @@ function GridController({
 
 					const ticketsSold = (participants ?? []).reduce(
 						(a, b) => a + b.ticketNumber,
-						0
+						0,
 					)
 
 					const ticketPrice = Number(
 						raffleTicketPrice?.coin?.amount ??
 							raffleTicketPrice?.cw20Coin?.amount ??
-							0
+							0,
 					)
 
 					const ticketCurrency =
@@ -96,7 +96,7 @@ function GridController({
 								verified={verifiedCollections.some(
 									({ collectionAddress }) =>
 										raffleOptions?.rafflePreview?.cw721Coin?.collectionAddress ===
-										collectionAddress
+										collectionAddress,
 								)}
 								collectionName={
 									raffleOptions?.rafflePreview?.cw721Coin?.collectionName || ''
@@ -108,17 +108,16 @@ function GridController({
 								ticketsRemaining={ticketsRemaining}
 								endsIn={addSeconds(
 									raffleOptions?.raffleStartDate,
-									raffleOptions?.raffleDuration ?? 0
+									raffleOptions?.raffleDuration ?? 0,
 								)}
 								isSmall={gridType === GRID_TYPE.BIG}
 							/>
 						</div>
 					)
-				}
+				},
 			)}
 		</ListingGrid>
 	)
 }
-
 
 export default GridController

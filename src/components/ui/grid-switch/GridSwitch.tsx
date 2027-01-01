@@ -14,7 +14,7 @@ const GridSwitch = (props: GridSwitchProps) => {
 
 	React.useImperativeHandle(
 		forwardedRef,
-		() => inputRef.current as HTMLInputElement
+		() => inputRef.current as HTMLInputElement,
 	)
 
 	const renderBoxes = React.useCallback(
@@ -24,18 +24,18 @@ const GridSwitch = (props: GridSwitchProps) => {
 					key={`${isChecked ? 'checked' : 'idle'}-${count}-${index}`}
 					className={cn(
 						'flex-1 rounded-sm w-full h-full',
-						isChecked ? 'bg-white' : 'bg-dark100'
+						isChecked ? 'bg-white' : 'bg-dark100',
 					)}
 				/>
 			)),
-		[]
+		[],
 	)
 
 	return (
 		<div
 			className={cn(
 				'inline-flex',
-				disabled ? 'cursor-not-allowed' : 'cursor-pointer'
+				disabled ? 'cursor-not-allowed' : 'cursor-pointer',
 			)}
 			onClick={handleClick}
 		>
@@ -61,7 +61,7 @@ const GridSwitch = (props: GridSwitchProps) => {
 					<div
 						className={cn(
 							'absolute w-[35px] h-[35px] bg-[#03273a] rounded-md transition-[0.4s]',
-							checked && 'translate-x-[34px]'
+							checked && 'translate-x-[34px]',
 						)}
 					>
 						<div className='flex items-center justify-center w-[35px] h-[35px]'>
@@ -81,6 +81,5 @@ const GridSwitch = (props: GridSwitchProps) => {
 		</div>
 	)
 }
-
 
 export default withForwardRef<HTMLInputElement, GridSwitchProps>(GridSwitch)

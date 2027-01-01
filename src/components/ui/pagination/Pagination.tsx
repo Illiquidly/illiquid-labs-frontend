@@ -39,18 +39,18 @@ const Pagination: React.FC<PaginationProps> = ({
 								'flex items-center justify-center w-6 h-6 opacity-100 rounded-full hover:cursor-pointer hover:opacity-90',
 								currentPage === 1
 									? 'text-gray1000 bg-dark500'
-									: 'text-dark500 bg-transparent'
+									: 'text-dark500 bg-transparent',
 							)}
 							onClick={() => {
 								setPage(1)
 							}}
 						>
-							<div className="font-[Inter] not-italic font-semibold text-xs leading-4">
+							<div className='font-[Inter] not-italic font-semibold text-xs leading-4'>
 								1
 							</div>
 						</div>
 						<div className='flex items-center justify-center w-6 h-6 rounded-full text-dark500 bg-transparent pointer-events-none opacity-100'>
-							<div className="font-[Inter] not-italic font-semibold text-xs leading-4">
+							<div className='font-[Inter] not-italic font-semibold text-xs leading-4'>
 								...
 							</div>
 						</div>
@@ -64,13 +64,13 @@ const Pagination: React.FC<PaginationProps> = ({
 								'flex items-center justify-center w-6 h-6 opacity-100 rounded-full hover:cursor-pointer hover:opacity-90',
 								page === currentPage
 									? 'text-gray1000 bg-dark500'
-									: 'text-dark500 bg-transparent'
+									: 'text-dark500 bg-transparent',
 							)}
 							onClick={() => {
 								setPage(page)
 							}}
 						>
-							<div className="font-[Inter] not-italic font-semibold text-xs leading-4">
+							<div className='font-[Inter] not-italic font-semibold text-xs leading-4'>
 								{page}
 							</div>
 						</div>
@@ -79,7 +79,7 @@ const Pagination: React.FC<PaginationProps> = ({
 				{!pageArray.includes(pageCount) && (
 					<>
 						<div className='flex items-center justify-center w-6 h-6 rounded-full text-dark500 bg-transparent pointer-events-none opacity-100'>
-							<div className="font-[Inter] not-italic font-semibold text-xs leading-4">
+							<div className='font-[Inter] not-italic font-semibold text-xs leading-4'>
 								...
 							</div>
 						</div>
@@ -88,13 +88,13 @@ const Pagination: React.FC<PaginationProps> = ({
 								'flex items-center justify-center w-6 h-6 opacity-100 rounded-full hover:cursor-pointer hover:opacity-90',
 								currentPage === pageCount
 									? 'text-gray1000 bg-dark500'
-									: 'text-dark500 bg-transparent'
+									: 'text-dark500 bg-transparent',
 							)}
 							onClick={() => {
 								setPage(pageCount)
 							}}
 						>
-							<div className="font-[Inter] not-italic font-semibold text-xs leading-4">
+							<div className='font-[Inter] not-italic font-semibold text-xs leading-4'>
 								{pageCount}
 							</div>
 						</div>
@@ -112,6 +112,5 @@ const Pagination: React.FC<PaginationProps> = ({
 		</div>
 	)
 }
-
 
 export default Pagination

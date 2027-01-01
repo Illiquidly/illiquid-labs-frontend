@@ -95,9 +95,7 @@ function ListingCard({
 							{Boolean(nfts.length > 1) && (
 								<div className='ml-1 flex max-h-[18px]'>
 									<OverflowTip>
-										<Badge className='bg-primary200'>
-											{`${nfts.length} NFTs`}
-										</Badge>
+										<Badge className='bg-primary200'>{`${nfts.length} NFTs`}</Badge>
 									</OverflowTip>
 								</div>
 							)}
@@ -110,7 +108,7 @@ function ListingCard({
 								<div className='flex w-full justify-between'>
 									<div className='flex flex-col'>
 										<ListingAttributeName isSmall={isSmall}>
-											{"Price/Ticket"}
+											{'Price/Ticket'}
 										</ListingAttributeName>
 										<ListingAttributeValue isSmall={isSmall}>
 											<OverflowTip>
@@ -123,7 +121,7 @@ function ListingCard({
 									</div>
 									<div className='flex flex-col'>
 										<ListingAttributeName isSmall={isSmall} alignEnd>
-											{"Remaining"}
+											{'Remaining'}
 										</ListingAttributeName>
 										<ListingAttributeValue isSmall={isSmall}>
 											<OverflowTip>
@@ -137,7 +135,7 @@ function ListingCard({
 								<div className='flex w-full justify-between'>
 									<div className='flex flex-col'>
 										<ListingAttributeName isSmall={isSmall}>
-											{(endsInLabel === 'ended' ? 'Ended' : 'Ends in')}
+											{endsInLabel === 'ended' ? 'Ended' : 'Ends in'}
 										</ListingAttributeName>
 										<ListingAttributeValue isSmall={isSmall}>
 											{fromNow(endsIn)}
@@ -145,7 +143,7 @@ function ListingCard({
 									</div>
 									<div className='flex flex-col'>
 										<ListingAttributeName isSmall={isSmall} alignEnd>
-											{"Volume"}
+											{'Volume'}
 										</ListingAttributeName>
 										<ListingAttributeValue isSmall={isSmall}>
 											{`${totalVolume.toFixed(2)} ${ticketCurrency}`}
@@ -162,7 +160,7 @@ function ListingCard({
 							<div>🎊</div>
 							<div>🥳</div>
 							<div className="text-center font-['Inter'] text-base font-semibold not-italic leading-[19px]">
-								{"Raffler Winner!"}
+								{'Raffler Winner!'}
 							</div>
 							<div>🥳</div>
 							<div>🎊</div>
@@ -172,7 +170,7 @@ function ListingCard({
 								{nameServiceResolution?.extension?.image ? (
 									<Img
 										src={fromIPFSImageURLtoImageURL(
-											nameServiceResolution?.extension?.image
+											nameServiceResolution?.extension?.image,
 										)}
 										className='min-h-full min-w-full'
 									/>
@@ -195,6 +193,5 @@ function ListingCard({
 		</div>
 	)
 }
-
 
 export default ListingCard

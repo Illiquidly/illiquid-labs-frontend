@@ -2,7 +2,7 @@ import * as React from 'react'
 import { SVGProps } from 'react'
 
 const SvgPictureInPictureOut16X9Outline24 = (
-	props: SVGProps<SVGSVGElement>
+	props: SVGProps<SVGSVGElement>,
 ) => (
 	<svg
 		width={24}

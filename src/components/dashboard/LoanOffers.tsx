@@ -80,7 +80,7 @@ function LoanOffers({
 
 	return (
 		<div className='flex flex-col gap-6 pb-12'>
-			<SectionTitle>{"Loans"}</SectionTitle>
+			<SectionTitle>{'Loans'}</SectionTitle>
 
 			{hasNoLoans ? (
 				<ActivityCard>
@@ -91,17 +91,17 @@ function LoanOffers({
 							<ActivityCardEmptyTitle>
 								{"You don't have any offers yet."}
 								<br />
-								{"Make an offer on a trade for it to appear here."}
+								{'Make an offer on a trade for it to appear here.'}
 							</ActivityCardEmptyTitle>
 						</div>
 
 						{isWalletDisconnected ? (
 							<Button onClick={connectWallet} variant='gradient' size='large'>
-								{"Connect Wallet"}
+								{'Connect Wallet'}
 							</Button>
 						) : (
 							<LinkButton href={ROUTES.LOAN_LISTINGS} variant='gradient' size='large'>
-								{"Explore Loan Listings"}
+								{'Explore Loan Listings'}
 							</LinkButton>
 						)}
 					</ActivityCardEmptyContainer>
@@ -113,17 +113,13 @@ function LoanOffers({
 							<div className='sm:flex-1 md:[flex:unset]'>
 								<Accordion
 									icon={<TargetIcon />}
-									title={
-										<AccordionTitle>
-											{"Status"}
-										</AccordionTitle>
-									}
+									title={<AccordionTitle>{'Status'}</AccordionTitle>}
 								>
 									<AccordionContentWrapper>
 										<MultiSelectAccordionInput
 											value={statuses}
 											onChange={v => setStatuses(v)}
-											accordionTitle={"Status"}
+											accordionTitle={'Status'}
 											options={statusOptions}
 										/>
 									</AccordionContentWrapper>
@@ -132,24 +128,20 @@ function LoanOffers({
 							<div className='sm:flex-1 md:[flex:unset]'>
 								<Accordion
 									icon={<CollectionsBoxesIcon />}
-									title={
-										<AccordionTitle>
-											{"Collections"}
-										</AccordionTitle>
-									}
+									title={<AccordionTitle>{'Collections'}</AccordionTitle>}
 								>
 									<AccordionContentWrapper>
 										<MultiSelectAccordionInput
 											value={collections}
 											onChange={v => setCollections(v)}
-											accordionTitle={"NFT Collection"}
+											accordionTitle={'NFT Collection'}
 											options={(verifiedCollections ?? [])?.map(
 												({ collectionAddress, collectionName }) => ({
 													label: collectionName,
 													value: collectionAddress,
-												})
+												}),
 											)}
-											placeholder={"Search collections..."}
+											placeholder={'Search collections...'}
 										/>
 									</AccordionContentWrapper>
 								</Accordion>
@@ -199,30 +191,30 @@ function LoanOffers({
 													apr={Number(
 														activeOffer?.offerInfo?.terms?.interestRate ??
 															terms?.interestRate ??
-															0
+															0,
 													)}
 													borrowAmount={Number(
 														activeOffer?.offerInfo?.terms?.principle?.amount ??
 															terms?.principle.amount ??
-															0
+															0,
 													)}
 													timeFrame={Math.floor(
 														Number(
 															(activeOffer?.offerInfo?.terms?.durationInBlocks ??
-																terms?.durationInBlocks) / BLOCKS_PER_DAY
-														)
+																terms?.durationInBlocks) / BLOCKS_PER_DAY,
+														),
 													)}
 													verified={(verifiedCollections ?? []).some(
 														({ collectionAddress }) =>
-															loanPreview?.cw721Coin?.collectionAddress === collectionAddress
+															loanPreview?.cw721Coin?.collectionAddress === collectionAddress,
 													)}
 													defaultPercentage={
 														startBlock
 															? calculateRangePercentage(
 																	Number(latestBlockHeight) ?? 0,
 																	startBlock ?? 0,
-																	defaultBlock ?? 0
-															  )
+																	defaultBlock ?? 0,
+																)
 															: 0
 													}
 													daysUntilDefault={
@@ -232,7 +224,7 @@ function LoanOffers({
 																		(activeOffer?.offerInfo?.terms?.durationInBlocks ?? 0) -
 																		(Number(latestBlockHeight) ?? 0)) /
 																	BLOCKS_PER_DAY
-															  ).toFixed(2)
+																).toFixed(2)
 															: undefined
 													}
 													defaultThreshold={90}
@@ -258,6 +250,5 @@ function LoanOffers({
 		</div>
 	)
 }
-
 
 export default LoanOffers

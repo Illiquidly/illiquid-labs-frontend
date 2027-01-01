@@ -14,11 +14,11 @@ export function fromUpdateTradeToBlockchain({
 			: [
 					{
 						amount: amountConverter.default.userFacingToBlockchainValue(
-							Number(tokenAmount)
+							Number(tokenAmount),
 						),
 						denom: terraUtils.getDenomForCurrency(tokenName),
 					},
-			  ]
+				]
 
 	const newNFTsWanted = lookingForType === LOOKING_FOR_TYPE.ANY ? [] : nftsWanted
 

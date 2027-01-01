@@ -42,5 +42,4 @@ function NFTPreviewImages({
 	)
 }
 
-
 export default NFTPreviewImages

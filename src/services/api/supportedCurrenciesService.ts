@@ -26,12 +26,12 @@ type TokenResponse = (SupportedToken | SupportedCoin)[]
 
 export class SupportedCurrenciesService {
 	public static async getSupportedCurrencies(
-		chainId: string
+		chainId: string,
 	): Promise<TokenResponse> {
 		const cw20sResponse = await assetsAxios.get('cw20/tokens.json')
 
 		const cw20s: SupportedToken[] = Object.entries(
-			cw20sResponse?.data[getNetworkName()] ?? []
+			cw20sResponse?.data[getNetworkName()] ?? [],
 		).map(([key, value]: any) => ({
 			...value,
 			contractAddress: key,

@@ -35,7 +35,7 @@ const WithdrawCancelledCounterModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{"Offer Denied"}
+								{'Offer Denied'}
 								<button
 									type='button'
 									className='inline-flex items-center justify-center rounded-full bg-dark500 p-1'
@@ -53,9 +53,7 @@ const WithdrawCancelledCounterModal = NiceModal.create(
 										<Title>
 											{`${getShortText(trade.tradeInfo.owner ?? '', 8)} denied your offer!`}
 										</Title>
-										<Subtitle>
-											{"You can withdraw your offer."}
-										</Subtitle>
+										<Subtitle>{'You can withdraw your offer.'}</Subtitle>
 									</div>
 								</div>
 
@@ -68,7 +66,7 @@ const WithdrawCancelledCounterModal = NiceModal.create(
 											counterTrade?.tradeInfo?.additionalInfo?.traderComment?.comment ?? ''
 										}
 										style={{ height: '128px' }}
-										placeholder={"Enter text"}
+										placeholder={'Enter text'}
 									/>
 								</div>
 
@@ -80,7 +78,7 @@ const WithdrawCancelledCounterModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{"Back to Listing"}
+										{'Back to Listing'}
 									</Button>
 									<Button
 										variant='gradient'
@@ -90,7 +88,7 @@ const WithdrawCancelledCounterModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{"Withdraw offer"}
+										{'Withdraw offer'}
 									</Button>
 								</div>
 							</ModalBody>
@@ -99,6 +97,6 @@ const WithdrawCancelledCounterModal = NiceModal.create(
 				</ModalContainer>
 			</Modal>
 		)
-	}
+	},
 )
 export default WithdrawCancelledCounterModal

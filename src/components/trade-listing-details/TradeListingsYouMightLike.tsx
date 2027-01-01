@@ -36,13 +36,13 @@ function TradeListingsYouMightLike({
 				{
 					page: 1,
 					limit: 15,
-				}
+				},
 			),
 		retry: true,
 	})
 
 	return (
-		<ListingsYouMightLike title={"Trade Listings You Might Like"}>
+		<ListingsYouMightLike title={'Trade Listings You Might Like'}>
 			<TradeGridController
 				trades={trades?.data ?? []}
 				isLoading={isLoading}

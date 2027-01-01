@@ -71,10 +71,11 @@ const EditModal = NiceModal.create(
 		const { data: verifiedCollections } = useVerifiedCollections()
 		const modal = useModal()
 
-
 		const formMethods = useForm<EditModalPropsState>({
 			mode: 'all',
-			resolver: yupResolver(TradeDetailsStepSchema) as unknown as Resolver<EditModalPropsState>,
+			resolver: yupResolver(
+				TradeDetailsStepSchema,
+			) as unknown as Resolver<EditModalPropsState>,
 			defaultValues: {
 				lookingForType: (initialLookingFor ?? []).length
 					? LOOKING_FOR_TYPE.SPECIFIC
@@ -128,10 +129,10 @@ const EditModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{"Edit listing"}
+								{'Edit listing'}
 								<ModalCloseButton onClick={modal.remove}>
-								<ModalCloseIcon />
-							</ModalCloseButton>
+									<ModalCloseIcon />
+								</ModalCloseButton>
 							</ModalHeader>
 							<FormProvider {...formMethods}>
 								<form onSubmit={formMethods.handleSubmit(onSubmit)}>
@@ -145,14 +146,10 @@ const EditModal = NiceModal.create(
 										>
 											<div className='flex flex-col gap-4 mb-6'>
 												<RadioCard value={LOOKING_FOR_TYPE.SPECIFIC}>
-													<RadioCardText>
-														{"Specific collections & tokens"}
-													</RadioCardText>
+													<RadioCardText>{'Specific collections & tokens'}</RadioCardText>
 												</RadioCard>
 												<RadioCard value={LOOKING_FOR_TYPE.ANY}>
-													<RadioCardText>
-														{"Open to any offers"}
-													</RadioCardText>
+													<RadioCardText>{'Open to any offers'}</RadioCardText>
 												</RadioCard>
 											</div>
 										</RadioInputGroupProvider>
@@ -170,7 +167,7 @@ const EditModal = NiceModal.create(
 															<MultiSelectInput
 																error={!!errors.collections}
 																placeholder={"I'm interested in"}
-																dropdownTitle={"Collection name"}
+																dropdownTitle={'Collection name'}
 																value={value}
 																onBlur={onBlur}
 																onChange={onChange}
@@ -199,10 +196,7 @@ const EditModal = NiceModal.create(
 													label={"Tokens I'm interested in"}
 													id='tokenAmount'
 													{...register('tokenAmount')}
-													fieldError={
-														errors.tokenAmount &&
-														errors.tokenAmount.message
-													}
+													fieldError={errors.tokenAmount && errors.tokenAmount.message}
 													error={!!errors.tokenAmount}
 													placeholder={`Enter amount of ${getValues('tokenName')}`}
 													tokenName={getValues('tokenName')}
@@ -211,18 +205,18 @@ const EditModal = NiceModal.create(
 										)}
 
 										<TextAreaField
-											label={"Write a comment"}
+											label={'Write a comment'}
 											id='comment'
 											style={{ height: '128px' }}
 											{...register('comment')}
-											placeholder={"Write a comment"}
+											placeholder={'Write a comment'}
 										/>
 										<ModalActions>
 											<Button variant='secondary' fullWidth onClick={modal.remove}>
-												{"Discard Changes"}
+												{'Discard Changes'}
 											</Button>
 											<Button variant='gradient' fullWidth type='submit'>
-												{"Update Listing"}
+												{'Update Listing'}
 											</Button>
 										</ModalActions>
 									</ModalBody>
@@ -233,6 +227,6 @@ const EditModal = NiceModal.create(
 				</ModalContainer>
 			</Modal>
 		)
-	}
+	},
 )
 export default EditModal

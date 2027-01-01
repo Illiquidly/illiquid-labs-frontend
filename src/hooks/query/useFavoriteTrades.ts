@@ -16,7 +16,7 @@ export default function useFavoriteTrades() {
 				{ network: networkName },
 				{
 					users: [myAddress],
-				}
+				},
 			),
 		enabled: Boolean(myAddress),
 		retry: true,

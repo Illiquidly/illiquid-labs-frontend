@@ -19,12 +19,12 @@ export function useStep(maxStep: number): [number, Helpers] {
 
 	const canGoToNextStep = useMemo(
 		() => currentStep + 1 <= maxStep,
-		[currentStep, maxStep]
+		[currentStep, maxStep],
 	)
 
 	const canGoToPrevStep = useMemo(
 		() => currentStep - 1 >= FIRST_STEP,
-		[currentStep]
+		[currentStep],
 	)
 
 	const setStep = useCallback<SetStepCallback>(
@@ -40,7 +40,7 @@ export function useStep(maxStep: number): [number, Helpers] {
 				return nextStep
 			})
 		},
-		[maxStep]
+		[maxStep],
 	)
 
 	const goToNextStep = useCallback(() => {

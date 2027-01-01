@@ -11,11 +11,11 @@ export const OfferCardTitle = React.forwardRef<HTMLDivElement, DivProps>(
 			ref={ref}
 			className={cn(
 				'text-[21px] font-bold leading-[30px] tracking-[-0.02em] text-natural50 sm:text-[36px] sm:leading-[44px]',
-				className
+				className,
 			)}
 			{...props}
 		/>
-	)
+	),
 )
 OfferCardTitle.displayName = 'OfferCardTitle'
 
@@ -24,13 +24,10 @@ export const OfferCardSubtitle = React.forwardRef<HTMLDivElement, DivProps>(
 	({ className, ...props }, ref) => (
 		<div
 			ref={ref}
-			className={cn(
-				'font-medium tracking-[-0.02em] text-natural300',
-				className
-			)}
+			className={cn('font-medium tracking-[-0.02em] text-natural300', className)}
 			{...props}
 		/>
-	)
+	),
 )
 OfferCardSubtitle.displayName = 'OfferCardSubtitle'
 
@@ -39,7 +36,7 @@ export const OfferCardImageSection = ({ className, ...props }: DivProps) => (
 	<div
 		className={cn(
 			'relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-tl-lg rounded-tr-lg rounded-br-lg rounded-bl-lg bg-neutral900 sm:w-[280px] sm:rounded-tr-none sm:rounded-br-none sm:rounded-bl-none',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -61,7 +58,7 @@ export const OfferCardContainer = ({ className, ...props }: DivProps) => (
 	<div
 		className={cn(
 			'relative flex w-full flex-col overflow-hidden rounded-t-card border-[1.5px] border-solid border-dark500 bg-secondary500 p-0 shadow-[0px_1px_3px_rgba(16,24,40,0.1),0px_1px_2px_rgba(16,24,40,0.06)] hover:cursor-pointer sm:flex-row sm:border-transparent',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -70,10 +67,7 @@ export const OfferCardContainer = ({ className, ...props }: DivProps) => (
 /** Positions the stacked NFT previews at the bottom of the card image. */
 export const OfferCardBottomImageArea = ({ className, ...props }: DivProps) => (
 	<div
-		className={cn(
-			'absolute bottom-2 z-listing-overlay mx-auto flex',
-			className
-		)}
+		className={cn('absolute bottom-2 z-listing-overlay mx-auto flex', className)}
 		{...props}
 	/>
 )
@@ -86,7 +80,7 @@ export const OfferCardPreviewNFTsSection = ({
 	<div
 		className={cn(
 			'flex h-[41px] max-w-[166px] flex-1 items-center gap-1 overflow-hidden rounded bg-[rgba(72,74,77,0.3)] px-1 text-xs font-bold backdrop-blur-[24px]',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -98,7 +92,10 @@ const offerCardImageClassName =
 	'z-listing-img max-h-full max-w-full overflow-hidden transition-transform duration-200 hover:scale-[1.02]'
 
 /** Primary NFT image on a dashboard offer card. */
-export const OfferCardImage = ({ className, ...props }: OfferCardImageProps) => (
+export const OfferCardImage = ({
+	className,
+	...props
+}: OfferCardImageProps) => (
 	<Img
 		className={cn('absolute', offerCardImageClassName, className)}
 		{...props}
@@ -121,7 +118,7 @@ export const OfferCardPreviewImageContainer = ({
 	<div
 		className={cn(
 			'flex aspect-square h-[31px] items-center justify-center overflow-hidden rounded',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -132,14 +129,13 @@ export const OfferCardAttributeCard = ({ className, ...props }: DivProps) => (
 	<div
 		className={cn(
 			'flex w-full flex-col items-start gap-1 rounded-lg border border-transparent bg-dark400 px-3 py-2',
-			className
+			className,
 		)}
 		{...props}
 	/>
 )
 
-interface OfferCardAttributeTextProps
-	extends React.HTMLAttributes<HTMLParagraphElement> {
+interface OfferCardAttributeTextProps extends React.HTMLAttributes<HTMLParagraphElement> {
 	isSmall?: boolean
 }
 
@@ -153,7 +149,7 @@ export const OfferCardAttributeName = React.forwardRef<
 		className={cn(
 			'm-0 mb-1 flex items-start text-left font-semibold leading-[17px] tracking-[-0.02em] text-gray600',
 			isSmall ? 'text-xs' : 'text-sm',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -170,7 +166,7 @@ export const OfferCardAttributeValue = React.forwardRef<
 		className={cn(
 			'm-0 flex items-center overflow-hidden text-left font-semibold leading-[19px] text-gray1000',
 			isSmall ? 'text-sm' : 'text-base',
-			className
+			className,
 		)}
 		{...props}
 	/>

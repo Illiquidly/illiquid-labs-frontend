@@ -48,7 +48,6 @@ const DenyCounterOfferModal = NiceModal.create(
 	({ counterTrade }: DenyCounterOfferModalProps) => {
 		const modal = useModal()
 
-
 		const formMethods = useForm<DenyCounterOfferModalState>({
 			mode: 'all',
 			defaultValues: {
@@ -72,10 +71,10 @@ const DenyCounterOfferModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{"Deny counter offer"}
+								{'Deny counter offer'}
 								<ModalCloseButton onClick={modal.remove}>
-								<ModalCloseIcon />
-							</ModalCloseButton>
+									<ModalCloseIcon />
+								</ModalCloseButton>
 							</ModalHeader>
 							<ModalBody>
 								<FormProvider {...formMethods}>
@@ -86,7 +85,9 @@ const DenyCounterOfferModal = NiceModal.create(
 													{`Are you sure you’d like to deny the offer from ${getShortText(counterTrade?.tradeInfo.owner ?? '', 8)} ?`}
 												</Title>
 												<Subtitle>
-													{"If you’d like the user to revise their offer, include a message below. They’ll be notified and be able to submit a new offer."}
+													{
+														'If you’d like the user to revise their offer, include a message below. They’ll be notified and be able to submit a new offer.'
+													}
 												</Subtitle>
 											</div>
 											<div className='flex'>
@@ -96,13 +97,13 @@ const DenyCounterOfferModal = NiceModal.create(
 													onChange={e =>
 														setValue(
 															'confirmStatusType',
-															e.target.value as CONFIRM_STATUS_TYPE
+															e.target.value as CONFIRM_STATUS_TYPE,
 														)
 													}
 												>
 													<RadioCardInput value={CONFIRM_STATUS_TYPE.CONFIRMED}>
 														<RadioText>
-															{"Yes, I’m sure I’d like to deny the offer"}
+															{'Yes, I’m sure I’d like to deny the offer'}
 														</RadioText>
 													</RadioCardInput>
 												</RadioInputGroupProvider>
@@ -110,16 +111,16 @@ const DenyCounterOfferModal = NiceModal.create(
 
 											<div className='flex'>
 												<TextAreaField
-													label={"Send Message"}
+													label={'Send Message'}
 													id='comment'
 													style={{ height: '128px' }}
 													{...register('comment')}
-													placeholder={"Enter text"}
+													placeholder={'Enter text'}
 												/>
 											</div>
 											<div className='flex gap-3 mt-6'>
 												<Button onClick={modal.remove} variant='secondary' fullWidth>
-													{"Back to Listing"}
+													{'Back to Listing'}
 												</Button>
 												<Button
 													variant='gradient'
@@ -129,7 +130,7 @@ const DenyCounterOfferModal = NiceModal.create(
 													}
 													type='submit'
 												>
-													{"Deny Offer"}
+													{'Deny Offer'}
 												</Button>
 											</div>
 										</div>
@@ -141,6 +142,6 @@ const DenyCounterOfferModal = NiceModal.create(
 				</ModalContainer>
 			</Modal>
 		)
-	}
+	},
 )
 export default DenyCounterOfferModal

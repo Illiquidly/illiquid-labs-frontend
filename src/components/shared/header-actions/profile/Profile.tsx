@@ -52,7 +52,7 @@ export default function Profile() {
 		await asyncAction<ViewUserProfileResultProps>(
 			NiceModal.show(ViewUserProfileModal, {
 				user: nameServiceInfo,
-			} as ViewUserProfileModalProps)
+			} as ViewUserProfileModalProps),
 		)
 	}, [nameServiceInfo])
 
@@ -61,7 +61,7 @@ export default function Profile() {
 
 		await NiceModal.show(MyNFTsModal, {
 			selectedNFTs: [],
-			title: "My NFTs",
+			title: 'My NFTs',
 			inViewMode: true,
 		})
 	}
@@ -91,13 +91,11 @@ export default function Profile() {
 					<div className='hidden flex-col items-start gap-0.5 overflow-hidden sm:flex sm:w-[107px]'>
 						<OverflowTip>
 							<div className="font-['Inter'] text-xs font-bold not-italic leading-3 text-gray1000">
-								{publicName ?? "Unnamed"}
+								{publicName ?? 'Unnamed'}
 							</div>
 						</OverflowTip>
 						<div className="font-['Inter'] text-xs font-bold not-italic leading-3 text-[#b8bac1]">
-							{myAddress === NO_WALLET
-								? 'No Wallet'
-								: getShortText(myAddress, 6)}
+							{myAddress === NO_WALLET ? 'No Wallet' : getShortText(myAddress, 6)}
 						</div>
 					</div>
 
@@ -120,19 +118,19 @@ export default function Profile() {
 							{wallet.status === WalletStatus.CONNECTED ? (
 								<>
 									<div className={dropdownItemClassName} onClick={viewMyProfile}>
-										{"View Profile"}
+										{'View Profile'}
 									</div>
 									<div className={dropdownItemClassName} onClick={viewMyCollections}>
-										{"My NFT Collections"}
+										{'My NFT Collections'}
 									</div>
 									<div className={dropdownItemClassName} onClick={disconnectWallet}>
-										{"Disconnect"}
+										{'Disconnect'}
 									</div>
 								</>
 							) : (
 								<>
 									<div className={dropdownItemClassName} onClick={connectWallet}>
-										{"Connect"}
+										{'Connect'}
 									</div>
 								</>
 							)}

@@ -49,7 +49,7 @@ class P2PTradingContract extends Contract {
 				previewNFT,
 			}) => {
 				const p2pContractAddress = terraUtils.getContractAddress(
-					CONTRACT_NAME.p2pTrade
+					CONTRACT_NAME.p2pTrade,
 				)
 
 				return [
@@ -83,7 +83,7 @@ class P2PTradingContract extends Contract {
 										luna: amountConverter.userFacingToBlockchainValue(amountNative),
 									},
 								},
-						  ]
+							]
 						: []),
 
 					// Add cw721 tokens to trade
@@ -142,7 +142,7 @@ class P2PTradingContract extends Contract {
 										},
 									},
 								},
-						  ]
+							]
 						: []),
 					// Add tokens wanted array of amount and denom
 					...((tokensWanted ?? []).length
@@ -160,7 +160,7 @@ class P2PTradingContract extends Contract {
 										},
 									},
 								},
-						  ]
+							]
 						: []),
 					// Confirm trade -> trade is published after
 					{
@@ -170,17 +170,17 @@ class P2PTradingContract extends Contract {
 						},
 					},
 				]
-			}
+			},
 		)
 		return terraUtils.postManyTransactions(txs.flat())
 	}
 
 	static async setTradeComment(
 		tradeId: number,
-		comment: string
+		comment: string,
 	): Promise<TxReceipt> {
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 
 		// Post transactions for setting comment
@@ -199,10 +199,10 @@ class P2PTradingContract extends Contract {
 		tradeId: number,
 		comment: string,
 		tokensWanted: Coin[],
-		nftsWanted: string[]
+		nftsWanted: string[],
 	): Promise<TxReceipt> {
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 
 		return terraUtils.postManyTransactions([
@@ -243,7 +243,7 @@ class P2PTradingContract extends Contract {
 
 	static async createTrade(whitelistedUsers: string[]): Promise<TxReceipt> {
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 
 		// Post transactions for creating trade
@@ -260,10 +260,10 @@ class P2PTradingContract extends Contract {
 	static async addFundsToTrade(
 		tradeId: number,
 		amount: number,
-		currency: NativeCurrency
+		currency: NativeCurrency,
 	): Promise<TxReceipt> {
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 
 		const requiredAmount = amountConverter.userFacingToBlockchainValue(amount)
@@ -296,11 +296,11 @@ class P2PTradingContract extends Contract {
 		tradeId: number,
 		amount: number,
 		token: ContractName,
-		counterId?: number
+		counterId?: number,
 	): Promise<TxReceipt> {
 		const cw20ContractAddress = terraUtils.getContractAddress(token)
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 		const requiredAmount = amountConverter.userFacingToBlockchainValue(amount)
 
@@ -338,11 +338,11 @@ class P2PTradingContract extends Contract {
 		tradeId: number,
 		token: ContractName,
 		tokenId: string,
-		counterId?: number
+		counterId?: number,
 	): Promise<TxReceipt> {
 		const cw721ContractAddress = terraUtils.getContractAddress(token)
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 
 		const txs = [
@@ -377,10 +377,10 @@ class P2PTradingContract extends Contract {
 
 	static async addWhitelistedUsers(
 		tradeId: number,
-		whitelistedUsers: string[]
+		whitelistedUsers: string[],
 	): Promise<TxReceipt> {
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 
 		return terraUtils.postTransaction({
@@ -396,10 +396,10 @@ class P2PTradingContract extends Contract {
 
 	static async removeWhitelistedUsers(
 		tradeId: number,
-		whitelistedUsers: string[]
+		whitelistedUsers: string[],
 	): Promise<TxReceipt> {
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 
 		return terraUtils.postTransaction({
@@ -415,7 +415,7 @@ class P2PTradingContract extends Contract {
 
 	static async confirmTrade(tradeId: number): Promise<TxReceipt> {
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 
 		return terraUtils.postTransaction({
@@ -440,7 +440,7 @@ class P2PTradingContract extends Contract {
 		cw721Tokens: NFT[]
 	}) {
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 
 		const txs = [
@@ -474,7 +474,7 @@ class P2PTradingContract extends Contract {
 								luna: amountConverter.userFacingToBlockchainValue(amountNative),
 							},
 						},
-				  ]
+					]
 				: []),
 			...cw721Tokens.flatMap(cw721 => [
 				{
@@ -521,7 +521,7 @@ class P2PTradingContract extends Contract {
 
 	static async suggestCounterTrade(tradeId: number): Promise<TxReceipt> {
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 
 		return terraUtils.postTransaction({
@@ -538,10 +538,10 @@ class P2PTradingContract extends Contract {
 		counterTradeId: number,
 		tradeId: number,
 		amount: number,
-		currency: NativeCurrency
+		currency: NativeCurrency,
 	): Promise<TxReceipt> {
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 
 		const requiredAmount = amountConverter.userFacingToBlockchainValue(amount)
@@ -574,10 +574,10 @@ class P2PTradingContract extends Contract {
 	// This is a bit "hacky" way to withdraw funds.
 	static async removeAllFromCreatedCounterTrade(
 		counterId: number,
-		tradeId: number
+		tradeId: number,
 	) {
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 
 		const txs = [
@@ -597,10 +597,10 @@ class P2PTradingContract extends Contract {
 
 	static async confirmCounterTrade(
 		counterId: number,
-		tradeId: number
+		tradeId: number,
 	): Promise<TxReceipt> {
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 
 		return terraUtils.postTransaction({
@@ -616,7 +616,7 @@ class P2PTradingContract extends Contract {
 
 	static async withdrawAcceptedTrade(tradeId: number) {
 		const feeContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.feeCollector
+			CONTRACT_NAME.feeCollector,
 		)
 
 		const feeResponse = await terraUtils.sendQuery(feeContractAddress, {
@@ -635,7 +635,7 @@ class P2PTradingContract extends Contract {
 					? {
 							[{ uluna: 'luna' }[feeResponse.denom ?? 'uluna'] as string]:
 								feeResponse.amount,
-					  }
+						}
 					: {}),
 			},
 		})
@@ -649,7 +649,7 @@ class P2PTradingContract extends Contract {
 		counterId: number
 	}): Promise<TradeFee> {
 		const feeContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.feeCollector
+			CONTRACT_NAME.feeCollector,
 		)
 
 		const feeResponse: { amount: string; denom: string } =
@@ -676,7 +676,7 @@ class P2PTradingContract extends Contract {
 		counterAssets: Asset[]
 	}) {
 		const feeContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.feeCollector
+			CONTRACT_NAME.feeCollector,
 		)
 
 		const feeResponse: { amount: string; denom: string } =
@@ -689,7 +689,7 @@ class P2PTradingContract extends Contract {
 							coin: keysToSnake(coin),
 							cw20_coin: keysToSnake(cw20Coin),
 							cw1155_coin: keysToSnake(cw1155Coin),
-						})
+						}),
 					),
 				},
 			})
@@ -706,14 +706,14 @@ class P2PTradingContract extends Contract {
 		counterId: number,
 		tradeId: number,
 		comment?: string,
-		withdraw?: boolean
+		withdraw?: boolean,
 	) {
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 
 		const feeContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.feeCollector
+			CONTRACT_NAME.feeCollector,
 		)
 
 		const feeResponse: { amount: string; denom: string } =
@@ -746,11 +746,11 @@ class P2PTradingContract extends Contract {
 									? {
 											[{ uluna: 'luna' }[feeResponse.denom ?? 'uluna'] as string]:
 												feeResponse.amount,
-									  }
+										}
 									: {}),
 							},
 						},
-				  ]
+					]
 				: []),
 		]
 
@@ -759,7 +759,7 @@ class P2PTradingContract extends Contract {
 
 	static async cancelTrade(tradeId: number): Promise<TxReceipt> {
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 
 		return terraUtils.postTransaction({
@@ -774,10 +774,10 @@ class P2PTradingContract extends Contract {
 
 	static async withdrawAllFromCounter(
 		tradeId: number,
-		counterId: number
+		counterId: number,
 	): Promise<TxReceipt> {
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 
 		return terraUtils.postTransaction({
@@ -793,10 +793,10 @@ class P2PTradingContract extends Contract {
 
 	static async cancelCounterTrade(
 		tradeId: number,
-		counterId: number
+		counterId: number,
 	): Promise<TxReceipt> {
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 
 		return terraUtils.postTransaction({
@@ -812,10 +812,10 @@ class P2PTradingContract extends Contract {
 
 	static async cancelCounterTradeAndWithdraw(
 		counterId: number,
-		tradeId: number
+		tradeId: number,
 	) {
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 
 		const txs = [
@@ -845,10 +845,10 @@ class P2PTradingContract extends Contract {
 	static async refuseCounterTrade(
 		tradeId: number,
 		counterId: number,
-		comment?: string
+		comment?: string,
 	): Promise<TxReceipt> {
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 
 		const txs = [
@@ -864,7 +864,7 @@ class P2PTradingContract extends Contract {
 								},
 							},
 						},
-				  ]
+					]
 				: []),
 			{
 				contractAddress: p2pContractAddress,
@@ -883,10 +883,10 @@ class P2PTradingContract extends Contract {
 	static async reviewCounterTrade(
 		tradeId: number,
 		counterId: number,
-		comment?: string
+		comment?: string,
 	): Promise<TxReceipt> {
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 
 		return terraUtils.postTransaction({
@@ -903,7 +903,7 @@ class P2PTradingContract extends Contract {
 
 	static async withdrawPendingAssets(tradeId: number): Promise<TxReceipt> {
 		const feeContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.feeCollector
+			CONTRACT_NAME.feeCollector,
 		)
 
 		const feeResponse = await terraUtils.sendQuery(feeContractAddress, {
@@ -923,17 +923,17 @@ class P2PTradingContract extends Contract {
 					? {
 							[{ uluna: 'luna' }[feeResponse.denom ?? 'uluna'] as string]:
 								feeResponse.amount,
-					  }
+						}
 					: {}),
 			},
 		})
 	}
 
 	static async withdrawCancelledTradeAssets(
-		tradeId: number
+		tradeId: number,
 	): Promise<TxReceipt> {
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 
 		return terraUtils.postTransaction({
@@ -948,7 +948,7 @@ class P2PTradingContract extends Contract {
 
 	static async cancelAndWithdrawTrade(tradeId: number): Promise<TxReceipt> {
 		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade
+			CONTRACT_NAME.p2pTrade,
 		)
 
 		return terraUtils.postManyTransactions([

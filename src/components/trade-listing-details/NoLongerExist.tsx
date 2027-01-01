@@ -8,7 +8,6 @@ import { useRouter } from 'next/router'
 import * as ROUTES from 'constants/routes'
 
 export const NoLongerExist = () => {
-
 	const router = useRouter()
 
 	return (
@@ -20,7 +19,7 @@ export const NoLongerExist = () => {
 					variant='secondary'
 					startIcon={<ArrowLeftIcon />}
 				>
-					{"Back to Listings"}
+					{'Back to Listings'}
 				</Button>
 			</div>
 			<div className='flex justify-center mt-12'>
@@ -28,9 +27,9 @@ export const NoLongerExist = () => {
 			</div>
 			<div className='flex pb-24 pt-5.5 items-center justify-center'>
 				<div className="flex font-['Inter'] not-italic font-bold text-center text-[30px] leading-9 sm:text-[50px] sm:leading-[66px]">
-					{"Oops! Looks like this listing"}
+					{'Oops! Looks like this listing'}
 					<br />
-					{"no longer exists"}
+					{'no longer exists'}
 				</div>
 			</div>
 		</>

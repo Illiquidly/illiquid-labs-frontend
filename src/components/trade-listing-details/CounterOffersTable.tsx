@@ -84,13 +84,13 @@ function CounterOffersTable({
 		const updatedCounter = await CounterTradesService.getCounterTrade(
 			networkName,
 			counterTrade.trade.tradeId,
-			counterTrade.counterId
+			counterTrade.counterId,
 		)
 
 		setInfiniteData(
 			infiniteData.map(counter =>
-				counter.id === updatedCounter.id ? updatedCounter : counter
-			)
+				counter.id === updatedCounter.id ? updatedCounter : counter,
+			),
 		)
 	}
 
@@ -105,7 +105,7 @@ function CounterOffersTable({
 				counterTrade,
 				trade,
 				fees,
-			} as AcceptCounterOfferModalProps)
+			} as AcceptCounterOfferModalProps),
 		)
 
 		if (result) {
@@ -114,7 +114,7 @@ function CounterOffersTable({
 					counterTrade.counterId,
 					counterTrade.trade.tradeId,
 					result.comment,
-					true
+					true,
 				),
 				closeOnFinish: true,
 			})
@@ -135,14 +135,14 @@ function CounterOffersTable({
 				NiceModal.show(WithdrawCancelledCounterModal, {
 					trade,
 					counterTrade,
-				})
+				}),
 			)
 
 			if (result) {
 				await NiceModal.show(TxBroadcastingModal, {
 					transactionAction: P2PTradingContract.withdrawAllFromCounter(
 						counterTrade.trade.tradeId,
-						counterTrade.counterId
+						counterTrade.counterId,
 					),
 					closeOnFinish: true,
 				})
@@ -155,7 +155,7 @@ function CounterOffersTable({
 		await NiceModal.show(TxBroadcastingModal, {
 			transactionAction: P2PTradingContract.withdrawAllFromCounter(
 				counterTrade.trade.tradeId,
-				counterTrade.counterId
+				counterTrade.counterId,
 			),
 			closeOnFinish: true,
 		})
@@ -167,7 +167,7 @@ function CounterOffersTable({
 		await NiceModal.show(TxBroadcastingModal, {
 			transactionAction: P2PTradingContract.cancelCounterTradeAndWithdraw(
 				counterTrade.counterId,
-				counterTrade.trade.tradeId
+				counterTrade.trade.tradeId,
 			),
 			closeOnFinish: true,
 		})
@@ -179,7 +179,7 @@ function CounterOffersTable({
 		const [, result] = await asyncAction<DenyCounterOfferModalResult>(
 			NiceModal.show(DenyCounterOfferModal, {
 				counterTrade,
-			} as DenyCounterOfferModalProps)
+			} as DenyCounterOfferModalProps),
 		)
 
 		if (result) {
@@ -187,7 +187,7 @@ function CounterOffersTable({
 				transactionAction: P2PTradingContract.refuseCounterTrade(
 					counterTrade.trade.tradeId,
 					counterTrade.counterId,
-					result.comment
+					result.comment,
 				),
 				closeOnFinish: true,
 			})
@@ -204,7 +204,7 @@ function CounterOffersTable({
 	const withdrawAccepted = async (counterTrade: CounterTrade) => {
 		await NiceModal.show(TxBroadcastingModal, {
 			transactionAction: P2PTradingContract.withdrawAcceptedTrade(
-				counterTrade.trade.tradeId
+				counterTrade.trade.tradeId,
 			),
 			closeOnFinish: true,
 		})
@@ -216,26 +216,26 @@ function CounterOffersTable({
 		await NiceModal.show(TxBroadcastingModal, {
 			transactionAction: P2PTradingContract.confirmCounterTrade(
 				counterTrade?.counterId,
-				counterTrade.trade.tradeId
+				counterTrade.trade.tradeId,
 			),
 			closeOnFinish: true,
 		})
 
 		await updateCounterTrade(counterTrade)
 	}
-	const columns: Array<string> = ["User","NFTs","Tokens","Status","Date"]
+	const columns: Array<string> = ['User', 'NFTs', 'Tokens', 'Status', 'Date']
 
 	const myAddress = useAddress()
 	const isMyTrade = trade?.tradeInfo?.owner === myAddress
 
 	const nameServiceResolutions = useNameService(
-		infiniteData.map(counterTrade => counterTrade?.tradeInfo?.owner ?? '')
+		infiniteData.map(counterTrade => counterTrade?.tradeInfo?.owner ?? ''),
 	)
 
 	const viewCounterTrade = async (counterTrade: CounterTrade) => {
 		await NiceModal.show(ViewCounterOfferModal, {
 			counterTrade,
-			title: "Counter Offer",
+			title: 'Counter Offer',
 		} as ViewCounterOfferModalProps)
 	}
 
@@ -336,9 +336,7 @@ function CounterOffersTable({
 									</div>
 								</TableBodyRowCell>
 								<TableBodyRowCell>
-									<div className='capitalize'>
-										{counterTrade.tradeInfo.state}
-									</div>
+									<div className='capitalize'>{counterTrade.tradeInfo.state}</div>
 								</TableBodyRowCell>
 								<TableBodyRowCell>
 									<div className='flex min-w-[100px] justify-start'>
@@ -369,7 +367,7 @@ function CounterOffersTable({
 														variant='primary'
 														onClick={() => handleApprove(counterTrade)}
 													>
-														{"Approve"}
+														{'Approve'}
 													</Button>
 
 													<Button
@@ -377,7 +375,7 @@ function CounterOffersTable({
 														variant='secondary'
 														fullWidth
 													>
-														{"Deny"}
+														{'Deny'}
 													</Button>
 												</>
 											)}
@@ -389,10 +387,10 @@ function CounterOffersTable({
 											isMyCounterTrade &&
 											!counterTrade?.tradeInfo?.assetsWithdrawn &&
 											[TRADE_STATE.Refused, TRADE_STATE.Cancelled].includes(
-												counterTrade?.tradeInfo?.state
+												counterTrade?.tradeInfo?.state,
 											) && (
 												<Button onClick={async () => withdrawCounterTrade(counterTrade)}>
-													{"Withdraw"}
+													{'Withdraw'}
 												</Button>
 											)}
 
@@ -403,7 +401,7 @@ function CounterOffersTable({
 											isMyCounterTrade &&
 											[TRADE_STATE.Published].includes(counterTrade?.tradeInfo?.state) && (
 												<Button onClick={async () => cancelCounterTrade(counterTrade)}>
-													{"Remove"}
+													{'Remove'}
 												</Button>
 											)}
 
@@ -413,7 +411,7 @@ function CounterOffersTable({
 											[TRADE_STATE.Accepted].includes(counterTrade?.tradeInfo?.state) &&
 											!counterTrade?.tradeInfo?.assetsWithdrawn && (
 												<Button onClick={() => withdrawAccepted(counterTrade)}>
-													{"Withdraw"}
+													{'Withdraw'}
 												</Button>
 											)}
 
@@ -423,7 +421,7 @@ function CounterOffersTable({
 											![TRADE_STATE.Accepted].includes(tradeInfo?.state as TRADE_STATE) &&
 											[TRADE_STATE.Created].includes(counterTrade?.tradeInfo?.state) && (
 												<Button onClick={async () => confirmCounter(counterTrade)}>
-													{"Publish"}
+													{'Publish'}
 												</Button>
 											)}
 									</div>
@@ -435,19 +433,13 @@ function CounterOffersTable({
 			</Table>
 			<div className='flex mt-3'>
 				{canLoadMore && (
-					<Button
-						disabled={isLastPage}
-						fullWidth
-						variant='dark'
-						onClick={loadMore}
-					>
-						{"Show more"}
+					<Button disabled={isLastPage} fullWidth variant='dark' onClick={loadMore}>
+						{'Show more'}
 					</Button>
 				)}
 			</div>
 		</div>
 	)
 }
-
 
 export default CounterOffersTable

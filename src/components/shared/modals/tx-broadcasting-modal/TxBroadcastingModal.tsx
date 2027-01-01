@@ -49,7 +49,7 @@ const TxBroadcastingError = ({
 			</div>
 			<div className='mt-2 flex'>
 				<div className="font-['Inter'] text-2xl font-semibold not-italic leading-[34px] text-gray1000">
-					{"Failed"}
+					{'Failed'}
 				</div>
 			</div>
 			<div className='mt-3 flex'>
@@ -89,9 +89,7 @@ const TxBroadcastingProcessing = ({
 			<div className='mt-12 flex justify-center'>
 				<Loader
 					size={28}
-					loadingText={
-						txHash ? "Processing..." : "Waiting for Terra Station..."
-					}
+					loadingText={txHash ? 'Processing...' : 'Waiting for Terra Station...'}
 				/>
 			</div>
 			{txHash && (
@@ -109,7 +107,6 @@ const TxBroadcastingProcessing = ({
 		</div>
 	)
 }
-
 
 interface TxBroadcastingCompleteProps {
 	txHash: string
@@ -136,7 +133,7 @@ const TxBroadcastingComplete = ({
 			</div>
 			<div className='mt-2 flex'>
 				<div className="font-['Inter'] text-2xl font-semibold not-italic leading-[34px] text-gray1000">
-					{"Complete"}
+					{'Complete'}
 				</div>
 			</div>
 
@@ -146,7 +143,7 @@ const TxBroadcastingComplete = ({
 
 			<div className='mt-2 flex justify-between'>
 				<div className="font-['Inter'] text-base font-medium not-italic leading-6 text-dark500">
-					{"Tx Hash"}
+					{'Tx Hash'}
 				</div>
 				<div
 					className="cursor-pointer font-['Inter'] text-base font-normal not-italic leading-6 text-primary100 underline"
@@ -158,7 +155,7 @@ const TxBroadcastingComplete = ({
 
 			<div className='mt-2 flex justify-between'>
 				<div className="font-['Inter'] text-base font-medium not-italic leading-6 text-gray1000">
-					{"Fee"}
+					{'Fee'}
 				</div>
 				<div className="font-['Inter'] text-base font-medium not-italic leading-6 text-gray1000">
 					{fee}
@@ -167,7 +164,7 @@ const TxBroadcastingComplete = ({
 
 			<div className='mt-5 flex'>
 				<Button fullWidth onClick={onDone}>
-					{"Done"}
+					{'Done'}
 				</Button>
 			</div>
 		</div>
@@ -198,7 +195,7 @@ const TxBroadcastingModal = NiceModal.create(
 
 		const { setLoading, loading } = useBroadcastingTx(
 			txReceipt?.txId,
-			onSuccessBroadcast
+			onSuccessBroadcast,
 		)
 
 		const executeBlockchain = async () => {
@@ -248,6 +245,6 @@ const TxBroadcastingModal = NiceModal.create(
 				</div>
 			</Modal>
 		)
-	}
+	},
 )
 export default TxBroadcastingModal

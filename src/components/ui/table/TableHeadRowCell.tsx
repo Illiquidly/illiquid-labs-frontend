@@ -8,7 +8,7 @@ const TableHeadRowCell = ({
 	<td
 		className={cn(
 			'text-left px-3 py-4 align-middle uppercase text-xs leading-5 text-gray1000',
-			className
+			className,
 		)}
 		{...props}
 	/>

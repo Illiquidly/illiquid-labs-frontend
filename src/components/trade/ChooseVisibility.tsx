@@ -32,15 +32,15 @@ const ChooseVisibilityCollectionSelector = () => {
 		<div className='flex gap-2'>
 			<RadioCardSelector
 				value={VISIBILITY_TYPE.PUBLIC}
-				title={"Public"}
-				subtitle={"Listing visible to all users"}
+				title={'Public'}
+				subtitle={'Listing visible to all users'}
 				Image={<PublicTradeListing />}
 				{...register('visibilityType')}
 			/>
 			<RadioCardSelector
 				value={VISIBILITY_TYPE.PRIVATE}
-				title={"Private"}
-				subtitle={"Trade privately, whitelist a wallet"}
+				title={'Private'}
+				subtitle={'Trade privately, whitelist a wallet'}
 				Image={<PrivateTradeListing />}
 				{...register('visibilityType')}
 			/>
@@ -78,10 +78,10 @@ const ChooseVisibilityForm = () => {
 				<RadioWrapper>
 					<RadioCard value={VISIBILITY_TYPE.PUBLIC}>
 						<RadioCardText>
-							{"Public"}
+							{'Public'}
 							{isMobile && (
 								<RadioWrapperSubtitle>
-									{"All users will be able to view the listing"}
+									{'All users will be able to view the listing'}
 								</RadioWrapperSubtitle>
 							)}
 						</RadioCardText>
@@ -89,7 +89,7 @@ const ChooseVisibilityForm = () => {
 
 					<RadioCard value={VISIBILITY_TYPE.PRIVATE}>
 						<RadioCardText>
-							{"Private"}
+							{'Private'}
 							{isMobile && (
 								<RadioWrapperSubtitle>
 									{"Share with a specific peer's wallet address"}
@@ -101,20 +101,19 @@ const ChooseVisibilityForm = () => {
 			</RadioInputGroupProvider>
 			<div className='pt-6'>
 				{getValues('visibilityType') === VISIBILITY_TYPE.PUBLIC && (
-					<MessageBox>{"Whoohoo! This listing will be available for everyone :)"}</MessageBox>
+					<MessageBox>
+						{'Whoohoo! This listing will be available for everyone :)'}
+					</MessageBox>
 				)}
 				{getValues('visibilityType') === VISIBILITY_TYPE.PRIVATE && (
 					<TextInputField
-						label={"Enter a peer wallet address"}
+						label={'Enter a peer wallet address'}
 						id='walletAddress'
 						iconLeft={<WalletIcon />}
 						{...register('walletAddress')}
-						fieldError={
-							errors.walletAddress &&
-							errors.walletAddress.message
-						}
+						fieldError={errors.walletAddress && errors.walletAddress.message}
 						error={!!errors.walletAddress}
-						placeholder={"Enter a wallet address"}
+						placeholder={'Enter a wallet address'}
 					/>
 				)}
 			</div>
@@ -142,7 +141,9 @@ export const ChooseVisibility = ({ goNextStep, goBackStep }: Props) => {
 			<ContentCard>
 				<ContentCardTitle>{"What's the listing's visibility?"}</ContentCardTitle>
 				<ContentCardSubtitle>
-					{"Define if you'd this to be available to the public or just for a specific user"}
+					{
+						"Define if you'd this to be available to the public or just for a specific user"
+					}
 				</ContentCardSubtitle>
 				{!watchVisibilityType && !isMobile ? (
 					<ChooseVisibilityCollectionSelector />

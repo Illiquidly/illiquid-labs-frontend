@@ -41,7 +41,7 @@ export type Loan = {
 		associatedAssets: [
 			{
 				cw721Coin: NFT
-			}
+			},
 		]
 		listDate: string
 		state: LOAN_STATE
@@ -80,7 +80,7 @@ export class LoansService {
 		network: string,
 		filters?: LoanFilters,
 		pagination?: APIPagination,
-		sort: 'ASC' | 'DESC' = 'DESC'
+		sort: 'ASC' | 'DESC' = 'DESC',
 	): Promise<LoansResponse> {
 		const queryBuilder = CrudQueryBuilder.create()
 
@@ -96,7 +96,7 @@ export class LoansService {
 									$in: filters?.loanIds,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.states?.length
@@ -106,7 +106,7 @@ export class LoansService {
 									$in: filters?.states,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.collections?.length
@@ -116,7 +116,7 @@ export class LoansService {
 									$in: filters?.collections,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.hasOffers
@@ -131,7 +131,7 @@ export class LoansService {
 									],
 								},
 							},
-					  ]
+						]
 					: []),
 				...(filters?.offeredBy?.length
 					? [
@@ -140,7 +140,7 @@ export class LoansService {
 									$in: filters?.offeredBy,
 								},
 							},
-					  ]
+						]
 					: []),
 				...(filters?.lenders
 					? [
@@ -149,7 +149,7 @@ export class LoansService {
 									$in: filters?.lenders,
 								},
 							},
-					  ]
+						]
 					: []),
 				...(filters?.fundedByMe
 					? [
@@ -158,7 +158,7 @@ export class LoansService {
 									$in: [filters?.myAddress],
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.fundedByMe
@@ -168,7 +168,7 @@ export class LoansService {
 									$in: [OFFER_STATE.Accepted],
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.borrowers?.length
@@ -178,7 +178,7 @@ export class LoansService {
 									$in: filters?.borrowers,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.search?.length
@@ -188,7 +188,7 @@ export class LoansService {
 									$cont: filters?.search,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.excludeMyLoans
@@ -198,7 +198,7 @@ export class LoansService {
 									$notin: [filters.myAddress],
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.excludeLoans?.length
@@ -208,7 +208,7 @@ export class LoansService {
 									$notin: filters?.excludeLoans,
 								},
 							},
-					  ]
+						]
 					: []),
 				...(filters?.favoritesOf
 					? [
@@ -217,7 +217,7 @@ export class LoansService {
 									$eq: filters?.favoritesOf,
 								},
 							},
-					  ]
+						]
 					: []),
 			],
 		})
@@ -245,10 +245,10 @@ export class LoansService {
 	public static async getLoan(
 		network: string,
 		loanId: string,
-		borrower: string
+		borrower: string,
 	): Promise<Loan> {
 		const response = await axios.patch(
-			`loans?network=${network}&loanId=${loanId}&borrower=${borrower}`
+			`loans?network=${network}&loanId=${loanId}&borrower=${borrower}`,
 		)
 
 		return keysToCamel(response.data)

@@ -33,13 +33,12 @@ function MainView({
 	onNavigateStatuses,
 	onNavigateCollections,
 }: MainViewProps) {
-
 	return (
 		<>
 			<FiltersContainer>
 				<FilterSection onClick={onNavigateStatuses}>
 					<TargetIcon />
-					<FilterText>{"Status"}</FilterText>
+					<FilterText>{'Status'}</FilterText>
 					<FilterAction>
 						<FilterIconButton className='py-1.5 px-2'>
 							<FilterArrowRightIcon width='100%' height='100%' />
@@ -48,7 +47,7 @@ function MainView({
 				</FilterSection>
 				<FilterSection onClick={onNavigateCollections}>
 					<CollectionsBoxesIcon />
-					<FilterText>{"Collections"}</FilterText>
+					<FilterText>{'Collections'}</FilterText>
 					<FilterAction>
 						<FilterIconButton className='py-1.5 px-2'>
 							<FilterArrowRightIcon width='100%' height='100%' />
@@ -61,9 +60,7 @@ function MainView({
 					<Checkbox
 						checked={myFavoritesChecked}
 						onChange={e => setMyFavoritesChecked(e.target.checked)}
-						label={
-							<FilterText>{"My favorites"}</FilterText>
-						}
+						label={<FilterText>{'My favorites'}</FilterText>}
 					/>
 
 					<div className='flex-1' />
@@ -72,11 +69,7 @@ function MainView({
 					<Checkbox
 						checked={counteredByMeChecked}
 						onChange={e => setCounteredByMeChecked(e.target.checked)}
-						label={
-							<FilterText>
-								{"Countered by me"}
-							</FilterText>
-						}
+						label={<FilterText>{'Countered by me'}</FilterText>}
 					/>
 				</FilterSection>
 			</CheckboxesContainer>

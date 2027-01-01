@@ -1,6 +1,9 @@
 import { COUNTER_TRADES } from 'constants/useQueryKeys'
 import usePaginatedListings from 'hooks/query/usePaginatedListings'
-import { CounterTrade, CounterTradesService } from 'services/api/counterTradesService'
+import {
+	CounterTrade,
+	CounterTradesService,
+} from 'services/api/counterTradesService'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 
 const COUNTER_TRADES_PAGE_SIZE = 20
@@ -22,7 +25,7 @@ export default function useCounterTradesQuery(tradeId?: string | number) {
 				{
 					limit: COUNTER_TRADES_PAGE_SIZE,
 					page,
-				}
+				},
 			),
 	})
 }

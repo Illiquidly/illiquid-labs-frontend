@@ -8,7 +8,7 @@ export const StyledDescriptionCard = ({
 	<div
 		className={cn(
 			'flex rounded-button flex-col gap-0.5 w-full relative',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -21,7 +21,7 @@ export const StyledDescriptionCardItem = ({
 	<div
 		className={cn(
 			'flex overflow-hidden gap-1 bg-dark300 w-full min-h-10 items-center p-2 text-sm leading-4 text-gray600 first-of-type:rounded-t last-of-type:rounded-b',
-			className
+			className,
 		)}
 		{...props}
 	/>

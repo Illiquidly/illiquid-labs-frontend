@@ -5,7 +5,7 @@
 export async function mapWithConcurrency<T, R>(
 	items: Iterable<T>,
 	mapper: (item: T, index: number) => Promise<R>,
-	concurrency = 5
+	concurrency = 5,
 ): Promise<R[]> {
 	const list = Array.from(items)
 	const results = new Array<R>(list.length)

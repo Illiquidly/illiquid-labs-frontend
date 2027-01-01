@@ -62,7 +62,7 @@ const MultiSelectDropdownInput = React.forwardRef<
 
 	const [search, setSearch] = React.useState(defaultSearch)
 	const [isDropdownOpen, setIsDropDownOpen] = React.useState(
-		inputProps.disabled ? false : defaultOpen
+		inputProps.disabled ? false : defaultOpen,
 	)
 	const [referenceElement, setReferenceElement] =
 		React.useState<HTMLDivElement | null>(null)
@@ -78,7 +78,7 @@ const MultiSelectDropdownInput = React.forwardRef<
 
 	const filteredOptions = React.useMemo(
 		() => options.filter(o => searchStrategy({ ...o, inputValue: search })),
-		[search, options, searchStrategy]
+		[search, options, searchStrategy],
 	)
 
 	const handleClick = () => {
@@ -94,10 +94,7 @@ const MultiSelectDropdownInput = React.forwardRef<
 		setIsDropDownOpen(false)
 	}
 
-	const onCheck = (
-		checked,
-		option: MultiSelectInputOption
-	) => {
+	const onCheck = (checked, option: MultiSelectInputOption) => {
 		if (checked) {
 			onChange?.(value.filter(o => o.value !== option.value))
 			return
@@ -121,7 +118,7 @@ const MultiSelectDropdownInput = React.forwardRef<
 						? 'focus-within:border-error100'
 						: 'focus-within:border-primary100',
 					'active:outline-none active:m-0 active:shadow-[rgba(0,0,0,0.8)_0_1px]',
-					props.error ? 'active:border-error100' : 'active:border-primary100'
+					props.error ? 'active:border-error100' : 'active:border-primary100',
 				)}
 				onClick={handleClick}
 				ref={setReferenceElement}
@@ -131,7 +128,7 @@ const MultiSelectDropdownInput = React.forwardRef<
 					value={search}
 					onChange={e => setSearch(e.target.value)}
 					ref={inputRef}
-					className="w-full font-[Inter] not-italic font-medium text-sm bg-dark400 border-0 text-natural50 placeholder:text-gray600 placeholder:opacity-100 disabled:cursor-not-allowed focus:outline-none"
+					className='w-full font-[Inter] not-italic font-medium text-sm bg-dark400 border-0 text-natural50 placeholder:text-gray600 placeholder:opacity-100 disabled:cursor-not-allowed focus:outline-none'
 				>
 					{children}
 				</input>
@@ -167,7 +164,7 @@ const MultiSelectDropdownInput = React.forwardRef<
 											}
 											className={cn(
 												'px-3 py-3.5 flex items-center justify-between hover:cursor-pointer',
-												checked ? 'bg-primary600' : 'bg-dark100'
+												checked ? 'bg-primary600' : 'bg-dark100',
 											)}
 											key={inputValue}
 										>

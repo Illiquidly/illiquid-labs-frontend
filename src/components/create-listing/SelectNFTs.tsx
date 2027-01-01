@@ -36,24 +36,21 @@ const SELECT_NFTS_COPY = {
 		addInstruction: 'Add them here by clicking below',
 		selectNfts: 'Select NFTs',
 		selectedNfts: "Selected NFT's",
-		selectedNftsDescription:
-			'These items will be included in the trade listing',
+		selectedNftsDescription: 'These items will be included in the trade listing',
 	},
 	loan: {
 		question: 'Which NFTs are you looking to provide as collateral',
 		addInstruction: 'Add them here by clicking below',
 		selectNfts: 'Select NFTs',
 		selectedNfts: "Selected NFT's",
-		selectedNftsDescription:
-			'These items will be included in the loan listing',
+		selectedNftsDescription: 'These items will be included in the loan listing',
 	},
 	raffle: {
 		question: 'Which NFTs are you looking to raffle',
 		addInstruction: 'Add them here by clicking below',
 		selectNfts: 'Select NFTs',
 		selectedNfts: "Selected NFT's",
-		selectedNftsDescription:
-			'These items will be included in the raffle listing',
+		selectedNftsDescription: 'These items will be included in the raffle listing',
 	},
 } as const
 
@@ -86,7 +83,7 @@ const ListOfSelectedNFTs = ({
 				selectedNFTs,
 				title: 'My NFTs',
 				addNFTsButtonLabel,
-			} as MyNFTsModalProps)
+			} as MyNFTsModalProps),
 		)
 
 		if (!NFTs) {
@@ -170,7 +167,7 @@ const SelectNFTsEmpty = ({
 				selectedNFTs: getValues('selectedNFTs'),
 				title: 'My NFTs',
 				addNFTsButtonLabel,
-			} as MyNFTsModalProps)
+			} as MyNFTsModalProps),
 		)
 
 		if (!NFTs) {
@@ -203,9 +200,7 @@ const SelectNFTsEmpty = ({
 				fullWidth
 				variant='gradient'
 			>
-				<span className='text-sm font-medium text-gray900'>
-					{copy.selectNfts}
-				</span>
+				<span className='text-sm font-medium text-gray900'>{copy.selectNfts}</span>
 			</Button>
 		</SelectNFTsContentCard>
 	)

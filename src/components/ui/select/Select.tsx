@@ -34,7 +34,7 @@ const Select = (props: SelectInputProps) => {
 	} = props
 
 	const [isDropdownOpen, setIsDropDownOpen] = React.useState(
-		inputProps.disabled ? false : defaultOpen
+		inputProps.disabled ? false : defaultOpen,
 	)
 	const [referenceElement, setReferenceElement] =
 		React.useState<HTMLButtonElement | null>(null)
@@ -44,7 +44,7 @@ const Select = (props: SelectInputProps) => {
 	const containerRef = React.useRef<HTMLDivElement>(null)
 	const dropdownStyle = useAnchoredDropdown(
 		dropdownReferenceElement ?? referenceElement,
-		dropdownElement
+		dropdownElement,
 	)
 
 	const handleDropdown = () => {
@@ -74,7 +74,7 @@ const Select = (props: SelectInputProps) => {
 				ref={setReferenceElement}
 			>
 				<div className='flex flex-1 justify-between'>
-					<div className="font-[Inter] not-italic font-semibold text-base leading-6">
+					<div className='font-[Inter] not-italic font-semibold text-base leading-6'>
 						{options.find(x => x.value === value)?.label}
 					</div>
 					<AccordionChevronDownIcon />
@@ -93,7 +93,7 @@ const Select = (props: SelectInputProps) => {
 										}}
 										className={cn(
 											'px-3 py-3.5 flex items-center justify-between hover:bg-dark300 hover:cursor-pointer',
-											value === inputValue ? 'bg-primary600' : 'bg-dark100'
+											value === inputValue ? 'bg-primary600' : 'bg-dark100',
 										)}
 										key={inputValue}
 									>

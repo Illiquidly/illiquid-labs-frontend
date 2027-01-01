@@ -34,12 +34,12 @@ function DropdownMultiselect(props: DropdownMultiselectProps) {
 	const [expanded, setExpanded] = React.useState(defaultExpanded)
 	const dropdownStyle = useAnchoredDropdown(
 		dropdownReferenceElement ?? _referenceElement,
-		dropdownElement
+		dropdownElement,
 	)
 
 	useOnClickOutside(
 		containerRef,
-		() => dismissOnOutsideClick && setExpanded(false)
+		() => dismissOnOutsideClick && setExpanded(false),
 	)
 
 	const dropdownOpenClass = expanded
@@ -57,7 +57,7 @@ function DropdownMultiselect(props: DropdownMultiselectProps) {
 				disabled={rest.disabled}
 			>
 				<div className='flex flex-1 justify-between'>
-					<div className="font-[Inter] not-italic font-semibold text-base leading-6">
+					<div className='font-[Inter] not-italic font-semibold text-base leading-6'>
 						{label}
 					</div>
 					<AccordionChevronDownIcon />

@@ -21,7 +21,7 @@ const DatePickerField = ({ fieldError, forwardedRef, label, ...props }) => {
 
 	React.useImperativeHandle(
 		forwardedRef,
-		() => inputRef.current as DatePickerRef
+		() => inputRef.current as DatePickerRef,
 	)
 
 	return (
@@ -36,5 +36,5 @@ const DatePickerField = ({ fieldError, forwardedRef, label, ...props }) => {
 }
 
 export default withForwardRef<DatePickerRef, DatePickerFieldProps>(
-	DatePickerField
+	DatePickerField,
 )

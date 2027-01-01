@@ -21,7 +21,14 @@ function OutgoingTradeOffers() {
 		publishedStatusLabel,
 		counteredStatusLabel,
 		acceptedStatusLabel,
-	]: Array<string> = ["Active","Inactive","Cancelled","Published","Countered","Accepted"]
+	]: Array<string> = [
+		'Active',
+		'Inactive',
+		'Cancelled',
+		'Published',
+		'Countered',
+		'Accepted',
+	]
 	const statusOptions = [
 		{
 			label: activeStatusLabel,
@@ -69,7 +76,7 @@ function OutgoingTradeOffers() {
 				{
 					page,
 					limit: 1,
-				}
+				},
 			),
 		retry: true,
 	})
@@ -101,7 +108,7 @@ function OutgoingTradeOffers() {
 				{
 					page,
 					limit: 3,
-				}
+				},
 			),
 		enabled: allFetched,
 		retry: true,

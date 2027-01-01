@@ -46,18 +46,11 @@ const Accordion = React.forwardRef<AccordionRef, AccordionProps>(
 				<div
 					className={cn(
 						'w-full flex flex-row justify-between items-center bg-dark300 border-2 rounded-button py-3.5 px-4.5 hover:cursor-pointer hover:border-primary100 hover:shadow-focus',
-						isOpen
-							? 'border-primary100 shadow-focus'
-							: 'border-dark500'
+						isOpen ? 'border-primary100 shadow-focus' : 'border-dark500',
 					)}
 					onClick={() => setIsOpen(prevIsOpen => !prevIsOpen)}
 				>
-					<div
-						className={cn(
-							'flex items-center',
-							icon ? 'gap-3' : 'gap-0'
-						)}
-					>
+					<div className={cn('flex items-center', icon ? 'gap-3' : 'gap-0')}>
 						{icon}
 						{title}
 					</div>
@@ -66,15 +59,14 @@ const Accordion = React.forwardRef<AccordionRef, AccordionProps>(
 				<div
 					className={cn(
 						'w-full transition-all duration-[1.35s] ease-in-out overflow-hidden flex',
-						isOpen ? 'max-h-none' : 'max-h-0'
+						isOpen ? 'max-h-none' : 'max-h-0',
 					)}
 				>
 					{children}
 				</div>
 			</div>
 		)
-	}
+	},
 )
-
 
 export default Accordion

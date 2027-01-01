@@ -32,7 +32,7 @@ const TimePickerField = ({
 
 	React.useImperativeHandle(
 		forwardedRef,
-		() => inputRef.current as TimePickerRef
+		() => inputRef.current as TimePickerRef,
 	)
 
 	return (
@@ -56,5 +56,5 @@ const TimePickerField = ({
 }
 
 export default withForwardRef<TimePickerRef, TimePickerFieldProps>(
-	TimePickerField
+	TimePickerField,
 )

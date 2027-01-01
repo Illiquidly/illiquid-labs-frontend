@@ -44,11 +44,10 @@ interface Props {
 }
 
 const StepHeader = ({ children, onEditClick }: StepHeaderProps) => {
-
 	return (
 		<div className='flex justify-between items-baseline'>
 			{children}
-			<EditButton onClick={onEditClick}>{"Edit"}</EditButton>
+			<EditButton onClick={onEditClick}>{'Edit'}</EditButton>
 		</div>
 	)
 }
@@ -62,9 +61,9 @@ const SuccessScreen = ({ setStep }: SuccessScreenProps) => {
 			<ContentCard className='px-3 pt-4 pb-8 sm:pt-6 sm:pb-10'>
 				<div className='m-auto flex items-center flex-col max-w-[314px]'>
 					<ConfirmListingSuccessImage />
-					<SuccessTitle>{"Congratulations!"}</SuccessTitle>
+					<SuccessTitle>{'Congratulations!'}</SuccessTitle>
 					<SuccessMessage>
-						{"Your Raffle has been successfully created!"}
+						{'Your Raffle has been successfully created!'}
 					</SuccessMessage>
 					<div className='flex justify-center gap-3'>
 						<Button
@@ -74,17 +73,17 @@ const SuccessScreen = ({ setStep }: SuccessScreenProps) => {
 								setStep(CREATE_RAFFLE_LISTING_FORM_STEPS.SELECT_NFTS)
 							}}
 						>
-							{"Create Another"}
+							{'Create Another'}
 						</Button>
 						<XShareButton
-							text={"Checkout my raffle on Illiquid Labs"}
+							text={'Checkout my raffle on Illiquid Labs'}
 							url={raffleDetailsUrl}
 						>
 							<Button onClick={e => e.preventDefault()} variant='dark'>
 								<div className='pr-2'>
 									<TwitterIcon fill='#F9FAFB' />
 								</div>
-								{"Tweet"}
+								{'Tweet'}
 							</Button>
 						</XShareButton>
 					</div>
@@ -92,11 +91,11 @@ const SuccessScreen = ({ setStep }: SuccessScreenProps) => {
 			</ContentCard>
 			<ContentCard className='px-4 pt-4 pb-7 sm:px-6 sm:pt-6 sm:pb-9 flex flex-col gap-9'>
 				<div>
-					<SuccessLabel>{"Your Raffle URL"}</SuccessLabel>
+					<SuccessLabel>{'Your Raffle URL'}</SuccessLabel>
 					<CopyField data={`${watch('raffleDetailsUrl')}`} />
 				</div>
 				<div>
-					<SuccessLabel>{"Transaction ID"}</SuccessLabel>
+					<SuccessLabel>{'Transaction ID'}</SuccessLabel>
 					<CopyField data={`${watch('terraFinderUrl')}`} />
 				</div>
 			</ContentCard>
@@ -130,11 +129,9 @@ export const ConfirmListing = ({
 				</If.Then>
 				<If.Else>
 					<ContentCard>
-						<ContentCardTitle>
-							{"Confirm Raffle"}
-						</ContentCardTitle>
+						<ContentCardTitle>{'Confirm Raffle'}</ContentCardTitle>
 						<ContentCardSubtitle>
-							{"Review the details below and make any adjustments"}
+							{'Review the details below and make any adjustments'}
 						</ContentCardSubtitle>
 
 						{/* WHAT YOU ARE RAFFLING */}
@@ -145,8 +142,12 @@ export const ConfirmListing = ({
 								}
 							>
 								<StepTitle>
-									{"What you’re raffling"}
-									<span>{(Number(selectedNFTs.length) === 1 ? `${selectedNFTs.length} NFT` : `${selectedNFTs.length} NFTs`)}</span>
+									{'What you’re raffling'}
+									<span>
+										{Number(selectedNFTs.length) === 1
+											? `${selectedNFTs.length} NFT`
+											: `${selectedNFTs.length} NFTs`}
+									</span>
 								</StepTitle>
 							</StepHeader>
 
@@ -176,9 +177,7 @@ export const ConfirmListing = ({
 									setStep(CREATE_RAFFLE_LISTING_FORM_STEPS.RAFFLE_DETAILS)
 								}
 							>
-								<StepTitle>
-									{"Raffle end date and end time"}
-								</StepTitle>
+								<StepTitle>{'Raffle end date and end time'}</StepTitle>
 							</StepHeader>
 							<div className='pb-6 w-fit'>
 								<Chip isViewMode>
@@ -193,9 +192,7 @@ export const ConfirmListing = ({
 									setStep(CREATE_RAFFLE_LISTING_FORM_STEPS.RAFFLE_DETAILS)
 								}
 							>
-								<StepTitle>
-									{"Ticket supply"}
-								</StepTitle>
+								<StepTitle>{'Ticket supply'}</StepTitle>
 							</StepHeader>
 							<div className='pb-6 w-fit'>
 								<Chip isViewMode>
@@ -211,9 +208,7 @@ export const ConfirmListing = ({
 									setStep(CREATE_RAFFLE_LISTING_FORM_STEPS.RAFFLE_DETAILS)
 								}
 							>
-								<StepTitle>
-									{"Ticket price"}
-								</StepTitle>
+								<StepTitle>{'Ticket price'}</StepTitle>
 							</StepHeader>
 							<div className='pb-6 w-fit'>
 								<Chip isViewMode>
@@ -230,15 +225,13 @@ export const ConfirmListing = ({
 									setStep(CREATE_RAFFLE_LISTING_FORM_STEPS.RAFFLE_DETAILS)
 								}
 							>
-								<StepTitle>{"Comments"}</StepTitle>
+								<StepTitle>{'Comments'}</StepTitle>
 							</StepHeader>
 							<div className='pb-6 w-fit'>
 								{comment ? (
 									<Chip isViewMode>{`"${comment}"`}</Chip>
 								) : (
-									<NoContent>
-										{"No comments specified"}
-									</NoContent>
+									<NoContent>{'No comments specified'}</NoContent>
 								)}
 							</div>
 						</div>

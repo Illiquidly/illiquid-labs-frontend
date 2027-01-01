@@ -128,9 +128,7 @@ function TradeOfferCard({
 									{hasMultipleNfts && (
 										<div className='ml-1 flex max-h-[18px]'>
 											<OverflowTip>
-												<Badge bg='primary200'>
-													{`${nfts.length} NFTs`}
-												</Badge>
+												<Badge bg='primary200'>{`${nfts.length} NFTs`}</Badge>
 											</OverflowTip>
 										</div>
 									)}
@@ -151,12 +149,12 @@ function TradeOfferCard({
 					fullWidth
 					className={cn(
 						'!rounded-tl-none !rounded-tr-none',
-						showingCounterTrades && '!rounded-bl-none !rounded-br-none'
+						showingCounterTrades && '!rounded-bl-none !rounded-br-none',
 					)}
 					variant={showingCounterTrades ? 'dark' : 'primary'}
 					onClick={() => setShowingCounterTrades(prev => !prev)}
 				>
-					{(showingCounterTrades ? 'Hide offers' : 'See offers')}
+					{showingCounterTrades ? 'Hide offers' : 'See offers'}
 				</Button>
 			</div>
 			{showingCounterTrades && (
@@ -169,6 +167,5 @@ function TradeOfferCard({
 		</div>
 	)
 }
-
 
 export default TradeOfferCard

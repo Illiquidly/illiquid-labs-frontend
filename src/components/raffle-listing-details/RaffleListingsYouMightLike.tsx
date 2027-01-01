@@ -36,13 +36,13 @@ function RaffleListingsYouMightLike({
 				{
 					page: 1,
 					limit: 15,
-				}
+				},
 			),
 		retry: true,
 	})
 
 	return (
-		<ListingsYouMightLike title={"Raffles You Might Like"}>
+		<ListingsYouMightLike title={'Raffles You Might Like'}>
 			<RaffleGridController
 				raffles={raffles?.data ?? []}
 				isLoading={isLoading}

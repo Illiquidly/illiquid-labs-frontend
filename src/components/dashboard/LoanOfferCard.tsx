@@ -57,10 +57,7 @@ function ProgressBar({ progress, threshold }: ProgressBarProps) {
 
 	return (
 		<div
-			className={cn(
-				'h-1',
-				isOverThreshold ? 'bg-error200' : 'bg-success200'
-			)}
+			className={cn('h-1', isOverThreshold ? 'bg-error200' : 'bg-success200')}
 			style={{ width: `${progress ?? 0}%` }}
 		/>
 	)
@@ -155,9 +152,7 @@ function LoanOfferCard({
 									{hasMultipleNfts && (
 										<div className='ml-1 flex max-h-[18px]'>
 											<OverflowTip>
-												<Badge bg='primary200'>
-													{`${nfts.length} NFTs`}
-												</Badge>
+												<Badge bg='primary200'>{`${nfts.length} NFTs`}</Badge>
 											</OverflowTip>
 										</div>
 									)}
@@ -176,7 +171,7 @@ function LoanOfferCard({
 								<div className='flex w-full justify-between'>
 									<div className='flex flex-col'>
 										<OfferCardAttributeName isSmall={isSmall}>
-											{"Borrow"}
+											{'Borrow'}
 										</OfferCardAttributeName>
 
 										<OfferCardAttributeValue isSmall={isSmall}>
@@ -191,7 +186,7 @@ function LoanOfferCard({
 									</div>
 									<div className='flex flex-col'>
 										<OfferCardAttributeName isSmall={isSmall}>
-											{"Earn"}
+											{'Earn'}
 										</OfferCardAttributeName>
 
 										<OfferCardAttributeValue isSmall={isSmall}>
@@ -206,20 +201,22 @@ function LoanOfferCard({
 								<div className='flex w-full justify-between'>
 									<div className='flex flex-col'>
 										<OfferCardAttributeName isSmall={isSmall}>
-											{"Timeframe"}
+											{'Timeframe'}
 										</OfferCardAttributeName>
 
 										<OfferCardAttributeValue isSmall={isSmall}>
 											<OverflowTip>
 												<div>
-													{(Number(timeFrame) === 1 ? `${timeFrame} day` : `${timeFrame} days`)}
+													{Number(timeFrame) === 1
+														? `${timeFrame} day`
+														: `${timeFrame} days`}
 												</div>
 											</OverflowTip>
 										</OfferCardAttributeValue>
 									</div>
 									<div className='flex flex-col'>
 										<OfferCardAttributeName isSmall={isSmall}>
-											{"Days Until Default"}
+											{'Days Until Default'}
 										</OfferCardAttributeName>
 
 										<OfferCardAttributeValue
@@ -227,11 +224,7 @@ function LoanOfferCard({
 											isSmall={isSmall}
 										>
 											<OverflowTip>
-												<div>
-													{daysUntilDefault
-														? `~ ${daysUntilDefault} days`
-														: '-'}
-												</div>
+												<div>{daysUntilDefault ? `~ ${daysUntilDefault} days` : '-'}</div>
 											</OverflowTip>
 										</OfferCardAttributeValue>
 									</div>
@@ -247,12 +240,12 @@ function LoanOfferCard({
 					fullWidth
 					className={cn(
 						'!rounded-tl-none !rounded-tr-none',
-						showingOffers && '!rounded-bl-none !rounded-br-none'
+						showingOffers && '!rounded-bl-none !rounded-br-none',
 					)}
 					variant={showingOffers ? 'dark' : 'primary'}
 					onClick={() => setShowingOffers(prev => !prev)}
 				>
-					{(showingOffers ? 'Hide offers' : 'See offers')}
+					{showingOffers ? 'Hide offers' : 'See offers'}
 				</Button>
 			</div>
 			{showingOffers && (
@@ -261,6 +254,5 @@ function LoanOfferCard({
 		</div>
 	)
 }
-
 
 export default LoanOfferCard

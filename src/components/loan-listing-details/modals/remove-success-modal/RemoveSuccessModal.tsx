@@ -29,7 +29,7 @@ const RemoveSuccessModal = NiceModal.create(() => {
 				<ModalLayoutContainer>
 					<ModalContent>
 						<ModalHeader>
-							{"Remove listing"}
+							{'Remove listing'}
 							<button
 								type='button'
 								className='inline-flex items-center justify-center rounded-full bg-dark500 p-1'
@@ -44,9 +44,9 @@ const RemoveSuccessModal = NiceModal.create(() => {
 									<ModalSuccessCircleIcon />
 								</div>
 								<div>
-									<Title>{"Your listing has been successfully removed!"}</Title>
+									<Title>{'Your listing has been successfully removed!'}</Title>
 									<Subtitle>
-										{"Feel free to create another listing at any time"}
+										{'Feel free to create another listing at any time'}
 									</Subtitle>
 								</div>
 							</div>
@@ -59,7 +59,7 @@ const RemoveSuccessModal = NiceModal.create(() => {
 										modal.remove()
 									}}
 								>
-									{"Create New Listing"}
+									{'Create New Listing'}
 								</Button>
 								<Button
 									variant='gradient'
@@ -69,7 +69,7 @@ const RemoveSuccessModal = NiceModal.create(() => {
 										modal.remove()
 									}}
 								>
-									{"Go to Dashboard"}
+									{'Go to Dashboard'}
 								</Button>
 							</div>
 						</ModalBody>

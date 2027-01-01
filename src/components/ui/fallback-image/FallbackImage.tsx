@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react'
 
-export interface FallbackImageProps
-	extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, 'src'> {
+export interface FallbackImageProps extends Omit<
+	React.ImgHTMLAttributes<HTMLImageElement>,
+	'src'
+> {
 	src?: string | string[] | null
 }
 

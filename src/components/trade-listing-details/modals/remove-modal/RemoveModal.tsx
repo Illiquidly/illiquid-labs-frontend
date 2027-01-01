@@ -14,12 +14,7 @@ const RemoveModal = NiceModal.create(({ tradeId }: RemoveModalProps) => {
 		modal.remove()
 	}
 
-	return (
-		<RemoveListingModal
-			listingType='trade-listings'
-			onRemove={onRemove}
-		/>
-	)
+	return <RemoveListingModal listingType='trade-listings' onRemove={onRemove} />
 })
 
 export default RemoveModal

@@ -7,10 +7,9 @@ export function parseTxResult(txResult) {
 			(
 				txResult?.logs
 					.flatMap((log: { events: unknown[] }) => log.events)
-					.findLast(
-						(attribute: { type: string }) => attribute.type === 'wasm'
-					)?.attributes || []
-			).map(({ key, value }: { key: string; value: unknown }) => [key, value])
-		)
+					.findLast((attribute: { type: string }) => attribute.type === 'wasm')
+					?.attributes || []
+			).map(({ key, value }: { key: string; value: unknown }) => [key, value]),
+		),
 	)
 }

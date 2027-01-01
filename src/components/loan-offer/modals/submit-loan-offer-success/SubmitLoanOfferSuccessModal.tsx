@@ -29,7 +29,6 @@ const SubmitLoanOfferSuccessModal = NiceModal.create(
 	({ loan }: SubmitLoanOfferSuccessModalProps) => {
 		const modal = useModal()
 
-
 		const router = useRouter()
 
 		return (
@@ -38,10 +37,10 @@ const SubmitLoanOfferSuccessModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{"Submit counter offer"}
+								{'Submit counter offer'}
 								<ModalCloseButton onClick={modal.remove}>
-								<ModalCloseIcon />
-							</ModalCloseButton>
+									<ModalCloseIcon />
+								</ModalCloseButton>
 							</ModalHeader>
 							<ModalBody>
 								<div className='flex gap-2'>
@@ -53,7 +52,7 @@ const SubmitLoanOfferSuccessModal = NiceModal.create(
 											{`You’ve successfully sent ${getShortText(loan?.borrower ?? '', 8)} your offer!`}
 										</Title>
 										<Subtitle>
-											{"We’ve sent them a message, so hang tight as they take a look."}
+											{'We’ve sent them a message, so hang tight as they take a look.'}
 										</Subtitle>
 									</div>
 								</div>
@@ -67,19 +66,19 @@ const SubmitLoanOfferSuccessModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{"View All Listings"}
+										{'View All Listings'}
 									</Button>
 									<Button
 										variant='gradient'
 										fullWidth
 										onClick={() => {
 											router.push(
-												`${ROUTES.LOAN_LISTING_DETAILS}?loanId=${loan.loanId}&borrower=${loan.borrower}`
+												`${ROUTES.LOAN_LISTING_DETAILS}?loanId=${loan.loanId}&borrower=${loan.borrower}`,
 											)
 											modal.remove()
 										}}
 									>
-										{"Go To Listing"}
+										{'Go To Listing'}
 									</Button>
 								</div>
 							</ModalBody>
@@ -88,6 +87,6 @@ const SubmitLoanOfferSuccessModal = NiceModal.create(
 				</ModalContainer>
 			</Modal>
 		)
-	}
+	},
 )
 export default SubmitLoanOfferSuccessModal

@@ -12,7 +12,6 @@ import {
 	Loader,
 } from 'components/ui'
 
-
 import {
 	Row,
 	TradeHeaderActionsRow,
@@ -59,7 +58,6 @@ import { getNetworkName } from 'utils/blockchain/terraUtils'
 import { first, sample } from 'utils/js/collections'
 import { fromNow } from 'utils/js/date'
 
-
 export default function ListingDetails() {
 	useHeaderActions(<CreateListingHeader href={ROUTES.TRADE_CREATE_LISTING} />)
 
@@ -75,11 +73,7 @@ export default function ListingDetails() {
 
 	const { data: verifiedCollections } = useVerifiedCollections()
 
-	const {
-		data: trade,
-		isLoading,
-		refetch,
-	} = useTradeDetail(tradeId)
+	const { data: trade, isLoading, refetch } = useTradeDetail(tradeId)
 
 	const { data: favoriteTrades } = useFavoriteTrades()
 
@@ -96,13 +90,13 @@ export default function ListingDetails() {
 				{
 					limit: 1,
 					page: 1,
-				}
+				},
 			),
 		retry: true,
 	})
 
 	const [ownerInfo] = useNameService(
-		trade?.tradeInfo?.owner ? [trade?.tradeInfo?.owner] : []
+		trade?.tradeInfo?.owner ? [trade?.tradeInfo?.owner] : [],
 	)
 
 	const ownerName =
@@ -128,7 +122,7 @@ export default function ListingDetails() {
 	const countererWithdrawAccepted = async (counterTrade: CounterTrade) => {
 		await NiceModal.show(TxBroadcastingModal, {
 			transactionAction: P2PTradingContract.withdrawPendingAssets(
-				counterTrade.trade.tradeId
+				counterTrade.trade.tradeId,
 			),
 			closeOnFinish: true,
 		})
@@ -138,7 +132,7 @@ export default function ListingDetails() {
 		await CounterTradesService.getCounterTrade(
 			networkName,
 			counterTrade.trade.tradeId,
-			counterTrade.counterId
+			counterTrade.counterId,
 		)
 	}
 
@@ -151,8 +145,8 @@ export default function ListingDetails() {
 				nfts: (trade?.tradeInfo.associatedAssets ?? [])
 					.filter(({ cw721Coin }) => cw721Coin)
 					.map(({ cw721Coin }) => cw721Coin),
-				title: "All NFTs",
-			} as ViewNFTsModalProps)
+				title: 'All NFTs',
+			} as ViewNFTsModalProps),
 		)
 
 		if (result) {
@@ -166,8 +160,8 @@ export default function ListingDetails() {
 		(favoriteTrades ?? []).find(
 			favoriteTrade =>
 				favoriteTrade.trades.some(fTrade => fTrade.tradeId === Number(tradeId)) &&
-				favoriteTrade.user === myAddress
-		)
+				favoriteTrade.user === myAddress,
+		),
 	)
 
 	const toggleLike = () => {
@@ -175,17 +169,17 @@ export default function ListingDetails() {
 	}
 
 	return (
-		<Page title={"Illiquid Labs | NFT Infrastructure"}>
+		<Page title={'Illiquid Labs | NFT Infrastructure'}>
 			<LayoutContainer>
 				{!isLoading ? (
 					<>
 						<TradeHeaderActionsRow trade={trade} />
 						<Row>
 							{[TRADE_STATE.Cancelled, TRADE_STATE.Accepted].includes(
-								tradeInfo?.state as TRADE_STATE
+								tradeInfo?.state as TRADE_STATE,
 							) && (
 								<BlueWarning className='h-12 w-full'>
-									{"This item is no longer available"}
+									{'This item is no longer available'}
 								</BlueWarning>
 							)}
 						</Row>
@@ -207,7 +201,7 @@ export default function ListingDetails() {
 													.filter(asset => asset.cw721Coin)
 													.map(({ cw721Coin }) => cw721Coin as NFT)}
 											/>
-											<div>{"View all NFTs"}</div>
+											<div>{'View all NFTs'}</div>
 										</div>
 									</Button>
 								</Row>
@@ -220,7 +214,7 @@ export default function ListingDetails() {
 										collectionName={tradePreview?.cw721Coin?.collectionName ?? ''}
 										verified={(verifiedCollections ?? []).some(
 											({ collectionAddress }) =>
-												tradePreview?.cw721Coin?.collectionAddress === collectionAddress
+												tradePreview?.cw721Coin?.collectionAddress === collectionAddress,
 										)}
 									/>
 								</Row>
@@ -273,9 +267,7 @@ export default function ListingDetails() {
 										{whitelistedUsers && (whitelistedUsers ?? []).length > 0 && (
 											<DescriptionCardItem>
 												<TradeIcon width='20px' height='20px' color='#fff' />
-												<div className='ml-2 flex-1'>
-													{first(whitelistedUsers) ?? ''}
-												</div>
+												<div className='ml-2 flex-1'>{first(whitelistedUsers) ?? ''}</div>
 											</DescriptionCardItem>
 										)}
 									</DescriptionCard>
@@ -289,7 +281,7 @@ export default function ListingDetails() {
 								{!isMyTrade &&
 									trade &&
 									[TRADE_STATE.Published, TRADE_STATE.Countered].includes(
-										tradeInfo?.state as TRADE_STATE
+										tradeInfo?.state as TRADE_STATE,
 									) && (
 										<Row>
 											<LinkButton
@@ -298,7 +290,7 @@ export default function ListingDetails() {
 												fullWidth
 												variant='gradient'
 											>
-												<div>{"Make offer"}</div>
+												<div>{'Make offer'}</div>
 											</LinkButton>
 										</Row>
 									)}
@@ -318,7 +310,7 @@ export default function ListingDetails() {
 													countererWithdrawAccepted(acceptedCounterTrade)
 												}
 											>
-												{"Withdraw"}
+												{'Withdraw'}
 											</Button>
 										</Row>
 									)}
@@ -328,9 +320,7 @@ export default function ListingDetails() {
 						<Row>
 							<div className='flex flex-1 flex-col'>
 								<div className='py-2'>
-									<CounterOffersTableTitle>
-										{"Counter Offers"}
-									</CounterOffersTableTitle>
+									<CounterOffersTableTitle>{'Counter Offers'}</CounterOffersTableTitle>
 								</div>
 								<CounterOffersTable trade={trade} refetchTrade={refetch} />
 							</div>

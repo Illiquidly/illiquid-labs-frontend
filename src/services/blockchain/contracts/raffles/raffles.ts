@@ -24,7 +24,7 @@ export interface RaffleOptions {
 class RafflesContract extends Contract {
 	static async provideRandomness(raffleId: number, randomness: DrandResponse) {
 		const raffleContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.raffle
+			CONTRACT_NAME.raffle,
 		)
 
 		return terraUtils.postTransaction({
@@ -41,10 +41,10 @@ class RafflesContract extends Contract {
 	static async createRaffleListing(
 		nfts: NFT[],
 		ticketPriceLuna: string | number,
-		raffleOptions: RaffleOptions
+		raffleOptions: RaffleOptions,
 	): Promise<TxReceipt> {
 		const raffleContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.raffle
+			CONTRACT_NAME.raffle,
 		)
 
 		return terraUtils.postManyTransactions([
@@ -89,7 +89,7 @@ class RafflesContract extends Contract {
 
 	static async cancelRaffleListing(raffleId: number) {
 		const raffleContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.raffle
+			CONTRACT_NAME.raffle,
 		)
 
 		return terraUtils.postTransaction({
@@ -106,10 +106,10 @@ class RafflesContract extends Contract {
 		raffleId: number,
 		raffleOptions: RaffleOptions,
 		ticketPriceAmount?: number,
-		ticketPriceCurrency?: string
+		ticketPriceCurrency?: string,
 	) {
 		const raffleContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.raffle
+			CONTRACT_NAME.raffle,
 		)
 
 		return terraUtils.postTransaction({
@@ -123,12 +123,12 @@ class RafflesContract extends Contract {
 								raffle_ticket_price: {
 									coin: {
 										amount: amountConverter.userFacingToBlockchainValue(
-											Number(ticketPriceAmount).toFixed(3)
+											Number(ticketPriceAmount).toFixed(3),
 										),
 										denom: terraUtils.getDenomForCurrency(ticketPriceCurrency ?? ''),
 									},
 								},
-						  }
+							}
 						: {}),
 				},
 			},
@@ -137,7 +137,7 @@ class RafflesContract extends Contract {
 
 	static async drawRaffle(raffleId: number) {
 		const raffleContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.raffle
+			CONTRACT_NAME.raffle,
 		)
 
 		return terraUtils.postTransaction({
@@ -154,10 +154,10 @@ class RafflesContract extends Contract {
 		raffleId: number,
 		ticketNumber: number,
 		rawAmount: string,
-		cw20Coin?: HumanCw20Coin
+		cw20Coin?: HumanCw20Coin,
 	): Promise<TxReceipt> {
 		const raffleContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.raffle
+			CONTRACT_NAME.raffle,
 		)
 
 		return terraUtils.postManyTransactions([
@@ -169,12 +169,12 @@ class RafflesContract extends Contract {
 								increase_allowance: {
 									spender: raffleContractAddress,
 									amount: amountConverter.userFacingToBlockchainValue(
-										(+cw20Coin.amount * ticketNumber).toFixed(6)
+										(+cw20Coin.amount * ticketNumber).toFixed(6),
 									),
 								},
 							},
 						},
-				  ]
+					]
 				: []),
 
 			{
@@ -188,11 +188,11 @@ class RafflesContract extends Contract {
 								? {
 										cw20_coin: {
 											amount: amountConverter.userFacingToBlockchainValue(
-												(+cw20Coin.amount * ticketNumber).toFixed(6)
+												(+cw20Coin.amount * ticketNumber).toFixed(6),
 											),
 											address: cw20Coin.address,
 										},
-								  }
+									}
 								: {}),
 							...(rawAmount
 								? {
@@ -200,7 +200,7 @@ class RafflesContract extends Contract {
 											amount: String(+rawAmount * ticketNumber),
 											denom: terraUtils.getDefaultChainDenom(),
 										},
-								  }
+									}
 								: {}),
 						},
 					},
@@ -210,7 +210,7 @@ class RafflesContract extends Contract {
 							coins: {
 								luna: String(+rawAmount * ticketNumber),
 							},
-					  }
+						}
 					: {}),
 			},
 		])

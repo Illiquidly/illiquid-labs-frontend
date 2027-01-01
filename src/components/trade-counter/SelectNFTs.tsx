@@ -39,9 +39,9 @@ export default function SelectNFTs() {
 		const [, NFTs] = await asyncAction<NFT[]>(
 			NiceModal.show(MyNFTsModal, {
 				selectedNFTs: getValues('selectedNFTs'),
-				title: "My NFTs",
-				addNFTsButtonLabel: "Add NFTs to Offer",
-			})
+				title: 'My NFTs',
+				addNFTsButtonLabel: 'Add NFTs to Offer',
+			}),
 		)
 
 		if (NFTs) {
@@ -54,9 +54,7 @@ export default function SelectNFTs() {
 		<div className={cn(CARD_BASE, 'flex-col p-3 gap-4')}>
 			<AttributeCard>
 				<div className='w-full'>
-					<AttributeName>
-						{"You offer as"}
-					</AttributeName>
+					<AttributeName>{'You offer as'}</AttributeName>
 					<AttributeValue>
 						<WalletIcon width='20px' height='20px' color='#FFFFFF' />
 						<div className='ml-2 flex-1'>{myAddress ?? ''}</div>
@@ -79,7 +77,7 @@ export default function SelectNFTs() {
 							</div>
 							<div className='ml-auto flex items-center'>
 								<Button onClick={handleSelectMyNFTs} variant='dark'>
-									{"Select more"}
+									{'Select more'}
 								</Button>
 							</div>
 						</div>
@@ -103,9 +101,7 @@ export default function SelectNFTs() {
 					<>
 						<TradeAssetImage height='99.84px' width='91.59px' />
 						<div className='text-center'>
-							<Title>
-								{"Select at least one item"}
-							</Title>
+							<Title>{'Select at least one item'}</Title>
 						</div>
 						{/* <div className='mt-2 text-center'>
 							<Subtitle>
@@ -119,7 +115,7 @@ export default function SelectNFTs() {
 								className='min-w-[140px]'
 								variant='gradient'
 							>
-								{"Pick NFTs"}
+								{'Pick NFTs'}
 							</Button>
 						</div>
 					</>
@@ -128,24 +124,22 @@ export default function SelectNFTs() {
 
 			<div>
 				<TokenInputField
-					label={"Token I’d like to offer"}
+					label={'Token I’d like to offer'}
 					id='tokenAmount'
 					{...register('tokenAmount')}
 					placeholder={`Enter amount for ${getValues('tokenName')}`}
-					fieldError={
-						errors.tokenAmount && errors.tokenAmount.message
-					}
+					fieldError={errors.tokenAmount && errors.tokenAmount.message}
 					error={!!errors.tokenAmount}
 					tokenName={getValues('tokenName')}
 				/>
 
 				<div className='flex flex-col'>
 					<TextAreaField
-						label={"Write a comment"}
+						label={'Write a comment'}
 						id='comment'
 						style={{ height: '128px' }}
 						{...register('comment')}
-						placeholder={"Enter text"}
+						placeholder={'Enter text'}
 					/>
 				</div>
 			</div>
@@ -156,7 +150,7 @@ export default function SelectNFTs() {
 				variant='gradient'
 				size='extraLarge'
 			>
-				{"Review Offer"}
+				{'Review Offer'}
 			</Button>
 		</div>
 	)

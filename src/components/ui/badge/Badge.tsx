@@ -24,7 +24,7 @@ export const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
 				className={cn(
 					'flex flex-row justify-center items-center px-2 py-0.5 rounded-2xl font-[Inter] not-italic font-medium text-xs leading-[18px]',
 					tokenBgClass,
-					className
+					className,
 				)}
 				style={{
 					...(backgroundColor ? { backgroundColor } : {}),
@@ -35,7 +35,7 @@ export const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
 				{children}
 			</div>
 		)
-	}
+	},
 )
 
 Badge.displayName = 'Badge'

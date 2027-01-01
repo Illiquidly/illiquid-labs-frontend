@@ -20,10 +20,7 @@ export const FiltersSection = ({
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn(
-			'flex mt-3 sm:mt-5 md:mt-3 gap-3 min-h-12',
-			className
-		)}
+		className={cn('flex mt-3 sm:mt-5 md:mt-3 gap-3 min-h-12', className)}
 		{...props}
 	/>
 )
@@ -33,10 +30,7 @@ export const SearchInputContainer = ({
 	className,
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
-	<div
-		className={cn('flex flex-1 order-1 md:order-2', className)}
-		{...props}
-	/>
+	<div className={cn('flex flex-1 order-1 md:order-2', className)} {...props} />
 )
 
 /** Filters button wrapper. */
@@ -52,10 +46,7 @@ export const GridSwitchContainer = ({
 	className,
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
-	<div
-		className={cn('hidden md:flex order-4', className)}
-		{...props}
-	/>
+	<div className={cn('hidden md:flex order-4', className)} {...props} />
 )
 
 /** Filters button label hidden on small screens. */
@@ -82,10 +73,7 @@ export const ListingsNFTsContainer = ({
 	className,
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
-	<div
-		className={cn('flex gap-4 mt-3 sm:mt-8 mb-32', className)}
-		{...props}
-	/>
+	<div className={cn('flex gap-4 mt-3 sm:mt-8 mb-32', className)} {...props} />
 )
 
 /** Desktop filters column. */
@@ -94,10 +82,7 @@ export const DesktopFiltersSection = ({
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn(
-			'hidden md:flex min-w-[308px] flex-col flex-1',
-			className
-		)}
+		className={cn('hidden md:flex min-w-[308px] flex-col flex-1', className)}
 		{...props}
 	/>
 )
@@ -135,10 +120,7 @@ export const ModalContainer = ({
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn(
-			'flex flex-col w-full min-h-full bg-dark200',
-			className
-		)}
+		className={cn('flex flex-col w-full min-h-full bg-dark200', className)}
 		{...props}
 	/>
 )
@@ -149,10 +131,7 @@ export const ModalHeader = ({
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn(
-			'flex justify-end items-center h-[59px] px-6',
-			className
-		)}
+		className={cn('flex justify-end items-center h-[59px] px-6', className)}
 		{...props}
 	/>
 )
@@ -163,10 +142,7 @@ export const ModalBody = ({
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn(
-			'flex-1 flex flex-col px-6 pb-6 overflow-auto',
-			className
-		)}
+		className={cn('flex-1 flex flex-col px-6 pb-6 overflow-auto', className)}
 		{...props}
 	/>
 )
@@ -176,10 +152,7 @@ export const FiltersContainer = ({
 	className,
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
-	<div
-		className={cn('flex gap-9 mt-3 flex-col', className)}
-		{...props}
-	/>
+	<div className={cn('flex gap-9 mt-3 flex-col', className)} {...props} />
 )
 
 /** Trailing action on a filter row. */
@@ -188,10 +161,7 @@ export const FilterAction = ({
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn(
-			'flex flex-1 mt-0 items-center justify-end',
-			className
-		)}
+		className={cn('flex flex-1 mt-0 items-center justify-end', className)}
 		{...props}
 	/>
 )
@@ -210,10 +180,7 @@ export const FilterSection = ({
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn(
-			'flex items-center h-[27px] justify-between',
-			className
-		)}
+		className={cn('flex items-center h-[27px] justify-between', className)}
 		{...props}
 	/>
 )
@@ -226,7 +193,7 @@ export const FilterText = ({
 	<div
 		className={cn(
 			"ml-5 font-['Inter'] not-italic font-semibold text-base text-natural50",
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -242,7 +209,7 @@ export const FilterIconButton = ({
 		type='button'
 		className={cn(
 			'inline-flex items-center justify-center bg-transparent border-0 cursor-pointer text-inherit size-6 p-1',
-			className
+			className,
 		)}
 		{...props}
 	>

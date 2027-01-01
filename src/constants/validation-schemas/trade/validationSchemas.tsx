@@ -18,28 +18,27 @@ export const TradeDetailsStepSchema = yup.object().shape(
 			.when(['lookingForType', 'tokenAmount'], {
 				is: (lookingForType: LOOKING_FOR_TYPE, tokenAmount: number | null) =>
 					lookingForType === LOOKING_FOR_TYPE.SPECIFIC && !tokenAmount,
-				then: schema =>
-					schema.min(1, "Token or one collection is required"),
+				then: schema => schema.min(1, 'Token or one collection is required'),
 			}),
 		tokenAmount: yup
 			.number()
 			.nullable()
 			.transform((value: string, originalValue: string) =>
-				originalValue.trim() === '' ? null : value
+				originalValue.trim() === '' ? null : value,
 			)
-			.typeError("Token amount must be a number")
+			.typeError('Token amount must be a number')
 			.when(['lookingForType', 'collections'], {
 				is: (lookingForType: LOOKING_FOR_TYPE, collections: any[]) =>
 					lookingForType === LOOKING_FOR_TYPE.SPECIFIC && collections.length <= 0,
 				then: schema =>
 					schema
-						.typeError("Token amount must be a number")
-						.positive("Token amount must be a positive number"),
+						.typeError('Token amount must be a number')
+						.positive('Token amount must be a positive number'),
 			}),
 		tokenName: yup.string(),
 		comment: yup.string(),
 	},
-	[['collections', 'tokenAmount']]
+	[['collections', 'tokenAmount']],
 )
 
 export const ChooseVisibilityStepSchema = yup.object().shape({
@@ -49,10 +48,8 @@ export const ChooseVisibilityStepSchema = yup.object().shape({
 	walletAddress: yup.string().when('visibilityType', {
 		is: VISIBILITY_TYPE.PRIVATE,
 		then: schema =>
-			schema.test(
-				'valid-wallet-address',
-				"Wallet address is not valid",
-				value => (value ? isValidTerraAddress(value) : false)
+			schema.test('valid-wallet-address', 'Wallet address is not valid', value =>
+				value ? isValidTerraAddress(value) : false,
 			),
 	}),
 })

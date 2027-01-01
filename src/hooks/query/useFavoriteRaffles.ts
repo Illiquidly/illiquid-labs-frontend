@@ -16,7 +16,7 @@ export default function useFavoriteRaffles() {
 				{ network: networkName },
 				{
 					users: [myAddress],
-				}
+				},
 			),
 		enabled: Boolean(myAddress),
 		retry: true,

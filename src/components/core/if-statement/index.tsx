@@ -31,7 +31,6 @@ export function If({ children, condition }: IfProps): any & StaticComponents {
 	})
 }
 
-
 export function Then({ children }: { children: any }) {
 	return children
 }

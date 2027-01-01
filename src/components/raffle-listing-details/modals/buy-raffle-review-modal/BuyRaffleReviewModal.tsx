@@ -29,11 +29,13 @@ const BuyRaffleReviewModal = NiceModal.create(
 	({ raffle, ticketNumber }: BuyRaffleReviewModalProps) => {
 		const modal = useModal()
 
-
-		const endsIn = addSeconds(raffle?.raffleInfo?.raffleOptions?.raffleStartDate, raffle?.raffleInfo?.raffleOptions?.raffleDuration ?? 0)
+		const endsIn = addSeconds(
+			raffle?.raffleInfo?.raffleOptions?.raffleStartDate,
+			raffle?.raffleInfo?.raffleOptions?.raffleDuration ?? 0,
+		)
 
 		const raffleStartDate = parseDate(
-			raffle?.raffleInfo?.raffleOptions?.raffleStartDate
+			raffle?.raffleInfo?.raffleOptions?.raffleStartDate,
 		)
 
 		return (
@@ -42,48 +44,42 @@ const BuyRaffleReviewModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{"Raffle Preview"}
+								{'Raffle Preview'}
 								<ModalCloseButton onClick={modal.remove}>
-								<ModalCloseIcon />
-							</ModalCloseButton>
+									<ModalCloseIcon />
+								</ModalCloseButton>
 							</ModalHeader>
 							<ModalBody>
 								<div className='flex flex-col gap-3'>
 									<DescriptionCard>
-										<DescriptionCardLabel>
-											{"Raffle Started"}
-										</DescriptionCardLabel>
+										<DescriptionCardLabel>{'Raffle Started'}</DescriptionCardLabel>
 										<DescriptionCardContent>
 											{`${formatDate(
 												raffleStartDate,
-												'MMMM Do YYYY'
+												'MMMM Do YYYY',
 											)} (${fromNow(raffleStartDate)})`}
 										</DescriptionCardContent>
 									</DescriptionCard>
 
 									<DescriptionCard>
-										<DescriptionCardLabel>
-											{"Ticket End in"}
-										</DescriptionCardLabel>
+										<DescriptionCardLabel>{'Ticket End in'}</DescriptionCardLabel>
 										<DescriptionCardContent>{`${formatDate(
 											endsIn,
-											'MMMM Do YYYY'
+											'MMMM Do YYYY',
 										)} (${fromNow(endsIn)})`}</DescriptionCardContent>
 									</DescriptionCard>
 
 									<DescriptionCard>
-										<DescriptionCardLabel>
-											{"Amount of Tickets"}
-										</DescriptionCardLabel>
+										<DescriptionCardLabel>{'Amount of Tickets'}</DescriptionCardLabel>
 										<DescriptionCardContent>
-											{(Number(ticketNumber) === 1 ? `${ticketNumber} Ticket` : `${ticketNumber} Tickets`)}
+											{Number(ticketNumber) === 1
+												? `${ticketNumber} Ticket`
+												: `${ticketNumber} Tickets`}
 										</DescriptionCardContent>
 									</DescriptionCard>
 
 									<DescriptionCard>
-										<DescriptionCardLabel>
-											{"Ticket Cost"}
-										</DescriptionCardLabel>
+										<DescriptionCardLabel>{'Ticket Cost'}</DescriptionCardLabel>
 										<DescriptionCardContent>
 											{`${
 												raffle?.raffleInfo?.raffleTicketPrice?.coin?.amount ??
@@ -97,15 +93,13 @@ const BuyRaffleReviewModal = NiceModal.create(
 									</DescriptionCard>
 
 									<DescriptionCard>
-										<DescriptionCardLabel>
-											{"Total Cost"}
-										</DescriptionCardLabel>
+										<DescriptionCardLabel>{'Total Cost'}</DescriptionCardLabel>
 										<DescriptionCardContent>
 											{`${(
 												Number(
 													raffle?.raffleInfo?.raffleTicketPrice?.coin?.amount ??
 														raffle?.raffleInfo?.raffleTicketPrice?.cw20Coin?.amount ??
-														0
+														0,
 												) * ticketNumber
 											).toFixed(3)} ${
 												raffle?.raffleInfo?.raffleTicketPrice?.coin?.currency ??
@@ -123,7 +117,7 @@ const BuyRaffleReviewModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{"Buy Ticket"}
+										{'Buy Ticket'}
 									</Button>
 								</div>
 							</ModalBody>
@@ -132,6 +126,6 @@ const BuyRaffleReviewModal = NiceModal.create(
 				</ModalContainer>
 			</Modal>
 		)
-	}
+	},
 )
 export default BuyRaffleReviewModal

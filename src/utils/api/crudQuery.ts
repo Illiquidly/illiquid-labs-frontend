@@ -1,9 +1,7 @@
 type QueryPrimitive = string | number | boolean | null | undefined
 
 export type CrudSearch =
-	| QueryPrimitive
-	| CrudSearch[]
-	| { [key: string]: CrudSearch }
+	QueryPrimitive | CrudSearch[] | { [key: string]: CrudSearch }
 
 type FilterOperator = '$eq' | '$ne' | '$in' | '$cont'
 
@@ -86,7 +84,7 @@ export class CrudQueryBuilder {
 				? filter.value.join(',')
 				: String(filter.value ?? '')
 			parts.push(
-				`${encode(`filter[${index}]`)}=${encode(`${filter.field}||${filter.operator}||${value}`)}`
+				`${encode(`filter[${index}]`)}=${encode(`${filter.field}||${filter.operator}||${value}`)}`,
 			)
 		})
 
@@ -104,7 +102,7 @@ export class CrudQueryBuilder {
 
 		this.sorts.forEach((sort, index) => {
 			parts.push(
-				`${encode(`sort[${index}]`)}=${encode(`${sort.field},${sort.order}`)}`
+				`${encode(`sort[${index}]`)}=${encode(`${sort.field},${sort.order}`)}`,
 			)
 		})
 

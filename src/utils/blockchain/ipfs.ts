@@ -8,6 +8,6 @@ const fallbackIPFSUrls = [
 
 export function fromIPFSImageURLtoImageURL(originUrl?: string): string[] {
 	return fallbackIPFSUrls.map(ipfsUrl =>
-		encodeURI((originUrl || '').replace('ipfs://', ipfsUrl))
+		encodeURI((originUrl || '').replace('ipfs://', ipfsUrl)),
 	)
 }

@@ -22,7 +22,7 @@ export const ConnectWalletModal = NiceModal.create(() => {
 				<ModalLayoutContainer>
 					<CompactModalContent>
 						<CompactModalHeader>
-							{"Connect Wallet"}
+							{'Connect Wallet'}
 							<CompactModalCloseButton onClick={modal.remove}>
 								<ModalCloseIcon />
 							</CompactModalCloseButton>

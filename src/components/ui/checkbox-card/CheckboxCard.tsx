@@ -3,8 +3,10 @@ import React from 'react'
 import { cn } from 'utils/cn'
 import Checkbox from '../checkbox/Checkbox'
 
-interface CheckboxCardProps
-	extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'title'> {
+interface CheckboxCardProps extends Omit<
+	React.InputHTMLAttributes<HTMLInputElement>,
+	'title'
+> {
 	forwardedRef?: React.RefObject<HTMLInputElement>
 	title?: string | React.ReactNode
 	extra?: string | React.ReactNode
@@ -23,7 +25,7 @@ function CheckboxCard({
 
 	React.useImperativeHandle(
 		forwardedRef,
-		() => inputRef.current as HTMLInputElement
+		() => inputRef.current as HTMLInputElement,
 	)
 	return (
 		<div
@@ -31,7 +33,7 @@ function CheckboxCard({
 			className={cn(
 				'flex flex-1 bg-dark300 border border-dark500 shadow-small rounded-button w-full flex-row items-center justify-between',
 				variant === 'small' && 'px-4 py-5 gap-2',
-				variant === 'medium' && 'px-4.5 py-4 gap-4'
+				variant === 'medium' && 'px-4.5 py-4 gap-4',
 			)}
 		>
 			<Checkbox ref={inputRef} {...inputProps} />
@@ -43,9 +45,9 @@ function CheckboxCard({
 				{typeof title === 'string' ? (
 					<div
 						className={cn(
-							"flex-1 font-[Inter] not-italic font-semibold",
+							'flex-1 font-[Inter] not-italic font-semibold',
 							variant === 'small' && 'text-sm leading-6',
-							variant === 'medium' && 'text-base leading-[27px]'
+							variant === 'medium' && 'text-base leading-[27px]',
 						)}
 					>
 						{title}
@@ -58,9 +60,9 @@ function CheckboxCard({
 				{typeof extra === 'string' ? (
 					<div
 						className={cn(
-							"text-end font-[Inter] not-italic font-normal pointer-events-none text-secondary300",
+							'text-end font-[Inter] not-italic font-normal pointer-events-none text-secondary300',
 							variant === 'small' && 'text-sm leading-6',
-							variant === 'medium' && 'text-base leading-[27px]'
+							variant === 'medium' && 'text-base leading-[27px]',
 						)}
 					>
 						{extra}
@@ -72,6 +74,5 @@ function CheckboxCard({
 		</div>
 	)
 }
-
 
 export default withForwardRef<HTMLInputElement, CheckboxCardProps>(CheckboxCard)

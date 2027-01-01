@@ -26,7 +26,7 @@ export const TokenChipContainer = ({
 	<div
 		className={cn(
 			'flex-1 flex items-center justify-between w-[68px] -mt-[5px] -mr-2.5 -mb-[5px] rounded-md p-1 pr-2 bg-dark500',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -38,8 +38,8 @@ const TokenText = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			"font-[Heebo] not-italic font-medium text-sm leading-5",
-			className
+			'font-[Heebo] not-italic font-medium text-sm leading-5',
+			className,
 		)}
 		{...props}
 	/>

@@ -64,7 +64,7 @@ export const ViewNFTsModal = NiceModal.create(
 					: true) &&
 				(searchName
 					? (nft?.name || '').toLowerCase().match(`${searchName.toLowerCase()}.*`)
-					: true)
+					: true),
 		)
 
 		return (
@@ -102,7 +102,7 @@ export const ViewNFTsModal = NiceModal.create(
 											<SearchInput
 												onChange={e => setSearchName(e.target.value)}
 												value={searchName}
-												placeholder={"Search"}
+												placeholder={'Search'}
 											/>
 										</PickerSearchContainer>
 									</div>
@@ -118,7 +118,7 @@ export const ViewNFTsModal = NiceModal.create(
 													({ collectionAddress, collectionName }) => ({
 														label: collectionName,
 														value: collectionAddress,
-													})
+													}),
 												)}
 											/>
 										</div>
@@ -142,7 +142,7 @@ export const ViewNFTsModal = NiceModal.create(
 													const setCollections = prevCollectionAddresses => {
 														if (checked) {
 															return selectedCollections.filter(
-																collection => collection.value !== collectionAddress
+																collection => collection.value !== collectionAddress,
 															)
 														}
 														return [
@@ -155,10 +155,7 @@ export const ViewNFTsModal = NiceModal.create(
 													}
 
 													return (
-														<div
-															key={collectionAddress}
-															className='max-h-[66px] flex-1'
-														>
+														<div key={collectionAddress} className='max-h-[66px] flex-1'>
 															<CheckboxCard
 																checked={checked}
 																onChange={() => setSelectedCollections(setCollections)}
@@ -166,7 +163,7 @@ export const ViewNFTsModal = NiceModal.create(
 															/>
 														</div>
 													)
-												}
+												},
 											)}
 										</PickerFiltersSection>
 
@@ -179,7 +176,7 @@ export const ViewNFTsModal = NiceModal.create(
 																{...nft}
 																verified={(verifiedCollections ?? []).some(
 																	({ collectionAddress }) =>
-																		nft.collectionAddress === collectionAddress
+																		nft.collectionAddress === collectionAddress,
 																)}
 																onCardClick={() => {
 																	modal.resolve({
@@ -202,6 +199,5 @@ export const ViewNFTsModal = NiceModal.create(
 				</PickerModalOverlay>
 			</Modal>
 		)
-	}
+	},
 )
-

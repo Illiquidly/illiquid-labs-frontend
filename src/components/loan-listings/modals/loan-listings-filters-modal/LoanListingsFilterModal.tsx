@@ -55,11 +55,11 @@ const LoanListingsFilterModal = NiceModal.create(
 			React.useState<MultiSelectAccordionInputOption[]>(defaultCollections)
 
 		const [myFavoritesChecked, setMyFavoritesChecked] = React.useState(
-			defaultMyFavoritesChecked
+			defaultMyFavoritesChecked,
 		)
 
 		const [counteredByMeChecked, setCounteredByMeChecked] = React.useState(
-			defaultCounteredByMeChecked
+			defaultCounteredByMeChecked,
 		)
 
 		return (
@@ -95,9 +95,9 @@ const LoanListingsFilterModal = NiceModal.create(
 									dropdownStyle={{ flex: 1, maxHeight: '400px' }}
 									value={statuses}
 									onChange={v => setStatuses(v)}
-									accordionTitle={"Status"}
+									accordionTitle={'Status'}
 									options={statusOptions}
-									placeholder={"Search status..."}
+									placeholder={'Search status...'}
 								/>
 							</FiltersContainer>
 						)}
@@ -108,14 +108,14 @@ const LoanListingsFilterModal = NiceModal.create(
 									dropdownStyle={{ flex: 1, maxHeight: '400px' }}
 									value={collections}
 									onChange={v => setCollections(v)}
-									accordionTitle={"Collections"}
+									accordionTitle={'Collections'}
 									options={(verifiedCollections ?? [])?.map(
 										({ collectionAddress, collectionName }) => ({
 											label: collectionName,
 											value: collectionAddress,
-										})
+										}),
 									)}
-									placeholder={"Search collections..."}
+									placeholder={'Search collections...'}
 								/>
 							</FiltersContainer>
 						)}
@@ -131,12 +131,12 @@ const LoanListingsFilterModal = NiceModal.create(
 								modal.hide()
 							}}
 						>
-							{"Apply"}
+							{'Apply'}
 						</Button>
 					</ModalBody>
 				</ModalContainer>
 			</Modal>
 		)
-	}
+	},
 )
 export default LoanListingsFilterModal

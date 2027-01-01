@@ -14,7 +14,7 @@ export const StyledAttributeCard = ({
 	<div
 		className={cn(
 			'flex-col p-3 bg-dark400 border border-transparent rounded-button flex items-center gap-1',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -28,8 +28,8 @@ export const StyledAttributeName = React.forwardRef<
 	<p
 		ref={ref}
 		className={cn(
-			"m-0 font-[Inter] not-italic font-semibold text-xs leading-4 tracking-[-0.02] mb-1 text-gray700 flex items-start uppercase text-left",
-			className
+			'm-0 font-[Inter] not-italic font-semibold text-xs leading-4 tracking-[-0.02] mb-1 text-gray700 flex items-start uppercase text-left',
+			className,
 		)}
 		{...props}
 	/>
@@ -45,8 +45,8 @@ export const StyledAttributeValue = React.forwardRef<
 	<p
 		ref={ref}
 		className={cn(
-			"m-0 font-[Inter] not-italic font-bold text-xs leading-4 text-gray1000 flex items-start text-left",
-			className
+			'm-0 font-[Inter] not-italic font-bold text-xs leading-4 text-gray1000 flex items-start text-left',
+			className,
 		)}
 		{...props}
 	/>

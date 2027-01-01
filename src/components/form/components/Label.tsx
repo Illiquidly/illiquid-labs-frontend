@@ -6,10 +6,7 @@ const Label = ({
 	...props
 }: React.LabelHTMLAttributes<HTMLLabelElement>) => (
 	<label
-		className={cn(
-			'font-semibold text-base leading-5 block pb-1.5',
-			className
-		)}
+		className={cn('font-semibold text-base leading-5 block pb-1.5', className)}
 		{...props}
 	/>
 )

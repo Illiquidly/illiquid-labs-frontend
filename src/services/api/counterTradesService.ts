@@ -71,7 +71,7 @@ export class CounterTradesService {
 		network: string,
 		filters?: CounterTradeFilters,
 		pagination?: APIPagination,
-		sort: 'ASC' | 'DESC' = 'DESC'
+		sort: 'ASC' | 'DESC' = 'DESC',
 	): Promise<CounterTradesResponse> {
 		const queryBuilder = CrudQueryBuilder.create()
 
@@ -87,7 +87,7 @@ export class CounterTradesService {
 									$in: filters?.tradeIds,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.states?.length
@@ -97,7 +97,7 @@ export class CounterTradesService {
 									$in: filters?.states,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.collections?.length
@@ -107,7 +107,7 @@ export class CounterTradesService {
 									$in: filters?.collections,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.owners?.length
@@ -117,7 +117,7 @@ export class CounterTradesService {
 									$in: filters?.owners,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.search?.length
@@ -127,7 +127,7 @@ export class CounterTradesService {
 									$cont: filters?.search,
 								},
 							},
-					  ]
+						]
 					: []),
 			],
 		})
@@ -155,10 +155,10 @@ export class CounterTradesService {
 	public static async getCounterTrade(
 		network: string,
 		tradeId: string | number,
-		counterId: string | number
+		counterId: string | number,
 	): Promise<CounterTrade> {
 		const response = await axios.patch(
-			`counter-trades?network=${network}&tradeId=${tradeId}&counterId=${counterId}`
+			`counter-trades?network=${network}&tradeId=${tradeId}&counterId=${counterId}`,
 		)
 
 		return keysToCamel(response.data)

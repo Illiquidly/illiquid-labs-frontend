@@ -49,12 +49,7 @@ export default function NotificationCard<T>({
 				)}
 			</div>
 			{Boolean(newNotifications.length) && (
-				<div
-					className={cn(
-						'mt-2.5 flex flex-col',
-						!fullWidth && 'max-h-[288px]'
-					)}
-				>
+				<div className={cn('mt-2.5 flex flex-col', !fullWidth && 'max-h-[288px]')}>
 					<div className='flex px-2.5'>
 						<div className="font-['Inter'] text-xs font-medium not-italic leading-[18px]">
 							{newNotificationsTitle}
@@ -116,19 +111,14 @@ export default function NotificationCard<T>({
 											<div className='h-2.5 w-2.5 rounded-full bg-primary100' />
 										</div>
 									</div>
-								)
+								),
 							)}
 						</div>
 					</div>
 				</div>
 			)}
 			{Boolean(oldNotifications.length) && (
-				<div
-					className={cn(
-						'mt-2.5 flex flex-col',
-						!fullWidth && 'max-h-[288px]'
-					)}
-				>
+				<div className={cn('mt-2.5 flex flex-col', !fullWidth && 'max-h-[288px]')}>
 					<div className='flex px-2.5'>
 						<div className="font-['Inter'] text-xs font-medium not-italic leading-[18px]">
 							{oldNotificationsTitle}
@@ -190,7 +180,7 @@ export default function NotificationCard<T>({
 											<div className='h-2.5 w-2.5 rounded-full bg-primary100' />
 										</div>
 									</div>
-								)
+								),
 							)}
 						</div>
 					</div>
@@ -199,4 +189,3 @@ export default function NotificationCard<T>({
 		</div>
 	)
 }
-

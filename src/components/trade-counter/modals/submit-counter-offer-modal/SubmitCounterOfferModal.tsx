@@ -52,7 +52,6 @@ const SubmitCounterOfferModal = NiceModal.create(
 	}: SubmitCounterOfferModalProps) => {
 		const modal = useModal()
 
-
 		const router = useRouter()
 
 		const tradeNFTs = React.useMemo(
@@ -60,7 +59,7 @@ const SubmitCounterOfferModal = NiceModal.create(
 				(trade?.tradeInfo.associatedAssets ?? [])
 					.filter(({ cw721Coin }) => cw721Coin)
 					.map(({ cw721Coin }) => cw721Coin as NFT),
-			[trade]
+			[trade],
 		)
 
 		return (
@@ -69,21 +68,23 @@ const SubmitCounterOfferModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{"Submit counter offer"}
+								{'Submit counter offer'}
 								<ModalCloseButton onClick={modal.remove}>
-								<ModalCloseIcon />
-							</ModalCloseButton>
+									<ModalCloseIcon />
+								</ModalCloseButton>
 							</ModalHeader>
 							<ModalBody>
 								<div>
-									<Title>{"You’ll be able to remove your offer but only if its not accepted by the listing owner."}</Title>
+									<Title>
+										{
+											'You’ll be able to remove your offer but only if its not accepted by the listing owner.'
+										}
+									</Title>
 								</div>
 
 								<div className='flex flex-col sm:flex-col md:flex-row'>
 									<div className='flex-1'>
-										<Title>
-											{"Your offer"}
-										</Title>
+										<Title>{'Your offer'}</Title>
 										<Grid>
 											{counterTradeNFTs.map(nft => (
 												<PreviewImageContainer
@@ -137,9 +138,7 @@ const SubmitCounterOfferModal = NiceModal.create(
 								</div>
 
 								<div className='flex flex-col'>
-									<Title>
-										{"Withdrawal fees if accepted"}
-									</Title>
+									<Title>{'Withdrawal fees if accepted'}</Title>
 									<CoinCard>
 										<LunaIcon />
 										{`${fees.amount} ${fees.currency}`}
@@ -152,19 +151,19 @@ const SubmitCounterOfferModal = NiceModal.create(
 											fullWidth
 											onClick={() => {
 												router.push(
-													`${ROUTES.TRADE_LISTING_DETAILS}?tradeId=${trade.tradeId}`
+													`${ROUTES.TRADE_LISTING_DETAILS}?tradeId=${trade.tradeId}`,
 												)
 												modal.remove()
 											}}
 										>
-											{"Back to Listing"}
+											{'Back to Listing'}
 										</Button>
 									</div>
 
 									<div className='flex justify-between gap-3 mt-3 sm:mt-3 md:mt-0'>
 										<div className='flex flex-1 sm:flex-1 md:flex-[unset] sm:flex md:block'>
 											<Button variant='secondary' fullWidth onClick={modal.remove}>
-												{"Edit offer"}
+												{'Edit offer'}
 											</Button>
 										</div>
 										<div className='flex flex-1 sm:flex-1 md:flex-[unset] sm:flex md:block'>
@@ -176,7 +175,7 @@ const SubmitCounterOfferModal = NiceModal.create(
 													modal.remove()
 												}}
 											>
-												{"Submit offer"}
+												{'Submit offer'}
 											</Button>
 										</div>
 									</div>
@@ -187,6 +186,6 @@ const SubmitCounterOfferModal = NiceModal.create(
 				</ModalContainer>
 			</Modal>
 		)
-	}
+	},
 )
 export default SubmitCounterOfferModal

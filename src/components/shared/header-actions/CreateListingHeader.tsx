@@ -27,7 +27,7 @@ export function CreateListingHeader({ href }: CreateListingHeaderProps) {
 				>
 					<CreateListingAddIcon />
 					<OverflowTip>
-						<div className='ml-2 hidden sm:block'>{"Create Listing"}</div>
+						<div className='ml-2 hidden sm:block'>{'Create Listing'}</div>
 					</OverflowTip>
 				</LinkButton>
 			)}

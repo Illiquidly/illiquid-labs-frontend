@@ -43,7 +43,7 @@ export const Title = ({
 	<div
 		className={cn(
 			'not-italic font-bold tracking-[-0.02em] text-natural50 text-[30px] leading-9 sm:text-[50px] sm:leading-[66.7px]',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -57,7 +57,7 @@ export const Subtitle = ({
 	<div
 		className={cn(
 			'not-italic font-medium tracking-[-0.02em] text-natural300 text-sm leading-[30px] sm:leading-[14px] md:leading-7',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -71,7 +71,7 @@ export const TokenChip = ({
 	<div
 		className={cn(
 			"flex flex-row justify-between items-center text-center py-1 pr-1.5 pl-1 gap-2 min-w-[54px] h-8 bg-dark500 rounded-md font-['Heebo'] not-italic font-medium text-sm",
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -85,7 +85,7 @@ export const ImageSection = ({
 	<div
 		className={cn(
 			'flex items-center justify-center relative overflow-hidden rounded-modal aspect-square bg-dark400',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -96,10 +96,7 @@ export const DescriptionSection = ({
 	className,
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
-	<div
-		className={cn('flex flex-col mt-3 h-[62px]', className)}
-		{...props}
-	/>
+	<div className={cn('flex flex-col mt-3 h-[62px]', className)} {...props} />
 )
 
 /** Looking-for block under a listing image. */
@@ -107,10 +104,7 @@ export const LookingForSection = ({
 	className,
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
-	<div
-		className={cn('flex flex-col mt-3 h-22', className)}
-		{...props}
-	/>
+	<div className={cn('flex flex-col mt-3 h-22', className)} {...props} />
 )
 
 /** Uppercase looking-for label. */
@@ -121,7 +115,7 @@ export const LookingForTitle = ({
 	<div
 		className={cn(
 			"font-['Inter'] not-italic font-semibold text-xs leading-[30px] text-left tracking-[-0.02em] uppercase text-natural300",
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -135,7 +129,7 @@ export const RightTopImageArea = ({
 	<div
 		className={cn(
 			'z-listing-overlay absolute -right-1.5 -top-1.5 p-5.5 hover:cursor-pointer',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -149,7 +143,7 @@ export const LikeIconContainer = ({
 	<div
 		className={cn(
 			'flex w-[30px] h-[30px] items-center justify-center bg-black/30 backdrop-blur-[24px] rounded',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -161,10 +155,7 @@ export const BottomImageArea = ({
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn(
-			'z-listing-overlay absolute bottom-2 mx-auto flex',
-			className
-		)}
+		className={cn('z-listing-overlay absolute bottom-2 mx-auto flex', className)}
 		{...props}
 	/>
 )
@@ -177,21 +168,18 @@ export const PreviewNFTsSection = ({
 	<div
 		className={cn(
 			'flex-1 flex h-[41px] items-center px-1 overflow-hidden gap-1 w-[166px] not-italic font-bold text-xs',
-			className
+			className,
 		)}
 		{...props}
 	/>
 )
 
 /** Listing NFT image. */
-export const Image = ({
-	className,
-	...props
-}: ComponentProps<typeof Img>) => (
+export const Image = ({ className, ...props }: ComponentProps<typeof Img>) => (
 	<Img
 		className={cn(
 			'max-w-full max-h-full overflow-hidden z-listing-img absolute',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -213,7 +201,7 @@ export const PreviewImageContainer = ({
 	<div
 		className={cn(
 			'aspect-square h-[31px] overflow-hidden rounded flex items-center justify-center',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -227,7 +215,7 @@ export const ListingOverlay = ({
 	<div
 		className={cn(
 			'z-listing-card bg-[rgba(7,21,29,0.8)] backdrop-blur-[5px] absolute inset-0 px-16 flex justify-center items-center font-medium text-base leading-6 text-center text-gray600',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -241,7 +229,7 @@ export const Chip = ({
 	<div
 		className={cn(
 			'flex items-center justify-center bg-dark400 rounded-md h-6 py-1 px-3 not-italic font-semibold text-base leading-6 text-center tracking-[-0.02em] text-gray600',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -255,7 +243,7 @@ export const StatusIconContainer = ({
 	<div
 		className={cn(
 			'flex items-center justify-center w-[29px] h-8 text-gray1000 bg-dark400 rounded-lg backdrop-blur-[24px]',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -307,7 +295,7 @@ export const CounterOffersTableTitle = ({
 	<div
 		className={cn(
 			'not-italic font-semibold text-base leading-6 text-left text-gray1000',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -321,7 +309,7 @@ export const OwnerName = ({
 	<div
 		className={cn(
 			"font-['Inter'] not-italic font-semibold text-sm leading-4 text-center tracking-[-0.02em] text-gray1000",
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -343,7 +331,7 @@ export const NameServiceImagePlaceholder = ({
 	<div
 		className={cn(
 			'flex flex-col justify-center items-center p-0 w-[52px] h-[52px] bg-dark100 rounded-lg overflow-hidden',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -365,7 +353,7 @@ export const NameLabel = ({
 	<div
 		className={cn(
 			"font-['Inter'] not-italic font-bold text-sm leading-5 text-gray1000",
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -379,7 +367,7 @@ export const AttributesCard = ({
 	<div
 		className={cn(
 			'flex-1 bg-dark300 p-2.5 rounded-lg grid grid-cols-1 sm:grid-cols-3 gap-2',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -404,7 +392,7 @@ export const AttributeName = ({
 	<StyledAttributeName
 		className={cn(
 			'!font-semibold !text-sm !leading-[17px] !text-gray600 !normal-case',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -418,7 +406,7 @@ export const AttributeValue = ({
 	<StyledAttributeValue
 		className={cn(
 			'!items-center overflow-hidden !font-semibold !text-base !leading-[19px]',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -432,7 +420,7 @@ export const ParticipantsTitle = ({
 	<div
 		className={cn(
 			'not-italic font-semibold text-base leading-6 text-left text-gray1000',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -446,7 +434,7 @@ export const LoanAttributeName = ({
 	<StyledAttributeName
 		className={cn(
 			'!font-semibold !text-sm !leading-[17px] !text-gray600 !normal-case',
-			className
+			className,
 		)}
 		{...props}
 	/>

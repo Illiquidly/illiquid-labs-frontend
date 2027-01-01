@@ -26,7 +26,7 @@ export class FavoriteRafflesService {
 		raffleId,
 	}: FavoriteRaffleRequest): Promise<FavoriteRaffleResponse> {
 		const response = await axios.patch(
-			`/raffle-favorites/add?network=${network}&user=${user}&raffleId=${raffleId}`
+			`/raffle-favorites/add?network=${network}&user=${user}&raffleId=${raffleId}`,
 		)
 
 		return response.data
@@ -38,7 +38,7 @@ export class FavoriteRafflesService {
 		raffleId,
 	}: FavoriteRaffleRequest): Promise<FavoriteRaffleResponse> {
 		const response = await axios.patch(
-			`/raffle-favorites/remove?network=${network}&user=${user}&raffleId=${raffleId}`
+			`/raffle-favorites/remove?network=${network}&user=${user}&raffleId=${raffleId}`,
 		)
 
 		return response.data
@@ -46,10 +46,10 @@ export class FavoriteRafflesService {
 
 	static async getFavoriteRaffles(
 		{ network }: { network: NetworkName },
-		filters?: { users?: string[] }
+		filters?: { users?: string[] },
 	): Promise<FavoriteRaffleResponse[]> {
 		const response = await axios.get(
-			`/raffle-favorites/?${buildFavoritesQuery(network, filters?.users)}`
+			`/raffle-favorites/?${buildFavoritesQuery(network, filters?.users)}`,
 		)
 
 		return response.data

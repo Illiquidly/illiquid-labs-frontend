@@ -8,7 +8,7 @@ const TableBodyRow = ({
 	<tr
 		className={cn(
 			'border-b border-dark500 h-20 w-full hover:bg-dark300 hover:cursor-pointer last:border-b-0',
-			className
+			className,
 		)}
 		{...props}
 	/>

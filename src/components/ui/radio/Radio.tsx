@@ -11,7 +11,7 @@ export const Container = ({
 		className={cn(
 			'inline-flex',
 			disabled ? 'cursor-not-allowed' : 'cursor-pointer',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -45,7 +45,7 @@ export const Background = ({
 			checked ? 'border-primary200' : 'border-dark500',
 			!disabled && 'hover:border-primary200 hover:shadow-focus',
 			disabled && 'bg-dark200 border-2 border-transparent shadow-none',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -99,8 +99,7 @@ export const RadioInput = React.forwardRef<HTMLInputElement, RadioProps>(
 				</Background>
 			</Container>
 		)
-	}
+	},
 )
-
 
 export default withRadioInputGroup(RadioInput)

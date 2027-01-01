@@ -37,7 +37,7 @@ function Notifications({ fullWidth = false }: NotificationsProps) {
 				{
 					page: 1,
 					limit: 30,
-				}
+				},
 			),
 		enabled: !!myAddress,
 		retry: true,
@@ -54,43 +54,47 @@ function Notifications({ fullWidth = false }: NotificationsProps) {
 				{
 					page: 1,
 					limit: 30,
-				}
+				},
 			),
 		enabled: !!myAddress,
 		retry: true,
 	})
 
 	const getNotificationMessageFromType = (
-		type: TRADE_NOTIFICATION_TYPE | LOAN_NOTIFICATION_TYPE
+		type: TRADE_NOTIFICATION_TYPE | LOAN_NOTIFICATION_TYPE,
 	) => {
 		const messages = {
-			[TRADE_NOTIFICATION_TYPE.NewCounterTrade]: "You received an offer on your trade",
-			[TRADE_NOTIFICATION_TYPE.CounterTradeReview]: "Your offer is in review",
-			[TRADE_NOTIFICATION_TYPE.CounterTradeAccepted]: "Your offer has been accepted",
-			[TRADE_NOTIFICATION_TYPE.OtherCounterTradeAccepted]: "Other offer was has been accepted",
-			[TRADE_NOTIFICATION_TYPE.TradeCancelled]: "This trade has been cancelled",
-			[TRADE_NOTIFICATION_TYPE.RefuseCounterTrade]: "Your counter has been refused",
-			[LOAN_NOTIFICATION_TYPE.LoanAccepted]: "Your loan has been accepted!",
-			[LOAN_NOTIFICATION_TYPE.LoanCancelled]: "Loan offer has been cancelled",
-			[LOAN_NOTIFICATION_TYPE.NewOffer]: "You received an offer on your loan",
-			[LOAN_NOTIFICATION_TYPE.OfferAccepted]: "Your offer has been accepted",
-			[LOAN_NOTIFICATION_TYPE.OtherOfferAccepted]: "Other offer was accepted",
-			[LOAN_NOTIFICATION_TYPE.RefuseOffer]: "Your offer has been refused",
+			[TRADE_NOTIFICATION_TYPE.NewCounterTrade]:
+				'You received an offer on your trade',
+			[TRADE_NOTIFICATION_TYPE.CounterTradeReview]: 'Your offer is in review',
+			[TRADE_NOTIFICATION_TYPE.CounterTradeAccepted]:
+				'Your offer has been accepted',
+			[TRADE_NOTIFICATION_TYPE.OtherCounterTradeAccepted]:
+				'Other offer was has been accepted',
+			[TRADE_NOTIFICATION_TYPE.TradeCancelled]: 'This trade has been cancelled',
+			[TRADE_NOTIFICATION_TYPE.RefuseCounterTrade]:
+				'Your counter has been refused',
+			[LOAN_NOTIFICATION_TYPE.LoanAccepted]: 'Your loan has been accepted!',
+			[LOAN_NOTIFICATION_TYPE.LoanCancelled]: 'Loan offer has been cancelled',
+			[LOAN_NOTIFICATION_TYPE.NewOffer]: 'You received an offer on your loan',
+			[LOAN_NOTIFICATION_TYPE.OfferAccepted]: 'Your offer has been accepted',
+			[LOAN_NOTIFICATION_TYPE.OtherOfferAccepted]: 'Other offer was accepted',
+			[LOAN_NOTIFICATION_TYPE.RefuseOffer]: 'Your offer has been refused',
 		}
 
 		const actionMessages = {
-			[TRADE_NOTIFICATION_TYPE.NewCounterTrade]: "Reply to offer to make the deal",
-			[TRADE_NOTIFICATION_TYPE.CounterTradeReview]: "Check your offer",
-			[TRADE_NOTIFICATION_TYPE.CounterTradeAccepted]: "Withdraw your trade",
-			[TRADE_NOTIFICATION_TYPE.OtherCounterTradeAccepted]: "Check your offer",
-			[TRADE_NOTIFICATION_TYPE.TradeCancelled]: "Withdraw your offers",
-			[TRADE_NOTIFICATION_TYPE.RefuseCounterTrade]: "Check your offer",
-			[LOAN_NOTIFICATION_TYPE.LoanAccepted]: "Check your loan offer",
-			[LOAN_NOTIFICATION_TYPE.LoanCancelled]: "Check your offer!",
-			[LOAN_NOTIFICATION_TYPE.NewOffer]: "Check your offer",
-			[LOAN_NOTIFICATION_TYPE.OfferAccepted]: "Check offer",
-			[LOAN_NOTIFICATION_TYPE.OtherOfferAccepted]: "Check your offer",
-			[LOAN_NOTIFICATION_TYPE.RefuseOffer]: "Withdraw your offer",
+			[TRADE_NOTIFICATION_TYPE.NewCounterTrade]: 'Reply to offer to make the deal',
+			[TRADE_NOTIFICATION_TYPE.CounterTradeReview]: 'Check your offer',
+			[TRADE_NOTIFICATION_TYPE.CounterTradeAccepted]: 'Withdraw your trade',
+			[TRADE_NOTIFICATION_TYPE.OtherCounterTradeAccepted]: 'Check your offer',
+			[TRADE_NOTIFICATION_TYPE.TradeCancelled]: 'Withdraw your offers',
+			[TRADE_NOTIFICATION_TYPE.RefuseCounterTrade]: 'Check your offer',
+			[LOAN_NOTIFICATION_TYPE.LoanAccepted]: 'Check your loan offer',
+			[LOAN_NOTIFICATION_TYPE.LoanCancelled]: 'Check your offer!',
+			[LOAN_NOTIFICATION_TYPE.NewOffer]: 'Check your offer',
+			[LOAN_NOTIFICATION_TYPE.OfferAccepted]: 'Check offer',
+			[LOAN_NOTIFICATION_TYPE.OtherOfferAccepted]: 'Check your offer',
+			[LOAN_NOTIFICATION_TYPE.RefuseOffer]: 'Withdraw your offer',
 		}
 
 		return {
@@ -119,7 +123,7 @@ function Notifications({ fullWidth = false }: NotificationsProps) {
 							background: 'linear-gradient(135deg, #61EA77 0%, #22BB28 100%)',
 						},
 					}
-				}
+				},
 			),
 		...(loanNotifications?.data ?? [])
 			.filter(x => x.status === READ_STATUS.UNREAD)
@@ -148,12 +152,12 @@ function Notifications({ fullWidth = false }: NotificationsProps) {
 							background: 'linear-gradient(135deg, #61EA77 0%, #22BB28 100%)',
 						},
 					}
-				}
+				},
 			),
 	].sort(
 		(a, b) =>
 			new Date(b.data?.time ?? 0).getTime() -
-			new Date(a?.data?.time ?? 0).getTime()
+			new Date(a?.data?.time ?? 0).getTime(),
 	)
 
 	const readNotifications = [
@@ -176,7 +180,7 @@ function Notifications({ fullWidth = false }: NotificationsProps) {
 							background: 'linear-gradient(135deg, #61EA77 0%, #22BB28 100%)',
 						},
 					}
-				}
+				},
 			),
 		...(loanNotifications?.data ?? [])
 			.filter(x => x.status === READ_STATUS.READ)
@@ -205,12 +209,12 @@ function Notifications({ fullWidth = false }: NotificationsProps) {
 							background: 'linear-gradient(135deg, #61EA77 0%, #22BB28 100%)',
 						},
 					}
-				}
+				},
 			),
 	].sort(
 		(a, b) =>
 			new Date(b.data?.time ?? 0).getTime() -
-			new Date(a?.data?.time ?? 0).getTime()
+			new Date(a?.data?.time ?? 0).getTime(),
 	)
 
 	return (
@@ -219,7 +223,7 @@ function Notifications({ fullWidth = false }: NotificationsProps) {
 			onNotificationClick={({ tradeId, loanId, borrower }) => {
 				if (borrower && loanId) {
 					return router.push(
-						`${ROUTES.LOAN_LISTING_DETAILS}?loanId=${loanId}&borrower=${borrower}`
+						`${ROUTES.LOAN_LISTING_DETAILS}?loanId=${loanId}&borrower=${borrower}`,
 					)
 				}
 				if (tradeId) {
@@ -228,9 +232,9 @@ function Notifications({ fullWidth = false }: NotificationsProps) {
 
 				return null
 			}}
-			title={"Notifications"}
-			newNotificationsTitle={"New"}
-			oldNotificationsTitle={"Older"}
+			title={'Notifications'}
+			newNotificationsTitle={'New'}
+			oldNotificationsTitle={'Older'}
 			oldNotifications={readNotifications}
 			newNotifications={unreadNotifications}
 		/>

@@ -8,7 +8,7 @@ const LOAN_OFFERS_PAGE_SIZE = 20
 /** Accumulates loan-offer pages for a listing. */
 export default function useLoanOffersQuery(
 	loanId?: string | number,
-	borrower?: string
+	borrower?: string,
 ) {
 	const networkName = getNetworkName()
 
@@ -26,7 +26,7 @@ export default function useLoanOffersQuery(
 				{
 					limit: LOAN_OFFERS_PAGE_SIZE,
 					page,
-				}
+				},
 			),
 	})
 }

@@ -49,9 +49,8 @@ const FundLoanOfferModal = NiceModal.create(
 		const modal = useModal()
 
 		const [confirmStatus, setConfirmStatus] = React.useState(
-			CONFIRM_STATUS_TYPE.DEFAULT
+			CONFIRM_STATUS_TYPE.DEFAULT,
 		)
-
 
 		const formMethods = useForm<FundLoanOfferModalState>({
 			mode: 'all',
@@ -75,10 +74,10 @@ const FundLoanOfferModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{"Fund Loan Listing"}
+								{'Fund Loan Listing'}
 								<ModalCloseButton onClick={modal.remove}>
-								<ModalCloseIcon />
-							</ModalCloseButton>
+									<ModalCloseIcon />
+								</ModalCloseButton>
 							</ModalHeader>
 							<ModalBody>
 								<FormProvider {...formMethods}>
@@ -88,7 +87,9 @@ const FundLoanOfferModal = NiceModal.create(
 												<Title>
 													{`Are you sure you’d like to fund listing from ${getShortText(loan?.borrower ?? '', 8)} ?`}
 												</Title>
-												<Subtitle>{"Feel free to send include a message. How exciting!"}</Subtitle>
+												<Subtitle>
+													{'Feel free to send include a message. How exciting!'}
+												</Subtitle>
 											</div>
 
 											<RadioInputGroupProvider
@@ -100,23 +101,23 @@ const FundLoanOfferModal = NiceModal.create(
 											>
 												<RadioCard value={CONFIRM_STATUS_TYPE.CONFIRMED}>
 													<RadioText>
-														{"Yes, I’m absolutely sure. Fund this listing!"}
+														{'Yes, I’m absolutely sure. Fund this listing!'}
 													</RadioText>
 												</RadioCard>
 											</RadioInputGroupProvider>
 
 											<div className='flex flex-col'>
 												<TextAreaField
-													label={"Send Message"}
+													label={'Send Message'}
 													id='comment'
 													style={{ height: '128px' }}
 													{...register('comment')}
-													placeholder={"Enter text"}
+													placeholder={'Enter text'}
 												/>
 											</div>
 											<div className='flex gap-3 mt-6'>
 												<Button onClick={modal.remove} variant='secondary' fullWidth>
-													{"Back to Listing"}
+													{'Back to Listing'}
 												</Button>
 												<Button
 													variant='gradient'
@@ -124,7 +125,7 @@ const FundLoanOfferModal = NiceModal.create(
 													fullWidth
 													type='submit'
 												>
-													{"Fund Loan"}
+													{'Fund Loan'}
 												</Button>
 											</div>
 										</div>
@@ -136,6 +137,6 @@ const FundLoanOfferModal = NiceModal.create(
 				</ModalContainer>
 			</Modal>
 		)
-	}
+	},
 )
 export default FundLoanOfferModal

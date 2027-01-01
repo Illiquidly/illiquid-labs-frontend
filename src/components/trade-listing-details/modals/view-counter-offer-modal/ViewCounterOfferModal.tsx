@@ -46,7 +46,7 @@ export const ViewCounterOfferModal = NiceModal.create(
 				(counterTrade?.tradeInfo.associatedAssets ?? [])
 					.filter(({ cw721Coin }) => cw721Coin)
 					.map(({ cw721Coin }) => cw721Coin as NFT),
-			[counterTrade]
+			[counterTrade],
 		)
 
 		const coins = React.useMemo(
@@ -54,7 +54,7 @@ export const ViewCounterOfferModal = NiceModal.create(
 				(counterTrade?.tradeInfo?.associatedAssets ?? [])
 					.filter(x => x.coin)
 					.map(x => x.coin) as HumanCoin[],
-			[counterTrade]
+			[counterTrade],
 		)
 
 		const { data: verifiedCollections } = useVerifiedCollections()
@@ -78,7 +78,7 @@ export const ViewCounterOfferModal = NiceModal.create(
 					: true) &&
 				(searchName
 					? (nft?.name || '').toLowerCase().match(`${searchName.toLowerCase()}.*`)
-					: true)
+					: true),
 		)
 
 		return (
@@ -127,7 +127,9 @@ export const ViewCounterOfferModal = NiceModal.create(
 								</ModalContentHeader>
 								<ModalContentHeader>
 									{coins.map(({ amount, currency }) => (
-										<CoinText key={`${currency}-${amount}`}>{`${amount} ${currency}`}</CoinText>
+										<CoinText
+											key={`${currency}-${amount}`}
+										>{`${amount} ${currency}`}</CoinText>
 									))}
 								</ModalContentHeader>
 							</div>
@@ -139,7 +141,7 @@ export const ViewCounterOfferModal = NiceModal.create(
 											<SearchInput
 												onChange={e => setSearchName(e.target.value)}
 												value={searchName}
-												placeholder={"Search"}
+												placeholder={'Search'}
 											/>
 										</SearchContainer>
 									</div>
@@ -155,7 +157,7 @@ export const ViewCounterOfferModal = NiceModal.create(
 													({ collectionAddress, collectionName }) => ({
 														label: collectionName,
 														value: collectionAddress,
-													})
+													}),
 												)}
 											/>
 										</div>
@@ -179,7 +181,7 @@ export const ViewCounterOfferModal = NiceModal.create(
 													const setCollections = prevCollectionAddresses => {
 														if (checked) {
 															return selectedCollections.filter(
-																collection => collection.value !== collectionAddress
+																collection => collection.value !== collectionAddress,
 															)
 														}
 														return [
@@ -192,10 +194,7 @@ export const ViewCounterOfferModal = NiceModal.create(
 													}
 
 													return (
-														<div
-															key={collectionAddress}
-															className='max-h-[66px] flex-1'
-														>
+														<div key={collectionAddress} className='max-h-[66px] flex-1'>
 															<CheckboxCard
 																checked={checked}
 																onChange={() => setSelectedCollections(setCollections)}
@@ -203,7 +202,7 @@ export const ViewCounterOfferModal = NiceModal.create(
 															/>
 														</div>
 													)
-												}
+												},
 											)}
 										</FiltersSection>
 
@@ -216,7 +215,7 @@ export const ViewCounterOfferModal = NiceModal.create(
 																{...nft}
 																verified={(verifiedCollections ?? []).some(
 																	({ collectionAddress }) =>
-																		nft.collectionAddress === collectionAddress
+																		nft.collectionAddress === collectionAddress,
 																)}
 																onCardClick={() => {
 																	modal.resolve({
@@ -239,6 +238,5 @@ export const ViewCounterOfferModal = NiceModal.create(
 				</ModalOverlay>
 			</Modal>
 		)
-	}
+	},
 )
-

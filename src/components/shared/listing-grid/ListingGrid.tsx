@@ -26,11 +26,10 @@ export function ListingGrid({
 	isLoading,
 	children,
 }: ListingGridProps) {
-
 	if (isLoading) {
 		return (
 			<div className='mt-[240px] flex items-center justify-center'>
-				<Loader loadingText={"loading..."} />
+				<Loader loadingText={'loading...'} />
 			</div>
 		)
 	}
@@ -39,7 +38,7 @@ export function ListingGrid({
 		<div
 			className={cn(
 				'grid overflow-auto md:w-full',
-				listingGridClassByType[gridType]
+				listingGridClassByType[gridType],
 			)}
 		>
 			{children}

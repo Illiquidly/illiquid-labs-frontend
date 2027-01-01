@@ -22,7 +22,7 @@ export default function Steps({ steps, currentStep }: StepsProps) {
 						<div
 							className={cn(
 								'flex items-center justify-center rounded-full p-1 w-8 h-8',
-								currentStep >= id ? 'bg-primary100' : 'bg-dark100'
+								currentStep >= id ? 'bg-primary100' : 'bg-dark100',
 							)}
 						>
 							{currentStep >= id && <CheckLineIcon />}
@@ -31,7 +31,7 @@ export default function Steps({ steps, currentStep }: StepsProps) {
 					<span
 						className={cn(
 							'text-base leading-6 font-semibold',
-							currentStep >= id ? 'text-gray1000' : 'text-secondary200'
+							currentStep >= id ? 'text-gray1000' : 'text-secondary200',
 						)}
 					>
 						{label}

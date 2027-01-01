@@ -15,7 +15,7 @@ export interface MobileStepsProps {
 function MobileSteps({ steps, currentStep }: MobileStepsProps) {
 	const stepLabel = React.useMemo(
 		() => [...steps].find(x => x.id === currentStep)?.label,
-		[steps, currentStep]
+		[steps, currentStep],
 	)
 
 	return (
@@ -26,7 +26,7 @@ function MobileSteps({ steps, currentStep }: MobileStepsProps) {
 						key={id}
 						className={cn(
 							'flex-1 select-none rounded-button mr-2.5 last:mr-0 h-3',
-							currentStep >= id ? 'bg-primary100' : 'bg-dark200'
+							currentStep >= id ? 'bg-primary100' : 'bg-dark200',
 						)}
 					/>
 				))}

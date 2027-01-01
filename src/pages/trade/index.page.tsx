@@ -46,13 +46,20 @@ import { MobileSteps, Steps } from 'components/ui'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 
 export default function Trade() {
-	useHeaderActions(<ExitHeaderButton href={ROUTES.TRADE_LISTINGS} label='Exit Create Listing' />)
+	useHeaderActions(
+		<ExitHeaderButton href={ROUTES.TRADE_LISTINGS} label='Exit Create Listing' />,
+	)
 	const [
 		selectNFTsLabel,
 		tradeDetailsLabel,
 		chooseVisibilityLabel,
 		confirmListingLabel,
-	]: Array<string> = ["Select NFTs","Trade Details","Choose Visibility","Confirm Listing"]
+	]: Array<string> = [
+		'Select NFTs',
+		'Trade Details',
+		'Choose Visibility',
+		'Confirm Listing',
+	]
 	const [step, { setStep, goToNextStep, goToPrevStep, canGoToNextStep }] =
 		useStep(4)
 	const [steps] = useState([
@@ -87,7 +94,9 @@ export default function Trade() {
 
 	const formMethods = useForm<TradeFormStepsProps>({
 		mode: 'onChange',
-		resolver: yupResolver(getStepSchema(step)) as unknown as Resolver<TradeFormStepsProps>,
+		resolver: yupResolver(
+			getStepSchema(step),
+		) as unknown as Resolver<TradeFormStepsProps>,
 		defaultValues: {
 			selectedNFTs: [],
 			collections: [],
@@ -103,7 +112,7 @@ export default function Trade() {
 			trader: string
 		} & TxReceipt = await NiceModal.show(TxBroadcastingModal, {
 			transactionAction: P2PTradingContract.listTradeOffers(
-				fromCreateTradeFormToBlockchain(values)
+				fromCreateTradeFormToBlockchain(values),
 			),
 			closeOnFinish: true,
 		})
@@ -117,7 +126,7 @@ export default function Trade() {
 					: ''
 			formMethods.setValue(
 				'tradeDetailsUrl',
-				`${origin}${ROUTES.TRADE_LISTING_DETAILS}?tradeId=${tradeId}`
+				`${origin}${ROUTES.TRADE_LISTING_DETAILS}?tradeId=${tradeId}`,
 			)
 			formMethods.setValue('terraFinderUrl', txTerraFinderUrl)
 			formMethods.setValue('isSuccessScreen', true)
@@ -128,7 +137,7 @@ export default function Trade() {
 	}
 
 	return (
-		<Page title={"Illiquid Labs | NFT Infrastructure"}>
+		<Page title={'Illiquid Labs | NFT Infrastructure'}>
 			<LayoutContainer>
 				<TradeBackgroundLogoContainer>
 					<TradeBackgroundLogo />
@@ -139,7 +148,7 @@ export default function Trade() {
 				<Container>
 					<HeaderContainer>
 						<HeaderTitleContainer>
-							<HeaderTitle>{"Trade NFTs"}</HeaderTitle>
+							<HeaderTitle>{'Trade NFTs'}</HeaderTitle>
 						</HeaderTitleContainer>
 						{/* Only Mobile And Tablet */}
 						<HeaderSubtitleContainer>

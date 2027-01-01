@@ -86,7 +86,7 @@ const LinkButton = ({ children, ...props }: LinkButtonProps) => {
 					BUTTON_VARIANT_CLASS[variant],
 					fullWidth && 'flex-1',
 					disabled && BUTTON_DISABLED_CLASS,
-					className
+					className,
 				)}
 				style={style}
 			>

@@ -19,7 +19,7 @@ function OutgoingRaffleOffers() {
 		finishedStatusLabel,
 		cancelledStatusLabel,
 		claimedStatusLabel,
-	]: Array<string> = ["Started","Closed","Finished","Cancelled","Claimed"]
+	]: Array<string> = ['Started', 'Closed', 'Finished', 'Cancelled', 'Claimed']
 
 	const statusOptions = [
 		{
@@ -64,7 +64,7 @@ function OutgoingRaffleOffers() {
 				{
 					page,
 					limit: 1,
-				}
+				},
 			),
 		retry: true,
 	})
@@ -96,7 +96,7 @@ function OutgoingRaffleOffers() {
 					page,
 					limit: 3,
 				},
-				'DESC'
+				'DESC',
 			),
 		enabled: allFetched,
 		retry: true,

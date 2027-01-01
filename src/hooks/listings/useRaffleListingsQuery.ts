@@ -22,7 +22,7 @@ export type RaffleListingsQueryFilters = {
 
 /** Fetches and accumulates raffle listing pages for the current filters. */
 export default function useRaffleListingsQuery(
-	filters: RaffleListingsQueryFilters
+	filters: RaffleListingsQueryFilters,
 ) {
 	const networkName = getNetworkName()
 	const myAddress = useAddress()
@@ -64,9 +64,7 @@ export default function useRaffleListingsQuery(
 					owners: isMyListings ? [myAddress] : undefined,
 					states: filters.statuses.flatMap(({ value }) => JSON.parse(value)),
 					collections: filters.collections.map(({ value }) => value),
-					participatedBy: filters.participatedByMeChecked
-						? [myAddress]
-						: undefined,
+					participatedBy: filters.participatedByMeChecked ? [myAddress] : undefined,
 					favoritesOf: filters.myFavoritesChecked ? myAddress : undefined,
 					wonByMe: filters.wonByMeChecked,
 				},
@@ -74,7 +72,7 @@ export default function useRaffleListingsQuery(
 					page,
 					limit: LISTINGS_PAGE_SIZE,
 				},
-				filters.sort
+				filters.sort,
 			),
 	})
 

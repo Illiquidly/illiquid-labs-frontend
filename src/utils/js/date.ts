@@ -32,7 +32,7 @@ export const parseDate = (value?: DateInput): Date | null => toValidDate(value)
 /** Formats a date with the patterns previously provided by Moment. */
 export const formatDate = (
 	value: DateInput,
-	pattern: 'YYYY-MM-DD' | 'HH:mm' | 'L LT' | 'MMMM Do YYYY'
+	pattern: 'YYYY-MM-DD' | 'HH:mm' | 'L LT' | 'MMMM Do YYYY',
 ): string => {
 	const date = toValidDate(value)
 	if (!date) {
@@ -73,7 +73,7 @@ export const fromNow = (value: DateInput): string => {
 	if (absSeconds < 45) {
 		return RELATIVE_TIME.format(deltaSeconds < 0 ? -1 : 1, 'second').replace(
 			/1 second/,
-			'a few seconds'
+			'a few seconds',
 		)
 	}
 
@@ -119,7 +119,7 @@ export const fromNow = (value: DateInput): string => {
 
 	return RELATIVE_TIME.format(
 		Math.sign(deltaSeconds) * Math.round(absDays / 365),
-		'year'
+		'year',
 	)
 }
 
@@ -157,7 +157,7 @@ export const isAfter = (left: DateInput, right: DateInput): boolean => {
 /** Combines a calendar date with a clock time in local time. */
 export const combineDateAndTime = (
 	dateValue: DateInput,
-	timeValue: DateInput
+	timeValue: DateInput,
 ): Date => {
 	const date = toValidDate(dateValue)
 	const time = toValidDate(timeValue)
@@ -170,7 +170,7 @@ export const combineDateAndTime = (
 		date.getMonth(),
 		date.getDate(),
 		time.getHours(),
-		time.getMinutes()
+		time.getMinutes(),
 	)
 }
 

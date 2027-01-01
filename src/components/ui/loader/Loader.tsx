@@ -121,8 +121,7 @@ function Loader({
 					height: size * 2,
 					width: size * 3,
 					marginTop: size * 1.5 * -1,
-					transform:
-						'rotateX(60deg) rotateZ(45deg) rotateY(0deg) translateZ(0px)',
+					transform: 'rotateX(60deg) rotateZ(45deg) rotateY(0deg) translateZ(0px)',
 				}}
 			>
 				<LoaderBox
@@ -155,7 +154,7 @@ function Loader({
 				/>
 			</div>
 			<div style={{ marginTop: size * shadowDistanceMultiplier }}>
-				<div className="font-[Inter] not-italic font-normal text-base leading-6">
+				<div className='font-[Inter] not-italic font-normal text-base leading-6'>
 					{loadingText}
 				</div>
 			</div>

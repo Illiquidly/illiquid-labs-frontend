@@ -63,7 +63,7 @@ export default function RaffleListings() {
 		finishedStatusLabel,
 		cancelledStatusLabel,
 		claimedStatusLabel,
-	]: Array<string> = ["Started","Closed","Finished","Cancelled","Claimed"]
+	]: Array<string> = ['Started', 'Closed', 'Finished', 'Cancelled', 'Claimed']
 
 	const statusOptions = [
 		{
@@ -98,7 +98,7 @@ export default function RaffleListings() {
 	const debouncedSearch = useDebouncedValue(search, 800)
 
 	const [listingsType, setListingsType] = React.useState(
-		RAFFLE_LISTINGS_TYPE.ALL_LISTINGS
+		RAFFLE_LISTINGS_TYPE.ALL_LISTINGS,
 	)
 
 	const [statuses, setStatuses] = React.useState<
@@ -189,7 +189,7 @@ export default function RaffleListings() {
 				myFavoritesChecked,
 				wonByMeChecked,
 				participatedByMeChecked,
-			} as RaffleListingsFilterModalProps)
+			} as RaffleListingsFilterModalProps),
 		)
 
 		if (filters) {
@@ -202,7 +202,7 @@ export default function RaffleListings() {
 	}
 
 	return (
-		<Page title={"Illiquid Labs | NFT Infrastructure"}>
+		<Page title={'Illiquid Labs | NFT Infrastructure'}>
 			<LayoutContainer>
 				<div className='min-h-[1248px]'>
 					<TabsSection>
@@ -211,15 +211,9 @@ export default function RaffleListings() {
 							value={listingsType}
 							name='listings'
 						>
-							<Tab value={RAFFLE_LISTINGS_TYPE.ALL_LISTINGS}>
-								{"All Raffles"}
-							</Tab>
-							<Tab value={RAFFLE_LISTINGS_TYPE.MY_LISTINGS}>
-								{"My Raffles"}
-							</Tab>
-							<Tab value={RAFFLE_LISTINGS_TYPE.PAST_LISTINGS}>
-								{"Past Raffles"}
-							</Tab>
+							<Tab value={RAFFLE_LISTINGS_TYPE.ALL_LISTINGS}>{'All Raffles'}</Tab>
+							<Tab value={RAFFLE_LISTINGS_TYPE.MY_LISTINGS}>{'My Raffles'}</Tab>
+							<Tab value={RAFFLE_LISTINGS_TYPE.PAST_LISTINGS}>{'Past Raffles'}</Tab>
 						</Tabs>
 					</TabsSection>
 					<FiltersSection>
@@ -227,14 +221,14 @@ export default function RaffleListings() {
 							<SearchInput
 								onChange={e => setSearch(e.target.value)}
 								value={search}
-								placeholder={"Search"}
+								placeholder={'Search'}
 							/>
 						</SearchInputContainer>
 
 						<FiltersButtonContainer>
 							<FilterButton onClick={onFiltersClick}>
 								<FilterIcon />
-								<FiltersButtonLabel>{"Filters"}</FiltersButtonLabel>
+								<FiltersButtonLabel>{'Filters'}</FiltersButtonLabel>
 							</FilterButton>
 						</FiltersButtonContainer>
 
@@ -251,17 +245,13 @@ export default function RaffleListings() {
 								<div>
 									<Accordion
 										icon={<TargetIcon />}
-										title={
-											<AccordionTitle>
-												{"Status"}
-											</AccordionTitle>
-										}
+										title={<AccordionTitle>{'Status'}</AccordionTitle>}
 									>
 										<AccordionContentWrapper>
 											<MultiSelectAccordionInput
 												value={statuses}
 												onChange={v => setStatuses(v)}
-												accordionTitle={"Status"}
+												accordionTitle={'Status'}
 												options={statusOptions}
 											/>
 										</AccordionContentWrapper>
@@ -270,24 +260,20 @@ export default function RaffleListings() {
 								<div>
 									<Accordion
 										icon={<CollectionsBoxesIcon />}
-										title={
-											<AccordionTitle>
-												{"Collections"}
-											</AccordionTitle>
-										}
+										title={<AccordionTitle>{'Collections'}</AccordionTitle>}
 									>
 										<AccordionContentWrapper>
 											<MultiSelectAccordionInput
 												value={collections}
 												onChange={v => setCollections(v)}
-												accordionTitle={"NFT Collection"}
+												accordionTitle={'NFT Collection'}
 												options={(verifiedCollections ?? [])?.map(
 													({ collectionAddress, collectionName }) => ({
 														label: collectionName,
 														value: collectionAddress,
-													})
+													}),
 												)}
-												placeholder={"Search collections..."}
+												placeholder={'Search collections...'}
 											/>
 										</AccordionContentWrapper>
 									</Accordion>
@@ -296,7 +282,7 @@ export default function RaffleListings() {
 								<div className='mb-2'>
 									<CheckboxCard
 										variant='medium'
-										title={"My favorites"}
+										title={'My favorites'}
 										onChange={e => setMyFavoritesChecked(e.target.checked)}
 										checked={myFavoritesChecked}
 									/>
@@ -304,7 +290,7 @@ export default function RaffleListings() {
 								<div className='mb-2'>
 									<CheckboxCard
 										variant='medium'
-										title={"Purchased tickets"}
+										title={'Purchased tickets'}
 										onChange={e => setParticipatedByMeChecked(e.target.checked)}
 										checked={participatedByMeChecked}
 									/>
@@ -313,7 +299,7 @@ export default function RaffleListings() {
 								<div className='mb-2'>
 									<CheckboxCard
 										variant='medium'
-										title={"Won by me"}
+										title={'Won by me'}
 										onChange={e => setWonByMeChecked(e.target.checked)}
 										checked={wonByMeChecked}
 									/>
@@ -336,7 +322,7 @@ export default function RaffleListings() {
 										variant='dark'
 										onClick={loadMore}
 									>
-										{"Show more"}
+										{'Show more'}
 									</Button>
 								)}
 							</div>

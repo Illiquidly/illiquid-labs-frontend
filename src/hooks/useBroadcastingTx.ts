@@ -17,7 +17,7 @@ type BroadcastingTxResult = ReturnType<typeof parseTxResult>
 export const useBroadcastingTx = (
 	txId?: TxReceipt['txId'],
 	onSuccessBroadcast?: (data: BroadcastingTxResult) => void,
-	scrollAfterTx = false
+	scrollAfterTx = false,
 ) => {
 	const [loading, setLoading] = useState(INITIAL_LOADING)
 	const [broadcasted, setBroadcasted] = useState(false)

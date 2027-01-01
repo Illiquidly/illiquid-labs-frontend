@@ -22,7 +22,7 @@ export const OfferCard = ({
 	<div
 		className={cn(
 			'flex flex-col py-4 px-3 w-full bg-dark300 rounded-lg',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -36,7 +36,7 @@ export const OfferCardTitle = ({
 	<div
 		className={cn(
 			"font-['Inter'] not-italic font-semibold text-base leading-[19px] text-gray600",
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -50,7 +50,7 @@ export const OfferCardSubtitle = ({
 	<div
 		className={cn(
 			"font-['Inter'] not-italic font-semibold text-sm leading-[17px] text-gray1000",
-			className
+			className,
 		)}
 		{...props}
 	/>

@@ -29,10 +29,7 @@ export const ModalOverlay = ({
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn(
-			'flex w-full h-full bg-black/70 flex-col',
-			className
-		)}
+		className={cn('flex w-full h-full bg-black/70 flex-col', className)}
 		{...props}
 	/>
 )
@@ -45,7 +42,7 @@ export const ModalHeader = ({
 	<div
 		className={cn(
 			'hidden md:flex h-[72px] py-6 px-4 justify-center items-center',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -59,7 +56,7 @@ export const ModalBody = ({
 	<div
 		className={cn(
 			'flex bg-dark100 flex-1 p-5 sm:py-6 sm:px-8 md:py-8 md:px-28 rounded-none md:rounded-t-2xl overflow-hidden justify-center',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -73,7 +70,7 @@ export const ModalTitle = ({
 	<div
 		className={cn(
 			"font-['Inter'] not-italic font-bold text-[26px] leading-9 md:text-[34px] md:leading-[48px]",
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -87,7 +84,7 @@ export const Wallet = ({
 	<div
 		className={cn(
 			"font-['Inter'] not-italic font-bold text-sm leading-5",
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -101,7 +98,7 @@ export const CounterTradeComment = ({
 	<div
 		className={cn(
 			"font-['Inter'] not-italic font-normal text-xs leading-4 text-gray700",
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -115,7 +112,7 @@ export const CoinText = ({
 	<div
 		className={cn(
 			"font-['Heebo'] not-italic font-medium text-sm leading-5 text-gray600",
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -127,10 +124,7 @@ export const SortSelectContainer = ({
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn(
-			'hidden md:flex flex-1 bg-green-500 max-w-[206px]',
-			className
-		)}
+		className={cn('hidden md:flex flex-1 bg-green-500 max-w-[206px]', className)}
 		{...props}
 	/>
 )
@@ -151,7 +145,7 @@ export const NFTCardsGrid = ({
 	<div
 		className={cn(
 			'grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-2 sm:gap-4 md:gap-8 w-full',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -165,7 +159,7 @@ export const FiltersSection = ({
 	<div
 		className={cn(
 			'flex-col overflow-auto min-w-[280px] hidden md:flex gap-2',
-			className
+			className,
 		)}
 		{...props}
 	/>

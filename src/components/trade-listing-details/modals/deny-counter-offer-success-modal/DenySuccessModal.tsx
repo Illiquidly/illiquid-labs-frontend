@@ -35,7 +35,7 @@ const DenySuccessModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{"Offer denial sent"}
+								{'Offer denial sent'}
 								<button
 									type='button'
 									className='inline-flex items-center justify-center rounded-full bg-dark500 p-1'
@@ -49,7 +49,9 @@ const DenySuccessModal = NiceModal.create(
 									<Title>
 										{`${getShortText(counterTrade?.tradeInfo?.owner ?? '', 8)} has been notified that you’ve denied their offer. `}
 									</Title>
-									<Subtitle>{"They may follow-up with another counter, so keep your eyes peeled!"}</Subtitle>
+									<Subtitle>
+										{'They may follow-up with another counter, so keep your eyes peeled!'}
+									</Subtitle>
 								</div>
 								<div className='mt-6 flex justify-between gap-3'>
 									<Button
@@ -60,7 +62,7 @@ const DenySuccessModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{"View All Listings"}
+										{'View All Listings'}
 									</Button>
 									<Button
 										variant='gradient'
@@ -69,7 +71,7 @@ const DenySuccessModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{"Go To Listing"}
+										{'Go To Listing'}
 									</Button>
 								</div>
 							</ModalBody>
@@ -78,6 +80,6 @@ const DenySuccessModal = NiceModal.create(
 				</ModalContainer>
 			</Modal>
 		)
-	}
+	},
 )
 export default DenySuccessModal

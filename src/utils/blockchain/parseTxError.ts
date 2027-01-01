@@ -9,8 +9,8 @@ const processErrorMessage = message => {
 		processedMessage = processedMessage.replace(
 			toReplace,
 			` ${Number(
-				amountConverter.default.blockchainValueToUserFacing(amount)
-			).toFixed(3)} ${denom.substring(1)}`
+				amountConverter.default.blockchainValueToUserFacing(amount),
+			).toFixed(3)} ${denom.substring(1)}`,
 		)
 	})
 

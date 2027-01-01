@@ -37,12 +37,12 @@ const ViewUserProfileModal = NiceModal.create(
 
 		const imageUrl = React.useMemo(
 			() => fromIPFSImageURLtoImageURL(user?.extension?.image ?? ''),
-			[user]
+			[user],
 		)
 
 		const name = React.useMemo(
 			() => user?.extension?.publicName ?? user?.extension?.name,
-			[user]
+			[user],
 		)
 
 		const bio = React.useMemo(() => user?.extension?.publicBio ?? '', [user])
@@ -53,7 +53,7 @@ const ViewUserProfileModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<CompactModalContent>
 							<CompactModalHeader>
-								{"Your Profile"}
+								{'Your Profile'}
 								<CompactModalCloseButton onClick={modal.remove}>
 									<ModalCloseIcon />
 								</CompactModalCloseButton>
@@ -71,7 +71,7 @@ const ViewUserProfileModal = NiceModal.create(
 										<div className='flex flex-1 flex-col items-center gap-2 sm:items-start'>
 											<div className='mt-4'>
 												<div className="font-['Inter'] text-[21px] font-bold not-italic leading-[30px] tracking-[-0.02em] text-natural50 [font-feature-settings:'salt'_on]">
-													{name ?? "Unnamed"}
+													{name ?? 'Unnamed'}
 												</div>
 											</div>
 											<div className='flex items-center'>
@@ -84,11 +84,11 @@ const ViewUserProfileModal = NiceModal.create(
 											</div>
 											<div className='flex flex-row gap-2.5'>
 												<Button variant='gradient' disabled>
-													{"View Collection"}
+													{'View Collection'}
 												</Button>
 
 												<Button variant='secondary' disabled>
-													{"Edit Profile"}
+													{'Edit Profile'}
 												</Button>
 											</div>
 										</div>
@@ -98,10 +98,10 @@ const ViewUserProfileModal = NiceModal.create(
 								<div className='rounded-lg bg-dark400 p-4'>
 									<div className='flex flex-col gap-1'>
 										<div className="font-['Heebo'] text-base font-medium not-italic leading-6 text-gray1000 [font-feature-settings:'salt'_on]">
-											{"Bio"}
+											{'Bio'}
 										</div>
 										<div className="font-['Heebo'] text-sm font-normal not-italic leading-5 text-gray600 [font-feature-settings:'salt'_on]">
-											{bio ?? "-"}
+											{bio ?? '-'}
 										</div>
 									</div>
 								</div>
@@ -137,6 +137,6 @@ const ViewUserProfileModal = NiceModal.create(
 				</CompactModalContainer>
 			</Modal>
 		)
-	}
+	},
 )
 export default ViewUserProfileModal

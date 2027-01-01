@@ -21,11 +21,7 @@ function SelectCard({ items, onRemove }: SelectCardProps) {
 						>
 							<div className='absolute inset-0 flex justify-end'>
 								<button type='button' onClick={() => onRemove(nft)}>
-									<ModalCloseIcon
-										fill='#395E71'
-										width='24px'
-										height='24px'
-									/>
+									<ModalCloseIcon fill='#395E71' width='24px' height='24px' />
 								</button>
 							</div>
 							<Img width='100%' height='100%' src={imageUrl} />

@@ -27,7 +27,7 @@ function RaffleParticipantsTable({
 	raffle,
 	excludeTopBorder = false,
 }: RaffleParticipantsTableProps) {
-	const columns: Array<string> = ["User","Tickets","Date"]
+	const columns: Array<string> = ['User', 'Tickets', 'Date']
 
 	const myAddress = useAddress()
 
@@ -111,7 +111,7 @@ function RaffleParticipantsTable({
 												<div className='flex mr-2.5'>
 													<ConfettiIcon />
 												</div>
-												{"Raffler Winner!"}
+												{'Raffler Winner!'}
 											</Button>
 										)}
 									</div>
@@ -124,6 +124,5 @@ function RaffleParticipantsTable({
 		</div>
 	)
 }
-
 
 export default RaffleParticipantsTable

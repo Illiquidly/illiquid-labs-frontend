@@ -14,7 +14,10 @@ export const OnlyOnTablet = ({ className, ...props }: VisibilityProps) => (
 )
 
 /** Renders children on mobile and tablet, hiding them from desktop up. */
-export const OnlyMobileAndTablet = ({ className, ...props }: VisibilityProps) => (
+export const OnlyMobileAndTablet = ({
+	className,
+	...props
+}: VisibilityProps) => (
 	<div className={cn('block md:hidden', className)} {...props} />
 )
 

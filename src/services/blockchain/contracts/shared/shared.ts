@@ -8,7 +8,7 @@ export interface ContractInfo {
 
 export class Contract {
 	static async getContractInfo(
-		nftContractAddress: string
+		nftContractAddress: string,
 	): Promise<ContractInfo> {
 		const result = await terraUtils.sendQuery(nftContractAddress, {
 			contract_info: {},

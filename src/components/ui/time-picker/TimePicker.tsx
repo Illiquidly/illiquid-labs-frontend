@@ -28,49 +28,45 @@ const pickerContainerClass = (error?: boolean, disabled?: boolean) =>
 			? 'focus:border-error100 focus-within:border-error100'
 			: 'focus:border-primary100 focus-within:border-primary100',
 		'active:outline-none active:m-0 active:shadow-[rgba(0,0,0,0.8)_0_1px]',
-		error ? 'active:border-error100' : 'active:border-primary100'
+		error ? 'active:border-error100' : 'active:border-primary100',
 	)
 
 export const TimePicker = React.forwardRef<
 	DateTimePickerHandle | null,
 	TimePickerProps
 >((props, ref) => {
-		const { iconLeft, ...rest } = props
-		const inputRef = React.useRef<DateTimePickerHandle | null>(null)
+	const { iconLeft, ...rest } = props
+	const inputRef = React.useRef<DateTimePickerHandle | null>(null)
 
-		const handleClick = () => inputRef?.current?.flatpickr?.open()
+	const handleClick = () => inputRef?.current?.flatpickr?.open()
 
-		React.useImperativeHandle(
-			ref,
-			() => inputRef.current as DateTimePickerHandle
-		)
+	React.useImperativeHandle(ref, () => inputRef.current as DateTimePickerHandle)
 
-		return (
-			<div
-				className={pickerContainerClass(props.error, props.disabled)}
-				onClick={handleClick}
-			>
-				{iconLeft ? <div className='flex pr-2'>{iconLeft}</div> : null}
-				<Flatpickr
-					{...rest}
-					ref={inputRef}
-					disabled={props.disabled}
-					className="flex-1 font-[Inter] not-italic font-medium text-sm py-2.5 bg-dark400 border-0 text-natural50 placeholder:text-gray600 placeholder:opacity-100 disabled:cursor-not-allowed focus:outline-none"
-					options={{
-						enableTime: true,
-						noCalendar: true,
-						dateFormat: 'h:i K',
-						disableMobile: true,
-					}}
-				/>
-				{props.error ? (
-					<AlertCircleIcon />
-				) : (
-					<RecentOutline18pt width='15px' height='15px' />
-				)}
-			</div>
-		)
-	}
-)
+	return (
+		<div
+			className={pickerContainerClass(props.error, props.disabled)}
+			onClick={handleClick}
+		>
+			{iconLeft ? <div className='flex pr-2'>{iconLeft}</div> : null}
+			<Flatpickr
+				{...rest}
+				ref={inputRef}
+				disabled={props.disabled}
+				className='flex-1 font-[Inter] not-italic font-medium text-sm py-2.5 bg-dark400 border-0 text-natural50 placeholder:text-gray600 placeholder:opacity-100 disabled:cursor-not-allowed focus:outline-none'
+				options={{
+					enableTime: true,
+					noCalendar: true,
+					dateFormat: 'h:i K',
+					disableMobile: true,
+				}}
+			/>
+			{props.error ? (
+				<AlertCircleIcon />
+			) : (
+				<RecentOutline18pt width='15px' height='15px' />
+			)}
+		</div>
+	)
+})
 
 export default TimePicker

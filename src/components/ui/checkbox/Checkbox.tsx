@@ -17,7 +17,7 @@ const Checkbox = (props: CheckboxProps) => {
 
 	React.useImperativeHandle(
 		forwardedRef,
-		() => inputRef.current as HTMLInputElement
+		() => inputRef.current as HTMLInputElement,
 	)
 
 	const renderIcon = React.useCallback(() => {
@@ -36,7 +36,7 @@ const Checkbox = (props: CheckboxProps) => {
 			<div
 				className={cn(
 					'inline-flex',
-					disabled ? 'cursor-not-allowed' : 'cursor-pointer'
+					disabled ? 'cursor-not-allowed' : 'cursor-pointer',
 				)}
 				onClick={handleClick}
 			>
@@ -50,9 +50,7 @@ const Checkbox = (props: CheckboxProps) => {
 					style={backgroundStyle}
 					className={cn(
 						'overflow-hidden w-5 h-5 rounded-md flex justify-center items-center box-border border-2 hover:border-primary200 hover:shadow-focus',
-						checked
-							? 'border-primary200 bg-primary100'
-							: 'border-dark500 bg-dark300'
+						checked ? 'border-primary200 bg-primary100' : 'border-dark500 bg-dark300',
 					)}
 				>
 					{renderIcon()}
@@ -62,6 +60,5 @@ const Checkbox = (props: CheckboxProps) => {
 		</div>
 	)
 }
-
 
 export default withForwardRef<HTMLInputElement, CheckboxProps>(Checkbox)

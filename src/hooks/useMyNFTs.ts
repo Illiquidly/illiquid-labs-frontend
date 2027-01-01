@@ -59,7 +59,7 @@ export function useMyNFTs(filters: UseMyNFTsFilters) {
 		queryKey: [PARTIAL_WALLET_NFTS, myAddress, modal.visible],
 		queryFn: async () => {
 			const [error, data] = await asyncAction(
-				WalletNFTsService.requestUpdateNFTs(networkName, myAddress)
+				WalletNFTsService.requestUpdateNFTs(networkName, myAddress),
 			)
 
 			if (error) {
@@ -94,10 +94,7 @@ export function useMyNFTs(filters: UseMyNFTsFilters) {
 
 	const data = useMemo(() => fullData ?? partialData, [fullData, partialData])
 
-	const ownedCollections = useMemo(
-		() => data?.ownedCollections ?? [],
-		[data]
-	)
+	const ownedCollections = useMemo(() => data?.ownedCollections ?? [], [data])
 
 	const ownedNFTs = useMemo(() => {
 		const tokens = data?.ownedTokens ?? []
@@ -106,7 +103,7 @@ export function useMyNFTs(filters: UseMyNFTsFilters) {
 			.filter(
 				nft =>
 					matchesCollection(nft, filters.collectionAddresses) &&
-					matchesName(nft, filters.name)
+					matchesName(nft, filters.name),
 			)
 			.sort((left, right) => compareNftNames(left, right, filters.sort))
 	}, [data, filters.sort, filters.name, filters.collectionAddresses])

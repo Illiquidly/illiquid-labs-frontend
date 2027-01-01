@@ -36,10 +36,11 @@ export interface BuyTicketModalPropsState {
 const BuyTicketModal = NiceModal.create(() => {
 	const modal = useModal()
 
-
 	const formMethods = useForm<BuyTicketModalPropsState>({
 		mode: 'all',
-		resolver: yupResolver(RaffleBuyTicketSchema) as unknown as Resolver<BuyTicketModalPropsState>,
+		resolver: yupResolver(
+			RaffleBuyTicketSchema,
+		) as unknown as Resolver<BuyTicketModalPropsState>,
 		defaultValues: {
 			ticketNumber: '',
 		},
@@ -68,7 +69,7 @@ const BuyTicketModal = NiceModal.create(() => {
 				<ModalLayoutContainer>
 					<ModalContent>
 						<ModalHeader>
-							<div>{""}</div>
+							<div>{''}</div>
 							<ModalCloseButton onClick={modal.remove}>
 								<ModalCloseIcon />
 							</ModalCloseButton>
@@ -81,25 +82,18 @@ const BuyTicketModal = NiceModal.create(() => {
 											<TicketImage />
 										</div>
 										<div>
-											<Title>
-												{"Selecting amount of tickets"}
-											</Title>
-											<Subtitle>
-												{"Feel free to add amount of tickets you want"}
-											</Subtitle>
+											<Title>{'Selecting amount of tickets'}</Title>
+											<Subtitle>{'Feel free to add amount of tickets you want'}</Subtitle>
 										</div>
 									</div>
 									<div className='flex mt-3 flex-col'>
 										<TextInputField
-											label={"Amount of tickets"}
+											label={'Amount of tickets'}
 											id='ticketNumber'
 											{...register('ticketNumber')}
-											fieldError={
-												errors.ticketNumber &&
-												errors.ticketNumber.message
-											}
+											fieldError={errors.ticketNumber && errors.ticketNumber.message}
 											error={!!errors.ticketNumber}
-											placeholder={"Enter amount"}
+											placeholder={'Enter amount'}
 										/>
 									</div>
 
@@ -110,7 +104,7 @@ const BuyTicketModal = NiceModal.create(() => {
 											fullWidth
 											type='submit'
 										>
-											{"Preview Purchase"}
+											{'Preview Purchase'}
 										</Button>
 									</ModalActions>
 								</ModalBody>

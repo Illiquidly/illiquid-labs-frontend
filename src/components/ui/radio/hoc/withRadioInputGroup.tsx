@@ -2,7 +2,7 @@ import RadioInputGroupContext from 'components/ui/radio/context/radioInputGroupC
 import React from 'react'
 
 export default function withRadioInputGroup<T>(
-	Component: React.ComponentType<T>
+	Component: React.ComponentType<T>,
 ) {
 	return (props: T) => (
 		<RadioInputGroupContext.Consumer>

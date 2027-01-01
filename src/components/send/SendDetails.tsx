@@ -59,14 +59,12 @@ export const SendDetails = ({ goNextStep, goBackStep }: Props) => {
 					{sendType === SEND_TYPE.MULTI_SEND_TYPE && (
 						<div className='pt-2'>
 							<TextInputField
-								label={"Recipient"}
+								label={'Recipient'}
 								id='recipient'
 								{...register('recipient')}
-								fieldError={
-									errors.recipient && errors?.recipient?.message
-								}
+								fieldError={errors.recipient && errors?.recipient?.message}
 								error={!!errors.recipient}
-								placeholder={"Enter recipient address"}
+								placeholder={'Enter recipient address'}
 							/>
 						</div>
 					)}
@@ -76,11 +74,9 @@ export const SendDetails = ({ goNextStep, goBackStep }: Props) => {
 							<div className='flex flex-col gap-4 mt-3 mb-6'>
 								<div className='flex gap-6 items-center'>
 									<div className='w-[90px]'>
-										<NFTDetailsLabel>{"NFT"}</NFTDetailsLabel>
+										<NFTDetailsLabel>{'NFT'}</NFTDetailsLabel>
 									</div>
-									<NFTDetailsLabel>
-										{"Receiving Wallet"}
-									</NFTDetailsLabel>
+									<NFTDetailsLabel>{'Receiving Wallet'}</NFTDetailsLabel>
 								</div>
 								{fields.map((nft, index) => (
 									<div key={nft.id} className='flex gap-6 items-center'>
@@ -94,7 +90,7 @@ export const SendDetails = ({ goNextStep, goBackStep }: Props) => {
 										<div className='flex flex-1 pt-6.5'>
 											<TextInputField
 												{...register(`selectedNFTs.${index}.recipient`)}
-												placeholder={"Enter recipient address"}
+												placeholder={'Enter recipient address'}
 											/>
 										</div>
 									</div>
@@ -105,12 +101,12 @@ export const SendDetails = ({ goNextStep, goBackStep }: Props) => {
 					<div className='pt-2'>
 						<TextAreaField
 							style={{ height: '128px' }}
-							label={"Write a comment"}
+							label={'Write a comment'}
 							id='memo'
 							{...register('memo')}
 							fieldError={errors.memo && errors?.memo?.message}
 							error={!!errors.memo}
-							placeholder={""}
+							placeholder={''}
 						/>
 					</div>
 				</FormWrapper>

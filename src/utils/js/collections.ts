@@ -1,12 +1,12 @@
 /** Returns the first item in a list. */
-export const first = <T,>(items?: T[] | null): T | undefined => items?.[0]
+export const first = <T>(items?: T[] | null): T | undefined => items?.[0]
 
 /** Returns the last item in a list. */
-export const last = <T,>(items?: T[] | null): T | undefined =>
+export const last = <T>(items?: T[] | null): T | undefined =>
 	items?.[items.length - 1]
 
 /** Returns a random item from a list. */
-export const sample = <T,>(items?: T[] | null): T | undefined => {
+export const sample = <T>(items?: T[] | null): T | undefined => {
 	if (!items?.length) {
 		return undefined
 	}
@@ -15,7 +15,7 @@ export const sample = <T,>(items?: T[] | null): T | undefined => {
 }
 
 /** Deduplicates a list by a derived key, keeping the first match. */
-export const uniqBy = <T,>(items: T[], iteratee: (item: T) => unknown): T[] => {
+export const uniqBy = <T>(items: T[], iteratee: (item: T) => unknown): T[] => {
 	const seen = new Set<unknown>()
 	return items.filter(item => {
 		const key = iteratee(item)
@@ -33,9 +33,9 @@ export const clamp = (value: number, min: number, max: number) =>
 	Math.min(max, Math.max(min, value))
 
 /** Groups list items by a derived key. */
-export const groupBy = <T,>(
+export const groupBy = <T>(
 	items: T[],
-	iteratee: (item: T) => string
+	iteratee: (item: T) => string,
 ): Record<string, T[]> =>
 	items.reduce<Record<string, T[]>>((groups, item) => {
 		const key = iteratee(item)
@@ -46,7 +46,7 @@ export const groupBy = <T,>(
 /** Copies an object without the listed keys. */
 export const omit = <T extends object, K extends keyof T>(
 	value: T,
-	keys: K | K[]
+	keys: K | K[],
 ): Omit<T, K> => {
 	const next = { ...value }
 	const keyList = Array.isArray(keys) ? keys : [keys]

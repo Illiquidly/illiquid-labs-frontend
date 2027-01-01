@@ -9,7 +9,7 @@ interface AnchoredDropdownOptions {
 export function useAnchoredDropdown(
 	reference: HTMLElement | null,
 	floating: HTMLElement | null,
-	{ offset = 6, matchWidth = true }: AnchoredDropdownOptions = {}
+	{ offset = 6, matchWidth = true }: AnchoredDropdownOptions = {},
 ) {
 	const [style, setStyle] = useState<CSSProperties>({
 		position: 'fixed',

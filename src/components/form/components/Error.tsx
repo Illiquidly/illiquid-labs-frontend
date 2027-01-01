@@ -6,10 +6,7 @@ const Error = ({
 	...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn(
-			'absolute left-0 bottom-1 text-sm text-error100',
-			className
-		)}
+		className={cn('absolute left-0 bottom-1 text-sm text-error100', className)}
 		{...props}
 	/>
 )

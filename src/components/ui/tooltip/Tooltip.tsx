@@ -35,7 +35,7 @@ export const Tooltip = ({
 					role='tooltip'
 					className={cn(
 						'absolute left-1/2 z-dropdown max-w-[240px] -translate-x-1/2 rounded-md bg-dark100 px-2 py-1 text-xs leading-4 text-natural50 shadow-small',
-						placement === 'top' ? 'bottom-full mb-1' : 'top-full mt-1'
+						placement === 'top' ? 'bottom-full mb-1' : 'top-full mt-1',
 					)}
 				>
 					{overlay}

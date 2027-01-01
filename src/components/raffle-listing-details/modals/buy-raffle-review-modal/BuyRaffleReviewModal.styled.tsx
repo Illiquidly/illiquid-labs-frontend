@@ -18,7 +18,7 @@ export const Card = ({
 	<div
 		className={cn(
 			'flex w-full bg-dark300 shadow-small rounded-lg p-2.5',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -40,7 +40,7 @@ export const DescriptionCardLabel = ({
 	<div
 		className={cn(
 			"font-['Inter'] not-italic font-medium text-base leading-6 text-gray600",
-			className
+			className,
 		)}
 		{...props}
 	/>

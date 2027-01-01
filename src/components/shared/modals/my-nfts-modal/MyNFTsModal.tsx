@@ -59,11 +59,11 @@ export const MyNFTsModal = NiceModal.create(
 		const sortOptions: SelectOption[] = [
 			{
 				value: NFTS_SORT_VALUE.ASCENDING,
-				label: "A to Z",
+				label: 'A to Z',
 			},
 			{
 				value: NFTS_SORT_VALUE.DESCENDING,
-				label: "Z to A",
+				label: 'Z to A',
 			},
 		]
 
@@ -87,8 +87,11 @@ export const MyNFTsModal = NiceModal.create(
 
 		const { data: verifiedCollections } = useVerifiedCollections()
 
-		const { selectedNFTs = [], addSelectedNFT, removeSelectedNFT } =
-			useSelectedNFTs(defaultSelectedNFTs)
+		const {
+			selectedNFTs = [],
+			addSelectedNFT,
+			removeSelectedNFT,
+		} = useSelectedNFTs(defaultSelectedNFTs)
 
 		React.useEffect(() => {
 			if (modal.visible) {
@@ -146,7 +149,7 @@ export const MyNFTsModal = NiceModal.create(
 									<div className='flex min-h-[50px] gap-3 md:pr-2.5'>
 										<PickerSearchContainer>
 											<SearchInput
-												placeholder={"Search"}
+												placeholder={'Search'}
 												onChange={e => setSearchName(e.target.value)}
 												value={searchName}
 											/>
@@ -166,14 +169,14 @@ export const MyNFTsModal = NiceModal.create(
 												<DropdownMultiselect
 													dropdownReferenceElement={dropdownRefElement}
 													label='Collections'
-													placeholder={"Type here to search..."}
+													placeholder={'Type here to search...'}
 													value={selectedCollections}
 													onChange={collections => setSelectedCollections(collections)}
 													options={ownedCollections.map(
 														({ collectionName, collectionAddress }) => ({
 															label: collectionName,
 															value: collectionAddress,
-														})
+														}),
 													)}
 												/>
 
@@ -211,7 +214,7 @@ export const MyNFTsModal = NiceModal.create(
 
 									{partiallyLoading || (fullyLoading && !ownedNFTs?.length) ? (
 										<div className='flex flex-1 items-center justify-center'>
-											<Loader loadingText={"loading..."} />
+											<Loader loadingText={'loading...'} />
 										</div>
 									) : (
 										<div className='flex gap-8.5 overflow-[initial] md:mt-9 md:overflow-auto'>
@@ -224,7 +227,7 @@ export const MyNFTsModal = NiceModal.create(
 													const setCollections = prevCollectionAddresses => {
 														if (checked) {
 															return selectedCollections.filter(
-																collection => collection.value !== collectionAddress
+																collection => collection.value !== collectionAddress,
 															)
 														}
 														return [
@@ -237,10 +240,7 @@ export const MyNFTsModal = NiceModal.create(
 													}
 
 													return (
-														<div
-															key={collectionAddress}
-															className='max-h-[66px] flex-1'
-														>
+														<div key={collectionAddress} className='max-h-[66px] flex-1'>
 															<CheckboxCard
 																checked={checked}
 																onChange={() => setSelectedCollections(setCollections)}
@@ -257,7 +257,7 @@ export const MyNFTsModal = NiceModal.create(
 														const checked = selectedNFTs.some(
 															({ collectionAddress, tokenId }) =>
 																collectionAddress === nft.collectionAddress &&
-																tokenId === nft.tokenId
+																tokenId === nft.tokenId,
 														)
 
 														return (
@@ -266,7 +266,7 @@ export const MyNFTsModal = NiceModal.create(
 																	{...nft}
 																	verified={(verifiedCollections ?? []).some(
 																		({ collectionAddress }) =>
-																			nft.collectionAddress === collectionAddress
+																			nft.collectionAddress === collectionAddress,
 																	)}
 																	onCardClick={() =>
 																		checked ? removeSelectedNFT(nft) : addSelectedNFT(nft)
@@ -293,6 +293,5 @@ export const MyNFTsModal = NiceModal.create(
 				</PickerModalOverlay>
 			</Modal>
 		)
-	}
+	},
 )
-

@@ -44,5 +44,4 @@ function ImageRow({ imageUrl, nft, onLike, liked = false }: ImageRowProps) {
 	)
 }
 
-
 export default ImageRow

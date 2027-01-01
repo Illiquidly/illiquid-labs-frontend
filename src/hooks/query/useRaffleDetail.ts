@@ -10,7 +10,7 @@ type UseRaffleDetailOptions = {
 /** Loads a single raffle listing by id. */
 export default function useRaffleDetail(
 	raffleId?: string | string[],
-	options: UseRaffleDetailOptions = {}
+	options: UseRaffleDetailOptions = {},
 ) {
 	const networkName = getNetworkName()
 

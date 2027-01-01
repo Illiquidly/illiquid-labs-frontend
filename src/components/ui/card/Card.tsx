@@ -10,7 +10,7 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
 				ref={ref}
 				className={cn(
 					'flex flex-1 flex-col bg-dark300 border border-dark500 shadow-small rounded-button',
-					className
+					className,
 				)}
 				style={style}
 				{...props}
@@ -18,7 +18,7 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
 				{children}
 			</div>
 		)
-	}
+	},
 )
 
 Card.displayName = 'Card'

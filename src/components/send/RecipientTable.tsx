@@ -19,8 +19,7 @@ interface RecipientTableProps {
 }
 
 export default function RecipientTable({ nfts }: RecipientTableProps) {
-
-	const columns: Array<string> = ["Recipient","Collection Address","Token Id"]
+	const columns: Array<string> = ['Recipient', 'Collection Address', 'Token Id']
 
 	const { data, loadMore, hasMore } = useInfiniteData<
 		NFT & { recipient: string }
@@ -55,9 +54,7 @@ export default function RecipientTable({ nfts }: RecipientTableProps) {
 								</TableBodyRowCell>
 
 								<TableBodyRowCell>
-									<div className='flex justify-start'>
-										{nft?.tokenId ?? ''}
-									</div>
+									<div className='flex justify-start'>{nft?.tokenId ?? ''}</div>
 								</TableBodyRowCell>
 							</TableBodyRow>
 						)
@@ -66,7 +63,7 @@ export default function RecipientTable({ nfts }: RecipientTableProps) {
 			</Table>
 			<div className='flex mt-2'>
 				<Button disabled={!hasMore} fullWidth variant='dark' onClick={loadMore}>
-					{"Show more"}
+					{'Show more'}
 				</Button>
 			</div>
 		</div>

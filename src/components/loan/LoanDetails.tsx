@@ -25,16 +25,18 @@ export const LoanDetails = ({ goNextStep, goBackStep }: LoanDetailsProps) => {
 	return (
 		<ContentCardWrapper>
 			<ContentCard>
-				<ContentCardTitle>{"What are you looking for?"}</ContentCardTitle>
-				<ContentCardSubtitle>{"Define your ideal terms for the loan that people can view and accept, or counter offer."}</ContentCardSubtitle>
+				<ContentCardTitle>{'What are you looking for?'}</ContentCardTitle>
+				<ContentCardSubtitle>
+					{
+						'Define your ideal terms for the loan that people can view and accept, or counter offer.'
+					}
+				</ContentCardSubtitle>
 
 				<TokenInputField
 					label={"Tokens I'm interested in"}
 					id='tokenAmount'
 					{...register('tokenAmount')}
-					fieldError={
-						errors.tokenAmount && errors.tokenAmount.message
-					}
+					fieldError={errors.tokenAmount && errors.tokenAmount.message}
 					error={!!errors.tokenAmount}
 					placeholder={`Enter amount for ${getValues('tokenName')}`}
 					tokenName={getValues('tokenName')}
@@ -42,36 +44,31 @@ export const LoanDetails = ({ goNextStep, goBackStep }: LoanDetailsProps) => {
 
 				<div className='flex flex-col sm:flex-row gap-0 sm:gap-4'>
 					<TextInputField
-						label={"Interest rate offered"}
+						label={'Interest rate offered'}
 						id='interestRate'
 						{...register('interestRate')}
-						fieldError={
-							errors.interestRate &&
-							errors?.interestRate?.message
-						}
+						fieldError={errors.interestRate && errors?.interestRate?.message}
 						iconRight={<div>%</div>}
 						error={!!errors.interestRate}
-						placeholder={"Enter interest rate"}
+						placeholder={'Enter interest rate'}
 					/>
 
 					<TextInputField
-						label={"Load period"}
+						label={'Load period'}
 						id='loanPeriod'
 						{...register('loanPeriod')}
-						fieldError={
-							errors.loanPeriod && errors?.loanPeriod?.message
-						}
+						fieldError={errors.loanPeriod && errors?.loanPeriod?.message}
 						error={!!errors.loanPeriod}
-						placeholder={"Enter loan period in days"}
+						placeholder={'Enter loan period in days'}
 					/>
 				</div>
 
 				<TextAreaField
-					label={"Write a comment"}
+					label={'Write a comment'}
 					id='comment'
 					{...register('comment')}
 					style={{ height: '128px' }}
-					placeholder={"Enter text"}
+					placeholder={'Enter text'}
 				/>
 			</ContentCard>
 

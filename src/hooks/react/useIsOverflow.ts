@@ -6,7 +6,7 @@ type UseIsOverflow = [boolean, () => void]
 /** Tracks whether `ref` currently overflows its box. */
 export const useIsOverflow = (
 	ref: RefObject<HTMLElement | null>,
-	callback: (hasOverflow: boolean) => void = noop
+	callback: (hasOverflow: boolean) => void = noop,
 ): UseIsOverflow => {
 	const [isOverflow, setIsOverflow] = useState(false)
 

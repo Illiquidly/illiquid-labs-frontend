@@ -25,7 +25,7 @@ interface LookingForChipProps extends React.HTMLAttributes<HTMLDivElement> {
 const LookingForChip = React.forwardRef<HTMLDivElement, LookingForChipProps>(
 	function LookingForChip(
 		{ primary, secondary, children, className, ...props },
-		ref
+		ref,
 	) {
 		return (
 			<div
@@ -36,14 +36,14 @@ const LookingForChip = React.forwardRef<HTMLDivElement, LookingForChipProps>(
 						'h-7 rounded-md bg-[rgba(255,255,255,0.1)] px-3 py-1 text-center text-xs font-semibold not-italic tracking-[-0.02em] text-gray700',
 					secondary &&
 						'h-6 rounded-md bg-dark400 px-3 py-1 text-center text-base font-semibold not-italic leading-6 tracking-[-0.02em] text-gray600',
-					className
+					className,
 				)}
 				{...props}
 			>
 				{children}
 			</div>
 		)
-	}
+	},
 )
 
 export default function LookingFor({
@@ -57,16 +57,16 @@ export default function LookingFor({
 		<div
 			className={cn(
 				'mt-3 h-22 flex-col overflow-hidden',
-				hasLookingFor ? 'flex' : 'hidden'
+				hasLookingFor ? 'flex' : 'hidden',
 			)}
 		>
 			<div className="text-left font-['Inter'] text-xs font-semibold uppercase not-italic leading-[30px] tracking-[-0.02em] text-natural300">
-				{"looking for"}
+				{'looking for'}
 			</div>
 			<div className='flex flex-wrap gap-1'>
 				{!lookingFor?.length ? (
 					<LookingForChip primary={primary} secondary={secondary}>
-						{"Any offer"}
+						{'Any offer'}
 					</LookingForChip>
 				) : null}
 				{(lookingFor || []).map((value, index) =>
@@ -90,7 +90,7 @@ export default function LookingFor({
 									: value.collectionName}
 							</div>
 						</LookingForChip>
-					) : null
+					) : null,
 				)}
 				{lookingFor?.slice(lookingForItemsLimit).length ? (
 					<Tooltip
@@ -115,4 +115,3 @@ export default function LookingFor({
 		</div>
 	)
 }
-

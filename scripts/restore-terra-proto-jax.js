@@ -3,7 +3,12 @@ const path = require('path')
 
 const rootDir = path.join(__dirname, '..')
 const sourceDir = path.join(rootDir, 'vendor', 'terra-proto-jax')
-const protoDir = path.join(rootDir, 'node_modules', '@terra-money', 'terra.proto')
+const protoDir = path.join(
+	rootDir,
+	'node_modules',
+	'@terra-money',
+	'terra.proto',
+)
 const targetDir = path.join(protoDir, 'jax')
 const files = ['tx.js', 'tx.d.ts', 'tx.js.map']
 

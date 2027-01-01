@@ -31,14 +31,14 @@ const Tab = React.forwardRef<HTMLInputElement, TabProps>((props, ref) => {
 		<div
 			className={cn(
 				'inline-flex flex-1',
-				props.disabled ? 'cursor-not-allowed' : 'cursor-pointer'
+				props.disabled ? 'cursor-not-allowed' : 'cursor-pointer',
 			)}
 			onClick={handleClick}
 		>
 			<div
 				className={cn(
 					'overflow-hidden flex-1 flex p-2 items-center justify-center shadow-small rounded-button',
-					checked ? 'text-natural50 bg-[#013957]' : 'text-gray600 bg-transparent'
+					checked ? 'text-natural50 bg-[#013957]' : 'text-gray600 bg-transparent',
 				)}
 			>
 				<input
@@ -52,13 +52,10 @@ const Tab = React.forwardRef<HTMLInputElement, TabProps>((props, ref) => {
 					value={value}
 					className='h-0 m-0 opacity-0 p-0 absolute w-0 -z-[9999]'
 				/>
-				<div className='not-italic font-semibold text-sm leading-6'>
-					{children}
-				</div>
+				<div className='not-italic font-semibold text-sm leading-6'>{children}</div>
 			</div>
 		</div>
 	)
 })
-
 
 export default withRadioInputGroup(Tab)

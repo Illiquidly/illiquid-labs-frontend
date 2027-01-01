@@ -14,12 +14,7 @@ const RemoveModal = NiceModal.create(({ raffleId }: RemoveModalProps) => {
 		modal.remove()
 	}
 
-	return (
-		<RemoveListingModal
-			listingType='raffle-listings'
-			onRemove={onRemove}
-		/>
-	)
+	return <RemoveListingModal listingType='raffle-listings' onRemove={onRemove} />
 })
 
 export default RemoveModal

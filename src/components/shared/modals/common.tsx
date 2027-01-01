@@ -11,7 +11,7 @@ export function ModalTitle({ children, className, ...props }: ModalTitleProps) {
 		<div
 			className={cn(
 				"font-['Inter'] text-[26px] font-bold not-italic leading-9 md:text-[34px] md:leading-[48px]",
-				className
+				className,
 			)}
 			{...props}
 		>
@@ -25,7 +25,9 @@ interface CompactModalContainerProps {
 }
 
 /** Full-size dimmed overlay used by compact wallet and profile modals. */
-export function CompactModalContainer({ children }: CompactModalContainerProps) {
+export function CompactModalContainer({
+	children,
+}: CompactModalContainerProps) {
 	return (
 		<div className='flex min-h-full w-full rounded-xl bg-[rgba(0,0,0,0.7)]'>
 			{children}
@@ -159,7 +161,9 @@ interface PickerSearchContainerProps {
 }
 
 /** Search field wrapper used by the NFT picker modals. */
-export function PickerSearchContainer({ children }: PickerSearchContainerProps) {
+export function PickerSearchContainer({
+	children,
+}: PickerSearchContainerProps) {
 	return <div className='flex flex-1'>{children}</div>
 }
 
@@ -195,7 +199,10 @@ interface PickerCloseButtonProps {
 }
 
 /** 40px close control used by the NFT picker modals. */
-export function PickerCloseButton({ onClick, children }: PickerCloseButtonProps) {
+export function PickerCloseButton({
+	onClick,
+	children,
+}: PickerCloseButtonProps) {
 	return (
 		<button
 			type='button'

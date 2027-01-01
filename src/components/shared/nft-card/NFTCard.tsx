@@ -54,9 +54,7 @@ function NFTCard({
 		<div
 			className={cn(
 				'group relative block w-full cursor-pointer rounded-lg border-2 border-transparent max-sm:min-w-[200px]',
-				checked
-					? 'border-success600'
-					: 'hover:border-[rgba(34,197,94,0.2)]'
+				checked ? 'border-success600' : 'hover:border-[rgba(34,197,94,0.2)]',
 			)}
 			onClick={onCardClick}
 		>
@@ -80,28 +78,24 @@ function NFTCard({
 						className={cn(
 							"absolute left-3 top-2 min-w-[82px] cursor-pointer rounded-full px-3 py-0.5 text-center font-['Heebo'] text-base font-medium leading-6",
 							isCover ? 'block bg-success400' : 'hidden bg-dark300 max-md:block',
-							'group-hover:block'
+							'group-hover:block',
 						)}
 					>
-						{isCover ? "cover" : "set as cover"}
+						{isCover ? 'cover' : 'set as cover'}
 					</div>
 				)}
 			</div>
 			<div
 				className={cn(
 					'flex flex-col rounded-b-lg bg-secondary500',
-					isSmall
-						? 'h-[60px] bg-secondary600 px-4 pb-3 pt-2'
-						: 'h-20 p-3'
+					isSmall ? 'h-[60px] bg-secondary600 px-4 pb-3 pt-2' : 'h-20 p-3',
 				)}
 			>
 				<OverflowTip>
 					<div
 						className={cn(
 							'font-bold tracking-[-0.02em] text-natural50',
-							isSmall
-								? 'text-base not-italic leading-6'
-								: 'text-xl leading-7'
+							isSmall ? 'text-base not-italic leading-6' : 'text-xl leading-7',
 						)}
 					>
 						{name}
@@ -113,7 +107,7 @@ function NFTCard({
 							className={cn(
 								isSmall
 									? 'text-xs font-medium not-italic leading-4 text-natural500'
-									: 'text-sm font-light leading-7 text-natural300'
+									: 'text-sm font-light leading-7 text-natural300',
 							)}
 						>
 							{collectionName}
@@ -129,6 +123,5 @@ function NFTCard({
 		</div>
 	)
 }
-
 
 export default NFTCard

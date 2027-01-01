@@ -2,7 +2,6 @@ import React from 'react'
 import NiceModal from '@ebay/nice-modal-react'
 import useHeaderActions from 'hooks/useHeaderActions'
 
-
 import { GRID_TYPE } from 'components/shared/loan/GridController'
 import {
 	AccordionContentWrapper,
@@ -52,7 +51,6 @@ import {
 } from 'components/ui'
 
 export default function LoanListings() {
-
 	useHeaderActions(<CreateListingHeader href={ROUTES.LOAN_CREATE_LISTING} />)
 
 	const isTablet = useIsTablet()
@@ -68,7 +66,15 @@ export default function LoanListings() {
 		defaultedStatusLabel,
 		endedStatusLabel,
 		withdrawnLabel,
-	]: Array<string> = ["Active","Inactive","Published","Funded","Defaulted","Ended","Withdrawn"]
+	]: Array<string> = [
+		'Active',
+		'Inactive',
+		'Published',
+		'Funded',
+		'Defaulted',
+		'Ended',
+		'Withdrawn',
+	]
 
 	const statusOptions = [
 		{
@@ -113,7 +119,7 @@ export default function LoanListings() {
 	const debouncedSearch = useDebouncedValue(search, 800)
 
 	const [listingsType, setListingsType] = React.useState(
-		LOAN_LISTINGS_TYPE.ALL_LISTINGS
+		LOAN_LISTINGS_TYPE.ALL_LISTINGS,
 	)
 
 	const [statuses, setStatuses] = React.useState<
@@ -161,7 +167,7 @@ export default function LoanListings() {
 				collections,
 				myFavoritesChecked,
 				counteredByMeChecked,
-			} as LoanListingsFilterModalProps)
+			} as LoanListingsFilterModalProps),
 		)
 
 		if (filters) {
@@ -173,7 +179,7 @@ export default function LoanListings() {
 	}
 
 	return (
-		<Page title={"Illiquid Labs | NFT Infrastructure"}>
+		<Page title={'Illiquid Labs | NFT Infrastructure'}>
 			<LayoutContainer>
 				<div className='min-h-[1248px]'>
 					<TabsSection>
@@ -182,15 +188,9 @@ export default function LoanListings() {
 							value={listingsType}
 							name='listings'
 						>
-							<Tab value={LOAN_LISTINGS_TYPE.ALL_LISTINGS}>
-								{"All Loans"}
-							</Tab>
-							<Tab value={LOAN_LISTINGS_TYPE.MY_LISTINGS}>
-								{"My Loans"}
-							</Tab>
-							<Tab value={LOAN_LISTINGS_TYPE.FUNDED_BY_ME}>
-								{"Funded by me"}
-							</Tab>
+							<Tab value={LOAN_LISTINGS_TYPE.ALL_LISTINGS}>{'All Loans'}</Tab>
+							<Tab value={LOAN_LISTINGS_TYPE.MY_LISTINGS}>{'My Loans'}</Tab>
+							<Tab value={LOAN_LISTINGS_TYPE.FUNDED_BY_ME}>{'Funded by me'}</Tab>
 						</Tabs>
 					</TabsSection>
 					<FiltersSection>
@@ -198,14 +198,14 @@ export default function LoanListings() {
 							<SearchInput
 								onChange={e => setSearch(e.target.value)}
 								value={search}
-								placeholder={"Search"}
+								placeholder={'Search'}
 							/>
 						</SearchInputContainer>
 
 						<FiltersButtonContainer>
 							<FilterButton onClick={onFiltersClick}>
 								<FilterIcon />
-								<FiltersButtonLabel>{"Filters"}</FiltersButtonLabel>
+								<FiltersButtonLabel>{'Filters'}</FiltersButtonLabel>
 							</FilterButton>
 						</FiltersButtonContainer>
 
@@ -222,17 +222,13 @@ export default function LoanListings() {
 								<div>
 									<Accordion
 										icon={<TargetIcon />}
-										title={
-											<AccordionTitle>
-												{"Status"}
-											</AccordionTitle>
-										}
+										title={<AccordionTitle>{'Status'}</AccordionTitle>}
 									>
 										<AccordionContentWrapper>
 											<MultiSelectAccordionInput
 												value={statuses}
 												onChange={v => setStatuses(v)}
-												accordionTitle={"Status"}
+												accordionTitle={'Status'}
 												options={statusOptions}
 											/>
 										</AccordionContentWrapper>
@@ -241,24 +237,20 @@ export default function LoanListings() {
 								<div>
 									<Accordion
 										icon={<CollectionsBoxesIcon />}
-										title={
-											<AccordionTitle>
-												{"Collections"}
-											</AccordionTitle>
-										}
+										title={<AccordionTitle>{'Collections'}</AccordionTitle>}
 									>
 										<AccordionContentWrapper>
 											<MultiSelectAccordionInput
 												value={collections}
 												onChange={v => setCollections(v)}
-												accordionTitle={"NFT Collection"}
+												accordionTitle={'NFT Collection'}
 												options={(verifiedCollections ?? [])?.map(
 													({ collectionAddress, collectionName }) => ({
 														label: collectionName,
 														value: collectionAddress,
-													})
+													}),
 												)}
-												placeholder={"Search collections..."}
+												placeholder={'Search collections...'}
 											/>
 										</AccordionContentWrapper>
 									</Accordion>
@@ -267,7 +259,7 @@ export default function LoanListings() {
 								<div className='mb-2'>
 									<CheckboxCard
 										variant='medium'
-										title={"Countered by me"}
+										title={'Countered by me'}
 										onChange={e => setCounteredByMeChecked(e.target.checked)}
 										checked={counteredByMeChecked}
 									/>
@@ -276,7 +268,7 @@ export default function LoanListings() {
 								<div className='mb-2'>
 									<CheckboxCard
 										variant='medium'
-										title={"My favorites"}
+										title={'My favorites'}
 										onChange={e => setMyFavoritesChecked(e.target.checked)}
 										checked={myFavoritesChecked}
 									/>
@@ -299,7 +291,7 @@ export default function LoanListings() {
 										variant='dark'
 										onClick={loadMore}
 									>
-										{"Show more"}
+										{'Show more'}
 									</Button>
 								)}
 							</div>

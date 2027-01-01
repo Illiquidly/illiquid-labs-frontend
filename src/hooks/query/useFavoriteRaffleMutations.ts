@@ -19,7 +19,7 @@ export default function useFavoriteRaffleMutations() {
 			(old: FavoriteRaffleResponse[] | undefined) => [
 				...(old ?? []).filter(favorite => favorite.id !== data.id),
 				data,
-			]
+			],
 		)
 
 	const { mutate: addFavoriteRaffle } = useMutation({

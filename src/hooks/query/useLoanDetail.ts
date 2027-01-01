@@ -11,7 +11,7 @@ type UseLoanDetailOptions = {
 export default function useLoanDetail(
 	loanId?: string | string[],
 	borrower?: string | string[],
-	options: UseLoanDetailOptions = {}
+	options: UseLoanDetailOptions = {},
 ) {
 	const networkName = getNetworkName()
 

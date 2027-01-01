@@ -35,7 +35,7 @@ export default function useNameService(addresses: string[]) {
 
 					return NameServiceContract.getDomainInfo(tokenId)
 				},
-				NAME_SERVICE_CONCURRENCY
+				NAME_SERVICE_CONCURRENCY,
 			),
 		enabled: reverseRecordCount > 0,
 		retry: 5,

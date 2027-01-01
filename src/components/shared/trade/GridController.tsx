@@ -25,7 +25,6 @@ function GridController({
 	isLoading = false,
 	favoriteTrades = [],
 }: GridControllerProps) {
-
 	const { toggleFavoriteTrade } = useFavoriteTradeMutations()
 
 	return (
@@ -38,8 +37,8 @@ function GridController({
 				}) => {
 					const liked = Boolean(
 						(favoriteTrades ?? []).find(favoriteTrade =>
-							favoriteTrade.trades.some(trade => trade.id === id)
-						)
+							favoriteTrade.trades.some(trade => trade.id === id),
+						),
 					)
 
 					const toggleLike = () => {
@@ -50,7 +49,7 @@ function GridController({
 						<div key={tradeId}>
 							<ListingCard
 								onLike={toggleLike}
-								unavailableText={"We’re sorry, but this listing is no longer available"}
+								unavailableText={'We’re sorry, but this listing is no longer available'}
 								description={additionalInfo?.tradePreview?.cw721Coin?.description ?? ''}
 								attributes={additionalInfo?.tradePreview?.cw721Coin?.attributes ?? []}
 								tokenId={additionalInfo?.tradePreview?.cw721Coin?.tokenId ?? ''}
@@ -68,7 +67,7 @@ function GridController({
 								verified={verifiedCollections.some(
 									({ collectionAddress }) =>
 										additionalInfo?.tradePreview?.cw721Coin?.collectionAddress ===
-										collectionAddress
+										collectionAddress,
 								)}
 								isPrivate={(whitelistedUsers || []).length > 0}
 								collectionName={
@@ -79,11 +78,10 @@ function GridController({
 							/>
 						</div>
 					)
-				}
+				},
 			)}
 		</ListingGrid>
 	)
 }
-
 
 export default GridController

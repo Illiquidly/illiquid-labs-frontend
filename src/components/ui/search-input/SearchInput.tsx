@@ -22,7 +22,7 @@ export const SearchIconContainer = ({
 	<div
 		className={cn(
 			'flex-1 flex items-center justify-center hover:cursor-pointer',
-			className
+			className,
 		)}
 		{...props}
 	/>

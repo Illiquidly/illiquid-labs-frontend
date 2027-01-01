@@ -25,9 +25,7 @@ import {
 
 /** Listing types that share the remove confirmation modal. */
 export type RemoveListingType =
-	| 'trade-listings'
-	| 'loan-listings'
-	| 'raffle-listings'
+	'trade-listings' | 'loan-listings' | 'raffle-listings'
 
 const REMOVE_LISTING_COPY = {
 	'trade-listings': {
@@ -75,7 +73,7 @@ export const RemoveListingModal = ({
 	onRemove,
 }: RemoveListingModalProps) => {
 	const [confirmStatus, setConfirmStatus] = React.useState(
-		CONFIRM_STATUS_TYPE.DEFAULT
+		CONFIRM_STATUS_TYPE.DEFAULT,
 	)
 	const modal = useModal()
 	const copy = REMOVE_LISTING_COPY[listingType]
@@ -105,9 +103,7 @@ export const RemoveListingModal = ({
 								<RadioInputGroupProvider
 									name='confirmStatus'
 									value={confirmStatus}
-									onChange={e =>
-										setConfirmStatus(e.target.value as CONFIRM_STATUS_TYPE)
-									}
+									onChange={e => setConfirmStatus(e.target.value as CONFIRM_STATUS_TYPE)}
 								>
 									<RadioCard value={CONFIRM_STATUS_TYPE.CONFIRMED}>
 										<RadioText>{copy.radioText}</RadioText>

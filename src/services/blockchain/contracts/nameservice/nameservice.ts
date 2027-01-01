@@ -60,7 +60,7 @@ export interface NftInfoResponse {
 class NameServiceContract extends Contract {
 	static async getOwnerOfDomain(tokenId: string): Promise<string> {
 		const contractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.nameService
+			CONTRACT_NAME.nameService,
 		)
 
 		const response = await terraUtils.sendQuery(contractAddress, {
@@ -73,10 +73,10 @@ class NameServiceContract extends Contract {
 	}
 
 	static async reverseRecords(
-		addresses: string[]
+		addresses: string[],
 	): Promise<ReverseRecordsResponse> {
 		const contractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.nameService
+			CONTRACT_NAME.nameService,
 		)
 
 		const response = await terraUtils.sendQuery(contractAddress, {
@@ -90,7 +90,7 @@ class NameServiceContract extends Contract {
 
 	static async getDomainInfo(tokenId: string): Promise<NftInfoResponse> {
 		const contractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.nameService
+			CONTRACT_NAME.nameService,
 		)
 
 		const response = await terraUtils.sendQuery(contractAddress, {

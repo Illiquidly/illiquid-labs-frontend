@@ -22,7 +22,7 @@ function OverflowTip({
 		() => () => {
 			window.removeEventListener('resize', compareSize)
 		},
-		[]
+		[],
 	)
 
 	return (

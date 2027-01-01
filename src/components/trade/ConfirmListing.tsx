@@ -43,11 +43,10 @@ interface Props {
 }
 
 const StepHeader = ({ children, onEditClick }: StepHeaderProps) => {
-
 	return (
 		<div className='flex justify-between items-baseline'>
 			{children}
-			<EditButton onClick={onEditClick}>{"Edit"}</EditButton>
+			<EditButton onClick={onEditClick}>{'Edit'}</EditButton>
 		</div>
 	)
 }
@@ -61,9 +60,11 @@ const SuccessScreen = ({ setStep }: SuccessScreenProps) => {
 			<ContentCard className='px-3 pt-4 pb-8 sm:pt-6 sm:pb-10'>
 				<div className='m-auto flex items-center flex-col max-w-[314px]'>
 					<ConfirmListingSuccessImage />
-					<SuccessTitle>{"Congratulations!"}</SuccessTitle>
+					<SuccessTitle>{'Congratulations!'}</SuccessTitle>
 					<SuccessMessage>
-						{"Your listing has been successfully created! Check the activity feed on \"My Dashboard\" for incoming offers"}
+						{
+							'Your listing has been successfully created! Check the activity feed on "My Dashboard" for incoming offers'
+						}
 					</SuccessMessage>
 					<div className='flex justify-center gap-3'>
 						<Button
@@ -73,17 +74,17 @@ const SuccessScreen = ({ setStep }: SuccessScreenProps) => {
 								setStep(CREATE_TRADE_LISTING_FORM_STEPS.SELECT_NFTS)
 							}}
 						>
-							{"Create Another"}
+							{'Create Another'}
 						</Button>
 						<XShareButton
-							text={"Checkout my trade on Illiquid Labs"}
+							text={'Checkout my trade on Illiquid Labs'}
 							url={tradeDetailsUrl}
 						>
 							<Button onClick={e => e.preventDefault()} variant='dark'>
 								<div className='pr-2'>
 									<TwitterIcon fill='#F9FAFB' />
 								</div>
-								{"Tweet"}
+								{'Tweet'}
 							</Button>
 						</XShareButton>
 					</div>
@@ -91,11 +92,11 @@ const SuccessScreen = ({ setStep }: SuccessScreenProps) => {
 			</ContentCard>
 			<ContentCard className='px-4 pt-4 pb-7 sm:px-6 sm:pt-6 sm:pb-9 flex flex-col gap-9'>
 				<div>
-					<SuccessLabel>{"Your Listing URL"}</SuccessLabel>
+					<SuccessLabel>{'Your Listing URL'}</SuccessLabel>
 					<CopyField data={`${watch('tradeDetailsUrl')}`} />
 				</div>
 				<div>
-					<SuccessLabel>{"Transaction ID"}</SuccessLabel>
+					<SuccessLabel>{'Transaction ID'}</SuccessLabel>
 					<CopyField data={`${watch('terraFinderUrl')}`} />
 				</div>
 			</ContentCard>
@@ -128,10 +129,10 @@ export const ConfirmListing = ({
 				<If.Else>
 					<ContentCard>
 						<ContentCardTitle>
-							{"Let’s double check everything looks good"}
+							{'Let’s double check everything looks good'}
 						</ContentCardTitle>
 						<ContentCardSubtitle>
-							{"Review the details below and make any adjustments"}
+							{'Review the details below and make any adjustments'}
 						</ContentCardSubtitle>
 
 						{/* WHAT YOU ARE OFFERING */}
@@ -140,8 +141,12 @@ export const ConfirmListing = ({
 								onEditClick={() => setStep(CREATE_TRADE_LISTING_FORM_STEPS.SELECT_NFTS)}
 							>
 								<StepTitle>
-									{"What you’re offering"}
-									<span>{(Number(selectedNFTs.length) === 1 ? `${selectedNFTs.length} NFT` : `${selectedNFTs.length} NFTs`)}</span>
+									{'What you’re offering'}
+									<span>
+										{Number(selectedNFTs.length) === 1
+											? `${selectedNFTs.length} NFT`
+											: `${selectedNFTs.length} NFTs`}
+									</span>
 								</StepTitle>
 							</StepHeader>
 
@@ -171,9 +176,7 @@ export const ConfirmListing = ({
 									setStep(CREATE_TRADE_LISTING_FORM_STEPS.TRADE_DETAILS)
 								}
 							>
-								<StepTitle>
-									{"What you’re looking for"}
-								</StepTitle>
+								<StepTitle>{'What you’re looking for'}</StepTitle>
 							</StepHeader>
 							<div className='flex pb-6 flex-wrap gap-x-1 gap-y-2'>
 								<If condition={selectedCollections.length > 0}>
@@ -186,9 +189,7 @@ export const ConfirmListing = ({
 									</If.Then>
 
 									<If.Else>
-										<NoContent>
-											{"Any offer"}
-										</NoContent>
+										<NoContent>{'Any offer'}</NoContent>
 									</If.Else>
 								</If>
 							</div>
@@ -201,13 +202,13 @@ export const ConfirmListing = ({
 									setStep(CREATE_TRADE_LISTING_FORM_STEPS.TRADE_DETAILS)
 								}
 							>
-								<StepTitle>{"Comments"}</StepTitle>
+								<StepTitle>{'Comments'}</StepTitle>
 							</StepHeader>
 							<div className='pb-6 w-fit'>
 								{selectedComment ? (
 									<Chip isViewMode>{`"${selectedComment}"`}</Chip>
 								) : (
-									<NoContent>{"No comments specified"}</NoContent>
+									<NoContent>{'No comments specified'}</NoContent>
 								)}
 							</div>
 						</div>
@@ -219,19 +220,19 @@ export const ConfirmListing = ({
 									setStep(CREATE_TRADE_LISTING_FORM_STEPS.CHOOSE_VISIBILITY)
 								}
 							>
-								<StepTitle>{"Trade visibility"}</StepTitle>
+								<StepTitle>{'Trade visibility'}</StepTitle>
 							</StepHeader>
 							<div className='pb-6'>
 								{selectedVisibilityType === VISIBILITY_TYPE.PUBLIC ? (
 									<VisibilityChip
 										icon={<PublicIcon />}
-										leftText={"Public"}
-										rightText={"Everyone will see this listing"}
+										leftText={'Public'}
+										rightText={'Everyone will see this listing'}
 									/>
 								) : (
 									<VisibilityChip
 										icon={<PrivateIcon />}
-										leftText={"Private"}
+										leftText={'Private'}
 										rightText={selectedWalletAddress}
 									/>
 								)}

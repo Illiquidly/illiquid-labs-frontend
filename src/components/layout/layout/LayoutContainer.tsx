@@ -11,7 +11,7 @@ export const LayoutContainer = ({ className, children, ...props }: Props) => {
 		<div
 			className={cn(
 				'relative mx-auto w-full max-w-[1272px] px-4 sm:px-8',
-				className
+				className,
 			)}
 			{...props}
 		>

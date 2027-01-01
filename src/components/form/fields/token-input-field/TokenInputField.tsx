@@ -21,7 +21,7 @@ const TokenInputField = ({ fieldError, label, forwardedRef, ...props }) => {
 
 	React.useImperativeHandle(
 		forwardedRef,
-		() => inputRef.current as HTMLInputElement
+		() => inputRef.current as HTMLInputElement,
 	)
 
 	return (
@@ -36,5 +36,5 @@ const TokenInputField = ({ fieldError, label, forwardedRef, ...props }) => {
 }
 
 export default withForwardRef<HTMLInputElement, TokenInputFieldProps>(
-	TokenInputField
+	TokenInputField,
 )

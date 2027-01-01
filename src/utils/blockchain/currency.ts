@@ -7,7 +7,7 @@ export const toDecimal = (num: BigSource, decimalPoints = 2): string => {
 		big(num)
 			.mul(10 ** decimalPoints)
 			.toFixed()
-			.split('.')[0]
+			.split('.')[0],
 	).div(10 ** decimalPoints)
 
 	return (Math.floor(parseFloat(decimalNum.toString()) * 100) / 100)

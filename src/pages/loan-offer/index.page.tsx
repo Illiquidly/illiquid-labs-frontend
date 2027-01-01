@@ -12,7 +12,6 @@ import {
 	AttributeCard as PrimaryAttributeCard,
 } from 'components/ui'
 
-
 import {
 	HorizontalLoanLine,
 	Row,
@@ -61,9 +60,7 @@ import { LinkButton } from 'components/link'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 import { fromNow } from 'utils/js/date'
 
-
 export default function LoanCounter() {
-
 	const route = useRouter()
 
 	const networkName = getNetworkName()
@@ -94,7 +91,9 @@ export default function LoanCounter() {
 
 	const formMethods = useForm<LoanOfferForm>({
 		mode: 'all',
-		resolver: yupResolver(LoanDetailsStepSchema) as unknown as Resolver<LoanOfferForm>,
+		resolver: yupResolver(
+			LoanDetailsStepSchema,
+		) as unknown as Resolver<LoanOfferForm>,
 		defaultValues: {
 			tokenName: 'Luna',
 		},
@@ -109,8 +108,8 @@ export default function LoanCounter() {
 				nfts: (loan?.loanInfo.associatedAssets ?? [])
 					.filter(({ cw721Coin }) => cw721Coin)
 					.map(({ cw721Coin }) => cw721Coin),
-				title: "All NFTs",
-			} as ViewNFTsModalProps)
+				title: 'All NFTs',
+			} as ViewNFTsModalProps),
 		)
 
 		if (result) {
@@ -147,7 +146,7 @@ export default function LoanCounter() {
 				loanPeriod,
 				interestRate,
 				tokenAmount,
-				comment
+				comment,
 			),
 			closeOnFinish: true,
 		})
@@ -164,8 +163,8 @@ export default function LoanCounter() {
 
 	const liked = Boolean(
 		(favoriteLoans ?? []).find(favoriteLoan =>
-			favoriteLoan.loans.some(favLoan => favLoan.id === loan?.id)
-		)
+			favoriteLoan.loans.some(favLoan => favLoan.id === loan?.id),
+		),
 	)
 
 	const toggleLike = () => {
@@ -173,7 +172,7 @@ export default function LoanCounter() {
 	}
 
 	return (
-		<Page title={"Illiquid Labs | NFT Infrastructure"}>
+		<Page title={'Illiquid Labs | NFT Infrastructure'}>
 			<LayoutContainer>
 				<FormProvider {...formMethods}>
 					<form onSubmit={formMethods.handleSubmit(onSubmit)}>
@@ -187,11 +186,11 @@ export default function LoanCounter() {
 											variant='secondary'
 											startIcon={<ArrowLeftIcon />}
 										>
-											{"Back to Listing"}
+											{'Back to Listing'}
 										</LinkButton>
 									</div>
 									<Row>
-										<ModalTitle>{"Make Offer"}</ModalTitle>
+										<ModalTitle>{'Make Offer'}</ModalTitle>
 									</Row>
 									<div className='flex flex-col md:flex-row'>
 										<div className='order-1 flex flex-1 md:order-3'>
@@ -224,7 +223,7 @@ export default function LoanCounter() {
 																	.filter(asset => asset.cw721Coin)
 																	.map(({ cw721Coin }) => cw721Coin as NFT)}
 															/>
-															<div>{"View all NFTs"}</div>
+															<div>{'View all NFTs'}</div>
 														</div>
 													</Button>
 												</Row>

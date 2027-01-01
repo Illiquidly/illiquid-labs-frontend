@@ -26,7 +26,7 @@ export class FavoriteTradesService {
 		tradeId,
 	}: FavoriteTradeRequest): Promise<FavoriteTradeResponse> {
 		const response = await axios.patch(
-			`/trade-favorites/add?network=${network}&user=${user}&tradeId=${tradeId}`
+			`/trade-favorites/add?network=${network}&user=${user}&tradeId=${tradeId}`,
 		)
 
 		return response.data
@@ -38,7 +38,7 @@ export class FavoriteTradesService {
 		tradeId,
 	}: FavoriteTradeRequest): Promise<FavoriteTradeResponse> {
 		const response = await axios.patch(
-			`/trade-favorites/remove?network=${network}&user=${user}&tradeId=${tradeId}`
+			`/trade-favorites/remove?network=${network}&user=${user}&tradeId=${tradeId}`,
 		)
 
 		return response.data
@@ -46,10 +46,10 @@ export class FavoriteTradesService {
 
 	static async getFavoriteTrades(
 		{ network }: { network: NetworkName },
-		filters?: { users?: string[] }
+		filters?: { users?: string[] },
 	): Promise<FavoriteTradeResponse[]> {
 		const response = await axios.get(
-			`/trade-favorites/?${buildFavoritesQuery(network, filters?.users)}`
+			`/trade-favorites/?${buildFavoritesQuery(network, filters?.users)}`,
 		)
 
 		return response.data

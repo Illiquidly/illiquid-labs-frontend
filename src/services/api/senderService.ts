@@ -33,7 +33,7 @@ export class SenderService {
 		network: string,
 		filters?: SenderFilters,
 		pagination?: APIPagination,
-		sort: 'ASC' | 'DESC' = 'DESC'
+		sort: 'ASC' | 'DESC' = 'DESC',
 	): Promise<SendTransactionResponse> {
 		const queryBuilder = CrudQueryBuilder.create()
 
@@ -49,7 +49,7 @@ export class SenderService {
 									$contL: filters?.memo,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.senders?.length
@@ -59,7 +59,7 @@ export class SenderService {
 									$in: filters?.senders,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.recipients?.length
@@ -69,7 +69,7 @@ export class SenderService {
 									$in: filters?.recipients,
 								},
 							},
-					  ]
+						]
 					: []),
 			],
 		})
@@ -90,7 +90,7 @@ export class SenderService {
 		}
 
 		const response = await axios.get(
-			`/nft-transfer-transactions?${queryBuilder.query()}`
+			`/nft-transfer-transactions?${queryBuilder.query()}`,
 		)
 
 		return response.data
@@ -99,7 +99,7 @@ export class SenderService {
 	// TODO: rename this to requestUpdate
 	public static async getTransaction(network: string): Promise<SendTransaction> {
 		const response = await axios.patch(
-			`/nft-transfer-transactions/update/${network}`
+			`/nft-transfer-transactions/update/${network}`,
 		)
 
 		return response.data

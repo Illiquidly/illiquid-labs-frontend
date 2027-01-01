@@ -37,7 +37,7 @@ const OfferAcceptedModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{"Offer Accepted"}
+								{'Offer Accepted'}
 								<button
 									type='button'
 									className='inline-flex items-center justify-center rounded-full bg-dark500 p-1'
@@ -66,7 +66,7 @@ const OfferAcceptedModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{"Back to Listing"}
+										{'Back to Listing'}
 									</Button>
 									<Button
 										variant='gradient'
@@ -76,7 +76,7 @@ const OfferAcceptedModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{"Go to Dashboard"}
+										{'Go to Dashboard'}
 									</Button>
 								</div>
 							</ModalBody>
@@ -85,6 +85,6 @@ const OfferAcceptedModal = NiceModal.create(
 				</ModalContainer>
 			</Modal>
 		)
-	}
+	},
 )
 export default OfferAcceptedModal

@@ -22,7 +22,15 @@ function IncomingLoanOffers() {
 		defaultedStatusLabel,
 		endedStatusLabel,
 		withdrawnLabel,
-	]: Array<string> = ["Active","Inactive","Published","Funded","Defaulted","Ended","Withdrawn"]
+	]: Array<string> = [
+		'Active',
+		'Inactive',
+		'Published',
+		'Funded',
+		'Defaulted',
+		'Ended',
+		'Withdrawn',
+	]
 
 	const statusOptions = [
 		{
@@ -80,7 +88,7 @@ function IncomingLoanOffers() {
 				{
 					page,
 					limit: 1,
-				}
+				},
 			),
 		retry: true,
 	})
@@ -113,7 +121,7 @@ function IncomingLoanOffers() {
 				{
 					page,
 					limit: 3,
-				}
+				},
 			),
 		enabled: allFetched,
 		retry: true,

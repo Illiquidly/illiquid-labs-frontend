@@ -23,7 +23,7 @@ class LoansContract extends Contract {
 		durationInDays: number | string,
 		interestRate: number | string,
 		amountNative: number | string,
-		comment?: string
+		comment?: string,
 	) {
 		const loanContractAddress = terraUtils.getContractAddress(CONTRACT_NAME.loan)
 
@@ -35,7 +35,7 @@ class LoansContract extends Contract {
 					terms: {
 						duration_in_blocks: +durationInDays * BLOCKS_PER_DAY,
 						interest: amountConverter.default.userFacingToBlockchainValue(
-							(Number(amountNative ?? 0) * Number(interestRate ?? 0)) / 100
+							(Number(amountNative ?? 0) * Number(interestRate ?? 0)) / 100,
 						),
 						principle: {
 							amount:
@@ -55,7 +55,7 @@ class LoansContract extends Contract {
 		interestRate: number | string,
 		amountNative: number | string,
 		previewNFT: NFT,
-		comment?: string
+		comment?: string,
 	) {
 		const loanContractAddress = terraUtils.getContractAddress(CONTRACT_NAME.loan)
 
@@ -84,7 +84,7 @@ class LoansContract extends Contract {
 						terms: {
 							duration_in_blocks: +durationInDays * BLOCKS_PER_DAY,
 							interest: amountConverter.default.userFacingToBlockchainValue(
-								(Number(amountNative ?? 0) * Number(interestRate ?? 0)) / 100
+								(Number(amountNative ?? 0) * Number(interestRate ?? 0)) / 100,
 							),
 							principle: {
 								amount:
@@ -111,7 +111,7 @@ class LoansContract extends Contract {
 		durationInDays: number | string,
 		interestRate: number | string,
 		amountNative: number | string,
-		comment?: string
+		comment?: string,
 	) {
 		const loanContractAddress = terraUtils.getContractAddress(CONTRACT_NAME.loan)
 
@@ -124,7 +124,7 @@ class LoansContract extends Contract {
 					terms: {
 						duration_in_blocks: +durationInDays * BLOCKS_PER_DAY,
 						interest: amountConverter.default.userFacingToBlockchainValue(
-							(Number(amountNative ?? 0) * Number(interestRate ?? 0)) / 100
+							(Number(amountNative ?? 0) * Number(interestRate ?? 0)) / 100,
 						),
 						principle: {
 							amount:
@@ -197,7 +197,7 @@ class LoansContract extends Contract {
 		loanId: number,
 		borrower: string,
 		amountNative: number | string,
-		comment?: string
+		comment?: string,
 	) {
 		const loanContractAddress = terraUtils.getContractAddress(CONTRACT_NAME.loan)
 

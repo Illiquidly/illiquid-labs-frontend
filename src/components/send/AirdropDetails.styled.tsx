@@ -18,7 +18,7 @@ export const UploadCircle = ({
 	<div
 		className={cn(
 			'flex items-center justify-center w-11 h-11 rounded-full bg-white/10',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -32,7 +32,7 @@ export const UploadLabel = ({
 	<div
 		className={cn(
 			"flex font-['Inter'] not-italic font-normal text-base leading-6",
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -46,7 +46,7 @@ export const UploadMaxSize = ({
 	<div
 		className={cn(
 			"font-['Inter'] not-italic font-normal text-sm leading-5 text-gray600",
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -60,7 +60,7 @@ export const UploadContentArea = ({
 	<div
 		className={cn(
 			'flex flex-1 cursor-pointer flex-col justify-center items-center gap-4',
-			className
+			className,
 		)}
 		{...props}
 	/>

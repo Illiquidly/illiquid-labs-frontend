@@ -18,7 +18,7 @@ export const ModalCloseButton = ({
 		type='button'
 		className={cn(
 			'inline-flex items-center justify-center size-8 rounded-full bg-dark500 border-0 p-0 cursor-pointer text-inherit',
-			className
+			className,
 		)}
 		{...props}
 	>
@@ -32,10 +32,7 @@ export const ModalContainer = ({
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn(
-			'flex w-full min-h-full rounded-modal bg-black/70',
-			className
-		)}
+		className={cn('flex w-full min-h-full rounded-modal bg-black/70', className)}
 		{...props}
 	/>
 )
@@ -48,7 +45,7 @@ export const ModalContent = ({
 	<div
 		className={cn(
 			'flex flex-col rounded-modal border border-solid border-transparent relative overflow-hidden mt-20 bg-dark400',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -62,7 +59,7 @@ export const ModalHeader = ({
 	<div
 		className={cn(
 			'flex justify-between items-center text-base leading-5 h-[59px] border-b border-solid border-dark500 px-3 bg-dark200 font-semibold',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -74,10 +71,7 @@ export const ModalBody = ({
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn(
-			'flex-1 flex flex-col py-6 px-3 overflow-auto',
-			className
-		)}
+		className={cn('flex-1 flex flex-col py-6 px-3 overflow-auto', className)}
 		{...props}
 	/>
 )
@@ -118,10 +112,7 @@ export const ModalActions = ({
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn(
-			'flex justify-between gap-3 mt-6 h-10',
-			className
-		)}
+		className={cn('flex justify-between gap-3 mt-6 h-10', className)}
 		{...props}
 	/>
 )
@@ -132,10 +123,7 @@ export const Title = ({
 	...props
 }: HTMLAttributes<HTMLParagraphElement>) => (
 	<p
-		className={cn(
-			'font-semibold text-base leading-5 m-0 mb-1',
-			className
-		)}
+		className={cn('font-semibold text-base leading-5 m-0 mb-1', className)}
 		{...props}
 	/>
 )
@@ -148,7 +136,7 @@ export const Subtitle = ({
 	<p
 		className={cn(
 			"font-['Heebo'] not-italic font-normal text-sm leading-5 m-0 text-gray700",
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -170,7 +158,7 @@ export const OfferTitle = ({
 	<div
 		className={cn(
 			"font-['Inter'] not-italic font-semibold text-base leading-5 mb-1 text-gray1000",
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -184,7 +172,7 @@ export const OfferSubtitle = ({
 	<div
 		className={cn(
 			"font-['Heebo'] not-italic font-normal text-sm leading-5 text-gray700",
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -198,7 +186,7 @@ export const Grid = ({
 	<div
 		className={cn(
 			'grid p-2 mt-2 grid-cols-[repeat(auto-fit,minmax(65px,1fr))] auto-rows-max bg-dark100 rounded-lg gap-2',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -212,7 +200,7 @@ export const CoinCard = ({
 	<div
 		className={cn(
 			"flex flex-row items-center py-1 pr-1.5 pl-1 gap-2 w-full bg-dark500 rounded-md font-['Heebo'] not-italic font-medium text-sm",
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -226,21 +214,18 @@ export const PreviewImageContainer = ({
 	<div
 		className={cn(
 			'aspect-square overflow-hidden rounded flex items-center justify-center',
-			className
+			className,
 		)}
 		{...props}
 	/>
 )
 
 /** NFT image with hover scale. */
-export const Image = ({
-	className,
-	...props
-}: ComponentProps<typeof Img>) => (
+export const Image = ({ className, ...props }: ComponentProps<typeof Img>) => (
 	<Img
 		className={cn(
 			'max-w-full max-h-full overflow-hidden z-listing-img absolute transition-transform duration-200 hover:scale-[1.02]',
-			className
+			className,
 		)}
 		{...props}
 	/>

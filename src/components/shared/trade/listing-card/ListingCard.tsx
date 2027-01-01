@@ -93,9 +93,7 @@ function ListingCard({
 						{Boolean(nfts.length > 1) && (
 							<div className='ml-1 flex max-h-[18px]'>
 								<OverflowTip>
-									<Badge className='bg-primary200'>
-										{`${nfts.length} NFTs`}
-									</Badge>
+									<Badge className='bg-primary200'>{`${nfts.length} NFTs`}</Badge>
 								</OverflowTip>
 							</div>
 						)}
@@ -111,6 +109,5 @@ function ListingCard({
 		</Link>
 	)
 }
-
 
 export default ListingCard

@@ -2,8 +2,7 @@ import React from 'react'
 import { AlertCircleIcon } from 'assets/icons/16pt'
 import { cn } from 'utils/cn'
 
-export interface TextAreaInputProps
-	extends React.InputHTMLAttributes<HTMLTextAreaElement> {
+export interface TextAreaInputProps extends React.InputHTMLAttributes<HTMLTextAreaElement> {
 	error?: boolean
 }
 
@@ -19,7 +18,7 @@ const textAreaContainerClass = (error?: boolean, disabled?: boolean) =>
 			? 'focus:border-error100 focus-within:border-error100'
 			: 'focus:border-primary100 focus-within:border-primary100',
 		'active:outline-none active:m-0 active:shadow-[rgba(0,0,0,0.8)_0_1px]',
-		error ? 'active:border-error100' : 'active:border-primary100'
+		error ? 'active:border-error100' : 'active:border-primary100',
 	)
 
 export const TextArea = React.forwardRef<
@@ -43,7 +42,7 @@ export const TextArea = React.forwardRef<
 				ref={inputRef}
 				className={cn(
 					'resize-none flex-1 font-[Inter] not-italic font-medium text-sm bg-dark400 border-0 text-natural50 placeholder:text-gray600 placeholder:opacity-100 disabled:cursor-not-allowed focus:outline-none',
-					className
+					className,
 				)}
 			>
 				{children}

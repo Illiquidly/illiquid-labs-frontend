@@ -13,8 +13,8 @@ export default function useSelectedNFTs(defaultSelectedNFTs) {
 		setSelectedNFTs(prevState =>
 			prevState.filter(
 				({ collectionAddress, tokenId }) =>
-					!(collectionAddress === nft.collectionAddress && tokenId === nft.tokenId)
-			)
+					!(collectionAddress === nft.collectionAddress && tokenId === nft.tokenId),
+			),
 		)
 	}
 

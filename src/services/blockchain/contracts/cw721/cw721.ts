@@ -9,7 +9,7 @@ import { Contract } from '../shared'
 class Cw721Contract extends Contract {
 	static async transferTokens(
 		nfts: (NFT & { recipient: string })[],
-		memo?: string
+		memo?: string,
 	): Promise<TxReceipt> {
 		const txs: TransactionDetails[] = nfts
 			.map(nft => ({
@@ -28,14 +28,14 @@ class Cw721Contract extends Contract {
 	static async transferToken(
 		nft: NFT,
 		recipient: string,
-		memo?: string
+		memo?: string,
 	): Promise<TxReceipt> {
 		return this.transferTokens([{ ...nft, recipient }], memo)
 	}
 
 	static async getOwnerOfToken(
 		nftContractAddress: string,
-		tokenId: string
+		tokenId: string,
 	): Promise<string> {
 		const response = await terraUtils.sendQuery(nftContractAddress, {
 			owner_of: {

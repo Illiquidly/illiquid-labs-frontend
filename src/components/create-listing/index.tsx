@@ -17,7 +17,7 @@ export const Container = ({
 	<div
 		className={cn(
 			'flex flex-col flex-1 w-full max-w-[976px] mx-auto py-3 sm:py-8',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -62,10 +62,7 @@ export const HeaderTitle = ({
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn(
-			'text-2xl sm:text-[34px] font-bold text-gray1000',
-			className
-		)}
+		className={cn('text-2xl sm:text-[34px] font-bold text-gray1000', className)}
 		{...props}
 	/>
 )
@@ -89,7 +86,7 @@ export const StepsWrapper = ({
 	<div
 		className={cn(
 			'hidden md:flex mr-8 max-w-[244px] items-start flex-1',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -100,10 +97,7 @@ export const MobileStepsWrapper = ({
 	className,
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
-	<div
-		className={cn('block md:hidden mb-3 sm:mb-8', className)}
-		{...props}
-	/>
+	<div className={cn('block md:hidden mb-3 sm:mb-8', className)} {...props} />
 )
 
 /** Header row for create-listing pages. */
@@ -111,13 +105,7 @@ export const HeaderContainer = ({
 	className,
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
-	<div
-		className={cn(
-			'flex mb-4 md:mb-6 h-12 px-0',
-			className
-		)}
-		{...props}
-	/>
+	<div className={cn('flex mb-4 md:mb-6 h-12 px-0', className)} {...props} />
 )
 
 /** Title cluster in the create-listing header. */
@@ -137,10 +125,7 @@ export const BodyContainer = ({
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn(
-			'flex flex-col md:flex-row px-0 pb-12',
-			className
-		)}
+		className={cn('flex flex-col md:flex-row px-0 pb-12', className)}
 		{...props}
 	/>
 )
@@ -162,7 +147,7 @@ export const SelectNFTsContentCard = ({
 		className={cn(
 			CARD_BASE,
 			'rounded-modal items-center px-7 py-8 sm:px-14.5 sm:py-13 md:px-7 md:py-8 lg:px-21 lg:py-13',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -176,7 +161,7 @@ export const SelectNFTsContentCardTitle = ({
 	<div
 		className={cn(
 			'm-0 text-xl font-semibold leading-8 text-center text-natural50 pb-1 sm:pb-0.5',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -190,7 +175,7 @@ export const ContentCardTitleChip = ({
 	<span
 		className={cn(
 			'ml-1 px-3 py-0.5 bg-[rgba(45,115,255,0.4)] text-natural50 rounded-full text-base leading-6 hidden sm:inline-block',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -204,7 +189,7 @@ export const SelectNFTsContentCardSubtitle = ({
 	<div
 		className={cn(
 			'text-sm font-normal leading-5 text-center text-gray700',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -224,11 +209,7 @@ export const ListOfSelectedNFTsCard = ({
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn(
-			CARD_BASE,
-			'px-3 py-4 sm:px-4 sm:py-6 md:p-6',
-			className
-		)}
+		className={cn(CARD_BASE, 'px-3 py-4 sm:px-4 sm:py-6 md:p-6', className)}
 		{...props}
 	/>
 )
@@ -241,7 +222,7 @@ export const SelectNFTsCardsContainer = ({
 	<div
 		className={cn(
 			'flex sm:grid gap-2 pt-6 overflow-x-auto flex-nowrap sm:grid-cols-3',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -264,7 +245,7 @@ export const ContentCard = ({
 		className={cn(
 			CARD_BASE,
 			'rounded-modal p-4 md:p-6 lg:min-h-[393px]',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -300,7 +281,7 @@ export const ContentCardSubtitle = ({
 	<p
 		className={cn(
 			'pt-0.5 pb-4 text-sm font-normal leading-5 text-gray700',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -328,10 +309,7 @@ export const StackedRadioWrapper = ({
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn(
-			'flex gap-2 flex-col sm:flex-row w-full sm:w-auto',
-			className
-		)}
+		className={cn('flex gap-2 flex-col sm:flex-row w-full sm:w-auto', className)}
 		{...props}
 	/>
 )
@@ -344,7 +322,7 @@ export const Label = ({
 	<label
 		className={cn(
 			'text-gray1000 font-semibold text-base leading-5 block pb-1.5',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -358,7 +336,7 @@ export const ChipsWrapper = ({
 	<div
 		className={cn(
 			'flex mt-2 md:mt-1 gap-1 md:gap-0.5 flex-nowrap md:flex-wrap overflow-x-auto md:overflow-x-visible [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:w-0 [&::-webkit-scrollbar]:h-0',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -372,7 +350,7 @@ export const EditButton = ({
 	<button
 		className={cn(
 			"font-['Heebo'] font-medium text-sm leading-5 underline text-primary400 pl-3",
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -385,8 +363,8 @@ export const StepTitle = ({
 }: HTMLAttributes<HTMLHeadingElement>) => (
 	<h3
 		className={cn(
-			"font-semibold text-base leading-6 m-0 pb-3 text-gray1000 [&_span]:ml-1 [&_span]:px-3 [&_span]:py-0.5 [&_span]:bg-[rgba(45,115,255,0.4)] [&_span]:text-natural50 [&_span]:rounded-full",
-			className
+			'font-semibold text-base leading-6 m-0 pb-3 text-gray1000 [&_span]:ml-1 [&_span]:px-3 [&_span]:py-0.5 [&_span]:bg-[rgba(45,115,255,0.4)] [&_span]:text-natural50 [&_span]:rounded-full',
+			className,
 		)}
 		{...props}
 	/>
@@ -411,7 +389,7 @@ export const ConfirmNFTCardsContainer = ({
 	<div
 		className={cn(
 			'flex sm:grid sm:grid-cols-3 overflow-x-auto flex-nowrap gap-2 pb-6 sm:pb-12',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -425,7 +403,7 @@ export const SuccessTitle = ({
 	<h3
 		className={cn(
 			'font-semibold text-xl leading-8 text-center text-gray1000 pb-2',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -437,10 +415,7 @@ export const SuccessMessage = ({
 	...props
 }: HTMLAttributes<HTMLParagraphElement>) => (
 	<p
-		className={cn(
-			'text-sm leading-5 text-center text-gray700 pb-4',
-			className
-		)}
+		className={cn('text-sm leading-5 text-center text-gray700 pb-4', className)}
 		{...props}
 	/>
 )
@@ -453,7 +428,7 @@ export const SuccessLabel = ({
 	<p
 		className={cn(
 			'text-gray800 pb-3 m-0 text-base leading-6 font-semibold',
-			className
+			className,
 		)}
 		{...props}
 	/>

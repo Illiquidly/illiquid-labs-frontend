@@ -18,8 +18,10 @@ export type ButtonTypeVariants =
 
 export type ButtonSizeVariants = 'small' | 'medium' | 'large' | 'extraLarge'
 
-export interface ButtonProps
-	extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
+export interface ButtonProps extends Omit<
+	React.ButtonHTMLAttributes<HTMLButtonElement>,
+	'children'
+> {
 	fullWidth?: boolean
 	disabled?: boolean
 	forwardedRef?: React.LegacyRef<HTMLButtonElement | HTMLAnchorElement>
@@ -82,7 +84,7 @@ const Button = (props: ButtonProps) => {
 				BUTTON_SIZE_CLASS[size],
 				BUTTON_VARIANT_CLASS[variant],
 				fullWidth && 'flex-1',
-				className
+				className,
 			)}
 			style={style}
 		>

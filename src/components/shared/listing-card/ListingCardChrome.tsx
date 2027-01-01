@@ -31,7 +31,7 @@ export function ListingCardContainer({
 				hasShadow &&
 					!unavailable &&
 					'shadow-[0px_1px_3px_rgba(16,24,40,0.1),0px_1px_2px_rgba(16,24,40,0.06)]',
-				hasNoBottomRadius && 'rounded-b-none border-b-0'
+				hasNoBottomRadius && 'rounded-b-none border-b-0',
 			)}
 		>
 			{children}
@@ -120,7 +120,7 @@ export const ListingCardTitle = React.forwardRef<
 			ref={ref}
 			className={cn(
 				'text-[21px] font-bold not-italic leading-[30px] tracking-[-0.02em] text-natural50',
-				className
+				className,
 			)}
 			{...props}
 		>
@@ -143,7 +143,7 @@ export const ListingCardSubtitle = React.forwardRef<
 			ref={ref}
 			className={cn(
 				'text-sm font-medium not-italic leading-[30px] tracking-[-0.02em] text-natural300',
-				className
+				className,
 			)}
 			{...props}
 		>
@@ -216,7 +216,7 @@ export function ListingAttributeName({
 			className={cn(
 				'm-0 mb-1 flex text-left font-semibold not-italic leading-[17px] tracking-[-0.02em] text-gray600',
 				isSmall ? 'text-xs' : 'text-sm',
-				alignEnd && 'self-end'
+				alignEnd && 'self-end',
 			)}
 		>
 			{children}
@@ -238,7 +238,7 @@ export function ListingAttributeValue({
 		<p
 			className={cn(
 				'm-0 flex items-center overflow-hidden text-left font-semibold leading-[19px] text-gray1000',
-				isSmall ? 'text-sm' : 'text-base'
+				isSmall ? 'text-sm' : 'text-base',
 			)}
 		>
 			{children}
@@ -252,7 +252,10 @@ interface ListingCardNameRowProps {
 }
 
 /** Title row for a listing card, with optional trailing status icons. */
-export function ListingCardNameRow({ name, trailing }: ListingCardNameRowProps) {
+export function ListingCardNameRow({
+	name,
+	trailing,
+}: ListingCardNameRowProps) {
 	return (
 		<div className='flex'>
 			<div className='flex flex-1'>

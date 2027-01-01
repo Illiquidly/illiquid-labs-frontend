@@ -29,7 +29,7 @@ export const PreviewImageContainer = ({
 	<div
 		className={cn(
 			'aspect-square h-[90px] overflow-hidden rounded-lg flex items-center justify-center bg-neutral900',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -43,7 +43,7 @@ export const NFTDetailsLabel = ({
 	<div
 		className={cn(
 			"font-['Inter'] not-italic font-semibold text-sm leading-[17px]",
-			className
+			className,
 		)}
 		{...props}
 	/>

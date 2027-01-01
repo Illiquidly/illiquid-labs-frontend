@@ -94,7 +94,7 @@ export class TradesService {
 		network: string,
 		filters?: TradeFilters,
 		pagination?: APIPagination,
-		sort: 'ASC' | 'DESC' = 'DESC'
+		sort: 'ASC' | 'DESC' = 'DESC',
 	): Promise<TradesResponse> {
 		const queryBuilder = CrudQueryBuilder.create()
 		queryBuilder.setJoin({ field: 'counterTrades.tradeInfo' })
@@ -121,7 +121,7 @@ export class TradesService {
 									},
 								],
 							},
-					  ]
+						]
 					: []),
 				{
 					network,
@@ -140,7 +140,7 @@ export class TradesService {
 									],
 								},
 							},
-					  ]
+						]
 					: []),
 				...(filters?.tradeIds?.length
 					? [
@@ -149,7 +149,7 @@ export class TradesService {
 									$in: filters?.tradeIds,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.states?.length
@@ -159,7 +159,7 @@ export class TradesService {
 									$in: filters?.states,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.collections?.length
@@ -169,7 +169,7 @@ export class TradesService {
 									$in: filters?.collections,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.lookingFor?.length
@@ -179,7 +179,7 @@ export class TradesService {
 									$in: filters?.lookingFor,
 								},
 							},
-					  ]
+						]
 					: []),
 				...(filters?.counteredBy?.length
 					? [
@@ -188,7 +188,7 @@ export class TradesService {
 									$in: filters?.counteredBy,
 								},
 							},
-					  ]
+						]
 					: []),
 				...(filters?.whitelistedUsers?.length
 					? [
@@ -197,7 +197,7 @@ export class TradesService {
 									$in: filters?.whitelistedUsers,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.owners?.length
@@ -207,7 +207,7 @@ export class TradesService {
 									$in: filters?.owners,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.hasLiquidAsset
@@ -226,7 +226,7 @@ export class TradesService {
 									},
 								],
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.search?.length
@@ -236,7 +236,7 @@ export class TradesService {
 									$cont: filters?.search,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.excludeMyTrades
@@ -246,7 +246,7 @@ export class TradesService {
 									$notin: [filters.myAddress],
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.excludeTrades
@@ -256,7 +256,7 @@ export class TradesService {
 									$notin: filters?.excludeTrades,
 								},
 							},
-					  ]
+						]
 					: []),
 				...(filters?.favoritesOf
 					? [
@@ -265,7 +265,7 @@ export class TradesService {
 									$eq: filters?.favoritesOf,
 								},
 							},
-					  ]
+						]
 					: []),
 			],
 		})
@@ -292,10 +292,10 @@ export class TradesService {
 
 	public static async getTrade(
 		network: string,
-		tradeId: string
+		tradeId: string,
 	): Promise<Trade> {
 		const response = await axios.patch(
-			`trades?network=${network}&tradeId=${tradeId}`
+			`trades?network=${network}&tradeId=${tradeId}`,
 		)
 
 		return keysToCamel(response.data)

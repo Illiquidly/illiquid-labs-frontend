@@ -54,8 +54,8 @@ function GridController({
 
 					const liked = Boolean(
 						(favoriteLoans ?? []).find(favoriteLoan =>
-							favoriteLoan.loans.some(loan => loan.id === id)
-						)
+							favoriteLoan.loans.some(loan => loan.id === id),
+						),
 					)
 
 					const toggleLike = () => {
@@ -79,43 +79,44 @@ function GridController({
 								name={loanPreview?.cw721Coin?.name ?? ''}
 								liked={liked}
 								apr={Number(
-									activeOffer?.offerInfo?.terms?.interestRate ?? terms?.interestRate ?? 0
+									activeOffer?.offerInfo?.terms?.interestRate ??
+										terms?.interestRate ??
+										0,
 								)}
 								borrowAmount={Number(
 									activeOffer?.offerInfo?.terms?.principle?.amount ??
 										terms?.principle.amount ??
-										0
+										0,
 								)}
 								defaultPercentage={
 									startBlock
 										? calculateRangePercentage(
 												Number(latestBlockHeight) ?? 0,
 												startBlock ?? 0,
-												defaultBlock ?? 0
-										  )
+												defaultBlock ?? 0,
+											)
 										: 0
 								}
 								defaultThreshold={90}
 								timeFrame={Math.floor(
 									Number(
 										(activeOffer?.offerInfo?.terms?.durationInBlocks ??
-											terms?.durationInBlocks) / BLOCKS_PER_DAY
-									)
+											terms?.durationInBlocks) / BLOCKS_PER_DAY,
+									),
 								)}
 								verified={verifiedCollections.some(
 									({ collectionAddress }) =>
-										loanPreview?.cw721Coin?.collectionAddress === collectionAddress
+										loanPreview?.cw721Coin?.collectionAddress === collectionAddress,
 								)}
 								collectionName={loanPreview?.cw721Coin?.collectionName || ''}
 								isSmall={gridType === GRID_TYPE.BIG}
 							/>
 						</div>
 					)
-				}
+				},
 			)}
 		</ListingGrid>
 	)
 }
-
 
 export default GridController

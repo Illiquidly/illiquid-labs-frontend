@@ -44,7 +44,7 @@ export class LoanNotificationsService {
 		network: string,
 		filters: LoanNotificationsFilters,
 		pagination?: APIPagination,
-		sort: 'ASC' | 'DESC' = 'DESC'
+		sort: 'ASC' | 'DESC' = 'DESC',
 	): Promise<LoanNotificationsResponse> {
 		const queryBuilder = CrudQueryBuilder.create()
 

@@ -94,9 +94,7 @@ function ListingCard({
 							{Boolean(nfts.length > 1) && (
 								<div className='ml-1 flex max-h-[18px]'>
 									<OverflowTip>
-										<Badge className='bg-primary200'>
-											{`${nfts.length} NFTs`}
-										</Badge>
+										<Badge className='bg-primary200'>{`${nfts.length} NFTs`}</Badge>
 									</OverflowTip>
 								</div>
 							)}
@@ -108,7 +106,7 @@ function ListingCard({
 							<div className='flex w-full justify-between'>
 								<div className='flex flex-col'>
 									<ListingAttributeName isSmall={isSmall}>
-										{"Borrow"}
+										{'Borrow'}
 									</ListingAttributeName>
 									<ListingAttributeValue isSmall={isSmall}>
 										<OverflowTip>
@@ -120,9 +118,7 @@ function ListingCard({
 									</ListingAttributeValue>
 								</div>
 								<div className='flex flex-col'>
-									<ListingAttributeName isSmall={isSmall}>
-										{"Earn"}
-									</ListingAttributeName>
+									<ListingAttributeName isSmall={isSmall}>{'Earn'}</ListingAttributeName>
 									<ListingAttributeValue isSmall={isSmall}>
 										<OverflowTip>
 											<div>{`${apr}%`}</div>
@@ -131,11 +127,13 @@ function ListingCard({
 								</div>
 								<div className='flex flex-col'>
 									<ListingAttributeName isSmall={isSmall}>
-										{"Timeframe"}
+										{'Timeframe'}
 									</ListingAttributeName>
 									<ListingAttributeValue isSmall={isSmall}>
 										<OverflowTip>
-											<div>{(Number(timeFrame) === 1 ? `${timeFrame} day` : `${timeFrame} days`)}</div>
+											<div>
+												{Number(timeFrame) === 1 ? `${timeFrame} day` : `${timeFrame} days`}
+											</div>
 										</OverflowTip>
 									</ListingAttributeValue>
 								</div>
@@ -147,6 +145,5 @@ function ListingCard({
 		</div>
 	)
 }
-
 
 export default ListingCard

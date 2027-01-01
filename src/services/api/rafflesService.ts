@@ -80,7 +80,7 @@ export class RafflesService {
 		network: string,
 		filters?: RaffleFilters,
 		pagination?: APIPagination,
-		sort: 'ASC' | 'DESC' = 'ASC'
+		sort: 'ASC' | 'DESC' = 'ASC',
 	): Promise<RafflesResponse> {
 		const queryBuilder = CrudQueryBuilder.create()
 
@@ -96,7 +96,7 @@ export class RafflesService {
 									$in: filters?.raffleIds,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.states?.length
@@ -106,7 +106,7 @@ export class RafflesService {
 									$in: filters?.states,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.collections?.length
@@ -116,7 +116,7 @@ export class RafflesService {
 									$in: filters?.collections,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.hasParticipants
@@ -126,7 +126,7 @@ export class RafflesService {
 									$ne: 0,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.participatedBy?.length
@@ -136,7 +136,7 @@ export class RafflesService {
 									$in: filters?.participatedBy,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.owners?.length
@@ -146,7 +146,7 @@ export class RafflesService {
 									$in: filters?.owners,
 								},
 							},
-					  ]
+						]
 					: []),
 
 				...(filters?.excludeRaffles
@@ -156,7 +156,7 @@ export class RafflesService {
 									$notin: filters?.excludeRaffles,
 								},
 							},
-					  ]
+						]
 					: []),
 				...(filters?.favoritesOf
 					? [
@@ -165,7 +165,7 @@ export class RafflesService {
 									$eq: filters?.favoritesOf,
 								},
 							},
-					  ]
+						]
 					: []),
 				...(filters?.search?.length
 					? [
@@ -174,7 +174,7 @@ export class RafflesService {
 									$cont: filters?.search,
 								},
 							},
-					  ]
+						]
 					: []),
 				...(filters?.excludeRaffles
 					? [
@@ -183,7 +183,7 @@ export class RafflesService {
 									$notin: [filters.myAddress],
 								},
 							},
-					  ]
+						]
 					: []),
 				...(filters?.wonByMe
 					? [
@@ -192,7 +192,7 @@ export class RafflesService {
 									$eq: filters?.myAddress,
 								},
 							},
-					  ]
+						]
 					: []),
 			],
 		})
@@ -219,10 +219,10 @@ export class RafflesService {
 
 	public static async getRaffle(
 		network: string,
-		raffleId: string
+		raffleId: string,
 	): Promise<Raffle> {
 		const response = await axios.patch(
-			`raffles?network=${network}&raffleId=${raffleId}`
+			`raffles?network=${network}&raffleId=${raffleId}`,
 		)
 
 		return keysToCamel(response.data)

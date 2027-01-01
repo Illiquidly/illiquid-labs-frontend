@@ -19,7 +19,7 @@ export default function useFavoriteTradeMutations() {
 			(old: FavoriteTradeResponse[] | undefined) => [
 				...(old ?? []).filter(favorite => favorite.id !== data.id),
 				data,
-			]
+			],
 		)
 
 	const { mutate: addFavoriteTrade } = useMutation({

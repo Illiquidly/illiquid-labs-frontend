@@ -2,10 +2,7 @@ import { CrudQueryBuilder } from 'utils/api/crudQuery'
 import { NetworkName } from 'types'
 
 /** Builds the shared nestjsx search query used by favorite listing endpoints. */
-export const buildFavoritesQuery = (
-	network: NetworkName,
-	users?: string[]
-) => {
+export const buildFavoritesQuery = (network: NetworkName, users?: string[]) => {
 	const queryBuilder = CrudQueryBuilder.create()
 
 	queryBuilder.search({
@@ -20,7 +17,7 @@ export const buildFavoritesQuery = (
 								$in: users,
 							},
 						},
-				  ]
+					]
 				: []),
 		],
 	})

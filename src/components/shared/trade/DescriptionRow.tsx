@@ -21,7 +21,7 @@ function DescriptionRow({ name, isPrivate, collectionName, verified }) {
 				</div>
 				<div className='flex items-center gap-1'>
 					{isPrivate && (
-						<Tooltip overlay={<div>{"Private trade"}</div>}>
+						<Tooltip overlay={<div>{'Private trade'}</div>}>
 							<StatusIconContainer>
 								<TradeIcon />
 							</StatusIconContainer>

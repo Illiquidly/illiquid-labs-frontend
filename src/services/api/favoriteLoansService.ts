@@ -28,7 +28,7 @@ export class FavoriteLoansService {
 		loanId,
 	}: FavoriteLoanRequest): Promise<FavoriteLoanResponse> {
 		const response = await axios.patch(
-			`/loan-favorites/add?network=${network}&user=${user}&loanId=${loanId}&borrower=${borrower}`
+			`/loan-favorites/add?network=${network}&user=${user}&loanId=${loanId}&borrower=${borrower}`,
 		)
 
 		return response.data
@@ -41,7 +41,7 @@ export class FavoriteLoansService {
 		loanId,
 	}: FavoriteLoanRequest): Promise<FavoriteLoanResponse> {
 		const response = await axios.patch(
-			`/loan-favorites/remove?network=${network}&user=${user}&loanId=${loanId}&borrower=${borrower}`
+			`/loan-favorites/remove?network=${network}&user=${user}&loanId=${loanId}&borrower=${borrower}`,
 		)
 
 		return response.data
@@ -49,10 +49,10 @@ export class FavoriteLoansService {
 
 	static async getFavoriteLoans(
 		{ network }: { network: NetworkName },
-		filters?: { users?: string[] }
+		filters?: { users?: string[] },
 	): Promise<FavoriteLoanResponse[]> {
 		const response = await axios.get(
-			`/loan-favorites/?${buildFavoritesQuery(network, filters?.users)}`
+			`/loan-favorites/?${buildFavoritesQuery(network, filters?.users)}`,
 		)
 
 		return response.data

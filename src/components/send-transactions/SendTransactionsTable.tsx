@@ -57,9 +57,15 @@ export enum SEND_TYPE_TABS {
 function SendTransactionsTable({ previewItemsLimit = 4 }) {
 	const networkName = getNetworkName()
 	const [sendType, setSendType] = React.useState<SEND_TYPE_TABS>(
-		SEND_TYPE_TABS.ALL
+		SEND_TYPE_TABS.ALL,
 	)
-	const columns: Array<string> = ["Recipient","NFTs","Transaction id","Sent",""]
+	const columns: Array<string> = [
+		'Recipient',
+		'NFTs',
+		'Transaction id',
+		'Sent',
+		'',
+	]
 
 	const [page, setPage] = React.useState(1)
 	const [infiniteData, setInfiniteData] = React.useState<SendTransaction[]>([])
@@ -69,8 +75,8 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 		await asyncAction<ViewNFTsModalResult>(
 			NiceModal.show(ViewNFTsModal, {
 				nfts,
-				title: "All NFTs",
-			} as ViewNFTsModalProps)
+				title: 'All NFTs',
+			} as ViewNFTsModalProps),
 		)
 	}
 
@@ -95,7 +101,7 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 				{
 					limit: 5,
 					page,
-				}
+				},
 			),
 		enabled: !!myAddress,
 		retry: true,
@@ -107,11 +113,11 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 				...asset,
 				...omit(transaction, 'sentAssets'),
 				id: `${transaction.id}_${asset.cw721Token?.collectionAddress}_${asset.cw721Token?.tokenId}`,
-			}))
+			})),
 		)
 
 		return Object.values(
-			groupBy(parsed, tx => `${tx.recipient}_${tx.txHash}`)
+			groupBy(parsed, tx => `${tx.recipient}_${tx.txHash}`),
 		).map(assets => ({
 			...omit(assets[0], 'cw721Token'),
 			sentAssets: assets,
@@ -121,13 +127,13 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 	React.useEffect(
 		() =>
 			transactions && setInfiniteData(prev => [...prev, ...transactions.data]),
-		[transactions]
+		[transactions],
 	)
 
 	const uniqueTransfers = getUniqueTransferred(infiniteData)
 
 	const nameServiceResolutions = useNameService(
-		uniqueTransfers.map(ut => ut.recipient)
+		uniqueTransfers.map(ut => ut.recipient),
 	)
 
 	return (
@@ -138,14 +144,10 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 					value={sendType}
 					name='listings'
 				>
-					<Tab value={SEND_TYPE_TABS.ALL}>{"All"}</Tab>
+					<Tab value={SEND_TYPE_TABS.ALL}>{'All'}</Tab>
 
-					<Tab value={SEND_TYPE_TABS.MULTISENDER}>
-						{"Multisender"}
-					</Tab>
-					<Tab value={SEND_TYPE_TABS.AIRDROPPER}>
-						{"Airdropper"}
-					</Tab>
+					<Tab value={SEND_TYPE_TABS.MULTISENDER}>{'Multisender'}</Tab>
+					<Tab value={SEND_TYPE_TABS.AIRDROPPER}>{'Airdropper'}</Tab>
 				</Tabs>
 			</TabsSection>
 			{infiniteData.length ? (
@@ -162,7 +164,7 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 							const { id } = transaction
 
 							const nfts = (transaction?.sentAssets ?? []).map(
-								asset => asset.cw721Token
+								asset => asset.cw721Token,
 							)
 
 							const profileImage = nameServiceResolutions[index]?.extension?.image
@@ -237,7 +239,7 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 												}
 												variant='secondary'
 											>
-												{"View Transaction"}
+												{'View Transaction'}
 											</Button>
 										</div>
 									</TableBodyRowCell>
@@ -250,7 +252,7 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 				<div className='flex w-full h-[287px] items-center justify-center flex-col bg-dark400 rounded-panel'>
 					<EmptyBox />
 					<div className="font-['Inter'] font-medium text-2xl leading-8">
-						{"No previous transactions."}
+						{'No previous transactions.'}
 					</div>
 				</div>
 			)}
@@ -262,13 +264,12 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 						variant='dark'
 						onClick={() => setPage(prev => prev + 1)}
 					>
-						{"Show more"}
+						{'Show more'}
 					</Button>
 				)}
 			</div>
 		</div>
 	)
 }
-
 
 export default SendTransactionsTable

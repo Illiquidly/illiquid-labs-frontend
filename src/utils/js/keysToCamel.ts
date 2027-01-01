@@ -1,6 +1,6 @@
 const toCamel = (value: string) =>
 	value.replace(/([-_][a-z])/gi, match =>
-		match.toUpperCase().replace('-', '').replace('_', '')
+		match.toUpperCase().replace('-', '').replace('_', ''),
 	)
 
 const isObject = (value: unknown): value is Record<string, unknown> =>

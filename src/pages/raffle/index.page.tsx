@@ -45,12 +45,17 @@ import { combineDateAndTime, diffSeconds } from 'utils/js/date'
 
 export default function Raffle() {
 	const networkName = getNetworkName()
-	useHeaderActions(<ExitHeaderButton href={ROUTES.RAFFLE_LISTINGS} label='Exit Create Listing' />)
+	useHeaderActions(
+		<ExitHeaderButton
+			href={ROUTES.RAFFLE_LISTINGS}
+			label='Exit Create Listing'
+		/>,
+	)
 	const [
 		selectNFTsLabel,
 		raffleDetailsLabel,
 		confirmRaffleLabel,
-	]: Array<string> = ["Select NFTs","Raffle Details","Confirm Raffle"]
+	]: Array<string> = ['Select NFTs', 'Raffle Details', 'Confirm Raffle']
 	const [step, { setStep, goToNextStep, goToPrevStep, canGoToNextStep }] =
 		useStep(3)
 	const [steps] = useState([
@@ -79,7 +84,9 @@ export default function Raffle() {
 
 	const formMethods = useForm<RaffleFormStepsProps>({
 		mode: 'onChange',
-		resolver: yupResolver(getStepSchema(step)) as unknown as Resolver<RaffleFormStepsProps>,
+		resolver: yupResolver(
+			getStepSchema(step),
+		) as unknown as Resolver<RaffleFormStepsProps>,
 		defaultValues: {
 			selectedNFTs: [],
 			isSuccessScreen: false,
@@ -111,12 +118,12 @@ export default function Raffle() {
 					rafflePreview: selectedNFTs.findIndex(
 						nft =>
 							`${coverNFT.collectionAddress}_${coverNFT.tokenId}` ===
-							`${nft.collectionAddress}_${nft.tokenId}`
+							`${nft.collectionAddress}_${nft.tokenId}`,
 					),
 					maxParticipantNumber: +ticketSupply,
 					raffleDuration: Math.floor(duration),
 					comment,
-				}
+				},
 			),
 			closeOnFinish: true,
 		})
@@ -130,7 +137,7 @@ export default function Raffle() {
 					: ''
 			formMethods.setValue(
 				'raffleDetailsUrl',
-				`${origin}${ROUTES.RAFFLE_LISTING_DETAILS}?raffleId=${raffleId}`
+				`${origin}${ROUTES.RAFFLE_LISTING_DETAILS}?raffleId=${raffleId}`,
 			)
 			formMethods.setValue('terraFinderUrl', txTerraFinderUrl)
 			formMethods.setValue('isSuccessScreen', true)
@@ -141,7 +148,7 @@ export default function Raffle() {
 	}
 
 	return (
-		<Page title={"Illiquid Labs | NFT Infrastructure"}>
+		<Page title={'Illiquid Labs | NFT Infrastructure'}>
 			<LayoutContainer>
 				<TradeBackgroundLogoContainer>
 					<TradeBackgroundLogo />
@@ -152,7 +159,7 @@ export default function Raffle() {
 				<Container>
 					<HeaderContainer>
 						<HeaderTitleContainer>
-							<HeaderTitle>{"Raffle NFTs"}</HeaderTitle>
+							<HeaderTitle>{'Raffle NFTs'}</HeaderTitle>
 						</HeaderTitleContainer>
 						{/* Only Mobile And Tablet */}
 						<HeaderSubtitleContainer>

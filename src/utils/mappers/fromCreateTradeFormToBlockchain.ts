@@ -19,18 +19,18 @@ export function fromCreateTradeFormToBlockchain({
 			? [
 					{
 						amount: amountConverter.default.userFacingToBlockchainValue(
-							Number(tokenAmount)
+							Number(tokenAmount),
 						),
 						denom: terraUtils.getDenomForCurrency(tokenName),
 					},
-			  ]
+				]
 			: []
 
 	const nftsWanted =
 		lookingForType === LOOKING_FOR_TYPE.SPECIFIC
 			? (collections ?? []).map(
-					({ value: collectionAddress }) => collectionAddress
-			  )
+					({ value: collectionAddress }) => collectionAddress,
+				)
 			: []
 
 	const whitelistedUsers =

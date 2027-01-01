@@ -22,7 +22,7 @@ export type TradeListingsQueryFilters = {
 
 /** Fetches and accumulates trade listing pages for the current filters. */
 export default function useTradeListingsQuery(
-	filters: TradeListingsQueryFilters
+	filters: TradeListingsQueryFilters,
 ) {
 	const networkName = getNetworkName()
 	const myAddress = useAddress()
@@ -72,7 +72,7 @@ export default function useTradeListingsQuery(
 				{
 					page,
 					limit: LISTINGS_PAGE_SIZE,
-				}
+				},
 			),
 	})
 

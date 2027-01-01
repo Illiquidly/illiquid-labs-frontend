@@ -20,7 +20,7 @@ export type LoanListingsQueryFilters = {
 
 /** Fetches and accumulates loan listing pages for the current filters. */
 export default function useLoanListingsQuery(
-	filters: LoanListingsQueryFilters
+	filters: LoanListingsQueryFilters,
 ) {
 	const networkName = getNetworkName()
 	const myAddress = useAddress()
@@ -67,7 +67,7 @@ export default function useLoanListingsQuery(
 				{
 					page,
 					limit: LISTINGS_PAGE_SIZE,
-				}
+				},
 			),
 	})
 

@@ -22,7 +22,7 @@ export const Title = ({
 	<p
 		className={cn(
 			"font-['Inter'] not-italic font-semibold text-base leading-5 m-0 mb-1 text-gray1000",
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -36,7 +36,7 @@ export const Subtitle = ({
 	<p
 		className={cn(
 			"font-['Heebo'] not-italic font-normal text-sm leading-5 m-0 text-gray700",
-			className
+			className,
 		)}
 		{...props}
 	/>

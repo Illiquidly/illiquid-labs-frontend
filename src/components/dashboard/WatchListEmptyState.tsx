@@ -11,7 +11,10 @@ interface WatchListEmptyStateProps {
 }
 
 /** Shared empty watch-list card used by trade, loan, and raffle dashboard tabs. */
-function WatchListEmptyState({ listingsHref, asset }: WatchListEmptyStateProps) {
+function WatchListEmptyState({
+	listingsHref,
+	asset,
+}: WatchListEmptyStateProps) {
 	const wallet = useWallet()
 
 	const connectWallet = () => {
@@ -28,16 +31,16 @@ function WatchListEmptyState({ listingsHref, asset }: WatchListEmptyStateProps) 
 						{"You aren't watching any listings yet."}
 					</div>
 					<div className="font-['Inter'] text-sm font-normal leading-5 text-gray700 sm:text-xl sm:font-medium sm:leading-8 sm:text-gray1000">
-						{"Go explore some offers from the community to find your next gem."}
+						{'Go explore some offers from the community to find your next gem.'}
 					</div>
 					<div className='mt-2 flex'>
 						{isWalletDisconnected ? (
 							<Button onClick={connectWallet} variant='gradient' size='large'>
-								{"Connect Wallet"}
+								{'Connect Wallet'}
 							</Button>
 						) : (
 							<LinkButton variant='gradient' size='large' href={listingsHref}>
-								{"Explore Listings"}
+								{'Explore Listings'}
 							</LinkButton>
 						)}
 					</div>

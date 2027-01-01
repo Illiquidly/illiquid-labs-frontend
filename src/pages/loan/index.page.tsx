@@ -43,9 +43,11 @@ import { ExitHeaderButton } from 'components/shared/header-actions/ExitHeaderBut
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 
 export default function Loan() {
-	useHeaderActions(<ExitHeaderButton href={ROUTES.LOAN_LISTINGS} label='Exit Create Listing' />)
+	useHeaderActions(
+		<ExitHeaderButton href={ROUTES.LOAN_LISTINGS} label='Exit Create Listing' />,
+	)
 	const [selectNFTsLabel, loanDetailsLabel, confirmListingLabel]: Array<string> =
-		["Select NFTs","Loan Details","Confirm Listing"]
+		['Select NFTs', 'Loan Details', 'Confirm Listing']
 	const [step, { goToNextStep, goToPrevStep, canGoToNextStep, setStep }] =
 		useStep(3)
 	const [steps] = useState([
@@ -74,7 +76,9 @@ export default function Loan() {
 
 	const formMethods = useForm<LoanFormStepsProps>({
 		mode: 'onChange',
-		resolver: yupResolver(getStepSchema(step)) as unknown as Resolver<LoanFormStepsProps>,
+		resolver: yupResolver(
+			getStepSchema(step),
+		) as unknown as Resolver<LoanFormStepsProps>,
 		defaultValues: {
 			selectedNFTs: [],
 			isSuccessScreen: false,
@@ -101,7 +105,7 @@ export default function Loan() {
 				interestRate,
 				tokenAmount,
 				coverNFT,
-				comment
+				comment,
 			),
 			closeOnFinish: true,
 		})
@@ -115,7 +119,7 @@ export default function Loan() {
 					: ''
 			formMethods.setValue(
 				'loanDetailsUrl',
-				`${origin}${ROUTES.LOAN_LISTING_DETAILS}?loanId=${loanId}&borrower=${borrower}`
+				`${origin}${ROUTES.LOAN_LISTING_DETAILS}?loanId=${loanId}&borrower=${borrower}`,
 			)
 			formMethods.setValue('terraFinderUrl', txTerraFinderUrl)
 			formMethods.setValue('isSuccessScreen', true)
@@ -126,7 +130,7 @@ export default function Loan() {
 	}
 
 	return (
-		<Page title={"Illiquid Labs | NFT Infrastructure"}>
+		<Page title={'Illiquid Labs | NFT Infrastructure'}>
 			<LayoutContainer>
 				<LoanBackgroundLogoContainer>
 					<LoanBackgroundLogo />
@@ -137,7 +141,7 @@ export default function Loan() {
 				<Container>
 					<HeaderContainer>
 						<HeaderTitleContainer>
-							<HeaderTitle>{"Loan NFTs"}</HeaderTitle>
+							<HeaderTitle>{'Loan NFTs'}</HeaderTitle>
 						</HeaderTitleContainer>
 						{/* Only Mobile And Tablet */}
 						<HeaderSubtitleContainer>

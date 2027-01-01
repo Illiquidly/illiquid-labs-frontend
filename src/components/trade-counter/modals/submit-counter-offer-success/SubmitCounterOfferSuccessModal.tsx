@@ -28,7 +28,6 @@ const SubmitCounterOfferSuccessModal = NiceModal.create(
 	({ trade }: SubmitCounterOfferSuccessModalProps) => {
 		const modal = useModal()
 
-
 		const router = useRouter()
 
 		return (
@@ -37,10 +36,10 @@ const SubmitCounterOfferSuccessModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{"Submit counter offer"}
+								{'Submit counter offer'}
 								<ModalCloseButton onClick={modal.remove}>
-								<ModalCloseIcon />
-							</ModalCloseButton>
+									<ModalCloseIcon />
+								</ModalCloseButton>
 							</ModalHeader>
 							<ModalBody>
 								<div className='flex gap-2'>
@@ -52,7 +51,7 @@ const SubmitCounterOfferSuccessModal = NiceModal.create(
 											{`You’ve successfully sent ${getShortText(trade?.tradeInfo?.owner ?? '', 8)} your offer!`}
 										</Title>
 										<Subtitle>
-											{"We’ve sent them a message, so hang tight as they take a look."}
+											{'We’ve sent them a message, so hang tight as they take a look.'}
 										</Subtitle>
 									</div>
 								</div>
@@ -66,19 +65,19 @@ const SubmitCounterOfferSuccessModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{"View All Listings"}
+										{'View All Listings'}
 									</Button>
 									<Button
 										variant='gradient'
 										fullWidth
 										onClick={() => {
 											router.push(
-												`${ROUTES.TRADE_LISTING_DETAILS}?tradeId=${trade.tradeId}`
+												`${ROUTES.TRADE_LISTING_DETAILS}?tradeId=${trade.tradeId}`,
 											)
 											modal.remove()
 										}}
 									>
-										{"Go To Listing"}
+										{'Go To Listing'}
 									</Button>
 								</div>
 							</ModalBody>
@@ -87,6 +86,6 @@ const SubmitCounterOfferSuccessModal = NiceModal.create(
 				</ModalContainer>
 			</Modal>
 		)
-	}
+	},
 )
 export default SubmitCounterOfferSuccessModal

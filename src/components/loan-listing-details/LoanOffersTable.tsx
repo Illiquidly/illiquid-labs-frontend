@@ -47,7 +47,14 @@ function LoanOffersTable({
 	const networkName = getNetworkName()
 	const myAddress = useAddress()
 
-	const columns: Array<string> = ["User","Tokens","Interest Rate (%)","Loan Period","Status","Date"]
+	const columns: Array<string> = [
+		'User',
+		'Tokens',
+		'Interest Rate (%)',
+		'Loan Period',
+		'Status',
+		'Date',
+	]
 
 	const { loanId, borrower } = loan ?? {}
 
@@ -64,13 +71,13 @@ function LoanOffersTable({
 
 		const updatedOffer = await LoanOffersService.getLoanOffer(
 			networkName,
-			offer.globalOfferId
+			offer.globalOfferId,
 		)
 
 		setInfiniteData(
 			infiniteData.map(loanOffer =>
-				loanOffer.id === updatedOffer.id ? updatedOffer : loanOffer
-			)
+				loanOffer.id === updatedOffer.id ? updatedOffer : loanOffer,
+			),
 		)
 	}
 
@@ -111,7 +118,7 @@ function LoanOffersTable({
 	}
 
 	const nameServiceResolutions = useNameService(
-		infiniteData.map(o => o?.offerInfo?.lender ?? '')
+		infiniteData.map(o => o?.offerInfo?.lender ?? ''),
 	)
 
 	const isMyLoan = loan?.borrower === myAddress
@@ -187,13 +194,17 @@ function LoanOffersTable({
 								</TableBodyRowCell>
 								<TableBodyRowCell>
 									<div className='flex min-w-[80px]'>
-										{(Number(Math.floor(
-												offer?.offerInfo?.terms?.durationInBlocks / BLOCKS_PER_DAY
-											)) === 1 ? `${Math.floor(
-												offer?.offerInfo?.terms?.durationInBlocks / BLOCKS_PER_DAY
-											)} day` : `${Math.floor(
-												offer?.offerInfo?.terms?.durationInBlocks / BLOCKS_PER_DAY
-											)} days`)}
+										{Number(
+											Math.floor(
+												offer?.offerInfo?.terms?.durationInBlocks / BLOCKS_PER_DAY,
+											),
+										) === 1
+											? `${Math.floor(
+													offer?.offerInfo?.terms?.durationInBlocks / BLOCKS_PER_DAY,
+												)} day`
+											: `${Math.floor(
+													offer?.offerInfo?.terms?.durationInBlocks / BLOCKS_PER_DAY,
+												)} days`}
 									</div>
 								</TableBodyRowCell>
 
@@ -215,7 +226,7 @@ function LoanOffersTable({
 										[OFFER_STATE.Refused].includes(offer?.offerInfo?.state) &&
 										offer?.offerInfo?.depositedFunds && (
 											<Button onClick={async () => withdrawOffer(offer)}>
-												{"Withdraw"}
+												{'Withdraw'}
 											</Button>
 										)}
 
@@ -227,17 +238,17 @@ function LoanOffersTable({
 
 									{isMyLoan &&
 										[LOAN_STATE.Published].includes(
-											loan?.loanInfo?.state as LOAN_STATE
+											loan?.loanInfo?.state as LOAN_STATE,
 										) &&
 										!isMyOffer &&
 										[OFFER_STATE.Published].includes(offer?.offerInfo.state) && (
 											<div className='flex gap-2'>
 												<Button variant='primary' onClick={() => handleApprove(offer)}>
-													{"Approve"}
+													{'Approve'}
 												</Button>
 
 												<Button onClick={() => handleDeny(offer)} variant='secondary'>
-													{"Deny"}
+													{'Deny'}
 												</Button>
 											</div>
 										)}
@@ -249,9 +260,7 @@ function LoanOffersTable({
 									{!isMyLoan &&
 										isMyOffer &&
 										[OFFER_STATE.Published].includes(offer?.offerInfo?.state) && (
-											<Button onClick={async () => cancelOffer(offer)}>
-												{"Remove"}
-											</Button>
+											<Button onClick={async () => cancelOffer(offer)}>{'Remove'}</Button>
 										)}
 								</TableBodyRowCell>
 							</TableBodyRow>
@@ -261,19 +270,13 @@ function LoanOffersTable({
 			</Table>
 			<div className='flex mt-3'>
 				{canLoadMore && (
-					<Button
-						disabled={isLastPage}
-						fullWidth
-						variant='dark'
-						onClick={loadMore}
-					>
-						{"Show more"}
+					<Button disabled={isLastPage} fullWidth variant='dark' onClick={loadMore}>
+						{'Show more'}
 					</Button>
 				)}
 			</div>
 		</div>
 	)
 }
-
 
 export default LoanOffersTable

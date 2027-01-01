@@ -52,7 +52,9 @@ import * as ROUTES from 'constants/routes'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 
 export default function Send() {
-	useHeaderActions(<ExitHeaderButton href={ROUTES.SEND_TRANSACTIONS} label='Exit Send' />)
+	useHeaderActions(
+		<ExitHeaderButton href={ROUTES.SEND_TRANSACTIONS} label='Exit Send' />,
+	)
 
 	const networkName = getNetworkName()
 
@@ -65,7 +67,12 @@ export default function Send() {
 		recipientDetailsLabel,
 		confirmSendLabel,
 		airdropDetails,
-	]: Array<string> = ["Select NFTs","Recipient Details","Confirm","Airdrop Details"]
+	]: Array<string> = [
+		'Select NFTs',
+		'Recipient Details',
+		'Confirm',
+		'Airdrop Details',
+	]
 	const [step, { setStep, goToNextStep, goToPrevStep, canGoToNextStep }] =
 		useStep(3)
 
@@ -73,7 +80,7 @@ export default function Send() {
 
 	const getStepSchemaByType = (
 		type = SEND_TYPE.MULTI_SEND_TYPE,
-		currentStep: number
+		currentStep: number,
 	) => {
 		const multisendSchemas = {
 			[CREATE_SEND_FORM_STEPS.SELECT_NFTS]: SendSelectNFTStepSchema,
@@ -96,7 +103,7 @@ export default function Send() {
 
 	const renderComponentsByStep = (
 		type = SEND_TYPE.MULTI_SEND_TYPE,
-		currentStep: number
+		currentStep: number,
 	) => {
 		const multisendComponents = {
 			[CREATE_SEND_FORM_STEPS.SELECT_NFTS]: (
@@ -130,7 +137,9 @@ export default function Send() {
 
 	const formMethods = useForm<SendFormStepsProps>({
 		mode: 'onChange',
-		resolver: yupResolver(getStepSchemaByType(sendType as SEND_TYPE, step)) as unknown as Resolver<SendFormStepsProps>,
+		resolver: yupResolver(
+			getStepSchemaByType(sendType as SEND_TYPE, step),
+		) as unknown as Resolver<SendFormStepsProps>,
 		defaultValues: {
 			selectedNFTs: [],
 			isSuccessScreen: false,
@@ -191,7 +200,7 @@ export default function Send() {
 				sendType === SEND_TYPE.MULTI_SEND_TYPE
 					? selectedNFTs.map(nft => ({ ...nft, recipient: recipient ?? '' }))
 					: selectedNFTs,
-				`${sendType}:${memo}`
+				`${sendType}:${memo}`,
 			),
 			closeOnFinish: true,
 		})
@@ -207,7 +216,7 @@ export default function Send() {
 	}
 
 	return (
-		<Page title={"Illiquid Labs | NFT Infrastructure"}>
+		<Page title={'Illiquid Labs | NFT Infrastructure'}>
 			<LayoutContainer>
 				<SendBackgroundLogoContainer>
 					<SendBackgroundLogo />
@@ -218,7 +227,9 @@ export default function Send() {
 				<Container>
 					<HeaderContainer>
 						<HeaderTitleContainer>
-							<HeaderTitle>{sendType === 'airdrop' ? 'Airdrop NFTs' : 'Multisend NFTs'}</HeaderTitle>
+							<HeaderTitle>
+								{sendType === 'airdrop' ? 'Airdrop NFTs' : 'Multisend NFTs'}
+							</HeaderTitle>
 						</HeaderTitleContainer>
 						{/* Only Mobile And Tablet */}
 						<HeaderSubtitleContainer>

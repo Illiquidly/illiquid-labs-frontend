@@ -127,9 +127,7 @@ function RaffleOfferCard({
 									{hasMultipleNfts && (
 										<div className='ml-1 flex max-h-[18px]'>
 											<OverflowTip>
-												<Badge bg='primary200'>
-													{`${nfts.length} NFTs`}
-												</Badge>
+												<Badge bg='primary200'>{`${nfts.length} NFTs`}</Badge>
 											</OverflowTip>
 										</div>
 									)}
@@ -142,7 +140,7 @@ function RaffleOfferCard({
 								<div className='flex w-full justify-between'>
 									<div className='flex flex-col'>
 										<OfferCardAttributeName isSmall={isSmall}>
-											{"Price/Ticket"}
+											{'Price/Ticket'}
 										</OfferCardAttributeName>
 
 										<OfferCardAttributeValue isSmall={isSmall}>
@@ -157,7 +155,7 @@ function RaffleOfferCard({
 									</div>
 									<div className='flex flex-col'>
 										<OfferCardAttributeName isSmall={isSmall}>
-											{"Remaining"}
+											{'Remaining'}
 										</OfferCardAttributeName>
 
 										<OfferCardAttributeValue isSmall={isSmall}>
@@ -170,7 +168,7 @@ function RaffleOfferCard({
 							</OfferCardAttributeCard>
 							<OfferCardAttributeCard>
 								<OfferCardAttributeName isSmall={isSmall}>
-									{(endsInLabel === 'ended' ? 'Ended' : 'Ends in')}
+									{endsInLabel === 'ended' ? 'Ended' : 'Ends in'}
 								</OfferCardAttributeName>
 								<OfferCardAttributeValue isSmall={isSmall}>
 									{fromNow(endsIn)}
@@ -186,12 +184,12 @@ function RaffleOfferCard({
 					fullWidth
 					className={cn(
 						'!rounded-tl-none !rounded-tr-none',
-						showingParticipants && '!rounded-bl-none !rounded-br-none'
+						showingParticipants && '!rounded-bl-none !rounded-br-none',
 					)}
 					variant={showingParticipants ? 'dark' : 'primary'}
 					onClick={() => setShowingParticipants(prev => !prev)}
 				>
-					{(showingParticipants ? 'Hide Participants' : 'View Participants')}
+					{showingParticipants ? 'Hide Participants' : 'View Participants'}
 				</Button>
 			</div>
 			{showingParticipants && (
@@ -200,6 +198,5 @@ function RaffleOfferCard({
 		</div>
 	)
 }
-
 
 export default RaffleOfferCard

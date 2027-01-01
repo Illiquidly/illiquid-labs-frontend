@@ -36,11 +36,13 @@ export const SelectedNFTs = () => {
 					<ContentCardTitle className='text-left'>
 						{"Selected NFT's"}
 						<ContentCardTitleChip>
-							{(Number(watch('selectedNFTs').length) === 1 ? `${watch('selectedNFTs').length} NFT` : `${watch('selectedNFTs').length} NFTs`)}
+							{Number(watch('selectedNFTs').length) === 1
+								? `${watch('selectedNFTs').length} NFT`
+								: `${watch('selectedNFTs').length} NFTs`}
 						</ContentCardTitleChip>
 					</ContentCardTitle>
 					<ContentCardSubtitle className='text-left'>
-						{"These items will be included in the send transaction"}
+						{'These items will be included in the send transaction'}
 					</ContentCardSubtitle>
 				</div>
 				<Button
@@ -52,9 +54,9 @@ export const SelectedNFTs = () => {
 						const [, NFTs] = await asyncAction<NFT[]>(
 							NiceModal.show(MyNFTsModal, {
 								selectedNFTs: watch('selectedNFTs'),
-								title: "My NFTs",
-								addNFTsButtonLabel: "Add NFTs to Send",
-							} as MyNFTsModalProps)
+								title: 'My NFTs',
+								addNFTsButtonLabel: 'Add NFTs to Send',
+							} as MyNFTsModalProps),
 						)
 
 						if (NFTs) {
@@ -63,12 +65,12 @@ export const SelectedNFTs = () => {
 								NFTs.map(nft => ({ ...nft, recipient: '' })),
 								{
 									shouldValidate: true,
-								}
+								},
 							)
 						}
 					}}
 				>
-					{"Select More"}
+					{'Select More'}
 				</Button>
 			</ListOfSelectedNFTsHeader>
 			<NFTCardsContainer>
@@ -116,11 +118,11 @@ export const SelectNFTsEmpty = () => {
 			</SendAssetImageContainer>
 
 			<div className='mb-0.5'>
-				<ContentCardTitle>{"Which NFTs are you looking to send"}</ContentCardTitle>
+				<ContentCardTitle>{'Which NFTs are you looking to send'}</ContentCardTitle>
 			</div>
 			<div className='mb-4'>
 				<ContentCardSubtitle>
-					{"Add them here by clicking below"}
+					{'Add them here by clicking below'}
 				</ContentCardSubtitle>
 			</div>
 
@@ -131,9 +133,9 @@ export const SelectNFTsEmpty = () => {
 					const [, NFTs] = await asyncAction<NFT[]>(
 						NiceModal.show(MyNFTsModal, {
 							selectedNFTs: getValues('selectedNFTs'),
-							title: "My NFTs",
-							addNFTsButtonLabel: "Add NFTs to Send",
-						} as MyNFTsModalProps)
+							title: 'My NFTs',
+							addNFTsButtonLabel: 'Add NFTs to Send',
+						} as MyNFTsModalProps),
 					)
 
 					if (NFTs) {
@@ -145,9 +147,7 @@ export const SelectNFTsEmpty = () => {
 				fullWidth
 				variant='gradient'
 			>
-				<span className='text-sm font-medium text-gray900'>
-					{"Select NFTs"}
-				</span>
+				<span className='text-sm font-medium text-gray900'>{'Select NFTs'}</span>
 			</Button>
 		</>
 	)

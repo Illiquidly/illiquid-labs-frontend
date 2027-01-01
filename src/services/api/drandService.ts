@@ -16,7 +16,7 @@ export class DrandService {
 			round: data.round,
 			signature: Buffer.from(data.signature, 'hex').toString('base64'),
 			previousSignature: Buffer.from(data.previous_signature, 'hex').toString(
-				'base64'
+				'base64',
 			),
 		}
 	}

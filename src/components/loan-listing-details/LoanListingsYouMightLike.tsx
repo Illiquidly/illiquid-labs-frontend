@@ -37,13 +37,13 @@ function LoanListingsYouMightLike({
 				{
 					page: 1,
 					limit: 15,
-				}
+				},
 			),
 		retry: true,
 	})
 
 	return (
-		<ListingsYouMightLike title={"Loan Listings You Might Like"}>
+		<ListingsYouMightLike title={'Loan Listings You Might Like'}>
 			<LoansGridController
 				loans={loans?.data ?? []}
 				isLoading={isLoading}

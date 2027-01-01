@@ -49,10 +49,10 @@ export interface WalletNFTsResponse {
 export class WalletNFTsService {
 	static async requestUpdateNFTs(
 		network: string,
-		address: string
+		address: string,
 	): Promise<WalletNFTsResponse> {
 		const { data } = await axios.patch(
-			`/nft-content/${network}/${address}/update`
+			`/nft-content/${network}/${address}/update`,
 		)
 
 		return data
@@ -60,7 +60,7 @@ export class WalletNFTsService {
 
 	static async requestNFTs(
 		network: string,
-		address: string
+		address: string,
 	): Promise<WalletNFTsResponse> {
 		const { data } = await axios.get(`/nft-content/${network}/${address}`)
 

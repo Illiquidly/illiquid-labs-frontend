@@ -39,7 +39,7 @@ function LinkContent({ active, className, style, children }: LinkContentProps) {
 				active
 					? 'bg-dark300 text-gray1000 hover:text-gray1000'
 					: 'hover:text-gray700',
-				className
+				className,
 			)}
 		>
 			{children}
@@ -121,7 +121,17 @@ function Header() {
 								<Link href={route} key={name}>
 									<LinkContent active={isActive}>
 										<div className='font-body text-sm font-semibold leading-6'>
-											{{ dashboard: 'Dashboard', trade: 'Trade', send: 'Send', loans: 'Loans', raffles: 'Raffles', migrate: 'Migrate', notifications: 'Notifications' }[name]}
+											{
+												{
+													dashboard: 'Dashboard',
+													trade: 'Trade',
+													send: 'Send',
+													loans: 'Loans',
+													raffles: 'Raffles',
+													migrate: 'Migrate',
+													notifications: 'Notifications',
+												}[name]
+											}
 										</div>
 										{icon}
 									</LinkContent>
@@ -154,10 +164,7 @@ function Header() {
 						onClick={() => setMenuOpen(false)}
 					/>
 					<div className='flex flex-1 flex-col bg-dark400 px-4 py-3'>
-						<div
-							onClick={() => setMenuOpen(false)}
-							className='flex flex-col'
-						>
+						<div onClick={() => setMenuOpen(false)} className='flex flex-col'>
 							{mobileNavigationRoutes.map(({ name, route, icon }) => (
 								<div
 									key={name}
@@ -167,7 +174,17 @@ function Header() {
 										<LinkContent className='h-full w-full px-6'>
 											{icon}
 											<div className='font-body text-sm font-semibold leading-6'>
-												{{ dashboard: 'Dashboard', trade: 'Trade', send: 'Send', loans: 'Loans', raffles: 'Raffles', migrate: 'Migrate', notifications: 'Notifications' }[name]}
+												{
+													{
+														dashboard: 'Dashboard',
+														trade: 'Trade',
+														send: 'Send',
+														loans: 'Loans',
+														raffles: 'Raffles',
+														migrate: 'Migrate',
+														notifications: 'Notifications',
+													}[name]
+												}
 											</div>
 										</LinkContent>
 									</Link>

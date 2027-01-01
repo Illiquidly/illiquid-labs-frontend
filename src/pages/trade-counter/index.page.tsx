@@ -10,7 +10,6 @@ import {
 	AttributeCard as PrimaryAttributeCard,
 } from 'components/ui'
 
-
 import {
 	HorizontalTradeLine,
 	Row,
@@ -69,7 +68,6 @@ import { LinkButton } from 'components/link'
 import { DescriptionRow, ImageRow } from 'components/shared/trade'
 import { fromNow } from 'utils/js/date'
 
-
 export default function TradeCounter() {
 	useHeaderActions(<CreateListingHeader href={ROUTES.TRADE_CREATE_LISTING} />)
 
@@ -106,7 +104,9 @@ export default function TradeCounter() {
 
 	const formMethods = useForm<TradeCounterForm>({
 		mode: 'all',
-		resolver: yupResolver(TradeCounterValidationSchema) as unknown as Resolver<TradeCounterForm>,
+		resolver: yupResolver(
+			TradeCounterValidationSchema,
+		) as unknown as Resolver<TradeCounterForm>,
 		defaultValues: {
 			selectedNFTs: [],
 			tokenName: 'Luna',
@@ -122,8 +122,8 @@ export default function TradeCounter() {
 				nfts: (trade?.tradeInfo.associatedAssets ?? [])
 					.filter(({ cw721Coin }) => cw721Coin)
 					.map(({ cw721Coin }) => cw721Coin),
-				title: "All NFTs",
-			} as ViewNFTsModalProps)
+				title: 'All NFTs',
+			} as ViewNFTsModalProps),
 		)
 
 		if (result) {
@@ -152,7 +152,7 @@ export default function TradeCounter() {
 								denom: terraUtils.getDenomForCurrency(tokenName),
 							},
 						},
-				  ]
+					]
 				: []),
 		]
 
@@ -171,12 +171,12 @@ export default function TradeCounter() {
 									amount: tokenAmount,
 									currency: tokenName,
 								},
-						  ]
+							]
 						: []),
 				],
 				trade,
 				fees,
-			} as SubmitCounterOfferModalProps)
+			} as SubmitCounterOfferModalProps),
 		)
 
 		if (result) {
@@ -201,7 +201,7 @@ export default function TradeCounter() {
 				CounterTradesService.getCounterTrade(
 					networkName,
 					tradeId as string,
-					counterId
+					counterId,
 				),
 				NiceModal.show(SubmitCounterOfferSuccessModal, {
 					trade,
@@ -214,8 +214,8 @@ export default function TradeCounter() {
 		(favoriteTrades ?? []).find(
 			favoriteTrade =>
 				favoriteTrade.trades.some(fTrade => fTrade.tradeId === Number(tradeId)) &&
-				favoriteTrade.user === myAddress
-		)
+				favoriteTrade.user === myAddress,
+		),
 	)
 
 	const toggleLike = () => {
@@ -223,7 +223,7 @@ export default function TradeCounter() {
 	}
 
 	return (
-		<Page title={"Illiquid Labs | NFT Infrastructure"}>
+		<Page title={'Illiquid Labs | NFT Infrastructure'}>
 			<LayoutContainer>
 				<FormProvider {...formMethods}>
 					<form onSubmit={formMethods.handleSubmit(onSubmit)}>
@@ -237,13 +237,11 @@ export default function TradeCounter() {
 											variant='secondary'
 											startIcon={<ArrowLeftIcon />}
 										>
-											{"Back to Listing"}
+											{'Back to Listing'}
 										</LinkButton>
 									</div>
 									<Row>
-										<ModalTitle>
-											{"Submit a counter offer"}
-										</ModalTitle>
+										<ModalTitle>{'Submit a counter offer'}</ModalTitle>
 									</Row>
 									<div className='flex flex-col md:flex-row'>
 										<div className='order-1 flex flex-1 md:order-3'>
@@ -277,7 +275,7 @@ export default function TradeCounter() {
 																	.filter(asset => asset.cw721Coin)
 																	.map(({ cw721Coin }) => cw721Coin as NFT)}
 															/>
-															<div>{"View all NFTs"}</div>
+															<div>{'View all NFTs'}</div>
 														</div>
 													</Button>
 												</Row>
@@ -294,7 +292,8 @@ export default function TradeCounter() {
 														collectionName={tradePreview?.cw721Coin?.collectionName ?? ''}
 														verified={(verifiedCollections ?? []).some(
 															({ collectionAddress }) =>
-																tradePreview?.cw721Coin?.collectionAddress === collectionAddress
+																tradePreview?.cw721Coin?.collectionAddress ===
+																collectionAddress,
 														)}
 													/>
 												</Row>
@@ -330,9 +329,7 @@ export default function TradeCounter() {
 														<DescriptionCardItem style={{ background: '#012539' }}>
 															<CalendarIcon width='20px' height='20px' color='#FFFFFF' />
 															<div className='ml-2 flex-1'>
-																{`Listed ${fromNow(
-																		tradeInfo?.additionalInfo?.time ?? ''
-																	)}`}
+																{`Listed ${fromNow(tradeInfo?.additionalInfo?.time ?? '')}`}
 															</div>
 														</DescriptionCardItem>
 													</DescriptionCard>

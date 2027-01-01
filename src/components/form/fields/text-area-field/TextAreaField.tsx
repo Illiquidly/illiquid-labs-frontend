@@ -22,7 +22,7 @@ const TextAreaField = ({ fieldError, forwardedRef, label, ...props }) => {
 
 	React.useImperativeHandle(
 		forwardedRef,
-		() => inputRef.current as HTMLTextAreaElement
+		() => inputRef.current as HTMLTextAreaElement,
 	)
 
 	return (
@@ -35,5 +35,5 @@ const TextAreaField = ({ fieldError, forwardedRef, label, ...props }) => {
 }
 
 export default withForwardRef<HTMLTextAreaElement, TextAreaFieldProps>(
-	TextAreaField
+	TextAreaField,
 )

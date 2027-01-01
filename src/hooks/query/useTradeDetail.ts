@@ -10,7 +10,7 @@ type UseTradeDetailOptions = {
 /** Loads a single trade listing by id. */
 export default function useTradeDetail(
 	tradeId?: string | string[],
-	options: UseTradeDetailOptions = {}
+	options: UseTradeDetailOptions = {},
 ) {
 	const networkName = getNetworkName()
 

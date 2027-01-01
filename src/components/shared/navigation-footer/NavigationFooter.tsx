@@ -1,4 +1,3 @@
-
 import { Button } from 'components/ui'
 
 interface Props {
@@ -16,7 +15,6 @@ const NavigationFooter = ({
 	isBackButtonDisabled = false,
 	canGoToNextStep = true,
 }: Props) => {
-
 	return (
 		<div className='flex justify-between py-3'>
 			<Button
@@ -24,7 +22,7 @@ const NavigationFooter = ({
 				variant='secondary'
 				disabled={isBackButtonDisabled}
 			>
-				{"Previous Step"}
+				{'Previous Step'}
 			</Button>
 			<Button
 				type={canGoToNextStep ? 'button' : 'submit'}
@@ -32,11 +30,10 @@ const NavigationFooter = ({
 				onClick={() => goNextStep()}
 				disabled={isNextButtonDisabled}
 			>
-				{"Save & Continue"}
+				{'Save & Continue'}
 			</Button>
 		</div>
 	)
 }
-
 
 export default NavigationFooter

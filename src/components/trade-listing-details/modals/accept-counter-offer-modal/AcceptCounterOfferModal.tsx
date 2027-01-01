@@ -52,7 +52,6 @@ const AcceptCounterOfferModal = NiceModal.create(
 	({ trade, counterTrade, fees }: AcceptCounterOfferModalProps) => {
 		const modal = useModal()
 
-
 		const formMethods = useForm<AcceptCounterOfferModalState>({
 			mode: 'all',
 			defaultValues: {
@@ -74,7 +73,7 @@ const AcceptCounterOfferModal = NiceModal.create(
 				(trade?.tradeInfo.associatedAssets ?? [])
 					.filter(({ cw721Coin }) => cw721Coin)
 					.map(({ cw721Coin }) => cw721Coin as NFT),
-			[trade]
+			[trade],
 		)
 
 		const counterTradeNFTs = React.useMemo(
@@ -82,7 +81,7 @@ const AcceptCounterOfferModal = NiceModal.create(
 				(counterTrade?.tradeInfo.associatedAssets ?? [])
 					.filter(({ cw721Coin }) => cw721Coin)
 					.map(({ cw721Coin }) => cw721Coin as NFT),
-			[counterTrade]
+			[counterTrade],
 		)
 
 		const counterTradeCoins = React.useMemo(
@@ -90,7 +89,7 @@ const AcceptCounterOfferModal = NiceModal.create(
 				(counterTrade?.tradeInfo?.associatedAssets ?? [])
 					.filter(x => x.coin)
 					.map(x => x.coin) as HumanCoin[],
-			[counterTrade]
+			[counterTrade],
 		)
 
 		return (
@@ -99,10 +98,10 @@ const AcceptCounterOfferModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{"Accept counter offer"}
+								{'Accept counter offer'}
 								<ModalCloseButton onClick={modal.remove}>
-								<ModalCloseIcon />
-							</ModalCloseButton>
+									<ModalCloseIcon />
+								</ModalCloseButton>
 							</ModalHeader>
 							<ModalBody>
 								<FormProvider {...formMethods}>
@@ -113,15 +112,13 @@ const AcceptCounterOfferModal = NiceModal.create(
 													{`Are you sure you’d like to accept the offer from ${getShortText(counterTrade?.tradeInfo.owner ?? '', 8)} ?`}
 												</Title>
 												<Subtitle>
-													{"Feel free to send include a message. How exciting!"}
+													{'Feel free to send include a message. How exciting!'}
 												</Subtitle>
 											</div>
 
 											<div className='flex flex-col sm:flex-col md:flex-row'>
 												<div className='flex-1'>
-													<Title>
-														{"Your listing"}
-													</Title>
+													<Title>{'Your listing'}</Title>
 													<Grid>
 														{tradeNFTs.map(nft => (
 															<PreviewImageContainer
@@ -175,9 +172,7 @@ const AcceptCounterOfferModal = NiceModal.create(
 											</div>
 
 											<div className='flex flex-col'>
-												<Title>
-													{"Withdrawal fees if accepted"}
-												</Title>
+												<Title>{'Withdrawal fees if accepted'}</Title>
 												<CoinCard>
 													<LunaIcon />
 													{`${fees.amount} ${fees.currency}`}
@@ -186,19 +181,19 @@ const AcceptCounterOfferModal = NiceModal.create(
 
 											<div className='flex flex-col'>
 												<TextAreaField
-													label={"Send Message"}
+													label={'Send Message'}
 													id='comment'
 													style={{ height: '128px' }}
 													{...register('comment')}
-													placeholder={"Enter text"}
+													placeholder={'Enter text'}
 												/>
 											</div>
 											<div className='flex gap-3 mt-6'>
 												<Button onClick={modal.remove} variant='secondary' fullWidth>
-													{"Back to Listing"}
+													{'Back to Listing'}
 												</Button>
 												<Button variant='gradient' fullWidth type='submit'>
-													{"Accept Offer"}
+													{'Accept Offer'}
 												</Button>
 											</div>
 										</div>
@@ -210,6 +205,6 @@ const AcceptCounterOfferModal = NiceModal.create(
 				</ModalContainer>
 			</Modal>
 		)
-	}
+	},
 )
 export default AcceptCounterOfferModal

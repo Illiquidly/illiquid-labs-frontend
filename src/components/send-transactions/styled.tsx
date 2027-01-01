@@ -28,7 +28,7 @@ export const Title = ({
 	<div
 		className={cn(
 			"font-['Inter'] not-italic font-semibold text-2xl leading-7 tracking-[-0.02em] text-gray1000",
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -39,10 +39,7 @@ export const TabsSection = ({
 	className,
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
-	<div
-		className={cn('flex mb-3 md:max-w-[356px]', className)}
-		{...props}
-	/>
+	<div className={cn('flex mb-3 md:max-w-[356px]', className)} {...props} />
 )
 
 /** Card promoting a send flow. */
@@ -53,7 +50,7 @@ export const SendingCard = ({
 	<div
 		className={cn(
 			'flex flex-1 flex-col bg-dark200 border border-solid border-dark500 shadow-small rounded-modal items-center justify-center text-center min-h-[412px] px-3 sm:px-6 md:px-16',
-			className
+			className,
 		)}
 		{...props}
 	/>
@@ -67,7 +64,7 @@ export const CardSubtitle = ({
 	<div
 		className={cn(
 			"font-['Inter'] not-italic font-normal text-sm leading-5 text-gray700",
-			className
+			className,
 		)}
 		{...props}
 	/>

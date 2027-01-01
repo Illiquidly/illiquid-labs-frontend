@@ -19,7 +19,7 @@ export default function useFavoriteLoanMutations() {
 			(old: FavoriteLoanResponse[] | undefined) => [
 				...(old ?? []).filter(favorite => favorite.id !== data.id),
 				data,
-			]
+			],
 		)
 
 	const { mutate: addFavoriteLoan } = useMutation({
@@ -35,7 +35,7 @@ export default function useFavoriteLoanMutations() {
 	const toggleFavoriteLoan = (
 		loanId: string | number,
 		borrower: string,
-		liked: boolean
+		liked: boolean,
 	) => {
 		const mutate = liked ? removeFavoriteLoan : addFavoriteLoan
 

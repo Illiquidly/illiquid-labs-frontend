@@ -26,7 +26,7 @@ interface CoinsDetails {
 	luna?: string
 }
 
-export type NativeCurrency = typeof CHAIN_DENOMS[ChainId]
+export type NativeCurrency = (typeof CHAIN_DENOMS)[ChainId]
 
 interface TransactionDetails {
 	contractAddress: string
@@ -123,7 +123,7 @@ async function sendQuery(contractAddress: string, query: object): Promise<any> {
 
 async function sendIndependentQuery(
 	contractAddress: string,
-	query: object
+	query: object,
 ): Promise<any> {
 	return client.wasm.contractQuery(contractAddress, query)
 }
@@ -155,7 +155,7 @@ function getCurrencyForDenom(denom: string): NativeCurrency {
 function getCoinsConfig(coins?: CoinsDetails): Coins.Input | undefined {
 	if (coins) {
 		const coinObjects: Coin[] = Object.entries(coins).map(([currency, amount]) =>
-			Coin.fromData({ denom: getDenomForCurrency(currency), amount })
+			Coin.fromData({ denom: getDenomForCurrency(currency), amount }),
 		)
 
 		return new Coins(coinObjects)
@@ -193,12 +193,12 @@ async function estimateTxFee(messages: Msg[]) {
 				publicKey: accountInfo.getPublicKey(),
 			},
 		],
-		txOptions
+		txOptions,
 	)
 }
 async function postManyTransactions(
 	txs: TransactionDetails[],
-	memo?: string
+	memo?: string,
 ): Promise<TxReceipt> {
 	checkWallet('postManyTransactions')
 
@@ -216,7 +216,7 @@ async function postManyTransactions(
 		fee.gas_limit,
 		fee.amount.filter(c => c.denom === DEFAULT_GAS_TOKEN),
 		fee.payer,
-		fee.granter
+		fee.granter,
 	)
 
 	const tx = await wallet?.post({
@@ -238,7 +238,7 @@ async function postManyTransactions(
 
 async function postTransaction(
 	tx: TransactionDetails,
-	memo?: string
+	memo?: string,
 ): Promise<TxReceipt> {
 	return postManyTransactions([tx], memo)
 }
@@ -265,7 +265,7 @@ async function getAverageBlockTime() {
 
 	const oldBlock = await client.tendermint.blockInfo(
 		chainId,
-		parseInt(latestBlock.block.header.height, 10) - BLOCK_RANGE
+		parseInt(latestBlock.block.header.height, 10) - BLOCK_RANGE,
 	)
 
 	const blockTime =

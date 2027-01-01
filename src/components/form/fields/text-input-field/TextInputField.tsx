@@ -6,8 +6,7 @@ import {
 	FieldLabel,
 } from 'components/form/components'
 
-export interface TextInputFieldProps
-	extends React.InputHTMLAttributes<HTMLInputElement> {
+export interface TextInputFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
 	error?: boolean
 	fieldError?: string
 	iconLeft?: React.ReactNode
@@ -30,7 +29,7 @@ const TextInputField = React.forwardRef<HTMLInputElement, TextInputFieldProps>(
 				<FieldError>{props.fieldError || null}</FieldError>
 			</FieldContainer>
 		)
-	}
+	},
 )
 
 export default TextInputField

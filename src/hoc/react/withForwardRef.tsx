@@ -18,7 +18,7 @@ function withForwardRef<Ref, Props>(Component: React.ComponentType<any>) {
 			}
 
 			return <Component {...componentProperties} />
-		}
+		},
 	)
 }
 

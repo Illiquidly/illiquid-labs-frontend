@@ -52,11 +52,11 @@ const AirdropDetailsSelector = () => {
 					>
 						<RadioWrapper>
 							<RadioCard value={AIRDROP_TYPE.CSV}>
-								<RadioCardText>{"Upload a CSV file"}</RadioCardText>
+								<RadioCardText>{'Upload a CSV file'}</RadioCardText>
 							</RadioCard>
 
 							<RadioCard value={AIRDROP_TYPE.PARTICIPANTS}>
-								<RadioCardText>{"Choose NFT’s and recipients"}</RadioCardText>
+								<RadioCardText>{'Choose NFT’s and recipients'}</RadioCardText>
 							</RadioCard>
 						</RadioWrapper>
 					</RadioInputGroupProvider>
@@ -65,13 +65,13 @@ const AirdropDetailsSelector = () => {
 				<If.Else>
 					<RadioCardSelector
 						value={AIRDROP_TYPE.CSV}
-						title={"Upload a CSV file"}
+						title={'Upload a CSV file'}
 						Image={<AirdropFolderImg />}
 						{...register('airdropType')}
 					/>
 					<RadioCardSelector
 						value={AIRDROP_TYPE.PARTICIPANTS}
-						title={"Choose NFT’s and recipients"}
+						title={'Choose NFT’s and recipients'}
 						Image={<AirdropRecipientsImage />}
 						{...register('airdropType')}
 					/>
@@ -82,7 +82,6 @@ const AirdropDetailsSelector = () => {
 }
 
 const AirdropDetailsForm = () => {
-
 	const {
 		watch,
 		setValue,
@@ -98,7 +97,7 @@ const AirdropDetailsForm = () => {
 			setValue('fileName', file.name)
 			setValue('selectedNFTs', file.parsedNFTs, { shouldValidate: true })
 		},
-		[]
+		[],
 	)
 
 	const onDropRejected = React.useCallback(errs => {
@@ -128,12 +127,12 @@ const AirdropDetailsForm = () => {
 
 				return file
 			},
-			1
+			1,
 		)
 	}
 
 	const validator = (
-		csvFile: File & { parsedNFTs: (NFT & { recipient?: string })[] }
+		csvFile: File & { parsedNFTs: (NFT & { recipient?: string })[] },
 	) => {
 		if (!csvFile) {
 			return null
@@ -150,7 +149,7 @@ const AirdropDetailsForm = () => {
 
 		if (
 			!(csvFile.parsedNFTs ?? []).every(
-				nft => nft.collectionAddress && nft.recipient && nft.tokenId
+				nft => nft.collectionAddress && nft.recipient && nft.tokenId,
 			)
 		) {
 			return [
@@ -165,15 +164,13 @@ const AirdropDetailsForm = () => {
 			!(csvFile.parsedNFTs ?? []).every(
 				nft =>
 					isValidTerraAddress(nft.recipient ?? '') &&
-					isValidTerraAddress(nft.collectionAddress)
+					isValidTerraAddress(nft.collectionAddress),
 			)
 		) {
 			return [
 				{
 					file: csvFile,
-					errors: [
-						{ message: 'CSV contains invalid addresses', code: 400 },
-					],
+					errors: [{ message: 'CSV contains invalid addresses', code: 400 }],
 				},
 			]
 		}
@@ -183,20 +180,22 @@ const AirdropDetailsForm = () => {
 
 	return (
 		<FormWrapper>
-			<ContentCardTitle>{"What happens next?"}</ContentCardTitle>
+			<ContentCardTitle>{'What happens next?'}</ContentCardTitle>
 			<ContentCardSubtitle>
-				{airdropType === 'csv' ? 'Simply upload a CSV file with all of the correct information and we’ll take care of the rest. Download the sample file below if you need help knowing how to format the CSV file.' : 'We’ll take you through everything in the Wizard. Choose the NFT in your wallet you want to include in the airdrop and then enter the wallet addresses that you want to send the NFT to.'}
+				{airdropType === 'csv'
+					? 'Simply upload a CSV file with all of the correct information and we’ll take care of the rest. Download the sample file below if you need help knowing how to format the CSV file.'
+					: 'We’ll take you through everything in the Wizard. Choose the NFT in your wallet you want to include in the airdrop and then enter the wallet addresses that you want to send the NFT to.'}
 			</ContentCardSubtitle>
 			{airdropType === AIRDROP_TYPE.CSV && (
 				<div>
 					<div className='flex mt-5'>
 						<LinkButton href={ROUTES.SENDER_CSV_TEMPLATE} variant='secondary'>
-							{"Download a template CSV file"}
+							{'Download a template CSV file'}
 						</LinkButton>
 					</div>
 
 					<div className='mt-7'>
-						<ContentCardTitle>{"Upload CSV file"}</ContentCardTitle>
+						<ContentCardTitle>{'Upload CSV file'}</ContentCardTitle>
 					</div>
 
 					{watch('selectedNFTs').length ? (
@@ -223,8 +222,8 @@ const AirdropDetailsForm = () => {
 										<UploadIcon />
 									</UploadCircle>
 									<div className='flex flex-col items-center gap-2'>
-										<UploadLabel>{"Click or drag a file to upload"}</UploadLabel>
-										<UploadMaxSize>{"CSV (max. 5MB)"}</UploadMaxSize>
+										<UploadLabel>{'Click or drag a file to upload'}</UploadLabel>
+										<UploadMaxSize>{'CSV (max. 5MB)'}</UploadMaxSize>
 										{errors.selectedNFTs?.message && (
 											<div className='text-sm text-error100'>
 												{errors.selectedNFTs?.message}
@@ -267,9 +266,11 @@ export const AirdropDetails = ({ goNextStep, goBackStep }: Props) => {
 			<ContentCard>
 				{!airdropType ? (
 					<>
-						<ContentCardTitle>{"What do you want to do?"}</ContentCardTitle>
+						<ContentCardTitle>{'What do you want to do?'}</ContentCardTitle>
 						<ContentCardSubtitle>
-							{"You can upload a CSV of NFT ID’s and wallet addresses, or you can use our Airdrop Wizard to enter the information here."}
+							{
+								'You can upload a CSV of NFT ID’s and wallet addresses, or you can use our Airdrop Wizard to enter the information here.'
+							}
 						</ContentCardSubtitle>
 						<AirdropDetailsSelector />
 					</>
