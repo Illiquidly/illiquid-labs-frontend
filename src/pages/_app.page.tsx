@@ -1,11 +1,12 @@
 import NiceModal from '@ebay/nice-modal-react'
+import { LCDClient } from '@terra-money/feather.js'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import {
 	InfoResponse,
 	WalletProvider,
 	getInitialConfig,
 	useConnectedWallet,
-	useLcdClient,
+	useNetworks,
 	useWallet,
 } from '@terra-money/wallet-kit'
 import TerraStationMobileWallet from '@terra-money/terra-station-mobile'
@@ -15,10 +16,11 @@ import { NextComponentType, NextPageContext } from 'next/types'
 import { NuqsAdapter } from 'nuqs/adapters/next/pages'
 
 import { GoogleAnalytics } from 'components/analytics/GoogleAnalytics'
+import { DEFAULT_NETWORKS, withWorkingNodes } from 'utils/blockchain/networks'
 import blockchain from 'utils/blockchain/terraUtils'
 import './styles.css'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 const queryClient = new QueryClient({
 	defaultOptions: {
@@ -40,7 +42,11 @@ const Main = ({
 }) => {
 	const wallet = useWallet()
 	const connectedWallet = useConnectedWallet()
-	const lcdClient = useLcdClient()
+	const networks = useNetworks()
+	const lcdClient = useMemo(
+		() => new LCDClient(withWorkingNodes(networks)),
+		[networks],
+	)
 
 	blockchain.setWallet(wallet)
 	blockchain.setConnectedWallet(connectedWallet)
@@ -64,7 +70,10 @@ const App = (props: AppProps) => {
 	)
 
 	useEffect(() => {
-		getInitialConfig().then(networks => setDefaultNetworks(networks))
+		getInitialConfig()
+			// Without any networks the site stays blank
+			.catch(() => DEFAULT_NETWORKS)
+			.then(networks => setDefaultNetworks(networks))
 	}, [])
 
 	if (!defaultNetworks) {

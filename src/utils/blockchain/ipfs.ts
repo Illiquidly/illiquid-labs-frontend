@@ -1,9 +1,9 @@
-// We take multiple urls for fallback
+// We take multiple urls for fallback. The API has the same list, for the NFTs
 const fallbackIPFSUrls = [
-	'https://d1mx8bduarpf8s.cloudfront.net/', // This was actually from Luart CDN.
-	'https://ipfs.fleek.co/ipfs/', // Standard IPFS here...
-	'https://ipfs.io/ipfs/',
-	'https://cloudflare-ipfs.com/ipfs/',
+	'https://ipfs.filebase.io/ipfs/',
+	'https://gateway.pinata.cloud/ipfs/',
+	'https://ipfs.orbitor.dev/ipfs/',
+	'https://ipfs.io/ipfs/', // Last, as it limits images shown on other sites
 ]
 
 export function fromIPFSImageURLtoImageURL(originUrl?: string): string[] {

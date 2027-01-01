@@ -10,6 +10,8 @@ export async function readCSVFile<T>(file: File): Promise<T[]> {
 				try {
 					const csv = papa.parse(innerEvent.target.result as any, {
 						header: true,
+						// Spreadsheets end the file with an empty line
+						skipEmptyLines: 'greedy',
 						transformHeader: h => h.trim(),
 					})
 

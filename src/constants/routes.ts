@@ -16,14 +16,15 @@ export const LOAN_OFFER = '/loan-offer'
 export const DASHBOARD = '/dashboard'
 export const DASHBOARD_NOTIFICATIONS = '/dashboard-notifications'
 
+// In public/
+export const SENDER_CSV_TEMPLATE = '/nfts-csv-template.csv'
+
 // EXTERNAL LINKS
 export const GITBOOK =
 	'https://illiquidlabs.gitbook.io/litepaper/illiquid-labs-litepaper/introduction'
 export const AUDIT =
 	'https://illiquidlabs.gitbook.io/illiquid-labs/about-us/security'
 export const MIGRATION = 'https://migrate.illiquidlabs.io/migrate'
-export const SENDER_CSV_TEMPLATE =
-	'https://storage.fleek.zone/e94e36b9-b22d-4296-8619-f1d3f529e744-bucket/nfts-csv-template.csv'
 // SOCIALS
 export const DISCORD = 'https://discord.com/invite/K4P5AKugpg'
 export const TWITTER = 'https://twitter.com/illiquid_labs'

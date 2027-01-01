@@ -19,6 +19,7 @@ import {
 } from '../../listing-card'
 import RaffleStateBadge from './RaffleStateBadge'
 import { fromNow, isAfter } from 'utils/js/date'
+import { formatTicketsRemaining } from 'utils/js/formatTicketsRemaining'
 
 interface ListingCardProps extends NFT {
 	liked?: boolean
@@ -33,7 +34,7 @@ interface ListingCardProps extends NFT {
 	winner?: string
 	ticketPrice: number
 	ticketCurrency: string
-	ticketNumber: number
+	ticketNumber?: number | null
 	totalVolume: number
 	ticketsRemaining: number
 	endsIn: Date
@@ -124,7 +125,7 @@ function ListingCard({
 										</ListingAttributeName>
 										<ListingAttributeValue isSmall={isSmall}>
 											<OverflowTip>
-												<div>{`${ticketsRemaining} / ${ticketNumber}`}</div>
+												<div>{formatTicketsRemaining(ticketsRemaining, ticketNumber)}</div>
 											</OverflowTip>
 										</ListingAttributeValue>
 									</div>

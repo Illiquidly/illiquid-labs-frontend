@@ -49,6 +49,7 @@ import { DescriptionRow, ImageRow } from 'components/shared/trade'
 import { LayoutContainer, Page } from 'components/layout'
 import { sample } from 'utils/js/collections'
 import { fromNow, formatDate, addSeconds } from 'utils/js/date'
+import { formatTicketsRemaining } from 'utils/js/formatTicketsRemaining'
 import {
 	Row,
 	AttributeCard,
@@ -354,10 +355,11 @@ export default function ListingDetails() {
 										<AttributeCard>
 											<AttributeName>Tickets Remaining</AttributeName>
 											<AttributeValue>
-												{ticketsRemaining}
-												{raffleOptions?.maxParticipantNumber
-													? ` / ${raffleOptions?.maxParticipantNumber}`
-													: ''}
+												{raffleOptions &&
+													formatTicketsRemaining(
+														ticketsRemaining,
+														raffleOptions.maxParticipantNumber,
+													)}
 											</AttributeValue>
 										</AttributeCard>
 										<AttributeCard>
