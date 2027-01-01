@@ -26,6 +26,7 @@ import {
 	OfferCardTitle,
 } from './offer-card'
 import { fromNow, isAfter } from 'utils/js/date'
+import { formatTicketsRemaining } from 'utils/js/formatTicketsRemaining'
 
 interface RaffleOfferCardProps extends NFT {
 	isSmall?: boolean
@@ -38,7 +39,7 @@ interface RaffleOfferCardProps extends NFT {
 	previewItemsLimit?: number
 	ticketPrice: string
 	ticketCurrency: string
-	ticketNumber: number
+	ticketNumber?: number | null
 	ticketsSold: number
 	endsIn: Date
 	raffle: Raffle
@@ -162,7 +163,7 @@ function RaffleOfferCard({
 
 										<OfferCardAttributeValue isSmall={isSmall}>
 											<OverflowTip>
-												<div>{`${ticketsSold} / ${ticketNumber}`}</div>
+												<div>{formatTicketsRemaining(ticketsSold, ticketNumber)}</div>
 											</OverflowTip>
 										</OfferCardAttributeValue>
 									</div>

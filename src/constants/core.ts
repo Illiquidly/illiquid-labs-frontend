@@ -1,8 +1,13 @@
 import { ChainId } from 'types'
 
+// Terra nodes. The ones that Terra's list of chains names are down
 export const LCD_URLS: { [key in ChainId]: string } = {
-	'pisco-1': 'https://pisco-lcd.terra.dev',
-	'phoenix-1': 'https://phoenix-lcd.terra.dev',
+	'pisco-1':
+		process.env.NEXT_PUBLIC_TESTNET_LCD_URL ||
+		'https://terra-testnet-api.polkachu.com',
+	'phoenix-1':
+		process.env.NEXT_PUBLIC_MAINNET_LCD_URL ||
+		'https://terra-rest.publicnode.com',
 }
 
 export const FCD_URLS: { [key in ChainId]: string } = {
@@ -20,7 +25,8 @@ export const CHAIN_CURRENCIES: { [key in ChainId]: string } = {
 	'phoenix-1': 'luna',
 }
 
-export const API_URL = 'https://api.illiquidlabs.io/'
+export const API_URL =
+	process.env.NEXT_PUBLIC_API_URL || 'https://api.illiquidlabs.io/'
 
 export const ASSETS_URL = 'https://assets.terra.dev/'
 
