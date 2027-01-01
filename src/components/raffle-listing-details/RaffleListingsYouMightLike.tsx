@@ -8,7 +8,7 @@ import useVerifiedCollections from 'hooks/query/useVerifiedCollections'
 import { RafflesService, RAFFLE_STATE } from 'services/api/rafflesService'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 
-export interface RaffleListingsYouMightLikeProps {
+interface RaffleListingsYouMightLikeProps {
 	search: string
 	raffleId?: string | number
 }
@@ -42,7 +42,7 @@ function RaffleListingsYouMightLike({
 	})
 
 	return (
-		<ListingsYouMightLike title={'Raffles You Might Like'}>
+		<ListingsYouMightLike title='Raffles You Might Like'>
 			<RaffleGridController
 				raffles={raffles?.data ?? []}
 				isLoading={isLoading}

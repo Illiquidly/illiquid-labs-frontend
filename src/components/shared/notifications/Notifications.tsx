@@ -2,7 +2,6 @@ import { useQuery } from '@tanstack/react-query'
 import TradeIcon from 'assets/icons/mixed/components/TradeIcon'
 import useAddress from 'hooks/useAddress'
 import { useRouter } from 'next/router'
-import React from 'react'
 import {
 	READ_STATUS,
 	TradeNotificationsService,
@@ -232,9 +231,9 @@ function Notifications({ fullWidth = false }: NotificationsProps) {
 
 				return null
 			}}
-			title={'Notifications'}
-			newNotificationsTitle={'New'}
-			oldNotificationsTitle={'Older'}
+			title='Notifications'
+			newNotificationsTitle='New'
+			oldNotificationsTitle='Older'
 			oldNotifications={readNotifications}
 			newNotifications={unreadNotifications}
 		/>

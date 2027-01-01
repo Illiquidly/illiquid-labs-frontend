@@ -18,24 +18,23 @@ import { Trade } from 'services/api/tradesService'
 import { NFT } from 'services/api/walletNFTsService'
 import ImagePlaceholder from 'assets/images/ImagePlaceholder'
 
-import {
-	HorizontalTradeLine,
-	VerticalTradeLine,
-} from 'components/trade-listing-details'
 import { LunaIcon } from 'assets/icons/mixed'
 import { TradeFee } from 'services/blockchain'
 import {
-	ModalBody,
+	ModalCloseButton,
+	ModalBodySpaced,
 	ModalContainer,
 	ModalHeader,
 	ModalContent,
-	Title,
 	Grid,
 	PreviewImageContainer,
 	PreviewImage,
 	CoinCard,
-} from './SubmitCounterOfferModal.styled'
-import { ModalCloseButton } from 'components/listing-modals'
+} from 'components/listing-modals'
+import {
+	HorizontalTradeLine,
+	VerticalTradeLine,
+} from 'components/listing-details'
 
 export interface SubmitCounterOfferModalProps {
 	trade: Trade
@@ -68,23 +67,24 @@ const SubmitCounterOfferModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{'Submit counter offer'}
+								Submit counter offer
 								<ModalCloseButton onClick={modal.remove}>
 									<ModalCloseIcon />
 								</ModalCloseButton>
 							</ModalHeader>
-							<ModalBody>
+							<ModalBodySpaced>
 								<div>
-									<Title>
-										{
-											'You’ll be able to remove your offer but only if its not accepted by the listing owner.'
-										}
-									</Title>
+									<p className='font-body font-semibold text-base leading-5 m-0 mb-1 text-gray1000'>
+										You’ll be able to remove your offer but only if its not accepted by
+										the listing owner.
+									</p>
 								</div>
 
 								<div className='flex flex-col sm:flex-col md:flex-row'>
 									<div className='flex-1'>
-										<Title>{'Your offer'}</Title>
+										<p className='font-body font-semibold text-base leading-5 m-0 mb-1 text-gray1000'>
+											Your offer
+										</p>
 										<Grid>
 											{counterTradeNFTs.map(nft => (
 												<PreviewImageContainer
@@ -116,9 +116,9 @@ const SubmitCounterOfferModal = NiceModal.create(
 										<VerticalTradeLine />
 									</OnlyOnDesktop>
 									<div className='flex flex-col flex-1'>
-										<Title>
+										<p className='font-body font-semibold text-base leading-5 m-0 mb-1 text-gray1000'>
 											{`${getShortText(trade?.tradeInfo?.owner, 6)}'s listing`}
-										</Title>
+										</p>
 										<Grid>
 											{tradeNFTs.map(nft => (
 												<PreviewImageContainer
@@ -138,7 +138,9 @@ const SubmitCounterOfferModal = NiceModal.create(
 								</div>
 
 								<div className='flex flex-col'>
-									<Title>{'Withdrawal fees if accepted'}</Title>
+									<p className='font-body font-semibold text-base leading-5 m-0 mb-1 text-gray1000'>
+										Withdrawal fees if accepted
+									</p>
 									<CoinCard>
 										<LunaIcon />
 										{`${fees.amount} ${fees.currency}`}
@@ -156,14 +158,14 @@ const SubmitCounterOfferModal = NiceModal.create(
 												modal.remove()
 											}}
 										>
-											{'Back to Listing'}
+											Back to Listing
 										</Button>
 									</div>
 
 									<div className='flex justify-between gap-3 mt-3 sm:mt-3 md:mt-0'>
 										<div className='flex flex-1 sm:flex-1 md:flex-[unset] sm:flex md:block'>
 											<Button variant='secondary' fullWidth onClick={modal.remove}>
-												{'Edit offer'}
+												Edit offer
 											</Button>
 										</div>
 										<div className='flex flex-1 sm:flex-1 md:flex-[unset] sm:flex md:block'>
@@ -175,12 +177,12 @@ const SubmitCounterOfferModal = NiceModal.create(
 													modal.remove()
 												}}
 											>
-												{'Submit offer'}
+												Submit offer
 											</Button>
 										</div>
 									</div>
 								</div>
-							</ModalBody>
+							</ModalBodySpaced>
 						</ModalContent>
 					</ModalLayoutContainer>
 				</ModalContainer>

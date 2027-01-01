@@ -1,1 +1,1 @@
-export { default as LoansGridController, GRID_TYPE } from './GridController'
+export { default as LoansGridController } from './GridController'

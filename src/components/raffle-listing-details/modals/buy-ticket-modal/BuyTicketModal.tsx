@@ -1,5 +1,3 @@
-import React from 'react'
-
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
 import { ModalCloseIcon } from 'assets/icons/modal'
@@ -15,21 +13,19 @@ import { RaffleBuyTicketSchema } from 'constants/validation-schemas/raffle'
 import { TextInputField } from 'components/form'
 import TicketImage from 'assets/images/TicketImage'
 import {
+	ModalCloseButton,
 	ModalBody,
 	ModalContainer,
 	ModalHeader,
 	ModalContent,
 	ModalActions,
-	Title,
-	Subtitle,
-} from './BuyTicketModal.styled'
-import { ModalCloseButton } from 'components/listing-modals'
+} from 'components/listing-modals'
 
 export interface BuyTicketModalResult {
 	ticketNumber: string
 }
 
-export interface BuyTicketModalPropsState {
+interface BuyTicketModalPropsState {
 	ticketNumber: string
 }
 
@@ -82,18 +78,22 @@ const BuyTicketModal = NiceModal.create(() => {
 											<TicketImage />
 										</div>
 										<div>
-											<Title>{'Selecting amount of tickets'}</Title>
-											<Subtitle>{'Feel free to add amount of tickets you want'}</Subtitle>
+											<p className='font-semibold text-base leading-7 m-0 mb-1'>
+												Selecting amount of tickets
+											</p>
+											<p className='font-heebo font-normal text-sm leading-5 m-0 text-gray700'>
+												Feel free to add amount of tickets you want
+											</p>
 										</div>
 									</div>
 									<div className='flex mt-3 flex-col'>
 										<TextInputField
-											label={'Amount of tickets'}
+											label='Amount of tickets'
 											id='ticketNumber'
 											{...register('ticketNumber')}
 											fieldError={errors.ticketNumber && errors.ticketNumber.message}
 											error={!!errors.ticketNumber}
-											placeholder={'Enter amount'}
+											placeholder='Enter amount'
 										/>
 									</div>
 
@@ -104,7 +104,7 @@ const BuyTicketModal = NiceModal.create(() => {
 											fullWidth
 											type='submit'
 										>
-											{'Preview Purchase'}
+											Preview Purchase
 										</Button>
 									</ModalActions>
 								</ModalBody>

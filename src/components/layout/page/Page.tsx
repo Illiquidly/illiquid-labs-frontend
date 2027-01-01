@@ -3,12 +3,12 @@ import Head from 'next/head'
 import { Footer } from '../footer'
 import Header from '../header/Header'
 
-export interface PageProps {
+interface PageProps {
 	children?: React.ReactNode | React.ReactNode[]
 	title: string
 }
 
-export const Page = (props: PageProps) => {
+const Page = (props: PageProps) => {
 	const { title, children } = props
 	return (
 		<>

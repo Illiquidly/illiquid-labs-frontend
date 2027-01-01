@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 
-export interface FallbackImageProps extends Omit<
+interface FallbackImageProps extends Omit<
 	React.ImgHTMLAttributes<HTMLImageElement>,
 	'src'
 > {
@@ -46,5 +46,3 @@ export const FallbackImage = ({
 		/>
 	)
 }
-
-export default FallbackImage

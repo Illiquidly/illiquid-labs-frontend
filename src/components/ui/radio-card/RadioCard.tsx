@@ -27,11 +27,11 @@ export const RadioCard = forwardRef<HTMLInputElement, Props>((props, ref) => {
 				className='opacity-0 absolute inset-0 cursor-pointer'
 			/>
 			{Image}
-			<h4 className='font-[Heebo] text-base leading-6 font-medium text-center pt-1 px-3 text-natural50'>
+			<h4 className='font-heebo text-base leading-6 font-medium text-center pt-1 px-3 text-natural50'>
 				{title}
 			</h4>
 			{subtitle && (
-				<p className='font-[Heebo] text-sm leading-5 font-normal text-center py-1 px-3 text-natural200'>
+				<p className='font-heebo text-sm leading-5 font-normal text-center py-1 px-3 text-natural200'>
 					{subtitle}
 				</p>
 			)}

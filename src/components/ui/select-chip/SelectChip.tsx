@@ -9,7 +9,7 @@ function SelectChip({ text, onRemove }: SelectChipProps) {
 	return (
 		<div className='flex h-8 bg-dark100 border border-transparent rounded-md'>
 			<div className='flex px-1 py-3 items-center'>
-				<div className='flex font-[Heebo] text-sm leading-5 justify-center items-center'>
+				<div className='flex font-heebo text-sm leading-5 justify-center items-center'>
 					{text}
 				</div>
 				<button

@@ -1,24 +1,11 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import NiceModal from '@ebay/nice-modal-react'
 import { yupResolver } from '@hookform/resolvers/yup'
 
 import LoanBackgroundBlob from 'assets/images/TradeBackgroundBlob'
 import LoanBackgroundLogo from 'assets/images/TradeBackgroundLogo'
 
-import {
-	SelectNFTs,
-	BodyContainer,
-	Container,
-	HeaderContainer,
-	HeaderSubtitleContainer,
-	HeaderTitle,
-	HeaderTitleContainer,
-	MobileStepsWrapper,
-	StepsWrapper,
-	LoanBackgroundBlobContainer,
-	LoanBackgroundLogoContainer,
-	ConfirmListing,
-} from 'components/loan'
+import { SelectNFTs, ConfirmListing } from 'components/loan'
 
 import { CREATE_LOAN_LISTING_FORM_STEPS } from 'constants/steps'
 import { useStep } from 'hooks/react/useStep'
@@ -41,6 +28,18 @@ import { LayoutContainer, Page } from 'components/layout'
 import { MobileSteps, Steps } from 'components/ui'
 import { ExitHeaderButton } from 'components/shared/header-actions/ExitHeaderButton'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
+import {
+	BodyContainer,
+	Container,
+	HeaderContainer,
+	HeaderSubtitleContainer,
+	HeaderTitle,
+	HeaderTitleContainer,
+	MobileStepsWrapper,
+	StepsWrapper,
+	CreateListingBackgroundBlobContainer,
+	CreateListingBackgroundLogoContainer,
+} from 'components/create-listing'
 
 export default function Loan() {
 	useHeaderActions(
@@ -130,18 +129,18 @@ export default function Loan() {
 	}
 
 	return (
-		<Page title={'Illiquid Labs | NFT Infrastructure'}>
+		<Page title='Illiquid Labs | NFT Infrastructure'>
 			<LayoutContainer>
-				<LoanBackgroundLogoContainer>
+				<CreateListingBackgroundLogoContainer>
 					<LoanBackgroundLogo />
-				</LoanBackgroundLogoContainer>
-				<LoanBackgroundBlobContainer>
+				</CreateListingBackgroundLogoContainer>
+				<CreateListingBackgroundBlobContainer>
 					<LoanBackgroundBlob />
-				</LoanBackgroundBlobContainer>
+				</CreateListingBackgroundBlobContainer>
 				<Container>
 					<HeaderContainer>
 						<HeaderTitleContainer>
-							<HeaderTitle>{'Loan NFTs'}</HeaderTitle>
+							<HeaderTitle>Loan NFTs</HeaderTitle>
 						</HeaderTitleContainer>
 						{/* Only Mobile And Tablet */}
 						<HeaderSubtitleContainer>

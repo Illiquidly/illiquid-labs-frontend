@@ -11,12 +11,12 @@ export const AccordionTitle = ({
 	...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn('not-italic font-semibold text-base leading-[27px]', className)}
+		className={cn('font-semibold text-base leading-[27px]', className)}
 		{...props}
 	/>
 )
 
-export type AccordionRef = {
+type AccordionRef = {
 	open: () => void
 	close: () => void
 }

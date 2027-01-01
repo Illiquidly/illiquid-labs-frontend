@@ -1,8 +1,4 @@
-import {
-	ButtonHTMLAttributes,
-	HTMLAttributes,
-	LabelHTMLAttributes,
-} from 'react'
+import { ButtonHTMLAttributes, HTMLAttributes } from 'react'
 import { cn } from 'utils/cn'
 
 /** Shared card chrome matching the UI Card component. */
@@ -24,7 +20,7 @@ export const Container = ({
 )
 
 /** Decorative background layer shown on wide screens. */
-export const CreateListingBackground = ({
+const CreateListingBackground = ({
 	className,
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
@@ -295,14 +291,6 @@ export const FormWrapper = ({
 	<div className={cn('flex flex-col', className)} {...props} />
 )
 
-/** Radio option row. */
-export const RadioWrapper = ({
-	className,
-	...props
-}: HTMLAttributes<HTMLDivElement>) => (
-	<div className={cn('flex gap-2', className)} {...props} />
-)
-
 /** Radio option row that stacks on mobile. */
 export const StackedRadioWrapper = ({
 	className,
@@ -310,20 +298,6 @@ export const StackedRadioWrapper = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn('flex gap-2 flex-col sm:flex-row w-full sm:w-auto', className)}
-		{...props}
-	/>
-)
-
-/** Form field label. */
-export const Label = ({
-	className,
-	...props
-}: LabelHTMLAttributes<HTMLLabelElement>) => (
-	<label
-		className={cn(
-			'text-gray1000 font-semibold text-base leading-5 block pb-1.5',
-			className,
-		)}
 		{...props}
 	/>
 )
@@ -349,7 +323,7 @@ export const EditButton = ({
 }: ButtonHTMLAttributes<HTMLButtonElement>) => (
 	<button
 		className={cn(
-			"font-['Heebo'] font-medium text-sm leading-5 underline text-primary400 pl-3",
+			'font-heebo font-medium text-sm leading-5 underline text-primary400 pl-3',
 			className,
 		)}
 		{...props}

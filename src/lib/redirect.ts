@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useRouter } from 'next/router'
 
-export const useRedirect = (param?: string) => {
+const useRedirect = (param?: string) => {
 	const router = useRouter()
 
 	const to = param || router.asPath
@@ -14,11 +14,6 @@ export const useRedirect = (param?: string) => {
 }
 
 export const Redirect = ({ to }: { to: string }) => {
-	useRedirect(to)
-	return null
-}
-
-export const getRedirect = to => () => {
 	useRedirect(to)
 	return null
 }

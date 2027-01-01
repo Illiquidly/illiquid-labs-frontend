@@ -19,5 +19,3 @@ export const LayoutContainer = ({ className, children, ...props }: Props) => {
 		</div>
 	)
 }
-
-export default LayoutContainer

@@ -10,14 +10,14 @@ import {
 	DatePickerField,
 	TimePickerField,
 } from 'components/form'
+import { addDays, startOfDay } from 'utils/js/date'
 import {
 	ContentCard,
 	ContentCardSubtitle,
 	ContentCardTitle,
 	ContentCardWrapper,
 	FormWrapper,
-} from './RaffleDetails.styled'
-import { addDays, startOfDay } from 'utils/js/date'
+} from 'components/create-listing'
 
 interface Props {
 	goNextStep: () => void
@@ -48,16 +48,14 @@ export const RaffleDetails = ({ goNextStep, goBackStep }: Props) => {
 		<ContentCardWrapper>
 			<ContentCard>
 				<ContentCardTitle>
-					{'These items will be included in the raffle.'}
+					These items will be included in the raffle.
 				</ContentCardTitle>
-				<ContentCardSubtitle>
-					{'Define the details of your raffle'}
-				</ContentCardSubtitle>
+				<ContentCardSubtitle>Define the details of your raffle</ContentCardSubtitle>
 				<FormWrapper>
 					<div className='pt-2'>
 						<div className='flex flex-col sm:flex-row gap-0 sm:gap-4'>
 							<DatePickerField
-								label={'End date'}
+								label='End date'
 								id='endDate'
 								value={getValues('endDate')}
 								onChange={([date]) =>
@@ -68,12 +66,12 @@ export const RaffleDetails = ({ goNextStep, goBackStep }: Props) => {
 								minDate={startOfDay(addDays(new Date(), 1))}
 								fieldError={errors.endDate && errors?.endDate?.message}
 								error={!!errors.endDate}
-								placeholder={'DD/MM/YY'}
+								placeholder='DD/MM/YY'
 							/>
 
 							<TimePickerField
-								label={'End time'}
-								help={'Time in local timezone'}
+								label='End time'
+								help='Time in local timezone'
 								id='endTime'
 								value={getValues('endTime')}
 								onChange={([date]) =>
@@ -83,22 +81,22 @@ export const RaffleDetails = ({ goNextStep, goBackStep }: Props) => {
 								}
 								fieldError={errors.endTime && errors?.endTime?.message}
 								error={!!errors.endTime}
-								placeholder={'Enter time'}
+								placeholder='Enter time'
 							/>
 						</div>
 
 						<div className='flex flex-col sm:flex-row gap-0 sm:gap-4'>
 							<TextInputField
-								label={'Ticket supply'}
+								label='Ticket supply'
 								id='ticketSupply'
 								{...register('ticketSupply')}
 								fieldError={errors.ticketSupply && errors?.ticketSupply?.message}
 								error={!!errors.ticketSupply}
-								placeholder={'Enter ticket'}
+								placeholder='Enter ticket'
 							/>
 
 							<TokenInputField
-								label={'Ticket price'}
+								label='Ticket price'
 								id='ticketPrice'
 								{...register('ticketPrice')}
 								fieldError={errors.ticketPrice && errors.ticketPrice.message}
@@ -110,12 +108,12 @@ export const RaffleDetails = ({ goNextStep, goBackStep }: Props) => {
 
 						<TextAreaField
 							style={{ height: '128px' }}
-							label={'Write a comment'}
+							label='Write a comment'
 							id='comment'
 							{...register('comment')}
 							fieldError={errors.comment && errors?.comment?.message}
 							error={!!errors.comment}
-							placeholder={''}
+							placeholder=''
 						/>
 					</div>
 

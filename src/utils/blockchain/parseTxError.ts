@@ -17,7 +17,7 @@ const processErrorMessage = message => {
 	return processedMessage
 }
 
-export function parseTxError(error: AxiosError<{ message?: string }>) {
+function parseTxError(error: AxiosError<{ message?: string }>) {
 	if (error?.response?.data?.message) {
 		return processErrorMessage(error.response.data.message)
 	}

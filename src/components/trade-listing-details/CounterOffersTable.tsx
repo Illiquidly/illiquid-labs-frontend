@@ -39,6 +39,12 @@ import { fromIPFSImageURLtoImageURL } from 'utils/blockchain/ipfs'
 import useNameService from 'hooks/useNameService'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 import {
+	ViewCounterOfferModal,
+	ViewCounterOfferModalProps,
+} from './modals/view-counter-offer-modal'
+import WithdrawCancelledCounterModal from './modals/withdraw-cancelled-counter-modal/WithdrawCancelledCounterModal'
+import { fromNow } from 'utils/js/date'
+import {
 	NameLabel,
 	NameServiceImage,
 	NameServiceImagePlaceholder,
@@ -46,13 +52,7 @@ import {
 	PreviewImageContainer,
 	PreviewNFTsSection,
 	TokenChip,
-} from './styled'
-import {
-	ViewCounterOfferModal,
-	ViewCounterOfferModalProps,
-} from './modals/view-counter-offer-modal'
-import WithdrawCancelledCounterModal from './modals/withdraw-cancelled-counter-modal/WithdrawCancelledCounterModal'
-import { fromNow } from 'utils/js/date'
+} from 'components/listing-details'
 
 interface CounterOffersTableProps {
 	trade?: Trade
@@ -367,7 +367,7 @@ function CounterOffersTable({
 														variant='primary'
 														onClick={() => handleApprove(counterTrade)}
 													>
-														{'Approve'}
+														Approve
 													</Button>
 
 													<Button
@@ -375,7 +375,7 @@ function CounterOffersTable({
 														variant='secondary'
 														fullWidth
 													>
-														{'Deny'}
+														Deny
 													</Button>
 												</>
 											)}
@@ -390,7 +390,7 @@ function CounterOffersTable({
 												counterTrade?.tradeInfo?.state,
 											) && (
 												<Button onClick={async () => withdrawCounterTrade(counterTrade)}>
-													{'Withdraw'}
+													Withdraw
 												</Button>
 											)}
 
@@ -401,7 +401,7 @@ function CounterOffersTable({
 											isMyCounterTrade &&
 											[TRADE_STATE.Published].includes(counterTrade?.tradeInfo?.state) && (
 												<Button onClick={async () => cancelCounterTrade(counterTrade)}>
-													{'Remove'}
+													Remove
 												</Button>
 											)}
 
@@ -411,7 +411,7 @@ function CounterOffersTable({
 											[TRADE_STATE.Accepted].includes(counterTrade?.tradeInfo?.state) &&
 											!counterTrade?.tradeInfo?.assetsWithdrawn && (
 												<Button onClick={() => withdrawAccepted(counterTrade)}>
-													{'Withdraw'}
+													Withdraw
 												</Button>
 											)}
 
@@ -421,7 +421,7 @@ function CounterOffersTable({
 											![TRADE_STATE.Accepted].includes(tradeInfo?.state as TRADE_STATE) &&
 											[TRADE_STATE.Created].includes(counterTrade?.tradeInfo?.state) && (
 												<Button onClick={async () => confirmCounter(counterTrade)}>
-													{'Publish'}
+													Publish
 												</Button>
 											)}
 									</div>
@@ -434,7 +434,7 @@ function CounterOffersTable({
 			<div className='flex mt-3'>
 				{canLoadMore && (
 					<Button disabled={isLastPage} fullWidth variant='dark' onClick={loadMore}>
-						{'Show more'}
+						Show more
 					</Button>
 				)}
 			</div>

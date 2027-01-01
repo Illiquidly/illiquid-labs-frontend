@@ -1,6 +1,6 @@
 export {
 	default as AttributeCard,
-	StyledAttributeCard,
-	StyledAttributeValue,
-	StyledAttributeName,
+	AttributeCardContainer,
+	AttributeCardValue,
+	AttributeCardName,
 } from './AttributeCard'

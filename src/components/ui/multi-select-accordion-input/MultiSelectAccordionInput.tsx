@@ -38,11 +38,6 @@ export interface MultiSelectAccordionInputProps {
 	dropdownStyle?: React.CSSProperties
 }
 
-export interface MultiSelectAccordionInputContainerProps {
-	error?: boolean
-	disabled?: boolean
-}
-
 const MultiSelectAccordionInput = React.forwardRef<
 	HTMLInputElement,
 	Spread<
@@ -142,7 +137,7 @@ const MultiSelectAccordionInput = React.forwardRef<
 						value={search}
 						onChange={e => setSearch(e.target.value)}
 						ref={inputRef}
-						className='w-full font-[Inter] not-italic font-medium text-sm bg-dark400 border-0 text-natural50 placeholder:text-gray600 placeholder:opacity-100 disabled:cursor-not-allowed focus:outline-none'
+						className='w-full font-body font-medium text-sm bg-dark400 border-0 text-natural50 placeholder:text-gray600 placeholder:opacity-100 disabled:cursor-not-allowed focus:outline-none'
 					>
 						{children}
 					</input>
@@ -167,7 +162,7 @@ const MultiSelectAccordionInput = React.forwardRef<
 					className='w-full max-h-[172px] transition-all duration-[0.35s] ease-in-out flex mx-1.5 justify-start'
 				>
 					<div className='flex w-full flex-col'>
-						<div className='not-italic font-medium text-base leading-6 text-[rgba(255,255,255,0.5)]'>
+						<div className='font-medium text-base leading-6 text-[rgba(255,255,255,0.5)]'>
 							{accordionTitle}
 						</div>
 						{filteredOptions.map(({ value: inputValue, label, extraLabel }) => {
@@ -189,11 +184,11 @@ const MultiSelectAccordionInput = React.forwardRef<
 										<div className='flex items-center justify-center mr-2.5'>
 											<Checkbox onChange={noop} checked={checked} />
 										</div>
-										<div className='cursor-pointer not-italic font-medium text-base leading-6'>
+										<div className='cursor-pointer font-medium text-base leading-6'>
 											{label}
 										</div>
 									</div>
-									<div className='text-end flex-1 not-italic font-normal text-sm leading-6 text-secondary300'>
+									<div className='text-end flex-1 font-normal text-sm leading-6 text-secondary300'>
 										{extraLabel}
 									</div>
 								</div>

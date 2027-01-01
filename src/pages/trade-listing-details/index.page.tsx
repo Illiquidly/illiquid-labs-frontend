@@ -13,13 +13,9 @@ import {
 } from 'components/ui'
 
 import {
-	Row,
 	TradeHeaderActionsRow,
 	CounterOffersTable,
 	TradeListingsYouMightLike,
-	CounterOffersTableTitle,
-	OwnerName,
-	OwnerAvatarImg,
 } from 'components/trade-listing-details'
 
 import { AvatarIcon, CalendarIcon, WalletIcon } from 'assets/icons/mixed'
@@ -57,6 +53,12 @@ import { CreateListingHeader } from 'components/shared/header-actions/CreateList
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 import { first, sample } from 'utils/js/collections'
 import { fromNow } from 'utils/js/date'
+import {
+	Row,
+	CounterOffersTableTitle,
+	OwnerName,
+	OwnerAvatarImg,
+} from 'components/listing-details'
 
 export default function ListingDetails() {
 	useHeaderActions(<CreateListingHeader href={ROUTES.TRADE_CREATE_LISTING} />)
@@ -169,7 +171,7 @@ export default function ListingDetails() {
 	}
 
 	return (
-		<Page title={'Illiquid Labs | NFT Infrastructure'}>
+		<Page title='Illiquid Labs | NFT Infrastructure'>
 			<LayoutContainer>
 				{!isLoading ? (
 					<>
@@ -179,7 +181,7 @@ export default function ListingDetails() {
 								tradeInfo?.state as TRADE_STATE,
 							) && (
 								<BlueWarning className='h-12 w-full'>
-									{'This item is no longer available'}
+									This item is no longer available
 								</BlueWarning>
 							)}
 						</Row>
@@ -201,7 +203,7 @@ export default function ListingDetails() {
 													.filter(asset => asset.cw721Coin)
 													.map(({ cw721Coin }) => cw721Coin as NFT)}
 											/>
-											<div>{'View all NFTs'}</div>
+											<div>View all NFTs</div>
 										</div>
 									</Button>
 								</Row>
@@ -290,7 +292,7 @@ export default function ListingDetails() {
 												fullWidth
 												variant='gradient'
 											>
-												<div>{'Make offer'}</div>
+												<div>Make offer</div>
 											</LinkButton>
 										</Row>
 									)}
@@ -310,7 +312,7 @@ export default function ListingDetails() {
 													countererWithdrawAccepted(acceptedCounterTrade)
 												}
 											>
-												{'Withdraw'}
+												Withdraw
 											</Button>
 										</Row>
 									)}
@@ -320,7 +322,7 @@ export default function ListingDetails() {
 						<Row>
 							<div className='flex flex-1 flex-col'>
 								<div className='py-2'>
-									<CounterOffersTableTitle>{'Counter Offers'}</CounterOffersTableTitle>
+									<CounterOffersTableTitle>Counter Offers</CounterOffersTableTitle>
 								</div>
 								<CounterOffersTable trade={trade} refetchTrade={refetch} />
 							</div>

@@ -1,4 +1,3 @@
-import React from 'react'
 import { FallbackImage as Img } from 'components/ui/fallback-image'
 
 import ImagePlaceholder from 'assets/images/ImagePlaceholder'
@@ -14,7 +13,7 @@ function NFTPreviewImages({
 	previewItemsLimit = 4,
 }: NFTPreviewImagesProps) {
 	return (
-		<div className='flex h-6 items-center gap-0.5 overflow-hidden px-1 text-xs font-bold not-italic'>
+		<div className='flex h-6 items-center gap-0.5 overflow-hidden px-1 text-xs font-bold '>
 			{(nfts || []).slice(0, previewItemsLimit).map(nft => (
 				<div
 					key={`${nft.collectionAddress}_${nft.tokenId}`}

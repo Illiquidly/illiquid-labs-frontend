@@ -56,7 +56,7 @@ export interface CounterTrade {
 	}
 }
 
-export type CounterTradesResponse = APIGetAllResponse<CounterTrade>
+type CounterTradesResponse = APIGetAllResponse<CounterTrade>
 
 type CounterTradeFilters = {
 	tradeIds?: string[]

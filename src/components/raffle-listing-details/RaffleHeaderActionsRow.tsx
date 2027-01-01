@@ -1,5 +1,3 @@
-import React from 'react'
-
 import { IconButton } from 'components/listing-details'
 import { XShareButton } from 'react-share'
 import {
@@ -37,9 +35,7 @@ interface RaffleHeaderActionsRowProps {
 	raffle?: Raffle
 }
 
-export const RaffleHeaderActionsRow = ({
-	raffle,
-}: RaffleHeaderActionsRowProps) => {
+const RaffleHeaderActionsRow = ({ raffle }: RaffleHeaderActionsRowProps) => {
 	const { raffleInfo } = raffle ?? {}
 	const { raffleOptions } = raffleInfo ?? {}
 
@@ -166,26 +162,26 @@ export const RaffleHeaderActionsRow = ({
 					variant='secondary'
 					startIcon={<ArrowLeftIcon />}
 				>
-					{'Back to Listings'}
+					Back to Listings
 				</Button>
 			</div>
 			{isMyRaffleListing && (
 				<div className='flex gap-1.5 justify-end'>
 					<IconButton disabled={editDisabled} onClick={handleEditClick}>
 						<PenOutlineIcon />
-						<div className='ml-2 hidden md:block'>{'Edit'}</div>
+						<div className='ml-2 hidden md:block'>Edit</div>
 					</IconButton>
 					<IconButton disabled={removeDisabled} onClick={handleRemoveClick}>
 						<DeleteOutlineIcon />
-						<div className='ml-2 hidden md:block'>{'Remove'}</div>
+						<div className='ml-2 hidden md:block'>Remove</div>
 					</IconButton>
 					<XShareButton
-						text={'Checkout my raffle on Illiquid Labs'}
+						text='Checkout my raffle on Illiquid Labs'
 						url={`${origin}${router.asPath}`}
 					>
 						<IconButton onClick={noop}>
 							<ShareOutlineIcon />
-							<div className='ml-2 hidden md:block'>{'Share'}</div>
+							<div className='ml-2 hidden md:block'>Share</div>
 						</IconButton>
 					</XShareButton>
 				</div>

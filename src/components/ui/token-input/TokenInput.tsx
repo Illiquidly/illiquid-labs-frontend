@@ -9,7 +9,7 @@ export interface TokenInputProps extends TextInputProps {
 	tokenName?: string
 }
 
-export const IconContainer = ({
+const IconContainer = ({
 	className,
 	...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
@@ -19,7 +19,7 @@ export const IconContainer = ({
 	/>
 )
 
-export const TokenChipContainer = ({
+const TokenChipContainer = ({
 	className,
 	...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
@@ -37,10 +37,7 @@ const TokenText = ({
 	...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
 	<div
-		className={cn(
-			'font-[Heebo] not-italic font-medium text-sm leading-5',
-			className,
-		)}
+		className={cn('font-heebo font-medium text-sm leading-5', className)}
 		{...props}
 	/>
 )

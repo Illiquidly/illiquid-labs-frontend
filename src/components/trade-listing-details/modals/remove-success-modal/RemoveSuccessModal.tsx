@@ -1,5 +1,3 @@
-import React from 'react'
-
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
 import { ModalCloseIcon, ModalSuccessCircleIcon } from 'assets/icons/modal'
@@ -10,13 +8,13 @@ import * as ROUTES from 'constants/routes'
 import { useRouter } from 'next/router'
 import { ModalLayoutContainer } from 'components/layout'
 import {
-	ModalBody,
+	ModalBodySpaced,
 	ModalContainer,
 	ModalHeader,
 	ModalContent,
 	Title,
 	Subtitle,
-} from './RemoveSuccessModal.styled'
+} from 'components/listing-modals'
 
 const RemoveSuccessModal = NiceModal.create(
 	(_props: { tradeId?: string | number }) => {
@@ -30,7 +28,7 @@ const RemoveSuccessModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{'Remove listing'}
+								Remove listing
 								<button
 									type='button'
 									className='inline-flex items-center justify-center rounded-full bg-dark500 p-1'
@@ -39,16 +37,14 @@ const RemoveSuccessModal = NiceModal.create(
 									<ModalCloseIcon />
 								</button>
 							</ModalHeader>
-							<ModalBody>
+							<ModalBodySpaced>
 								<div className='flex gap-2'>
 									<div className='h-8 w-8'>
 										<ModalSuccessCircleIcon />
 									</div>
 									<div>
-										<Title>{'Your listing has been successfully removed!'}</Title>
-										<Subtitle>
-											{'Feel free to create another listing at any time'}
-										</Subtitle>
+										<Title>Your listing has been successfully removed!</Title>
+										<Subtitle>Feel free to create another listing at any time</Subtitle>
 									</div>
 								</div>
 								<div className='mt-6 flex justify-between gap-3'>
@@ -60,7 +56,7 @@ const RemoveSuccessModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{'Create New Listing'}
+										Create New Listing
 									</Button>
 									<Button
 										variant='gradient'
@@ -70,10 +66,10 @@ const RemoveSuccessModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{'Go to Dashboard'}
+										Go to Dashboard
 									</Button>
 								</div>
-							</ModalBody>
+							</ModalBodySpaced>
 						</ModalContent>
 					</ModalLayoutContainer>
 				</ModalContainer>

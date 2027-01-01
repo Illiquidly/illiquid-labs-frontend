@@ -10,10 +10,6 @@ import { CounterTrade } from 'services/api/counterTradesService'
 import { FormProvider, useForm } from 'react-hook-form'
 import getShortText from 'utils/js/getShortText'
 import { ModalLayoutContainer } from 'components/layout'
-import {
-	HorizontalTradeLine,
-	VerticalTradeLine,
-} from 'components/trade-listing-details'
 import ImagePlaceholder from 'assets/images/ImagePlaceholder'
 import { NFT } from 'services/api/walletNFTsService'
 import { Trade } from 'services/api/tradesService'
@@ -22,18 +18,22 @@ import { TradeFee } from 'services/blockchain'
 import { TextAreaField } from 'components/form'
 import { HumanCoin } from 'types'
 import {
-	ModalBody,
+	ModalCloseButton,
+	ModalBodySpaced,
 	ModalContainer,
 	ModalHeader,
 	ModalContent,
-	Title,
-	Subtitle,
+	OfferTitle,
+	OfferSubtitle,
 	Grid,
 	CoinCard,
 	PreviewImageContainer,
 	PreviewImage,
-} from './AcceptCounterOfferModal.styled'
-import { ModalCloseButton } from 'components/listing-modals'
+} from 'components/listing-modals'
+import {
+	HorizontalTradeLine,
+	VerticalTradeLine,
+} from 'components/listing-details'
 
 export interface AcceptCounterOfferModalProps {
 	counterTrade: CounterTrade
@@ -44,7 +44,7 @@ export interface AcceptCounterOfferModalProps {
 export interface AcceptCounterOfferModalResult {
 	comment: string
 }
-export interface AcceptCounterOfferModalState {
+interface AcceptCounterOfferModalState {
 	comment: string
 }
 
@@ -98,27 +98,27 @@ const AcceptCounterOfferModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{'Accept counter offer'}
+								Accept counter offer
 								<ModalCloseButton onClick={modal.remove}>
 									<ModalCloseIcon />
 								</ModalCloseButton>
 							</ModalHeader>
-							<ModalBody>
+							<ModalBodySpaced>
 								<FormProvider {...formMethods}>
 									<form onSubmit={formMethods.handleSubmit(onSubmit)}>
 										<div className='flex flex-col gap-6'>
 											<div className='flex flex-col'>
-												<Title>
+												<OfferTitle>
 													{`Are you sure you’d like to accept the offer from ${getShortText(counterTrade?.tradeInfo.owner ?? '', 8)} ?`}
-												</Title>
-												<Subtitle>
-													{'Feel free to send include a message. How exciting!'}
-												</Subtitle>
+												</OfferTitle>
+												<OfferSubtitle>
+													Feel free to send include a message. How exciting!
+												</OfferSubtitle>
 											</div>
 
 											<div className='flex flex-col sm:flex-col md:flex-row'>
 												<div className='flex-1'>
-													<Title>{'Your listing'}</Title>
+													<OfferTitle>Your listing</OfferTitle>
 													<Grid>
 														{tradeNFTs.map(nft => (
 															<PreviewImageContainer
@@ -142,9 +142,9 @@ const AcceptCounterOfferModal = NiceModal.create(
 													<VerticalTradeLine />
 												</div>
 												<div className='flex flex-col flex-1'>
-													<Title>
+													<OfferTitle>
 														{`${getShortText(counterTrade?.tradeInfo?.owner, 6)}'s offer`}
-													</Title>
+													</OfferTitle>
 													<Grid>
 														{counterTradeNFTs.map(nft => (
 															<PreviewImageContainer
@@ -172,7 +172,7 @@ const AcceptCounterOfferModal = NiceModal.create(
 											</div>
 
 											<div className='flex flex-col'>
-												<Title>{'Withdrawal fees if accepted'}</Title>
+												<OfferTitle>Withdrawal fees if accepted</OfferTitle>
 												<CoinCard>
 													<LunaIcon />
 													{`${fees.amount} ${fees.currency}`}
@@ -181,25 +181,25 @@ const AcceptCounterOfferModal = NiceModal.create(
 
 											<div className='flex flex-col'>
 												<TextAreaField
-													label={'Send Message'}
+													label='Send Message'
 													id='comment'
 													style={{ height: '128px' }}
 													{...register('comment')}
-													placeholder={'Enter text'}
+													placeholder='Enter text'
 												/>
 											</div>
 											<div className='flex gap-3 mt-6'>
 												<Button onClick={modal.remove} variant='secondary' fullWidth>
-													{'Back to Listing'}
+													Back to Listing
 												</Button>
 												<Button variant='gradient' fullWidth type='submit'>
-													{'Accept Offer'}
+													Accept Offer
 												</Button>
 											</div>
 										</div>
 									</form>
 								</FormProvider>
-							</ModalBody>
+							</ModalBodySpaced>
 						</ModalContent>
 					</ModalLayoutContainer>
 				</ModalContainer>

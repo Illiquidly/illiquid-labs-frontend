@@ -56,7 +56,7 @@ export type Loan = {
 	}
 }
 
-export type LoanFilters = {
+type LoanFilters = {
 	loanIds?: string[]
 	states?: string[]
 	collections?: string[]

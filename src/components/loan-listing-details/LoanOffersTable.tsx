@@ -26,13 +26,13 @@ import { BLOCKS_PER_DAY } from 'constants/core'
 import useNameService from 'hooks/useNameService'
 import { fromIPFSImageURLtoImageURL } from 'utils/blockchain/ipfs'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
+import { fromNow } from 'utils/js/date'
 import {
 	NameLabel,
 	NameServiceImage,
 	NameServiceImagePlaceholder,
 	TokenChip,
-} from './styled'
-import { fromNow } from 'utils/js/date'
+} from 'components/listing-details'
 
 interface LoanOffersTableProps {
 	loan?: Loan
@@ -225,9 +225,7 @@ function LoanOffersTable({
 										isMyOffer &&
 										[OFFER_STATE.Refused].includes(offer?.offerInfo?.state) &&
 										offer?.offerInfo?.depositedFunds && (
-											<Button onClick={async () => withdrawOffer(offer)}>
-												{'Withdraw'}
-											</Button>
+											<Button onClick={async () => withdrawOffer(offer)}>Withdraw</Button>
 										)}
 
 									{/* When loan is published and I am the borrower and offer is
@@ -244,11 +242,11 @@ function LoanOffersTable({
 										[OFFER_STATE.Published].includes(offer?.offerInfo.state) && (
 											<div className='flex gap-2'>
 												<Button variant='primary' onClick={() => handleApprove(offer)}>
-													{'Approve'}
+													Approve
 												</Button>
 
 												<Button onClick={() => handleDeny(offer)} variant='secondary'>
-													{'Deny'}
+													Deny
 												</Button>
 											</div>
 										)}
@@ -260,7 +258,7 @@ function LoanOffersTable({
 									{!isMyLoan &&
 										isMyOffer &&
 										[OFFER_STATE.Published].includes(offer?.offerInfo?.state) && (
-											<Button onClick={async () => cancelOffer(offer)}>{'Remove'}</Button>
+											<Button onClick={async () => cancelOffer(offer)}>Remove</Button>
 										)}
 								</TableBodyRowCell>
 							</TableBodyRow>
@@ -271,7 +269,7 @@ function LoanOffersTable({
 			<div className='flex mt-3'>
 				{canLoadMore && (
 					<Button disabled={isLastPage} fullWidth variant='dark' onClick={loadMore}>
-						{'Show more'}
+						Show more
 					</Button>
 				)}
 			</div>

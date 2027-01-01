@@ -11,7 +11,7 @@ import { Contract } from '../shared'
 
 const amountConverter = converter.default
 
-export interface RaffleOptions {
+interface RaffleOptions {
 	comment?: string
 	maxParticipantNumber?: number
 	maxTicketPerAddress?: number

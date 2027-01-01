@@ -22,7 +22,7 @@ const NavigationFooter = ({
 				variant='secondary'
 				disabled={isBackButtonDisabled}
 			>
-				{'Previous Step'}
+				Previous Step
 			</Button>
 			<Button
 				type={canGoToNextStep ? 'button' : 'submit'}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { FormProvider, Resolver, SubmitHandler, useForm } from 'react-hook-form'
 import { DevTool } from '@hookform/devtools'
 import NiceModal from '@ebay/nice-modal-react'
@@ -12,16 +12,6 @@ import {
 	ConfirmListing,
 	SelectNFTs,
 	TradeDetails,
-	BodyContainer,
-	Container,
-	HeaderContainer,
-	HeaderSubtitleContainer,
-	HeaderTitle,
-	HeaderTitleContainer,
-	MobileStepsWrapper,
-	StepsWrapper,
-	TradeBackgroundBlobContainer,
-	TradeBackgroundLogoContainer,
 } from 'components/trade'
 
 import { CREATE_TRADE_LISTING_FORM_STEPS } from 'constants/steps'
@@ -44,6 +34,18 @@ import { TxBroadcastingModal } from 'components/shared'
 import { LayoutContainer, Page } from 'components/layout'
 import { MobileSteps, Steps } from 'components/ui'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
+import {
+	BodyContainer,
+	Container,
+	HeaderContainer,
+	HeaderSubtitleContainer,
+	HeaderTitle,
+	HeaderTitleContainer,
+	MobileStepsWrapper,
+	StepsWrapper,
+	CreateListingBackgroundBlobContainer,
+	CreateListingBackgroundLogoContainer,
+} from 'components/create-listing'
 
 export default function Trade() {
 	useHeaderActions(
@@ -137,18 +139,18 @@ export default function Trade() {
 	}
 
 	return (
-		<Page title={'Illiquid Labs | NFT Infrastructure'}>
+		<Page title='Illiquid Labs | NFT Infrastructure'>
 			<LayoutContainer>
-				<TradeBackgroundLogoContainer>
+				<CreateListingBackgroundLogoContainer>
 					<TradeBackgroundLogo />
-				</TradeBackgroundLogoContainer>
-				<TradeBackgroundBlobContainer>
+				</CreateListingBackgroundLogoContainer>
+				<CreateListingBackgroundBlobContainer>
 					<TradeBackgroundBlob />
-				</TradeBackgroundBlobContainer>
+				</CreateListingBackgroundBlobContainer>
 				<Container>
 					<HeaderContainer>
 						<HeaderTitleContainer>
-							<HeaderTitle>{'Trade NFTs'}</HeaderTitle>
+							<HeaderTitle>Trade NFTs</HeaderTitle>
 						</HeaderTitleContainer>
 						{/* Only Mobile And Tablet */}
 						<HeaderSubtitleContainer>

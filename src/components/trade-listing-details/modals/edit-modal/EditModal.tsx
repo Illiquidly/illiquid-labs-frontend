@@ -1,5 +1,3 @@
-import React from 'react'
-
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
 import { ModalCloseIcon } from 'assets/icons/modal'
@@ -30,18 +28,18 @@ import { ModalLayoutContainer } from 'components/layout'
 import { TradeDetailsStepSchema } from 'constants/validation-schemas/trade'
 import { FieldLabel } from 'components/form/components'
 import { LOOKING_FOR_TYPE } from 'constants/trade'
+
+import { LookingFor } from 'types/trade'
 import {
+	ModalCloseButton,
 	ModalBody,
 	ModalContainer,
 	ModalHeader,
 	ModalContent,
 	ModalActions,
-} from './EditModal.styled'
+} from 'components/listing-modals'
 
-import { LookingFor } from 'types/trade'
-import { ModalCloseButton } from 'components/listing-modals'
-
-export interface EditModalProps {
+interface EditModalProps {
 	initialLookingFor?: LookingFor[]
 	initialComment?: string
 	lookingForItemsLimit?: number
@@ -57,7 +55,7 @@ export interface EditModalResult {
 	lookingForType: LOOKING_FOR_TYPE
 }
 
-export interface EditModalPropsState {
+interface EditModalPropsState {
 	lookingForType: LOOKING_FOR_TYPE
 	collection: string
 	collections: MultiSelectAccordionInputOption[]
@@ -129,7 +127,7 @@ const EditModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{'Edit listing'}
+								Edit listing
 								<ModalCloseButton onClick={modal.remove}>
 									<ModalCloseIcon />
 								</ModalCloseButton>
@@ -149,7 +147,7 @@ const EditModal = NiceModal.create(
 													<RadioCardText>{'Specific collections & tokens'}</RadioCardText>
 												</RadioCard>
 												<RadioCard value={LOOKING_FOR_TYPE.ANY}>
-													<RadioCardText>{'Open to any offers'}</RadioCardText>
+													<RadioCardText>Open to any offers</RadioCardText>
 												</RadioCard>
 											</div>
 										</RadioInputGroupProvider>
@@ -166,8 +164,8 @@ const EditModal = NiceModal.create(
 														render={({ field: { value, onChange, onBlur } }) => (
 															<MultiSelectInput
 																error={!!errors.collections}
-																placeholder={"I'm interested in"}
-																dropdownTitle={'Collection name'}
+																placeholder="I'm interested in"
+																dropdownTitle='Collection name'
 																value={value}
 																onBlur={onBlur}
 																onChange={onChange}
@@ -193,7 +191,7 @@ const EditModal = NiceModal.create(
 												</div>
 
 												<TokenInputField
-													label={"Tokens I'm interested in"}
+													label="Tokens I'm interested in"
 													id='tokenAmount'
 													{...register('tokenAmount')}
 													fieldError={errors.tokenAmount && errors.tokenAmount.message}
@@ -205,18 +203,18 @@ const EditModal = NiceModal.create(
 										)}
 
 										<TextAreaField
-											label={'Write a comment'}
+											label='Write a comment'
 											id='comment'
 											style={{ height: '128px' }}
 											{...register('comment')}
-											placeholder={'Write a comment'}
+											placeholder='Write a comment'
 										/>
 										<ModalActions>
 											<Button variant='secondary' fullWidth onClick={modal.remove}>
-												{'Discard Changes'}
+												Discard Changes
 											</Button>
 											<Button variant='gradient' fullWidth type='submit'>
-												{'Update Listing'}
+												Update Listing
 											</Button>
 										</ModalActions>
 									</ModalBody>

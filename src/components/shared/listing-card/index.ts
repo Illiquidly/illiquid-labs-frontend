@@ -6,8 +6,5 @@ export {
 	ListingCardImageChrome,
 	ListingCardMetaRow,
 	ListingCardNameRow,
-	ListingCardSubtitle,
-	ListingCardTitle,
 	ListingCardUnavailableOverlay,
-	ListingCardVerifiedIcon,
 } from './ListingCardChrome'

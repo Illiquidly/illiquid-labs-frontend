@@ -171,7 +171,7 @@ function LoanOfferCard({
 								<div className='flex w-full justify-between'>
 									<div className='flex flex-col'>
 										<OfferCardAttributeName isSmall={isSmall}>
-											{'Borrow'}
+											Borrow
 										</OfferCardAttributeName>
 
 										<OfferCardAttributeValue isSmall={isSmall}>
@@ -186,7 +186,7 @@ function LoanOfferCard({
 									</div>
 									<div className='flex flex-col'>
 										<OfferCardAttributeName isSmall={isSmall}>
-											{'Earn'}
+											Earn
 										</OfferCardAttributeName>
 
 										<OfferCardAttributeValue isSmall={isSmall}>
@@ -201,7 +201,7 @@ function LoanOfferCard({
 								<div className='flex w-full justify-between'>
 									<div className='flex flex-col'>
 										<OfferCardAttributeName isSmall={isSmall}>
-											{'Timeframe'}
+											Timeframe
 										</OfferCardAttributeName>
 
 										<OfferCardAttributeValue isSmall={isSmall}>
@@ -216,7 +216,7 @@ function LoanOfferCard({
 									</div>
 									<div className='flex flex-col'>
 										<OfferCardAttributeName isSmall={isSmall}>
-											{'Days Until Default'}
+											Days Until Default
 										</OfferCardAttributeName>
 
 										<OfferCardAttributeValue

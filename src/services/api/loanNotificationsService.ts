@@ -13,12 +13,12 @@ export enum LOAN_NOTIFICATION_TYPE {
 	RefuseOffer = 'offer_refused',
 }
 
-export enum READ_STATUS {
+enum READ_STATUS {
 	UNREAD = 'unread',
 	READ = 'read',
 }
 
-export interface LoanNotification {
+interface LoanNotification {
 	id: number
 	network: NetworkName
 	time: string
@@ -33,7 +33,7 @@ export interface LoanNotification {
 	}
 }
 
-export type LoanNotificationsResponse = APIGetAllResponse<LoanNotification>
+type LoanNotificationsResponse = APIGetAllResponse<LoanNotification>
 
 type LoanNotificationsFilters = {
 	user: string

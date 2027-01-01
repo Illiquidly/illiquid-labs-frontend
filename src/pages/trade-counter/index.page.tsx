@@ -11,12 +11,6 @@ import {
 } from 'components/ui'
 
 import {
-	HorizontalTradeLine,
-	Row,
-	VerticalTradeLine,
-} from 'components/trade-listing-details'
-
-import {
 	ArrowLeftIcon,
 	AvatarIcon,
 	CalendarIcon,
@@ -67,6 +61,11 @@ import { LayoutContainer, Page } from 'components/layout'
 import { LinkButton } from 'components/link'
 import { DescriptionRow, ImageRow } from 'components/shared/trade'
 import { fromNow } from 'utils/js/date'
+import {
+	HorizontalTradeLine,
+	Row,
+	VerticalTradeLine,
+} from 'components/listing-details'
 
 export default function TradeCounter() {
 	useHeaderActions(<CreateListingHeader href={ROUTES.TRADE_CREATE_LISTING} />)
@@ -223,7 +222,7 @@ export default function TradeCounter() {
 	}
 
 	return (
-		<Page title={'Illiquid Labs | NFT Infrastructure'}>
+		<Page title='Illiquid Labs | NFT Infrastructure'>
 			<LayoutContainer>
 				<FormProvider {...formMethods}>
 					<form onSubmit={formMethods.handleSubmit(onSubmit)}>
@@ -237,11 +236,11 @@ export default function TradeCounter() {
 											variant='secondary'
 											startIcon={<ArrowLeftIcon />}
 										>
-											{'Back to Listing'}
+											Back to Listing
 										</LinkButton>
 									</div>
 									<Row>
-										<ModalTitle>{'Submit a counter offer'}</ModalTitle>
+										<ModalTitle>Submit a counter offer</ModalTitle>
 									</Row>
 									<div className='flex flex-col md:flex-row'>
 										<div className='order-1 flex flex-1 md:order-3'>
@@ -275,7 +274,7 @@ export default function TradeCounter() {
 																	.filter(asset => asset.cw721Coin)
 																	.map(({ cw721Coin }) => cw721Coin as NFT)}
 															/>
-															<div>{'View all NFTs'}</div>
+															<div>View all NFTs</div>
 														</div>
 													</Button>
 												</Row>

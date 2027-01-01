@@ -108,7 +108,7 @@ function ListingCard({
 								<div className='flex w-full justify-between'>
 									<div className='flex flex-col'>
 										<ListingAttributeName isSmall={isSmall}>
-											{'Price/Ticket'}
+											Price/Ticket
 										</ListingAttributeName>
 										<ListingAttributeValue isSmall={isSmall}>
 											<OverflowTip>
@@ -121,7 +121,7 @@ function ListingCard({
 									</div>
 									<div className='flex flex-col'>
 										<ListingAttributeName isSmall={isSmall} alignEnd>
-											{'Remaining'}
+											Remaining
 										</ListingAttributeName>
 										<ListingAttributeValue isSmall={isSmall}>
 											<OverflowTip>
@@ -143,7 +143,7 @@ function ListingCard({
 									</div>
 									<div className='flex flex-col'>
 										<ListingAttributeName isSmall={isSmall} alignEnd>
-											{'Volume'}
+											Volume
 										</ListingAttributeName>
 										<ListingAttributeValue isSmall={isSmall}>
 											{`${totalVolume.toFixed(2)} ${ticketCurrency}`}
@@ -159,8 +159,8 @@ function ListingCard({
 						<div className='flex h-[34px] w-full items-center justify-center gap-1 rounded bg-primary200'>
 							<div>🎊</div>
 							<div>🥳</div>
-							<div className="text-center font-['Inter'] text-base font-semibold not-italic leading-[19px]">
-								{'Raffler Winner!'}
+							<div className='text-center font-body text-base font-semibold leading-[19px]'>
+								Raffler Winner!
 							</div>
 							<div>🥳</div>
 							<div>🎊</div>
@@ -179,10 +179,10 @@ function ListingCard({
 								)}
 							</div>
 							<div className='flex flex-col justify-center'>
-								<div className="font-['Inter'] text-sm font-semibold not-italic leading-[17px] text-gray1000">
+								<div className='font-body text-sm font-semibold leading-[17px] text-gray1000'>
 									{nameServiceResolution?.extension?.name ?? ''}
 								</div>
-								<div className="text-center font-['Inter'] text-base font-semibold not-italic leading-[19px] text-gray700">
+								<div className='text-center font-body text-base font-semibold leading-[19px] text-gray700'>
 									{getShortText(winner, 10)}
 								</div>
 							</div>

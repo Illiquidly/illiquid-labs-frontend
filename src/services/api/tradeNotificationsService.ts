@@ -18,7 +18,7 @@ export enum READ_STATUS {
 	READ = 'read',
 }
 
-export interface TradeNotification {
+interface TradeNotification {
 	id: number
 	network: NetworkName
 	time: string
@@ -32,7 +32,7 @@ export interface TradeNotification {
 	}
 }
 
-export type TradeNotificationsResponse = APIGetAllResponse<TradeNotification>
+type TradeNotificationsResponse = APIGetAllResponse<TradeNotification>
 
 type TradeNotificationsFilters = {
 	user: string

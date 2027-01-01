@@ -10,7 +10,7 @@ import {
 
 import { Link } from '..'
 
-export interface LinkButtonProps {
+interface LinkButtonProps {
 	fullWidth?: boolean
 	disabled?: boolean
 	href?: string
@@ -39,7 +39,7 @@ export interface LinkButtonProps {
 }
 
 /** Horizontal offset wrapper for a link-button start icon. */
-export const StartIconContainer = ({
+const StartIconContainer = ({
 	children,
 	className,
 	...props
@@ -50,7 +50,7 @@ export const StartIconContainer = ({
 )
 
 /** Horizontal offset wrapper for a link-button end icon. */
-export const EndIconContainer = ({
+const EndIconContainer = ({
 	children,
 	className,
 	...props

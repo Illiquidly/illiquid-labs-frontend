@@ -52,7 +52,7 @@ const Tab = React.forwardRef<HTMLInputElement, TabProps>((props, ref) => {
 					value={value}
 					className='h-0 m-0 opacity-0 p-0 absolute w-0 -z-[9999]'
 				/>
-				<div className='not-italic font-semibold text-sm leading-6'>{children}</div>
+				<div className='font-semibold text-sm leading-6'>{children}</div>
 			</div>
 		</div>
 	)

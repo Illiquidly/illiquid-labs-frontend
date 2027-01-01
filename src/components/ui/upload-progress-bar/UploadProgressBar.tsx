@@ -1,5 +1,4 @@
 import { CheckCircleIcon, CloseIcon, DocumentIcon } from 'assets/icons/mixed'
-import React from 'react'
 import { noop } from 'utils/js/noop'
 
 interface UploadProgressBarProps {
@@ -21,7 +20,7 @@ function UploadProgressBar({
 				</div>
 				<div className='flex flex-col flex-1'>
 					<div className='flex flex-1 items-center gap-3'>
-						<div className='font-[Inter] not-italic font-normal text-sm leading-5 text-[rgba(255,255,255,0.7)]'>
+						<div className='font-body font-normal text-sm leading-5 text-[rgba(255,255,255,0.7)]'>
 							{title}
 						</div>
 						<button type='button' onClick={onDismiss} className='p-0'>
@@ -42,7 +41,7 @@ function UploadProgressBar({
 						</div>
 
 						<div>
-							<div className='font-[Inter] not-italic font-medium text-sm leading-5 ml-1'>
+							<div className='font-body font-medium text-sm leading-5 ml-1'>
 								{`${progress}%`}
 							</div>
 						</div>

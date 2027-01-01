@@ -11,15 +11,15 @@ import { NavigationFooter } from 'components/shared/navigation-footer'
 import { SendFormStepsProps } from 'types/send'
 import { NFTCard } from 'components/shared'
 import {
-	ContentCard,
-	ContentCardSubtitle,
-	ContentCardTitle,
+	SelectNFTsContentCard,
+	SelectNFTsContentCardSubtitle,
+	SelectNFTsContentCardTitle,
 	ContentCardTitleChip,
 	ListOfSelectedNFTsCard,
 	ListOfSelectedNFTsHeader,
-	NFTCardsContainer,
-	SendAssetImageContainer,
-} from './SelectNFTs.styled'
+	SelectNFTsCardsContainer,
+	AssetImageContainer,
+} from 'components/create-listing'
 
 interface ListOfSelectedNFTsProps {
 	goNextStep: () => void
@@ -33,17 +33,17 @@ export const SelectedNFTs = () => {
 		<>
 			<ListOfSelectedNFTsHeader>
 				<div>
-					<ContentCardTitle className='text-left'>
+					<SelectNFTsContentCardTitle className='text-left'>
 						{"Selected NFT's"}
 						<ContentCardTitleChip>
 							{Number(watch('selectedNFTs').length) === 1
 								? `${watch('selectedNFTs').length} NFT`
 								: `${watch('selectedNFTs').length} NFTs`}
 						</ContentCardTitleChip>
-					</ContentCardTitle>
-					<ContentCardSubtitle className='text-left'>
-						{'These items will be included in the send transaction'}
-					</ContentCardSubtitle>
+					</SelectNFTsContentCardTitle>
+					<SelectNFTsContentCardSubtitle className='text-left'>
+						These items will be included in the send transaction
+					</SelectNFTsContentCardSubtitle>
 				</div>
 				<Button
 					className='mt-2 sm:mt-0 sm:ml-auto'
@@ -70,10 +70,10 @@ export const SelectedNFTs = () => {
 						}
 					}}
 				>
-					{'Select More'}
+					Select More
 				</Button>
 			</ListOfSelectedNFTsHeader>
-			<NFTCardsContainer>
+			<SelectNFTsCardsContainer>
 				{watch('selectedNFTs').map(selectedNFT => {
 					return (
 						<NFTCard
@@ -83,7 +83,7 @@ export const SelectedNFTs = () => {
 						/>
 					)
 				})}
-			</NFTCardsContainer>
+			</SelectNFTsCardsContainer>
 		</>
 	)
 }
@@ -113,17 +113,19 @@ export const SelectNFTsEmpty = () => {
 
 	return (
 		<>
-			<SendAssetImageContainer>
+			<AssetImageContainer>
 				<SendAssetImage />
-			</SendAssetImageContainer>
+			</AssetImageContainer>
 
 			<div className='mb-0.5'>
-				<ContentCardTitle>{'Which NFTs are you looking to send'}</ContentCardTitle>
+				<SelectNFTsContentCardTitle>
+					Which NFTs are you looking to send
+				</SelectNFTsContentCardTitle>
 			</div>
 			<div className='mb-4'>
-				<ContentCardSubtitle>
-					{'Add them here by clicking below'}
-				</ContentCardSubtitle>
+				<SelectNFTsContentCardSubtitle>
+					Add them here by clicking below
+				</SelectNFTsContentCardSubtitle>
 			</div>
 
 			<Button
@@ -147,7 +149,7 @@ export const SelectNFTsEmpty = () => {
 				fullWidth
 				variant='gradient'
 			>
-				<span className='text-sm font-medium text-gray900'>{'Select NFTs'}</span>
+				<span className='text-sm font-medium text-gray900'>Select NFTs</span>
 			</Button>
 		</>
 	)
@@ -163,9 +165,9 @@ export const SelectNFTs = ({ goNextStep, goBackStep }: Props) => {
 	const selectedNFTs = watch('selectedNFTs')
 
 	return !selectedNFTs.length ? (
-		<ContentCard>
+		<SelectNFTsContentCard>
 			<SelectNFTsEmpty />
-		</ContentCard>
+		</SelectNFTsContentCard>
 	) : (
 		<ListOfSelectedNFTs goBackStep={goBackStep} goNextStep={goNextStep} />
 	)

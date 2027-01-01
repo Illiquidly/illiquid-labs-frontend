@@ -35,7 +35,7 @@ function Footer() {
 								variant='primary'
 								size='small'
 							>
-								<span className='text-sm'>{'Litepaper'}</span>
+								<span className='text-sm'>Litepaper</span>
 							</Button>
 							<button
 								type='button'
@@ -57,28 +57,28 @@ function Footer() {
 					<div className='flex flex-1 flex-col items-end justify-between'>
 						<div className='mr-4 flex gap-8'>
 							<Link href={ROUTES.DASHBOARD}>
-								<div className={linkTextClassName}>{'Dashboard'}</div>
+								<div className={linkTextClassName}>Dashboard</div>
 							</Link>
 							<Link href={ROUTES.TRADE_LISTINGS}>
-								<div className={linkTextClassName}>{'Trade'}</div>
+								<div className={linkTextClassName}>Trade</div>
 							</Link>
 							<Link href={ROUTES.SEND_TRANSACTIONS}>
-								<div className={linkTextClassName}>{'Send'}</div>
+								<div className={linkTextClassName}>Send</div>
 							</Link>
 							<Link href={ROUTES.LOAN_LISTINGS}>
-								<div className={linkTextClassName}>{'Loans'}</div>
+								<div className={linkTextClassName}>Loans</div>
 							</Link>
 							<Link href={ROUTES.RAFFLE_LISTINGS}>
-								<div className={linkTextClassName}>{'Raffles'}</div>
+								<div className={linkTextClassName}>Raffles</div>
 							</Link>
 							<Link href={ROUTES.MIGRATION}>
-								<div className={linkTextClassName}>{'Migrate'}</div>
+								<div className={linkTextClassName}>Migrate</div>
 							</Link>
 						</div>
 
 						<div className='flex flex-col justify-end text-end'>
 							<div className={lightTextClassName}>
-								{'Illiquid Labs tooling is audited for your safety'}
+								Illiquid Labs tooling is audited for your safety
 							</div>
 							<div className={lightTextClassName}>
 								{`${'Click'} `}
@@ -86,7 +86,7 @@ function Footer() {
 									onClick={() => window.open(ROUTES.AUDIT, '_blank')}
 									className='cursor-pointer text-primary200'
 								>
-									{'here'}
+									here
 								</span>
 								{` ${'to see reports'}`}
 							</div>

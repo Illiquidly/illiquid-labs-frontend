@@ -1,6 +1,5 @@
 import WatchListRaffleAsset from 'assets/images/WatchListRaffleAsset'
 import * as ROUTES from 'constants/routes'
-import React from 'react'
 import WatchListEmptyState from './WatchListEmptyState'
 
 function WatchListRaffles() {

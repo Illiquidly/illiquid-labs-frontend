@@ -23,19 +23,15 @@ import * as ROUTES from 'constants/routes'
 import AirdropFolderImg from 'assets/images/AirdropFolderImg'
 import AirdropRecipientsImage from 'assets/images/AirdropRecipientsImage'
 import { LinkButton } from 'components/link'
+import { SelectedNFTs, SelectNFTsEmpty } from './SelectNFTs'
 import {
-	ContentCard,
+	CompactContentCard,
 	ContentCardSubtitle,
 	ContentCardTitle,
 	ContentCardWrapper,
 	FormWrapper,
-	RadioWrapper,
-	UploadCircle,
-	UploadContentArea,
-	UploadLabel,
-	UploadMaxSize,
-} from './AirdropDetails.styled'
-import { SelectedNFTs, SelectNFTsEmpty } from './SelectNFTs'
+	StackedRadioWrapper,
+} from 'components/create-listing'
 
 const AirdropDetailsSelector = () => {
 	const { register, setValue, getValues } = useFormContext<SendFormStepsProps>()
@@ -50,28 +46,28 @@ const AirdropDetailsSelector = () => {
 						name={register('airdropType').name}
 						onChange={e => setValue('airdropType', e.target.value as AIRDROP_TYPE)}
 					>
-						<RadioWrapper>
+						<StackedRadioWrapper>
 							<RadioCard value={AIRDROP_TYPE.CSV}>
-								<RadioCardText>{'Upload a CSV file'}</RadioCardText>
+								<RadioCardText>Upload a CSV file</RadioCardText>
 							</RadioCard>
 
 							<RadioCard value={AIRDROP_TYPE.PARTICIPANTS}>
-								<RadioCardText>{'Choose NFT’s and recipients'}</RadioCardText>
+								<RadioCardText>Choose NFT’s and recipients</RadioCardText>
 							</RadioCard>
-						</RadioWrapper>
+						</StackedRadioWrapper>
 					</RadioInputGroupProvider>
 				</If.Then>
 
 				<If.Else>
 					<RadioCardSelector
 						value={AIRDROP_TYPE.CSV}
-						title={'Upload a CSV file'}
+						title='Upload a CSV file'
 						Image={<AirdropFolderImg />}
 						{...register('airdropType')}
 					/>
 					<RadioCardSelector
 						value={AIRDROP_TYPE.PARTICIPANTS}
-						title={'Choose NFT’s and recipients'}
+						title='Choose NFT’s and recipients'
 						Image={<AirdropRecipientsImage />}
 						{...register('airdropType')}
 					/>
@@ -180,7 +176,7 @@ const AirdropDetailsForm = () => {
 
 	return (
 		<FormWrapper>
-			<ContentCardTitle>{'What happens next?'}</ContentCardTitle>
+			<ContentCardTitle>What happens next?</ContentCardTitle>
 			<ContentCardSubtitle>
 				{airdropType === 'csv'
 					? 'Simply upload a CSV file with all of the correct information and we’ll take care of the rest. Download the sample file below if you need help knowing how to format the CSV file.'
@@ -190,12 +186,12 @@ const AirdropDetailsForm = () => {
 				<div>
 					<div className='flex mt-5'>
 						<LinkButton href={ROUTES.SENDER_CSV_TEMPLATE} variant='secondary'>
-							{'Download a template CSV file'}
+							Download a template CSV file
 						</LinkButton>
 					</div>
 
 					<div className='mt-7'>
-						<ContentCardTitle>{'Upload CSV file'}</ContentCardTitle>
+						<ContentCardTitle>Upload CSV file</ContentCardTitle>
 					</div>
 
 					{watch('selectedNFTs').length ? (
@@ -217,20 +213,24 @@ const AirdropDetailsForm = () => {
 								onDropRejected={onDropRejected}
 								onDropAccepted={onDropAccepted as any}
 							>
-								<UploadContentArea>
-									<UploadCircle>
+								<div className='flex flex-1 cursor-pointer flex-col justify-center items-center gap-4'>
+									<div className='flex items-center justify-center w-11 h-11 rounded-full bg-white/10'>
 										<UploadIcon />
-									</UploadCircle>
+									</div>
 									<div className='flex flex-col items-center gap-2'>
-										<UploadLabel>{'Click or drag a file to upload'}</UploadLabel>
-										<UploadMaxSize>{'CSV (max. 5MB)'}</UploadMaxSize>
+										<div className='flex font-body font-normal text-base leading-6'>
+											Click or drag a file to upload
+										</div>
+										<div className='font-body font-normal text-sm leading-5 text-gray600'>
+											CSV (max. 5MB)
+										</div>
 										{errors.selectedNFTs?.message && (
 											<div className='text-sm text-error100'>
 												{errors.selectedNFTs?.message}
 											</div>
 										)}
 									</div>
-								</UploadContentArea>
+								</div>
 							</FileDropZone>
 						</div>
 					)}
@@ -263,21 +263,20 @@ export const AirdropDetails = ({ goNextStep, goBackStep }: Props) => {
 
 	return (
 		<ContentCardWrapper>
-			<ContentCard>
+			<CompactContentCard>
 				{!airdropType ? (
 					<>
-						<ContentCardTitle>{'What do you want to do?'}</ContentCardTitle>
+						<ContentCardTitle>What do you want to do?</ContentCardTitle>
 						<ContentCardSubtitle>
-							{
-								'You can upload a CSV of NFT ID’s and wallet addresses, or you can use our Airdrop Wizard to enter the information here.'
-							}
+							You can upload a CSV of NFT ID’s and wallet addresses, or you can use our
+							Airdrop Wizard to enter the information here.
 						</ContentCardSubtitle>
 						<AirdropDetailsSelector />
 					</>
 				) : (
 					<AirdropDetailsForm />
 				)}
-			</ContentCard>
+			</CompactContentCard>
 			{/* Footer Navigation Section */}
 			<NavigationFooter
 				goBackStep={goBackStep}

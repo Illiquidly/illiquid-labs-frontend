@@ -18,24 +18,24 @@ import { ModalLayoutContainer } from 'components/layout'
 import { TextAreaField } from 'components/form'
 import { Loan } from 'services/api/loansService'
 import {
-	ModalBody,
+	ModalCloseButton,
+	ModalBodySpaced,
 	ModalContainer,
 	ModalHeader,
 	ModalContent,
-	Title,
-	Subtitle,
+	OfferTitle,
+	OfferSubtitle,
 	RadioText,
-} from './FundLoanModal.styled'
-import { ModalCloseButton } from 'components/listing-modals'
+} from 'components/listing-modals'
 
-export interface FundLoanOfferModalProps {
+interface FundLoanOfferModalProps {
 	loan: Loan
 }
 
 export interface FundLoanOfferModalResult {
 	comment: string
 }
-export interface FundLoanOfferModalState {
+interface FundLoanOfferModalState {
 	comment: string
 }
 
@@ -74,22 +74,22 @@ const FundLoanOfferModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{'Fund Loan Listing'}
+								Fund Loan Listing
 								<ModalCloseButton onClick={modal.remove}>
 									<ModalCloseIcon />
 								</ModalCloseButton>
 							</ModalHeader>
-							<ModalBody>
+							<ModalBodySpaced>
 								<FormProvider {...formMethods}>
 									<form onSubmit={formMethods.handleSubmit(onSubmit)}>
 										<div className='flex flex-col gap-6'>
 											<div className='flex flex-col'>
-												<Title>
+												<OfferTitle>
 													{`Are you sure you’d like to fund listing from ${getShortText(loan?.borrower ?? '', 8)} ?`}
-												</Title>
-												<Subtitle>
-													{'Feel free to send include a message. How exciting!'}
-												</Subtitle>
+												</OfferTitle>
+												<OfferSubtitle>
+													Feel free to send include a message. How exciting!
+												</OfferSubtitle>
 											</div>
 
 											<RadioInputGroupProvider
@@ -100,24 +100,22 @@ const FundLoanOfferModal = NiceModal.create(
 												}
 											>
 												<RadioCard value={CONFIRM_STATUS_TYPE.CONFIRMED}>
-													<RadioText>
-														{'Yes, I’m absolutely sure. Fund this listing!'}
-													</RadioText>
+													<RadioText>Yes, I’m absolutely sure. Fund this listing!</RadioText>
 												</RadioCard>
 											</RadioInputGroupProvider>
 
 											<div className='flex flex-col'>
 												<TextAreaField
-													label={'Send Message'}
+													label='Send Message'
 													id='comment'
 													style={{ height: '128px' }}
 													{...register('comment')}
-													placeholder={'Enter text'}
+													placeholder='Enter text'
 												/>
 											</div>
 											<div className='flex gap-3 mt-6'>
 												<Button onClick={modal.remove} variant='secondary' fullWidth>
-													{'Back to Listing'}
+													Back to Listing
 												</Button>
 												<Button
 													variant='gradient'
@@ -125,13 +123,13 @@ const FundLoanOfferModal = NiceModal.create(
 													fullWidth
 													type='submit'
 												>
-													{'Fund Loan'}
+													Fund Loan
 												</Button>
 											</div>
 										</div>
 									</form>
 								</FormProvider>
-							</ModalBody>
+							</ModalBodySpaced>
 						</ModalContent>
 					</ModalLayoutContainer>
 				</ModalContainer>

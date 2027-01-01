@@ -1,7 +1,7 @@
 import React from 'react'
 import { cn } from 'utils/cn'
 
-export const StyledDescriptionCard = ({
+const DescriptionCard_ = ({
 	className,
 	...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
@@ -14,7 +14,7 @@ export const StyledDescriptionCard = ({
 	/>
 )
 
-export const StyledDescriptionCardItem = ({
+const DescriptionCardItem_ = ({
 	className,
 	...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
@@ -31,7 +31,7 @@ export function DescriptionCard({
 	children,
 	...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-	return <StyledDescriptionCard {...props}>{children}</StyledDescriptionCard>
+	return <DescriptionCard_ {...props}>{children}</DescriptionCard_>
 }
 
 export function DescriptionCardItem({
@@ -39,8 +39,8 @@ export function DescriptionCardItem({
 	...props
 }: React.HTMLAttributes<HTMLDivElement>) {
 	return (
-		<StyledDescriptionCardItem {...props}>
+		<DescriptionCardItem_ {...props}>
 			<div className='flex w-full overflow-hidden items-center'>{children}</div>
-		</StyledDescriptionCardItem>
+		</DescriptionCardItem_>
 	)
 }

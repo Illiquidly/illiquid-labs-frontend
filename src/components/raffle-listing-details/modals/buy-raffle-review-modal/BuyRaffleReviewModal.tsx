@@ -1,5 +1,3 @@
-import React from 'react'
-
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
 import { ModalCloseIcon } from 'assets/icons/modal'
@@ -9,18 +7,15 @@ import { Button, Modal } from 'components/ui'
 import { ModalLayoutContainer } from 'components/layout'
 import { Raffle } from 'services/api/rafflesService'
 import {
-	ModalBody,
+	ModalCloseButton,
+	ModalBodySpaced,
 	ModalContainer,
 	ModalHeader,
 	ModalContent,
-	DescriptionCard,
-	DescriptionCardLabel,
-	DescriptionCardContent,
-} from './BuyRaffleReviewModal.styled'
-import { ModalCloseButton } from 'components/listing-modals'
+} from 'components/listing-modals'
 import { addSeconds, formatDate, fromNow, parseDate } from 'utils/js/date'
 
-export interface BuyRaffleReviewModalProps {
+interface BuyRaffleReviewModalProps {
 	raffle: Raffle
 	ticketNumber: number
 }
@@ -44,43 +39,51 @@ const BuyRaffleReviewModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{'Raffle Preview'}
+								Raffle Preview
 								<ModalCloseButton onClick={modal.remove}>
 									<ModalCloseIcon />
 								</ModalCloseButton>
 							</ModalHeader>
-							<ModalBody>
+							<ModalBodySpaced>
 								<div className='flex flex-col gap-3'>
-									<DescriptionCard>
-										<DescriptionCardLabel>{'Raffle Started'}</DescriptionCardLabel>
-										<DescriptionCardContent>
+									<div className='flex w-full bg-dark300 shadow-small rounded-lg p-2.5 px-5 justify-between'>
+										<div className='font-body font-medium text-base leading-6 text-gray600'>
+											Raffle Started
+										</div>
+										<div className='font-body font-medium text-base leading-6 text-gray600 font-semibold text-gray1000'>
 											{`${formatDate(
 												raffleStartDate,
 												'MMMM Do YYYY',
 											)} (${fromNow(raffleStartDate)})`}
-										</DescriptionCardContent>
-									</DescriptionCard>
+										</div>
+									</div>
 
-									<DescriptionCard>
-										<DescriptionCardLabel>{'Ticket End in'}</DescriptionCardLabel>
-										<DescriptionCardContent>{`${formatDate(
+									<div className='flex w-full bg-dark300 shadow-small rounded-lg p-2.5 px-5 justify-between'>
+										<div className='font-body font-medium text-base leading-6 text-gray600'>
+											Ticket End in
+										</div>
+										<div className='font-body font-medium text-base leading-6 text-gray600 font-semibold text-gray1000'>{`${formatDate(
 											endsIn,
 											'MMMM Do YYYY',
-										)} (${fromNow(endsIn)})`}</DescriptionCardContent>
-									</DescriptionCard>
+										)} (${fromNow(endsIn)})`}</div>
+									</div>
 
-									<DescriptionCard>
-										<DescriptionCardLabel>{'Amount of Tickets'}</DescriptionCardLabel>
-										<DescriptionCardContent>
+									<div className='flex w-full bg-dark300 shadow-small rounded-lg p-2.5 px-5 justify-between'>
+										<div className='font-body font-medium text-base leading-6 text-gray600'>
+											Amount of Tickets
+										</div>
+										<div className='font-body font-medium text-base leading-6 text-gray600 font-semibold text-gray1000'>
 											{Number(ticketNumber) === 1
 												? `${ticketNumber} Ticket`
 												: `${ticketNumber} Tickets`}
-										</DescriptionCardContent>
-									</DescriptionCard>
+										</div>
+									</div>
 
-									<DescriptionCard>
-										<DescriptionCardLabel>{'Ticket Cost'}</DescriptionCardLabel>
-										<DescriptionCardContent>
+									<div className='flex w-full bg-dark300 shadow-small rounded-lg p-2.5 px-5 justify-between'>
+										<div className='font-body font-medium text-base leading-6 text-gray600'>
+											Ticket Cost
+										</div>
+										<div className='font-body font-medium text-base leading-6 text-gray600 font-semibold text-gray1000'>
 											{`${
 												raffle?.raffleInfo?.raffleTicketPrice?.coin?.amount ??
 												raffle?.raffleInfo?.raffleTicketPrice?.cw20Coin?.amount ??
@@ -89,12 +92,14 @@ const BuyRaffleReviewModal = NiceModal.create(
 												raffle?.raffleInfo?.raffleTicketPrice?.coin?.currency ??
 												raffle?.raffleInfo?.raffleTicketPrice?.cw20Coin?.currency
 											}`}
-										</DescriptionCardContent>
-									</DescriptionCard>
+										</div>
+									</div>
 
-									<DescriptionCard>
-										<DescriptionCardLabel>{'Total Cost'}</DescriptionCardLabel>
-										<DescriptionCardContent>
+									<div className='flex w-full bg-dark300 shadow-small rounded-lg p-2.5 px-5 justify-between'>
+										<div className='font-body font-medium text-base leading-6 text-gray600'>
+											Total Cost
+										</div>
+										<div className='font-body font-medium text-base leading-6 text-gray600 font-semibold text-gray1000'>
 											{`${(
 												Number(
 													raffle?.raffleInfo?.raffleTicketPrice?.coin?.amount ??
@@ -105,8 +110,8 @@ const BuyRaffleReviewModal = NiceModal.create(
 												raffle?.raffleInfo?.raffleTicketPrice?.coin?.currency ??
 												raffle?.raffleInfo?.raffleTicketPrice?.cw20Coin?.currency
 											}`}
-										</DescriptionCardContent>
-									</DescriptionCard>
+										</div>
+									</div>
 								</div>
 								<div className='flex'>
 									<Button
@@ -117,10 +122,10 @@ const BuyRaffleReviewModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{'Buy Ticket'}
+										Buy Ticket
 									</Button>
 								</div>
-							</ModalBody>
+							</ModalBodySpaced>
 						</ModalContent>
 					</ModalLayoutContainer>
 				</ModalContainer>

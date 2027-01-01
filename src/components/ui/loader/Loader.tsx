@@ -1,6 +1,6 @@
 import React from 'react'
 
-export interface LoaderProps {
+interface LoaderProps {
 	size?: number
 	duration?: number
 	shadowDistanceMultiplier?: number
@@ -154,7 +154,7 @@ function Loader({
 				/>
 			</div>
 			<div style={{ marginTop: size * shadowDistanceMultiplier }}>
-				<div className='font-[Inter] not-italic font-normal text-base leading-6'>
+				<div className='font-body font-normal text-base leading-6'>
 					{loadingText}
 				</div>
 			</div>

@@ -53,7 +53,7 @@ const ViewUserProfileModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<CompactModalContent>
 							<CompactModalHeader>
-								{'Your Profile'}
+								Your Profile
 								<CompactModalCloseButton onClick={modal.remove}>
 									<ModalCloseIcon />
 								</CompactModalCloseButton>
@@ -70,25 +70,25 @@ const ViewUserProfileModal = NiceModal.create(
 										</div>
 										<div className='flex flex-1 flex-col items-center gap-2 sm:items-start'>
 											<div className='mt-4'>
-												<div className="font-['Inter'] text-[21px] font-bold not-italic leading-[30px] tracking-[-0.02em] text-natural50 [font-feature-settings:'salt'_on]">
+												<div className="font-body text-[21px] font-bold leading-[30px] tracking-[-0.02em] text-natural50 [font-feature-settings:'salt'_on]">
 													{name ?? 'Unnamed'}
 												</div>
 											</div>
 											<div className='flex items-center'>
 												<WalletIcon width='13.71px' height='11.43px' />
 												<div className='ml-2'>
-													<div className="font-['Heebo'] text-sm font-normal not-italic leading-[21px] text-gray1000">
+													<div className='font-heebo text-sm font-normal leading-[21px] text-gray1000'>
 														{getShortText(myAddress, 8)}
 													</div>
 												</div>
 											</div>
 											<div className='flex flex-row gap-2.5'>
 												<Button variant='gradient' disabled>
-													{'View Collection'}
+													View Collection
 												</Button>
 
 												<Button variant='secondary' disabled>
-													{'Edit Profile'}
+													Edit Profile
 												</Button>
 											</div>
 										</div>
@@ -97,10 +97,10 @@ const ViewUserProfileModal = NiceModal.create(
 
 								<div className='rounded-lg bg-dark400 p-4'>
 									<div className='flex flex-col gap-1'>
-										<div className="font-['Heebo'] text-base font-medium not-italic leading-6 text-gray1000 [font-feature-settings:'salt'_on]">
-											{'Bio'}
+										<div className="font-heebo text-base font-medium leading-6 text-gray1000 [font-feature-settings:'salt'_on]">
+											Bio
 										</div>
-										<div className="font-['Heebo'] text-sm font-normal not-italic leading-5 text-gray600 [font-feature-settings:'salt'_on]">
+										<div className="font-heebo text-sm font-normal leading-5 text-gray600 [font-feature-settings:'salt'_on]">
 											{bio ?? '-'}
 										</div>
 									</div>

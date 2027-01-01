@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react'
 import { useOnClickOutside } from 'hooks/react/useOnClickOutside'
 import { cn } from 'utils/cn'
 
-export interface ModalProps {
+interface ModalProps {
 	isOpen: boolean
 	children: React.ReactNode
 	isOverHeader?: boolean

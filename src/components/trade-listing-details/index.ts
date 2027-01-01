@@ -1,5 +1,4 @@
-export * from './styled'
 export { default as CounterOffersTable } from './CounterOffersTable'
 export { default as TradeHeaderActionsRow } from './TradeHeaderActionsRow'
-export { default as NoLongerExist } from './NoLongerExist'
+
 export { default as TradeListingsYouMightLike } from './TradeListingsYouMightLike'

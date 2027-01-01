@@ -1,4 +1,3 @@
-import React from 'react'
 import { SupportedCollectionGetResponse } from 'services/api/supportedCollectionsService'
 import { NFT } from 'services/api/walletNFTsService'
 import * as ROUTES from 'constants/routes'

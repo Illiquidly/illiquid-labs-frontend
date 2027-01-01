@@ -1,4 +1,3 @@
-import React from 'react'
 import { NotificationsBell } from '../notifications-bell'
 
 import { Profile } from '../profile'

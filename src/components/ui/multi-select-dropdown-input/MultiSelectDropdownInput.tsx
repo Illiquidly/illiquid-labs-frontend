@@ -22,7 +22,7 @@ type SearchStrategy = ({
 	value: string
 	inputValue: string
 }) => boolean
-export interface MultiSelectDropdownInputProps {
+interface MultiSelectDropdownInputProps {
 	error?: boolean
 	options?: MultiSelectInputOption[]
 	onChange?: (o: MultiSelectInputOption[]) => void
@@ -32,11 +32,6 @@ export interface MultiSelectDropdownInputProps {
 	dropdownTitle?: string
 	dismissOnOutsideClick?: boolean
 	searchStrategy?: SearchStrategy
-}
-
-export interface MultiSelectDropdownInputContainerProps {
-	error?: boolean
-	disabled?: boolean
 }
 
 const MultiSelectDropdownInput = React.forwardRef<
@@ -128,7 +123,7 @@ const MultiSelectDropdownInput = React.forwardRef<
 					value={search}
 					onChange={e => setSearch(e.target.value)}
 					ref={inputRef}
-					className='w-full font-[Inter] not-italic font-medium text-sm bg-dark400 border-0 text-natural50 placeholder:text-gray600 placeholder:opacity-100 disabled:cursor-not-allowed focus:outline-none'
+					className='w-full font-body font-medium text-sm bg-dark400 border-0 text-natural50 placeholder:text-gray600 placeholder:opacity-100 disabled:cursor-not-allowed focus:outline-none'
 				>
 					{children}
 				</input>

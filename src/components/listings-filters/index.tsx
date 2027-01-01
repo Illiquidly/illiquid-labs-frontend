@@ -57,17 +57,6 @@ export const FiltersButtonLabel = ({
 	<span className={cn('hidden md:block', className)} {...props} />
 )
 
-/** Unused sort select slot kept for layout compatibility. */
-export const SortSelectContainer = ({
-	className,
-	...props
-}: HTMLAttributes<HTMLDivElement>) => (
-	<div
-		className={cn('hidden md:flex order-3 w-[191px] bg-green-500', className)}
-		{...props}
-	/>
-)
-
 /** Listings grid plus optional desktop filters. */
 export const ListingsNFTsContainer = ({
 	className,
@@ -192,7 +181,7 @@ export const FilterText = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			"ml-5 font-['Inter'] not-italic font-semibold text-base text-natural50",
+			'ml-5 font-body font-semibold text-base text-natural50',
 			className,
 		)}
 		{...props}

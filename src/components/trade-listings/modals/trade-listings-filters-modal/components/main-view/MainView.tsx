@@ -5,16 +5,14 @@ import {
 	LookingForCompassIcon,
 } from 'assets/icons/mixed'
 import { Checkbox } from 'components/ui/checkbox'
-import React from 'react'
-import { FilterIconButton } from 'components/listings-filters'
-
 import {
+	FilterIconButton,
 	FiltersContainer,
 	FilterSection,
 	FilterText,
 	FilterAction,
 	CheckboxesContainer,
-} from '../../TradeListingsFilterModal.styled'
+} from 'components/listings-filters'
 
 interface MainViewProps {
 	counteredByMeChecked: boolean
@@ -44,7 +42,7 @@ function MainView({
 			<FiltersContainer>
 				<FilterSection onClick={onNavigateStatuses}>
 					<TargetIcon />
-					<FilterText>{'Status'}</FilterText>
+					<FilterText>Status</FilterText>
 					<FilterAction>
 						<FilterIconButton className='py-1.5 px-2'>
 							<FilterArrowRightIcon width='100%' height='100%' />
@@ -53,7 +51,7 @@ function MainView({
 				</FilterSection>
 				<FilterSection onClick={onNavigateCollections}>
 					<CollectionsBoxesIcon />
-					<FilterText>{'Collections'}</FilterText>
+					<FilterText>Collections</FilterText>
 					<FilterAction>
 						<FilterIconButton className='py-1.5 px-2'>
 							<FilterArrowRightIcon width='100%' height='100%' />
@@ -62,7 +60,7 @@ function MainView({
 				</FilterSection>
 				<FilterSection onClick={onNavigateLookingFor}>
 					<LookingForCompassIcon />
-					<FilterText>{'Looking for'}</FilterText>
+					<FilterText>Looking for</FilterText>
 					<FilterAction>
 						<FilterIconButton className='py-1.5 px-2'>
 							<FilterArrowRightIcon width='100%' height='100%' />
@@ -75,7 +73,7 @@ function MainView({
 					<Checkbox
 						checked={myFavoritesChecked}
 						onChange={e => setMyFavoritesChecked(e.target.checked)}
-						label={<FilterText>{'My favorites'}</FilterText>}
+						label={<FilterText>My favorites</FilterText>}
 					/>
 
 					<div className='flex-1' />
@@ -84,7 +82,7 @@ function MainView({
 					<Checkbox
 						checked={counteredByMeChecked}
 						onChange={e => setCounteredByMeChecked(e.target.checked)}
-						label={<FilterText>{'Countered by me'}</FilterText>}
+						label={<FilterText>Countered by me</FilterText>}
 					/>
 
 					<div className='flex-1' />
@@ -93,7 +91,7 @@ function MainView({
 					<Checkbox
 						checked={lookingForLiquidAssetsChecked}
 						onChange={e => setLookingForLiquidAssetsChecked(e.target.checked)}
-						label={<FilterText>{'Looking for liquid assets'}</FilterText>}
+						label={<FilterText>Looking for liquid assets</FilterText>}
 					/>
 					<div className='flex-1' />
 				</FilterSection>

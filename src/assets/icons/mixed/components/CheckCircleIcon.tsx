@@ -1,5 +1,3 @@
-import * as React from 'react'
-
 function CheckCircleIcon(props) {
 	return (
 		<svg

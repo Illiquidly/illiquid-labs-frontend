@@ -10,19 +10,7 @@ import * as yup from 'yup'
 import SendBackgroundBlob from 'assets/images/TradeBackgroundBlob'
 import SendBackgroundLogo from 'assets/images/TradeBackgroundLogo'
 
-import {
-	BodyContainer,
-	Container,
-	HeaderContainer,
-	HeaderSubtitleContainer,
-	HeaderTitle,
-	HeaderTitleContainer,
-	MobileStepsWrapper,
-	StepsWrapper,
-	SendBackgroundBlobContainer,
-	SendBackgroundLogoContainer,
-	SelectNFTs,
-} from 'components/send'
+import { SelectNFTs } from 'components/send'
 
 import {
 	CREATE_AIRDROP_FROM_STEPS,
@@ -50,6 +38,18 @@ import { MobileSteps, Steps } from 'components/ui'
 import { ExitHeaderButton } from 'components/shared/header-actions/ExitHeaderButton'
 import * as ROUTES from 'constants/routes'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
+import {
+	BodyContainer,
+	Container,
+	HeaderContainer,
+	HeaderSubtitleContainer,
+	HeaderTitle,
+	HeaderTitleContainer,
+	MobileStepsWrapper,
+	StepsWrapper,
+	CreateListingBackgroundBlobContainer,
+	CreateListingBackgroundLogoContainer,
+} from 'components/create-listing'
 
 export default function Send() {
 	useHeaderActions(
@@ -216,14 +216,14 @@ export default function Send() {
 	}
 
 	return (
-		<Page title={'Illiquid Labs | NFT Infrastructure'}>
+		<Page title='Illiquid Labs | NFT Infrastructure'>
 			<LayoutContainer>
-				<SendBackgroundLogoContainer>
+				<CreateListingBackgroundLogoContainer>
 					<SendBackgroundLogo />
-				</SendBackgroundLogoContainer>
-				<SendBackgroundBlobContainer>
+				</CreateListingBackgroundLogoContainer>
+				<CreateListingBackgroundBlobContainer>
 					<SendBackgroundBlob />
-				</SendBackgroundBlobContainer>
+				</CreateListingBackgroundBlobContainer>
 				<Container>
 					<HeaderContainer>
 						<HeaderTitleContainer>

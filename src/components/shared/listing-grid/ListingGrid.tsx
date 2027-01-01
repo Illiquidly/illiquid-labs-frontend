@@ -29,7 +29,7 @@ export function ListingGrid({
 	if (isLoading) {
 		return (
 			<div className='mt-[240px] flex items-center justify-center'>
-				<Loader loadingText={'loading...'} />
+				<Loader loadingText='loading...' />
 			</div>
 		)
 	}

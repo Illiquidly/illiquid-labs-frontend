@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import useWindowSize from 'hooks/react/useWindowSize'
 import { BREAKPOINTS } from 'constants/breakpoints'
 
-export type Viewport = {
+type Viewport = {
 	width: number
 	isMobile: boolean
 	isTablet: boolean

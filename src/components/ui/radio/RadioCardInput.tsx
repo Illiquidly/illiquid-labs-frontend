@@ -3,7 +3,7 @@ import { cn } from 'utils/cn'
 import withRadioInputGroup from './hoc/withRadioInputGroup'
 import { RadioInput } from './Radio'
 
-export const Container = ({
+const Container = ({
 	disabled,
 	className,
 	...props
@@ -18,17 +18,7 @@ export const Container = ({
 	/>
 )
 
-export const Input = ({
-	className,
-	...props
-}: React.InputHTMLAttributes<HTMLInputElement>) => (
-	<input
-		className={cn('h-0 m-0 opacity-0 p-0 absolute w-0 -z-[9999]', className)}
-		{...props}
-	/>
-)
-
-export const Background = ({
+const Background = ({
 	checked,
 	disabled,
 	className,
@@ -57,7 +47,7 @@ export const RadioCardText = React.forwardRef<
 >(({ className, ...props }, ref) => (
 	<div
 		ref={ref}
-		className={cn('not-italic font-medium text-base leading-6', className)}
+		className={cn('font-medium text-base leading-6', className)}
 		{...props}
 	/>
 ))

@@ -18,7 +18,7 @@ import { TxReceipt } from 'services/blockchain/blockchain.interface'
 import { ContractName, ChainId, NetworkName } from 'types'
 import { asyncAction } from 'utils/js/asyncAction'
 
-export const DEFAULT_DECIMALS = 6
+const DEFAULT_DECIMALS = 6
 
 const DEFAULT_GAS_TOKEN = 'uluna'
 
@@ -26,7 +26,7 @@ interface CoinsDetails {
 	luna?: string
 }
 
-export type NativeCurrency = (typeof CHAIN_DENOMS)[ChainId]
+type NativeCurrency = (typeof CHAIN_DENOMS)[ChainId]
 
 interface TransactionDetails {
 	contractAddress: string
@@ -104,12 +104,7 @@ function getContractAddress(contractName: ContractName): string {
 	return contractAddresses[chainId][contractName]
 }
 
-const DEFAULT_DELAY = 1000
-
 // Async version of sleep
-export async function sleep(ms: number = DEFAULT_DELAY): Promise<void> {
-	return new Promise(resolve => setTimeout(resolve, ms))
-}
 
 async function getWalletAddress(): Promise<string> {
 	const chainId = getChainId()

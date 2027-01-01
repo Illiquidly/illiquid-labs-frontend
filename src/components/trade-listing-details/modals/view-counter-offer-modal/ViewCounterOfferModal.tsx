@@ -16,20 +16,6 @@ import { CounterTrade } from 'services/api/counterTradesService'
 import getShortText from 'utils/js/getShortText'
 import { HumanCoin } from 'types'
 import { NFTCard } from 'components/shared'
-import {
-	CoinText,
-	CounterTradeComment,
-	FiltersSection,
-	ModalBody,
-	ModalContent,
-	ModalContentHeader,
-	ModalHeader,
-	ModalOverlay,
-	ModalTitle,
-	NFTCardsGrid,
-	SearchContainer,
-	Wallet,
-} from './ViewCounterOfferModal.styled'
 import { uniqBy } from 'utils/js/collections'
 
 export interface ViewCounterOfferModalProps {
@@ -83,9 +69,9 @@ export const ViewCounterOfferModal = NiceModal.create(
 
 		return (
 			<Modal isOverHeader isOpen={modal.visible} onCloseModal={modal.remove}>
-				<ModalOverlay>
-					<ModalHeader>
-						<ModalContent>
+				<div className='flex w-full h-full bg-black/70 flex-col'>
+					<div className='hidden md:flex h-[72px] py-6 px-4 justify-center items-center'>
+						<div className='flex flex-col w-full h-full max-w-[1272px]'>
 							<div className='ml-auto mr-[-12px]'>
 								<button
 									type='button'
@@ -95,15 +81,17 @@ export const ViewCounterOfferModal = NiceModal.create(
 									<ModalCloseIcon />
 								</button>
 							</div>
-						</ModalContent>
-					</ModalHeader>
+						</div>
+					</div>
 
-					<ModalBody>
-						<ModalContent>
+					<div className='flex bg-dark100 flex-1 p-5 sm:py-6 sm:px-8 md:py-8 md:px-28 rounded-none md:rounded-t-2xl overflow-hidden justify-center'>
+						<div className='flex flex-col w-full h-full max-w-[1272px]'>
 							<div className='flex flex-col'>
-								<ModalContentHeader>
+								<div className='flex justify-between items-center'>
 									<div className='flex w-full'>
-										<ModalTitle>{title}</ModalTitle>
+										<div className='font-body font-bold text-[26px] leading-9 md:text-[34px] md:leading-[48px]'>
+											{title}
+										</div>
 									</div>
 									<OnlyMobileAndTablet>
 										<button
@@ -114,36 +102,39 @@ export const ViewCounterOfferModal = NiceModal.create(
 											<ModalCloseIcon fill='#395e71' />
 										</button>
 									</OnlyMobileAndTablet>
-								</ModalContentHeader>
-								<ModalContentHeader>
-									<Wallet>{getShortText(counterTrade?.tradeInfo.owner ?? '', 8)}</Wallet>
-								</ModalContentHeader>
-								<ModalContentHeader>
-									<CounterTradeComment>
+								</div>
+								<div className='flex justify-between items-center'>
+									<div className='font-body font-bold text-sm leading-5'>
+										{getShortText(counterTrade?.tradeInfo.owner ?? '', 8)}
+									</div>
+								</div>
+								<div className='flex justify-between items-center'>
+									<div className='font-body font-normal text-xs leading-4 text-gray700'>
 										{`''${
 											counterTrade?.tradeInfo?.additionalInfo?.ownerComment?.comment ?? ''
 										}''`}
-									</CounterTradeComment>
-								</ModalContentHeader>
-								<ModalContentHeader>
+									</div>
+								</div>
+								<div className='flex justify-between items-center'>
 									{coins.map(({ amount, currency }) => (
-										<CoinText
+										<div
+											className='font-heebo font-medium text-sm leading-5 text-gray600'
 											key={`${currency}-${amount}`}
-										>{`${amount} ${currency}`}</CoinText>
+										>{`${amount} ${currency}`}</div>
 									))}
-								</ModalContentHeader>
+								</div>
 							</div>
 
 							<div className='mt-4 flex flex-1 flex-col overflow-auto pr-2.5 sm:mt-8 md:pr-0'>
 								<div className='flex h-full flex-col'>
 									<div className='flex min-h-[50px] gap-3 md:pr-2.5'>
-										<SearchContainer>
+										<div className='flex flex-1'>
 											<SearchInput
 												onChange={e => setSearchName(e.target.value)}
 												value={searchName}
-												placeholder={'Search'}
+												placeholder='Search'
 											/>
-										</SearchContainer>
+										</div>
 									</div>
 									<OnlyMobileAndTablet>
 										<div className='h-2' />
@@ -171,7 +162,7 @@ export const ViewCounterOfferModal = NiceModal.create(
 									</OnlyMobileAndTablet>
 
 									<div className='mt-4 flex gap-8.5 overflow-visible sm:mt-8 md:mt-9 md:overflow-auto'>
-										<FiltersSection>
+										<div className='flex-col overflow-auto min-w-[280px] hidden md:flex gap-2'>
 											{availableCollections.map(
 												({ collectionAddress, collectionName }) => {
 													const checked = selectedCollections
@@ -204,10 +195,10 @@ export const ViewCounterOfferModal = NiceModal.create(
 													)
 												},
 											)}
-										</FiltersSection>
+										</div>
 
 										<div className='w-full overflow-visible md:overflow-auto md:pr-2.5'>
-											<NFTCardsGrid>
+											<div className='grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-2 sm:gap-4 md:gap-8 w-full'>
 												{filteredNFTs.map(nft => {
 													return (
 														<div key={`${nft.collectionAddress}_${nft.tokenId}`}>
@@ -228,14 +219,14 @@ export const ViewCounterOfferModal = NiceModal.create(
 														</div>
 													)
 												})}
-											</NFTCardsGrid>
+											</div>
 										</div>
 									</div>
 								</div>
 							</div>
-						</ModalContent>
-					</ModalBody>
-				</ModalOverlay>
+						</div>
+					</div>
+				</div>
 			</Modal>
 		)
 	},

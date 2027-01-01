@@ -1,7 +1,7 @@
 import React from 'react'
 import { cn } from 'utils/cn'
 
-export type BlueWarningProps = React.HTMLAttributes<HTMLDivElement>
+type BlueWarningProps = React.HTMLAttributes<HTMLDivElement>
 
 const BlueWarning = React.forwardRef<HTMLDivElement, BlueWarningProps>(
 	({ className, style, children, ...props }, ref) => {

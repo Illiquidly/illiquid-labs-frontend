@@ -22,13 +22,13 @@ import {
 } from 'components/create-listing'
 
 /** Form fields required by the create-listing NFT picker. */
-export interface SelectNFTsFormValues extends FieldValues {
+interface SelectNFTsFormValues extends FieldValues {
 	coverNFT: NFT
 	selectedNFTs: NFT[]
 }
 
 /** Create-listing flows that share the NFT selection step. */
-export type CreateListingType = 'trade' | 'loan' | 'raffle'
+type CreateListingType = 'trade' | 'loan' | 'raffle'
 
 const SELECT_NFTS_COPY = {
 	trade: {
@@ -55,7 +55,7 @@ const SELECT_NFTS_COPY = {
 } as const
 
 /** Props for the shared create-listing NFT selection step. */
-export interface SelectNFTsProps {
+interface SelectNFTsProps {
 	goNextStep: () => void
 	goBackStep: () => void
 	listingType: CreateListingType

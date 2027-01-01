@@ -82,7 +82,7 @@ export function ListingCardImageChrome({
 			</div>
 			{(nfts || []).length ? (
 				<div className='absolute bottom-2 z-listing-overlay mx-auto flex'>
-					<div className='flex h-[41px] max-w-[166px] flex-1 items-center gap-1 overflow-hidden rounded bg-[rgba(72,74,77,0.3)] px-1 text-xs font-bold not-italic backdrop-blur-[24px]'>
+					<div className='flex h-[41px] max-w-[166px] flex-1 items-center gap-1 overflow-hidden rounded bg-[rgba(72,74,77,0.3)] px-1 text-xs font-bold backdrop-blur-[24px]'>
 						{(nfts || []).slice(0, previewItemsLimit).map(nft => (
 							<div
 								key={`${nft.collectionAddress}_${nft.tokenId}`}
@@ -111,7 +111,7 @@ interface ListingCardTitleProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /** Listing card NFT name. Forwards a ref so OverflowTip can measure overflow. */
-export const ListingCardTitle = React.forwardRef<
+const ListingCardTitle = React.forwardRef<
 	HTMLDivElement,
 	ListingCardTitleProps
 >(function ListingCardTitle({ children, className, ...props }, ref) {
@@ -119,7 +119,7 @@ export const ListingCardTitle = React.forwardRef<
 		<div
 			ref={ref}
 			className={cn(
-				'text-[21px] font-bold not-italic leading-[30px] tracking-[-0.02em] text-natural50',
+				'text-[21px] font-bold leading-[30px] tracking-[-0.02em] text-natural50',
 				className,
 			)}
 			{...props}
@@ -134,7 +134,7 @@ interface ListingCardSubtitleProps extends React.HTMLAttributes<HTMLDivElement> 
 }
 
 /** Listing card collection name. Forwards a ref so OverflowTip can measure overflow. */
-export const ListingCardSubtitle = React.forwardRef<
+const ListingCardSubtitle = React.forwardRef<
 	HTMLDivElement,
 	ListingCardSubtitleProps
 >(function ListingCardSubtitle({ children, className, ...props }, ref) {
@@ -142,7 +142,7 @@ export const ListingCardSubtitle = React.forwardRef<
 		<div
 			ref={ref}
 			className={cn(
-				'text-sm font-medium not-italic leading-[30px] tracking-[-0.02em] text-natural300',
+				'text-sm font-medium leading-[30px] tracking-[-0.02em] text-natural300',
 				className,
 			)}
 			{...props}
@@ -157,9 +157,7 @@ interface ListingCardVerifiedIconProps {
 }
 
 /** Verified collection mark shown beside the listing card subtitle. */
-export function ListingCardVerifiedIcon({
-	verified,
-}: ListingCardVerifiedIconProps) {
+function ListingCardVerifiedIcon({ verified }: ListingCardVerifiedIconProps) {
 	if (!verified) {
 		return null
 	}
@@ -214,7 +212,7 @@ export function ListingAttributeName({
 	return (
 		<p
 			className={cn(
-				'm-0 mb-1 flex text-left font-semibold not-italic leading-[17px] tracking-[-0.02em] text-gray600',
+				'm-0 mb-1 flex text-left font-semibold leading-[17px] tracking-[-0.02em] text-gray600',
 				isSmall ? 'text-xs' : 'text-sm',
 				alignEnd && 'self-end',
 			)}

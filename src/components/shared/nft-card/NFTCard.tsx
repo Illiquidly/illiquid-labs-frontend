@@ -76,7 +76,7 @@ function NFTCard({
 				{hasCoverSelector && (
 					<div
 						className={cn(
-							"absolute left-3 top-2 min-w-[82px] cursor-pointer rounded-full px-3 py-0.5 text-center font-['Heebo'] text-base font-medium leading-6",
+							'absolute left-3 top-2 min-w-[82px] cursor-pointer rounded-full px-3 py-0.5 text-center font-heebo text-base font-medium leading-6',
 							isCover ? 'block bg-success400' : 'hidden bg-dark300 max-md:block',
 							'group-hover:block',
 						)}
@@ -95,7 +95,7 @@ function NFTCard({
 					<div
 						className={cn(
 							'font-bold tracking-[-0.02em] text-natural50',
-							isSmall ? 'text-base not-italic leading-6' : 'text-xl leading-7',
+							isSmall ? 'text-base leading-6' : 'text-xl leading-7',
 						)}
 					>
 						{name}
@@ -106,7 +106,7 @@ function NFTCard({
 						<div
 							className={cn(
 								isSmall
-									? 'text-xs font-medium not-italic leading-4 text-natural500'
+									? 'text-xs font-medium leading-4 text-natural500'
 									: 'text-sm font-light leading-7 text-natural300',
 							)}
 						>

@@ -1,5 +1,3 @@
-import React from 'react'
-
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
 import { ModalCloseIcon } from 'assets/icons/modal'
@@ -17,15 +15,15 @@ import getShortText from 'utils/js/getShortText'
 import { ModalLayoutContainer } from 'components/layout'
 import { TextAreaField } from 'components/form'
 import {
-	ModalBody,
+	ModalCloseButton,
+	ModalBodySpaced,
 	ModalContainer,
 	ModalHeader,
 	ModalContent,
 	RadioText,
-	Title,
-	Subtitle,
-} from './DenyCounterOfferModal.styled'
-import { ModalCloseButton } from 'components/listing-modals'
+	OfferTitle,
+	OfferSubtitle,
+} from 'components/listing-modals'
 
 export interface DenyCounterOfferModalProps {
 	counterTrade: CounterTrade
@@ -39,7 +37,7 @@ enum CONFIRM_STATUS_TYPE {
 export interface DenyCounterOfferModalResult {
 	comment: string
 }
-export interface DenyCounterOfferModalState {
+interface DenyCounterOfferModalState {
 	confirmStatusType: CONFIRM_STATUS_TYPE
 	comment: string
 }
@@ -71,24 +69,23 @@ const DenyCounterOfferModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{'Deny counter offer'}
+								Deny counter offer
 								<ModalCloseButton onClick={modal.remove}>
 									<ModalCloseIcon />
 								</ModalCloseButton>
 							</ModalHeader>
-							<ModalBody>
+							<ModalBodySpaced>
 								<FormProvider {...formMethods}>
 									<form onSubmit={formMethods.handleSubmit(onSubmit)}>
 										<div className='flex flex-col gap-6'>
 											<div className='flex flex-col'>
-												<Title>
+												<OfferTitle>
 													{`Are you sure you’d like to deny the offer from ${getShortText(counterTrade?.tradeInfo.owner ?? '', 8)} ?`}
-												</Title>
-												<Subtitle>
-													{
-														'If you’d like the user to revise their offer, include a message below. They’ll be notified and be able to submit a new offer.'
-													}
-												</Subtitle>
+												</OfferTitle>
+												<OfferSubtitle>
+													If you’d like the user to revise their offer, include a message
+													below. They’ll be notified and be able to submit a new offer.
+												</OfferSubtitle>
 											</div>
 											<div className='flex'>
 												<RadioInputGroupProvider
@@ -102,25 +99,23 @@ const DenyCounterOfferModal = NiceModal.create(
 													}
 												>
 													<RadioCardInput value={CONFIRM_STATUS_TYPE.CONFIRMED}>
-														<RadioText>
-															{'Yes, I’m sure I’d like to deny the offer'}
-														</RadioText>
+														<RadioText>Yes, I’m sure I’d like to deny the offer</RadioText>
 													</RadioCardInput>
 												</RadioInputGroupProvider>
 											</div>
 
 											<div className='flex'>
 												<TextAreaField
-													label={'Send Message'}
+													label='Send Message'
 													id='comment'
 													style={{ height: '128px' }}
 													{...register('comment')}
-													placeholder={'Enter text'}
+													placeholder='Enter text'
 												/>
 											</div>
 											<div className='flex gap-3 mt-6'>
 												<Button onClick={modal.remove} variant='secondary' fullWidth>
-													{'Back to Listing'}
+													Back to Listing
 												</Button>
 												<Button
 													variant='gradient'
@@ -130,13 +125,13 @@ const DenyCounterOfferModal = NiceModal.create(
 													}
 													type='submit'
 												>
-													{'Deny Offer'}
+													Deny Offer
 												</Button>
 											</div>
 										</div>
 									</form>
 								</FormProvider>
-							</ModalBody>
+							</ModalBodySpaced>
 						</ModalContent>
 					</ModalLayoutContainer>
 				</ModalContainer>

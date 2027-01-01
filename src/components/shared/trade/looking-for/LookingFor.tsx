@@ -5,7 +5,7 @@ import { Collection } from 'services/api/walletNFTsService'
 import { LunaIcon } from 'assets/icons/mixed'
 import { cn } from 'utils/cn'
 
-export interface LookingForProps {
+interface LookingForProps {
 	lookingFor: (Partial<Collection> & {
 		currency?: string
 		amount?: string
@@ -33,9 +33,9 @@ const LookingForChip = React.forwardRef<HTMLDivElement, LookingForChipProps>(
 				className={cn(
 					'flex items-center justify-center',
 					primary &&
-						'h-7 rounded-md bg-[rgba(255,255,255,0.1)] px-3 py-1 text-center text-xs font-semibold not-italic tracking-[-0.02em] text-gray700',
+						'h-7 rounded-md bg-[rgba(255,255,255,0.1)] px-3 py-1 text-center text-xs font-semibold tracking-[-0.02em] text-gray700',
 					secondary &&
-						'h-6 rounded-md bg-dark400 px-3 py-1 text-center text-base font-semibold not-italic leading-6 tracking-[-0.02em] text-gray600',
+						'h-6 rounded-md bg-dark400 px-3 py-1 text-center text-base font-semibold leading-6 tracking-[-0.02em] text-gray600',
 					className,
 				)}
 				{...props}
@@ -60,13 +60,13 @@ export default function LookingFor({
 				hasLookingFor ? 'flex' : 'hidden',
 			)}
 		>
-			<div className="text-left font-['Inter'] text-xs font-semibold uppercase not-italic leading-[30px] tracking-[-0.02em] text-natural300">
-				{'looking for'}
+			<div className='text-left font-body text-xs font-semibold uppercase leading-[30px] tracking-[-0.02em] text-natural300'>
+				looking for
 			</div>
 			<div className='flex flex-wrap gap-1'>
 				{!lookingFor?.length ? (
 					<LookingForChip primary={primary} secondary={secondary}>
-						{'Any offer'}
+						Any offer
 					</LookingForChip>
 				) : null}
 				{(lookingFor || []).map((value, index) =>

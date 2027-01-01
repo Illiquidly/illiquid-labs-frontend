@@ -11,7 +11,7 @@ export type SelectOption = {
 	label: string
 	value: string
 }
-export interface SelectInputProps {
+interface SelectInputProps {
 	error?: boolean
 	onChange?: (value: string) => void
 	options: SelectOption[]
@@ -74,7 +74,7 @@ const Select = (props: SelectInputProps) => {
 				ref={setReferenceElement}
 			>
 				<div className='flex flex-1 justify-between'>
-					<div className='font-[Inter] not-italic font-semibold text-base leading-6'>
+					<div className='font-body font-semibold text-base leading-6'>
 						{options.find(x => x.value === value)?.label}
 					</div>
 					<AccordionChevronDownIcon />

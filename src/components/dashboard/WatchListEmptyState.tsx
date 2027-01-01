@@ -27,20 +27,20 @@ function WatchListEmptyState({
 		<div className='flex flex-1 justify-between rounded-panel bg-dark400'>
 			<div className='mx-4 my-12 flex max-w-none flex-1 sm:mx-8 sm:max-w-[517px] md:mx-[82px] md:my-[106px]'>
 				<div className='flex flex-col gap-3'>
-					<div className="font-['Inter'] text-xl font-semibold leading-8 text-gray1000 sm:text-4xl sm:leading-[44px]">
+					<div className='font-body text-xl font-semibold leading-8 text-gray1000 sm:text-4xl sm:leading-[44px]'>
 						{"You aren't watching any listings yet."}
 					</div>
-					<div className="font-['Inter'] text-sm font-normal leading-5 text-gray700 sm:text-xl sm:font-medium sm:leading-8 sm:text-gray1000">
-						{'Go explore some offers from the community to find your next gem.'}
+					<div className='font-body text-sm font-normal leading-5 text-gray700 sm:text-xl sm:font-medium sm:leading-8 sm:text-gray1000'>
+						Go explore some offers from the community to find your next gem.
 					</div>
 					<div className='mt-2 flex'>
 						{isWalletDisconnected ? (
 							<Button onClick={connectWallet} variant='gradient' size='large'>
-								{'Connect Wallet'}
+								Connect Wallet
 							</Button>
 						) : (
 							<LinkButton variant='gradient' size='large' href={listingsHref}>
-								{'Explore Listings'}
+								Explore Listings
 							</LinkButton>
 						)}
 					</div>

@@ -1,5 +1,3 @@
-import React from 'react'
-
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
 import { ModalCloseIcon } from 'assets/icons/modal'
@@ -12,13 +10,13 @@ import { CounterTrade } from 'services/api/counterTradesService'
 import getShortText from 'utils/js/getShortText'
 import { ModalLayoutContainer } from 'components/layout'
 import {
-	ModalBody,
+	ModalBodySpaced,
 	ModalContainer,
 	ModalHeader,
 	ModalContent,
 	Title,
 	Subtitle,
-} from './DenySuccessModal.styled'
+} from 'components/listing-modals'
 
 export interface DenySuccessModalProps {
 	counterTrade: CounterTrade
@@ -35,7 +33,7 @@ const DenySuccessModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{'Offer denial sent'}
+								Offer denial sent
 								<button
 									type='button'
 									className='inline-flex items-center justify-center rounded-full bg-dark500 p-1'
@@ -44,13 +42,13 @@ const DenySuccessModal = NiceModal.create(
 									<ModalCloseIcon />
 								</button>
 							</ModalHeader>
-							<ModalBody>
+							<ModalBodySpaced>
 								<div>
 									<Title>
 										{`${getShortText(counterTrade?.tradeInfo?.owner ?? '', 8)} has been notified that you’ve denied their offer. `}
 									</Title>
 									<Subtitle>
-										{'They may follow-up with another counter, so keep your eyes peeled!'}
+										They may follow-up with another counter, so keep your eyes peeled!
 									</Subtitle>
 								</div>
 								<div className='mt-6 flex justify-between gap-3'>
@@ -62,7 +60,7 @@ const DenySuccessModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{'View All Listings'}
+										View All Listings
 									</Button>
 									<Button
 										variant='gradient'
@@ -71,10 +69,10 @@ const DenySuccessModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{'Go To Listing'}
+										Go To Listing
 									</Button>
 								</div>
-							</ModalBody>
+							</ModalBodySpaced>
 						</ModalContent>
 					</ModalLayoutContainer>
 				</ModalContainer>

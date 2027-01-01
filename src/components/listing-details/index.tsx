@@ -3,9 +3,9 @@ import { FallbackImage as Img } from 'components/ui/fallback-image'
 import TradeIcon from 'assets/icons/mixed/components/TradeIcon'
 import { Button, ButtonTypeVariants } from 'components/ui'
 import {
-	StyledAttributeCard,
-	StyledAttributeName,
-	StyledAttributeValue,
+	AttributeCardContainer,
+	AttributeCardName,
+	AttributeCardValue,
 } from 'components/ui'
 import { cn } from 'utils/cn'
 
@@ -42,7 +42,7 @@ export const Title = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			'not-italic font-bold tracking-[-0.02em] text-natural50 text-[30px] leading-9 sm:text-[50px] sm:leading-[66.7px]',
+			'font-bold tracking-[-0.02em] text-natural50 text-[30px] leading-9 sm:text-[50px] sm:leading-[66.7px]',
 			className,
 		)}
 		{...props}
@@ -56,7 +56,7 @@ export const Subtitle = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			'not-italic font-medium tracking-[-0.02em] text-natural300 text-sm leading-[30px] sm:leading-[14px] md:leading-7',
+			'font-medium tracking-[-0.02em] text-natural300 text-sm leading-[30px] sm:leading-[14px] md:leading-7',
 			className,
 		)}
 		{...props}
@@ -70,7 +70,7 @@ export const TokenChip = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			"flex flex-row justify-between items-center text-center py-1 pr-1.5 pl-1 gap-2 min-w-[54px] h-8 bg-dark500 rounded-md font-['Heebo'] not-italic font-medium text-sm",
+			'flex flex-row justify-between items-center text-center py-1 pr-1.5 pl-1 gap-2 min-w-[54px] h-8 bg-dark500 rounded-md font-heebo font-medium text-sm',
 			className,
 		)}
 		{...props}
@@ -85,36 +85,6 @@ export const ImageSection = ({
 	<div
 		className={cn(
 			'flex items-center justify-center relative overflow-hidden rounded-modal aspect-square bg-dark400',
-			className,
-		)}
-		{...props}
-	/>
-)
-
-/** Name and collection block under a listing image. */
-export const DescriptionSection = ({
-	className,
-	...props
-}: HTMLAttributes<HTMLDivElement>) => (
-	<div className={cn('flex flex-col mt-3 h-[62px]', className)} {...props} />
-)
-
-/** Looking-for block under a listing image. */
-export const LookingForSection = ({
-	className,
-	...props
-}: HTMLAttributes<HTMLDivElement>) => (
-	<div className={cn('flex flex-col mt-3 h-22', className)} {...props} />
-)
-
-/** Uppercase looking-for label. */
-export const LookingForTitle = ({
-	className,
-	...props
-}: HTMLAttributes<HTMLDivElement>) => (
-	<div
-		className={cn(
-			"font-['Inter'] not-italic font-semibold text-xs leading-[30px] text-left tracking-[-0.02em] uppercase text-natural300",
 			className,
 		)}
 		{...props}
@@ -149,17 +119,6 @@ export const LikeIconContainer = ({
 	/>
 )
 
-/** Bottom overlay on a listing image. */
-export const BottomImageArea = ({
-	className,
-	...props
-}: HTMLAttributes<HTMLDivElement>) => (
-	<div
-		className={cn('z-listing-overlay absolute bottom-2 mx-auto flex', className)}
-		{...props}
-	/>
-)
-
 /** Compact NFT preview strip. */
 export const PreviewNFTsSection = ({
 	className,
@@ -167,7 +126,7 @@ export const PreviewNFTsSection = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			'flex-1 flex h-[41px] items-center px-1 overflow-hidden gap-1 w-[166px] not-italic font-bold text-xs',
+			'flex-1 flex h-[41px] items-center px-1 overflow-hidden gap-1 w-[166px] font-bold text-xs',
 			className,
 		)}
 		{...props}
@@ -207,34 +166,6 @@ export const PreviewImageContainer = ({
 	/>
 )
 
-/** Unavailable listing overlay. */
-export const ListingOverlay = ({
-	className,
-	...props
-}: HTMLAttributes<HTMLDivElement>) => (
-	<div
-		className={cn(
-			'z-listing-card bg-[rgba(7,21,29,0.8)] backdrop-blur-[5px] absolute inset-0 px-16 flex justify-center items-center font-medium text-base leading-6 text-center text-gray600',
-			className,
-		)}
-		{...props}
-	/>
-)
-
-/** Neutral listing chip. */
-export const Chip = ({
-	className,
-	...props
-}: HTMLAttributes<HTMLDivElement>) => (
-	<div
-		className={cn(
-			'flex items-center justify-center bg-dark400 rounded-md h-6 py-1 px-3 not-italic font-semibold text-base leading-6 text-center tracking-[-0.02em] text-gray600',
-			className,
-		)}
-		{...props}
-	/>
-)
-
 /** Status icon badge. */
 export const StatusIconContainer = ({
 	className,
@@ -250,7 +181,7 @@ export const StatusIconContainer = ({
 )
 
 /** Horizontal divider. */
-export const HorizontalDividerLine = ({
+const HorizontalDividerLine = ({
 	className,
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
@@ -258,7 +189,7 @@ export const HorizontalDividerLine = ({
 )
 
 /** Vertical divider. */
-export const VerticalDividerLine = ({
+const VerticalDividerLine = ({
 	className,
 	...props
 }: HTMLAttributes<HTMLDivElement>) => (
@@ -294,7 +225,7 @@ export const CounterOffersTableTitle = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			'not-italic font-semibold text-base leading-6 text-left text-gray1000',
+			'font-semibold text-base leading-6 text-left text-gray1000',
 			className,
 		)}
 		{...props}
@@ -308,7 +239,7 @@ export const OwnerName = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			"font-['Inter'] not-italic font-semibold text-sm leading-4 text-center tracking-[-0.02em] text-gray1000",
+			'font-body font-semibold text-sm leading-4 text-center tracking-[-0.02em] text-gray1000',
 			className,
 		)}
 		{...props}
@@ -352,7 +283,7 @@ export const NameLabel = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			"font-['Inter'] not-italic font-bold text-sm leading-5 text-gray1000",
+			'font-body font-bold text-sm leading-5 text-gray1000',
 			className,
 		)}
 		{...props}
@@ -377,8 +308,8 @@ export const AttributesCard = ({
 export const AttributeCard = ({
 	className,
 	...props
-}: ComponentProps<typeof StyledAttributeCard>) => (
-	<StyledAttributeCard
+}: ComponentProps<typeof AttributeCardContainer>) => (
+	<AttributeCardContainer
 		className={cn('!items-start w-full', className)}
 		{...props}
 	/>
@@ -389,7 +320,7 @@ export const AttributeName = ({
 	className,
 	...props
 }: HTMLAttributes<HTMLParagraphElement>) => (
-	<StyledAttributeName
+	<AttributeCardName
 		className={cn(
 			'!font-semibold !text-sm !leading-[17px] !text-gray600 !normal-case',
 			className,
@@ -403,7 +334,7 @@ export const AttributeValue = ({
 	className,
 	...props
 }: HTMLAttributes<HTMLParagraphElement>) => (
-	<StyledAttributeValue
+	<AttributeCardValue
 		className={cn(
 			'!items-center overflow-hidden !font-semibold !text-base !leading-[19px]',
 			className,
@@ -419,21 +350,7 @@ export const ParticipantsTitle = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			'not-italic font-semibold text-base leading-6 text-left text-gray1000',
-			className,
-		)}
-		{...props}
-	/>
-)
-
-/** Loan attribute name without extra overrides. */
-export const LoanAttributeName = ({
-	className,
-	...props
-}: HTMLAttributes<HTMLParagraphElement>) => (
-	<StyledAttributeName
-		className={cn(
-			'!font-semibold !text-sm !leading-[17px] !text-gray600 !normal-case',
+			'font-semibold text-base leading-6 text-left text-gray1000',
 			className,
 		)}
 		{...props}

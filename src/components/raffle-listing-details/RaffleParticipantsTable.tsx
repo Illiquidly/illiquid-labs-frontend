@@ -9,15 +9,18 @@ import {
 	OverflowTip,
 	Button,
 } from 'components/ui'
-import React from 'react'
 
 import { Raffle } from 'services/api/rafflesService'
 import { AvatarIcon, ConfettiIcon } from 'assets/icons/mixed'
 import useAddress from 'hooks/useAddress'
 import useNameService from 'hooks/useNameService'
 import { fromIPFSImageURLtoImageURL } from 'utils/blockchain/ipfs'
-import { ImagePlaceholder, NameLabel, NameServiceImage } from './styled'
 import { fromNow } from 'utils/js/date'
+import {
+	NameServiceImagePlaceholder,
+	NameLabel,
+	NameServiceImage,
+} from 'components/listing-details'
 
 interface RaffleParticipantsTableProps {
 	raffle?: Raffle
@@ -76,13 +79,13 @@ function RaffleParticipantsTable({
 							<TableBodyRow key={raffleParticipant.id}>
 								<TableBodyRowCell style={{ verticalAlign: 'top' }}>
 									<div className='flex gap-3'>
-										<ImagePlaceholder>
+										<NameServiceImagePlaceholder>
 											{profileImage ? (
 												<NameServiceImage src={fromIPFSImageURLtoImageURL(profileImage)} />
 											) : (
 												<AvatarIcon width='100%' height='100%' />
 											)}
-										</ImagePlaceholder>
+										</NameServiceImagePlaceholder>
 										<div>
 											<OverflowTip>
 												<NameLabel>{name}</NameLabel>
@@ -111,7 +114,7 @@ function RaffleParticipantsTable({
 												<div className='flex mr-2.5'>
 													<ConfettiIcon />
 												</div>
-												{'Raffler Winner!'}
+												Raffler Winner!
 											</Button>
 										)}
 									</div>

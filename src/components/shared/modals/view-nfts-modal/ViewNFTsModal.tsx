@@ -102,7 +102,7 @@ export const ViewNFTsModal = NiceModal.create(
 											<SearchInput
 												onChange={e => setSearchName(e.target.value)}
 												value={searchName}
-												placeholder={'Search'}
+												placeholder='Search'
 											/>
 										</PickerSearchContainer>
 									</div>

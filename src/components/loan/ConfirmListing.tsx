@@ -15,21 +15,20 @@ import {
 } from 'constants/steps'
 import { LoanFormStepsProps } from 'types'
 import { NavigationFooter } from 'components/shared/navigation-footer'
-import {} from 'constants/trade'
+import { noop } from 'utils/js/noop'
 import {
 	ContentCard,
 	ContentCardSubtitle,
 	ContentCardTitle,
 	ContentCardWrapper,
 	EditButton,
-	NFTCardsContainer,
+	ConfirmNFTCardsContainer,
 	NoContent,
 	StepTitle,
 	SuccessLabel,
 	SuccessMessage,
 	SuccessTitle,
-} from './ConfirmListing.styled'
-import { noop } from 'utils/js/noop'
+} from 'components/create-listing'
 
 interface StepHeaderProps {
 	children: ReactNode
@@ -49,7 +48,7 @@ const StepHeader = ({ children, onEditClick }: StepHeaderProps) => {
 	return (
 		<div className='flex justify-between items-baseline'>
 			{children}
-			<EditButton onClick={onEditClick}>{'Edit'}</EditButton>
+			<EditButton onClick={onEditClick}>Edit</EditButton>
 		</div>
 	)
 }
@@ -63,10 +62,8 @@ const SuccessScreen = ({ setStep }: SuccessScreenProps) => {
 			<ContentCard className='px-3 pt-4 pb-8 sm:pt-6 sm:pb-10'>
 				<div className='m-auto flex items-center flex-col max-w-[314px]'>
 					<ConfirmListingSuccessImage />
-					<SuccessTitle>{'Congratulations!'}</SuccessTitle>
-					<SuccessMessage>
-						{'Your Loan has been successfully created!'}
-					</SuccessMessage>
+					<SuccessTitle>Congratulations!</SuccessTitle>
+					<SuccessMessage>Your Loan has been successfully created!</SuccessMessage>
 					<div className='flex justify-center gap-3'>
 						<Button
 							variant='primary'
@@ -75,17 +72,17 @@ const SuccessScreen = ({ setStep }: SuccessScreenProps) => {
 								setStep(CREATE_LOAN_LISTING_FORM_STEPS.SELECT_NFTS)
 							}}
 						>
-							{'Create Another'}
+							Create Another
 						</Button>
 						<XShareButton
-							text={'Checkout my loan on Illiquid Labs'}
+							text='Checkout my loan on Illiquid Labs'
 							url={loanDetailsUrl}
 						>
 							<Button onClick={e => e.preventDefault()} variant='dark'>
 								<div className='pr-2'>
 									<TwitterIcon fill='#F9FAFB' />
 								</div>
-								{'Tweet'}
+								Tweet
 							</Button>
 						</XShareButton>
 					</div>
@@ -93,11 +90,11 @@ const SuccessScreen = ({ setStep }: SuccessScreenProps) => {
 			</ContentCard>
 			<ContentCard className='px-4 pt-4 pb-7 sm:px-6 sm:pt-6 sm:pb-9 flex flex-col gap-9'>
 				<div>
-					<SuccessLabel>{'Your Loan URL'}</SuccessLabel>
+					<SuccessLabel>Your Loan URL</SuccessLabel>
 					<CopyField data={`${watch('loanDetailsUrl')}`} />
 				</div>
 				<div>
-					<SuccessLabel>{'Transaction ID'}</SuccessLabel>
+					<SuccessLabel>Transaction ID</SuccessLabel>
 					<CopyField data={`${watch('terraFinderUrl')}`} />
 				</div>
 			</ContentCard>
@@ -131,10 +128,10 @@ export const ConfirmListing = ({
 				<If.Else>
 					<ContentCard>
 						<ContentCardTitle>
-							{'Let’s double check everything looks good'}
+							Let’s double check everything looks good
 						</ContentCardTitle>
 						<ContentCardSubtitle>
-							{'Review the details below and make any adjustments'}
+							Review the details below and make any adjustments
 						</ContentCardSubtitle>
 
 						{/* WHAT YOU ARE OFFERING */}
@@ -143,7 +140,7 @@ export const ConfirmListing = ({
 								onEditClick={() => setStep(CREATE_TRADE_LISTING_FORM_STEPS.SELECT_NFTS)}
 							>
 								<StepTitle>
-									{'Collateral you’re offering'}
+									Collateral you’re offering
 									<span>
 										{Number(selectedNFTs.length) === 1
 											? `${selectedNFTs.length} NFT`
@@ -152,7 +149,7 @@ export const ConfirmListing = ({
 								</StepTitle>
 							</StepHeader>
 
-							<NFTCardsContainer>
+							<ConfirmNFTCardsContainer>
 								{selectedNFTs.map(selectedNFT => {
 									return (
 										<NFTCard
@@ -168,7 +165,7 @@ export const ConfirmListing = ({
 										/>
 									)
 								})}
-							</NFTCardsContainer>
+							</ConfirmNFTCardsContainer>
 						</div>
 
 						{/* COMMENTS */}
@@ -178,7 +175,7 @@ export const ConfirmListing = ({
 									setStep(CREATE_TRADE_LISTING_FORM_STEPS.TRADE_DETAILS)
 								}
 							>
-								<StepTitle>{'Loan Details'}</StepTitle>
+								<StepTitle>Loan Details</StepTitle>
 							</StepHeader>
 							<div className='flex pb-6 gap-2 flex-wrap'>
 								<Chip isViewMode>
@@ -201,13 +198,13 @@ export const ConfirmListing = ({
 									setStep(CREATE_TRADE_LISTING_FORM_STEPS.TRADE_DETAILS)
 								}
 							>
-								<StepTitle>{'Comments'}</StepTitle>
+								<StepTitle>Comments</StepTitle>
 							</StepHeader>
 							<div className='pb-6 w-fit'>
 								{selectedComment ? (
 									<Chip isViewMode>{`"${selectedComment}"`}</Chip>
 								) : (
-									<NoContent>{'No comments specified'}</NoContent>
+									<NoContent>No comments specified</NoContent>
 								)}
 							</div>
 						</div>

@@ -24,8 +24,7 @@ import {
 } from 'components/listing-modals'
 
 /** Listing types that share the remove confirmation modal. */
-export type RemoveListingType =
-	'trade-listings' | 'loan-listings' | 'raffle-listings'
+type RemoveListingType = 'trade-listings' | 'loan-listings' | 'raffle-listings'
 
 const REMOVE_LISTING_COPY = {
 	'trade-listings': {
@@ -57,7 +56,7 @@ const REMOVE_LISTING_COPY = {
 } as const
 
 /** Props for the shared remove-listing confirmation modal. */
-export interface RemoveListingModalProps {
+interface RemoveListingModalProps {
 	listingType: RemoveListingType
 	onRemove: () => void
 }

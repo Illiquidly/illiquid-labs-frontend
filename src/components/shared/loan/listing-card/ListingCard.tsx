@@ -105,9 +105,7 @@ function ListingCard({
 						<ListingAttributeCard>
 							<div className='flex w-full justify-between'>
 								<div className='flex flex-col'>
-									<ListingAttributeName isSmall={isSmall}>
-										{'Borrow'}
-									</ListingAttributeName>
+									<ListingAttributeName isSmall={isSmall}>Borrow</ListingAttributeName>
 									<ListingAttributeValue isSmall={isSmall}>
 										<OverflowTip>
 											<div>{borrowAmount}</div>
@@ -118,7 +116,7 @@ function ListingCard({
 									</ListingAttributeValue>
 								</div>
 								<div className='flex flex-col'>
-									<ListingAttributeName isSmall={isSmall}>{'Earn'}</ListingAttributeName>
+									<ListingAttributeName isSmall={isSmall}>Earn</ListingAttributeName>
 									<ListingAttributeValue isSmall={isSmall}>
 										<OverflowTip>
 											<div>{`${apr}%`}</div>
@@ -127,7 +125,7 @@ function ListingCard({
 								</div>
 								<div className='flex flex-col'>
 									<ListingAttributeName isSmall={isSmall}>
-										{'Timeframe'}
+										Timeframe
 									</ListingAttributeName>
 									<ListingAttributeValue isSmall={isSmall}>
 										<OverflowTip>

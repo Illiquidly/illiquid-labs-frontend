@@ -140,7 +140,7 @@ function RaffleOfferCard({
 								<div className='flex w-full justify-between'>
 									<div className='flex flex-col'>
 										<OfferCardAttributeName isSmall={isSmall}>
-											{'Price/Ticket'}
+											Price/Ticket
 										</OfferCardAttributeName>
 
 										<OfferCardAttributeValue isSmall={isSmall}>
@@ -155,7 +155,7 @@ function RaffleOfferCard({
 									</div>
 									<div className='flex flex-col'>
 										<OfferCardAttributeName isSmall={isSmall}>
-											{'Remaining'}
+											Remaining
 										</OfferCardAttributeName>
 
 										<OfferCardAttributeValue isSmall={isSmall}>

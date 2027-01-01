@@ -1,7 +1,7 @@
 import React from 'react'
 import Dropzone, { DropzoneProps } from 'react-dropzone'
 
-export interface FileDropZoneProps extends Omit<DropzoneProps, 'children'> {
+interface FileDropZoneProps extends Omit<DropzoneProps, 'children'> {
 	children?: React.ReactNode | React.ReactNode[]
 }
 

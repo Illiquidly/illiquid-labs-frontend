@@ -1,7 +1,7 @@
 import terraUtils from 'utils/blockchain/terraUtils'
 import { keysToCamel } from 'utils/js/keysToCamel'
 
-export interface ContractInfo {
+interface ContractInfo {
 	name: string
 	[key: string]: unknown
 }

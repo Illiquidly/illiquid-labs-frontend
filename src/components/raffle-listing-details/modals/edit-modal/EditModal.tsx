@@ -1,5 +1,3 @@
-import React from 'react'
-
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
 import { ModalCloseIcon } from 'assets/icons/modal'
@@ -15,16 +13,16 @@ import { RaffleDetailsStepSchema } from 'constants/validation-schemas/raffle'
 import { DatePickerField } from 'components/form/fields/date-picker-field'
 import { TimePickerField } from 'components/form/fields/time-picker-field'
 import {
+	ModalCloseButton,
 	ModalBody,
 	ModalContainer,
 	ModalHeader,
 	ModalContent,
 	ModalActions,
-} from './EditModal.styled'
-import { ModalCloseButton } from 'components/listing-modals'
+} from 'components/listing-modals'
 import { addDays, startOfDay } from 'utils/js/date'
 
-export interface EditModalProps {
+interface EditModalProps {
 	initialComment?: string
 	initialEndDate?: Date
 	initialEndTime?: Date
@@ -42,7 +40,7 @@ export interface EditModalResult {
 	ticketPriceCurrency?: string
 }
 
-export interface EditModalPropsState {
+interface EditModalPropsState {
 	comment?: string
 	endDate?: Date
 	endTime?: Date
@@ -114,7 +112,7 @@ const EditModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{'Edit listing'}
+								Edit listing
 								<ModalCloseButton onClick={modal.remove}>
 									<ModalCloseIcon />
 								</ModalCloseButton>
@@ -125,7 +123,7 @@ const EditModal = NiceModal.create(
 										<div className='flex flex-col'>
 											<div className='flex flex-col sm:flex-row gap-0 sm:gap-2'>
 												<DatePickerField
-													label={'End date'}
+													label='End date'
 													id='endDate'
 													value={getValues('endDate')}
 													onChange={([date]) =>
@@ -136,13 +134,13 @@ const EditModal = NiceModal.create(
 													minDate={startOfDay(addDays(new Date(), 1))}
 													fieldError={errors.endDate && errors?.endDate?.message}
 													error={!!errors.endDate}
-													placeholder={'DD/MM/YY'}
+													placeholder='DD/MM/YY'
 												/>
 
 												<TimePickerField
 													id='endTime'
-													label={'End time'}
-													help={'Time in local timezone'}
+													label='End time'
+													help='Time in local timezone'
 													value={getValues('endTime')}
 													onChange={([date]) =>
 														setValue('endTime', date, {
@@ -151,20 +149,20 @@ const EditModal = NiceModal.create(
 													}
 													fieldError={errors.endTime && errors?.endTime?.message}
 													error={!!errors.endTime}
-													placeholder={'Enter time'}
+													placeholder='Enter time'
 												/>
 											</div>
 											<div className='flex flex-row sm:flex-col'>
 												<TextInputField
-													label={'Ticket supply'}
+													label='Ticket supply'
 													id='ticketSupply'
 													{...register('ticketSupply')}
 													fieldError={errors.ticketSupply && errors?.ticketSupply?.message}
 													error={!!errors.ticketSupply}
-													placeholder={'Enter ticket'}
+													placeholder='Enter ticket'
 												/>
 												<TokenInputField
-													label={'Ticket price'}
+													label='Ticket price'
 													id='ticketPrice'
 													{...register('ticketPrice')}
 													fieldError={errors.ticketPrice && errors.ticketPrice.message}
@@ -176,18 +174,18 @@ const EditModal = NiceModal.create(
 										</div>
 
 										<TextAreaField
-											label={'Write a comment'}
+											label='Write a comment'
 											id='comment'
 											style={{ height: '128px' }}
 											{...register('comment')}
-											placeholder={'Write a comment'}
+											placeholder='Write a comment'
 										/>
 										<ModalActions>
 											<Button variant='secondary' fullWidth onClick={modal.remove}>
-												{'Discard Changes'}
+												Discard Changes
 											</Button>
 											<Button variant='gradient' fullWidth type='submit'>
-												{'Update Listing'}
+												Update Listing
 											</Button>
 										</ModalActions>
 									</ModalBody>

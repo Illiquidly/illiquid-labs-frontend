@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import NiceModal from '@ebay/nice-modal-react'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { DevTool } from '@hookform/devtools'
@@ -7,21 +7,7 @@ import { FormProvider, Resolver, SubmitHandler, useForm } from 'react-hook-form'
 import TradeBackgroundBlob from 'assets/images/TradeBackgroundBlob'
 import TradeBackgroundLogo from 'assets/images/TradeBackgroundLogo'
 
-import {
-	BodyContainer,
-	ConfirmListing,
-	Container,
-	HeaderContainer,
-	HeaderSubtitleContainer,
-	HeaderTitle,
-	HeaderTitleContainer,
-	MobileStepsWrapper,
-	RaffleDetails,
-	SelectNFTs,
-	StepsWrapper,
-	TradeBackgroundBlobContainer,
-	TradeBackgroundLogoContainer,
-} from 'components/raffle'
+import { ConfirmListing, RaffleDetails, SelectNFTs } from 'components/raffle'
 
 import { CREATE_RAFFLE_LISTING_FORM_STEPS } from 'constants/steps'
 import { useStep } from 'hooks/react/useStep'
@@ -42,6 +28,18 @@ import { LayoutContainer, Page } from 'components/layout'
 import { MobileSteps, Steps } from 'components/ui'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 import { combineDateAndTime, diffSeconds } from 'utils/js/date'
+import {
+	BodyContainer,
+	Container,
+	HeaderContainer,
+	HeaderSubtitleContainer,
+	HeaderTitle,
+	HeaderTitleContainer,
+	MobileStepsWrapper,
+	StepsWrapper,
+	CreateListingBackgroundBlobContainer,
+	CreateListingBackgroundLogoContainer,
+} from 'components/create-listing'
 
 export default function Raffle() {
 	const networkName = getNetworkName()
@@ -148,18 +146,18 @@ export default function Raffle() {
 	}
 
 	return (
-		<Page title={'Illiquid Labs | NFT Infrastructure'}>
+		<Page title='Illiquid Labs | NFT Infrastructure'>
 			<LayoutContainer>
-				<TradeBackgroundLogoContainer>
+				<CreateListingBackgroundLogoContainer>
 					<TradeBackgroundLogo />
-				</TradeBackgroundLogoContainer>
-				<TradeBackgroundBlobContainer>
+				</CreateListingBackgroundLogoContainer>
+				<CreateListingBackgroundBlobContainer>
 					<TradeBackgroundBlob />
-				</TradeBackgroundBlobContainer>
+				</CreateListingBackgroundBlobContainer>
 				<Container>
 					<HeaderContainer>
 						<HeaderTitleContainer>
-							<HeaderTitle>{'Raffle NFTs'}</HeaderTitle>
+							<HeaderTitle>Raffle NFTs</HeaderTitle>
 						</HeaderTitleContainer>
 						{/* Only Mobile And Tablet */}
 						<HeaderSubtitleContainer>

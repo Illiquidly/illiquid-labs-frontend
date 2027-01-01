@@ -1,5 +1,3 @@
-import React from 'react'
-
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
 import { ModalCloseIcon, ModalSuccessCircleIcon } from 'assets/icons/modal'
@@ -12,16 +10,14 @@ import getShortText from 'utils/js/getShortText'
 import { ModalLayoutContainer } from 'components/layout'
 import { Loan } from 'services/api/loansService'
 import {
-	ModalBody,
+	ModalCloseButton,
+	ModalBodySpaced,
 	ModalContainer,
 	ModalHeader,
 	ModalContent,
-	Title,
-	Subtitle,
-} from './SubmitLoanOfferSuccessModal.styled'
-import { ModalCloseButton } from 'components/listing-modals'
+} from 'components/listing-modals'
 
-export interface SubmitLoanOfferSuccessModalProps {
+interface SubmitLoanOfferSuccessModalProps {
 	loan: Loan
 }
 
@@ -37,23 +33,23 @@ const SubmitLoanOfferSuccessModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{'Submit counter offer'}
+								Submit counter offer
 								<ModalCloseButton onClick={modal.remove}>
 									<ModalCloseIcon />
 								</ModalCloseButton>
 							</ModalHeader>
-							<ModalBody>
+							<ModalBodySpaced>
 								<div className='flex gap-2'>
 									<div className='min-w-[32px] min-h-[32px]'>
 										<ModalSuccessCircleIcon />
 									</div>
 									<div>
-										<Title>
+										<p className='font-body font-semibold text-base leading-5 m-0 mb-1 text-gray1000'>
 											{`You’ve successfully sent ${getShortText(loan?.borrower ?? '', 8)} your offer!`}
-										</Title>
-										<Subtitle>
-											{'We’ve sent them a message, so hang tight as they take a look.'}
-										</Subtitle>
+										</p>
+										<p className='font-heebo font-normal text-sm leading-5 m-0 text-gray700'>
+											We’ve sent them a message, so hang tight as they take a look.
+										</p>
 									</div>
 								</div>
 								<div />
@@ -66,7 +62,7 @@ const SubmitLoanOfferSuccessModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{'View All Listings'}
+										View All Listings
 									</Button>
 									<Button
 										variant='gradient'
@@ -78,10 +74,10 @@ const SubmitLoanOfferSuccessModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{'Go To Listing'}
+										Go To Listing
 									</Button>
 								</div>
-							</ModalBody>
+							</ModalBodySpaced>
 						</ModalContent>
 					</ModalLayoutContainer>
 				</ModalContainer>

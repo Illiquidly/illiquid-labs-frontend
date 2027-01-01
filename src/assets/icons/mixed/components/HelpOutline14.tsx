@@ -1,5 +1,3 @@
-import * as React from 'react'
-
 function HelpOutline14(props) {
 	return (
 		<svg

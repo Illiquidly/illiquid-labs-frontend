@@ -2,7 +2,7 @@ import { HTMLAttributes, ReactNode } from 'react'
 import { cn } from 'utils/cn'
 
 /** Props for the listing-detail "you might like" chrome. */
-export interface ListingsYouMightLikeProps {
+interface ListingsYouMightLikeProps {
 	title: string
 	children: ReactNode
 	className?: string
@@ -17,7 +17,7 @@ export const ListingsYouMightLike = ({
 }: ListingsYouMightLikeProps & HTMLAttributes<HTMLDivElement>) => (
 	<div className={cn('flex min-h-[400px] flex-col pb-12', className)} {...props}>
 		<div className='mb-4 sm:mb-6'>
-			<div className="flex font-['Inter'] not-italic font-semibold text-xl leading-7 sm:text-2xl">
+			<div className='flex font-body font-semibold text-xl leading-7 sm:text-2xl'>
 				{title}
 			</div>
 		</div>

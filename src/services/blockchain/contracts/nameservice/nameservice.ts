@@ -3,8 +3,8 @@ import terraUtils from 'utils/blockchain/terraUtils'
 import { keysToCamel } from 'utils/js/keysToCamel'
 import { Contract } from '../shared'
 
-export type Binary = string
-export type EmbeddedLogo =
+type Binary = string
+type EmbeddedLogo =
 	| {
 			svg: Binary
 	  }
@@ -12,7 +12,7 @@ export type EmbeddedLogo =
 			png: Binary
 	  }
 
-export type Logo =
+type Logo =
 	| {
 			url: string
 	  }
@@ -36,17 +36,17 @@ export interface Metadata {
 	twitter?: string | null
 	[k: string]: unknown
 }
-export interface ReverseRecordResponse {
+interface ReverseRecordResponse {
 	name: string
 	tokenId: string
 	[k: string]: unknown
 }
-export interface ReverseRecordsItemResponse {
+interface ReverseRecordsItemResponse {
 	address: string
 	record?: ReverseRecordResponse | null
 	[k: string]: unknown
 }
-export interface ReverseRecordsResponse {
+interface ReverseRecordsResponse {
 	records: ReverseRecordsItemResponse[]
 	[k: string]: unknown
 }
@@ -58,20 +58,6 @@ export interface NftInfoResponse {
 }
 
 class NameServiceContract extends Contract {
-	static async getOwnerOfDomain(tokenId: string): Promise<string> {
-		const contractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.nameService,
-		)
-
-		const response = await terraUtils.sendQuery(contractAddress, {
-			owner_of: {
-				token_id: tokenId,
-			},
-		})
-
-		return response.owner
-	}
-
 	static async reverseRecords(
 		addresses: string[],
 	): Promise<ReverseRecordsResponse> {

@@ -12,7 +12,7 @@ import { asyncAction } from 'utils/js/asyncAction'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 import useAddress from './useAddress'
 
-export type UseMyNFTsFilters = {
+type UseMyNFTsFilters = {
 	collectionAddresses: string[]
 	name: string
 	sort: NFTS_SORT_VALUE
@@ -46,7 +46,7 @@ const compareNftNames = (left: NFT, right: NFT, sort: NFTS_SORT_VALUE) => {
 }
 
 /** Loads the connected wallet's NFTs and applies modal filters. */
-export function useMyNFTs(filters: UseMyNFTsFilters) {
+function useMyNFTs(filters: UseMyNFTsFilters) {
 	const myAddress = useAddress()
 	const networkName = getNetworkName()
 	const modal = useModal()

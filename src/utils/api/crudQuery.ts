@@ -1,7 +1,6 @@
 type QueryPrimitive = string | number | boolean | null | undefined
 
-export type CrudSearch =
-	QueryPrimitive | CrudSearch[] | { [key: string]: CrudSearch }
+type CrudSearch = QueryPrimitive | CrudSearch[] | { [key: string]: CrudSearch }
 
 type FilterOperator = '$eq' | '$ne' | '$in' | '$cont'
 

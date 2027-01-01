@@ -8,7 +8,7 @@ import useVerifiedCollections from 'hooks/query/useVerifiedCollections'
 import { TradesService, TRADE_STATE } from 'services/api/tradesService'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 
-export interface TradeListingsYouMightLikeProps {
+interface TradeListingsYouMightLikeProps {
 	search: string
 	tradeId?: string | number
 }
@@ -42,7 +42,7 @@ function TradeListingsYouMightLike({
 	})
 
 	return (
-		<ListingsYouMightLike title={'Trade Listings You Might Like'}>
+		<ListingsYouMightLike title='Trade Listings You Might Like'>
 			<TradeGridController
 				trades={trades?.data ?? []}
 				isLoading={isLoading}

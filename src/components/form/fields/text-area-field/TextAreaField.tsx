@@ -9,7 +9,7 @@ import { TextAreaInputProps } from 'components/ui/text-area/TextArea'
 import { withForwardRef } from 'hoc'
 import React from 'react'
 
-export interface TextAreaFieldProps extends TextAreaInputProps {
+interface TextAreaFieldProps extends TextAreaInputProps {
 	error?: boolean
 	fieldError?: string
 	iconLeft?: React.ReactNode

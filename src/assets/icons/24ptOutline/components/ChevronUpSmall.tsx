@@ -1,4 +1,3 @@
-import * as React from 'react'
 import { SVGProps } from 'react'
 
 const SvgChevronUpSmall24 = (props: SVGProps<SVGSVGElement>) => (

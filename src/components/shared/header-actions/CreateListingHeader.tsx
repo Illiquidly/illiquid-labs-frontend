@@ -1,5 +1,4 @@
 import { CreateListingAddIcon } from 'assets/icons/mixed'
-import React from 'react'
 import { useWallet, WalletStatus } from '@terra-money/wallet-kit'
 import { LinkButton } from 'components/link'
 import { OverflowTip } from 'components/ui'
@@ -27,7 +26,7 @@ export function CreateListingHeader({ href }: CreateListingHeaderProps) {
 				>
 					<CreateListingAddIcon />
 					<OverflowTip>
-						<div className='ml-2 hidden sm:block'>{'Create Listing'}</div>
+						<div className='ml-2 hidden sm:block'>Create Listing</div>
 					</OverflowTip>
 				</LinkButton>
 			)}

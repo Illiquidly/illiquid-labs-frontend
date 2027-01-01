@@ -12,25 +12,14 @@ export const AccordionCardText = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			'font-[Heebo] sm:font-[Inter] not-italic font-normal sm:font-medium text-sm sm:text-base leading-5 sm:leading-7 pb-2 sm:pb-2.5',
+			'font-heebo sm:font-body font-normal sm:font-medium text-sm sm:text-base leading-5 sm:leading-7 pb-2 sm:pb-2.5',
 			className,
 		)}
 		{...props}
 	/>
 )
 
-/** Title text used by AccordionCard. */
-export const AccordionCardTitle = ({
-	className,
-	...props
-}: React.HTMLAttributes<HTMLDivElement>) => (
-	<div
-		className={cn('not-italic font-semibold text-base leading-[27px]', className)}
-		{...props}
-	/>
-)
-
-export type AccordionCardRef = {
+type AccordionCardRef = {
 	open: () => void
 	close: () => void
 }

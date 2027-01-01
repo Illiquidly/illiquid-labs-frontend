@@ -1,5 +1,4 @@
 import { Badge, OverflowTip } from 'components/ui'
-import React from 'react'
 import { LOAN_STATE } from 'services/api/loansService'
 
 export default function LoanStateBadge({

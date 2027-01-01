@@ -45,7 +45,7 @@ function CheckboxCard({
 				{typeof title === 'string' ? (
 					<div
 						className={cn(
-							'flex-1 font-[Inter] not-italic font-semibold',
+							'flex-1 font-body font-semibold',
 							variant === 'small' && 'text-sm leading-6',
 							variant === 'medium' && 'text-base leading-[27px]',
 						)}
@@ -60,7 +60,7 @@ function CheckboxCard({
 				{typeof extra === 'string' ? (
 					<div
 						className={cn(
-							'text-end font-[Inter] not-italic font-normal pointer-events-none text-secondary300',
+							'text-end font-body font-normal pointer-events-none text-secondary300',
 							variant === 'small' && 'text-sm leading-6',
 							variant === 'medium' && 'text-base leading-[27px]',
 						)}

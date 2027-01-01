@@ -57,9 +57,7 @@ function DropdownMultiselect(props: DropdownMultiselectProps) {
 				disabled={rest.disabled}
 			>
 				<div className='flex flex-1 justify-between'>
-					<div className='font-[Inter] not-italic font-semibold text-base leading-6'>
-						{label}
-					</div>
+					<div className='font-body font-semibold text-base leading-6'>{label}</div>
 					<AccordionChevronDownIcon />
 				</div>
 			</Button>

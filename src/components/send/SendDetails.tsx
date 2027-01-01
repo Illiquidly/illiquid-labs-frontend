@@ -8,13 +8,13 @@ import { SendFormStepsProps } from 'types/send/types'
 import { AIRDROP_TYPE, SEND_TYPE } from 'constants/sendTypes'
 import ImagePlaceholder from 'assets/images/ImagePlaceholder'
 import {
-	ContentCard,
+	CompactContentCard,
 	ContentCardSubtitle,
 	ContentCardTitle,
 	ContentCardWrapper,
 	FormWrapper,
-} from './SendDetails.styled'
-import { NFTDetailsLabel, PreviewImage, PreviewImageContainer } from './styled'
+} from 'components/create-listing'
+import { PreviewImage } from 'components/listing-details'
 
 interface Props {
 	goNextStep: () => void
@@ -42,7 +42,7 @@ export const SendDetails = ({ goNextStep, goBackStep }: Props) => {
 
 	return (
 		<ContentCardWrapper>
-			<ContentCard>
+			<CompactContentCard>
 				<ContentCardTitle>
 					{sendType === SEND_TYPE.AIRDROP_TYPE &&
 					airdropType === AIRDROP_TYPE.PARTICIPANTS
@@ -59,12 +59,12 @@ export const SendDetails = ({ goNextStep, goBackStep }: Props) => {
 					{sendType === SEND_TYPE.MULTI_SEND_TYPE && (
 						<div className='pt-2'>
 							<TextInputField
-								label={'Recipient'}
+								label='Recipient'
 								id='recipient'
 								{...register('recipient')}
 								fieldError={errors.recipient && errors?.recipient?.message}
 								error={!!errors.recipient}
-								placeholder={'Enter recipient address'}
+								placeholder='Enter recipient address'
 							/>
 						</div>
 					)}
@@ -74,23 +74,27 @@ export const SendDetails = ({ goNextStep, goBackStep }: Props) => {
 							<div className='flex flex-col gap-4 mt-3 mb-6'>
 								<div className='flex gap-6 items-center'>
 									<div className='w-[90px]'>
-										<NFTDetailsLabel>{'NFT'}</NFTDetailsLabel>
+										<div className='font-body font-semibold text-sm leading-[17px]'>
+											NFT
+										</div>
 									</div>
-									<NFTDetailsLabel>{'Receiving Wallet'}</NFTDetailsLabel>
+									<div className='font-body font-semibold text-sm leading-[17px]'>
+										Receiving Wallet
+									</div>
 								</div>
 								{fields.map((nft, index) => (
 									<div key={nft.id} className='flex gap-6 items-center'>
-										<PreviewImageContainer>
+										<div className='aspect-square h-[90px] overflow-hidden rounded-lg flex items-center justify-center bg-neutral900'>
 											{nft.imageUrl?.every(img => img === '') ? (
 												<ImagePlaceholder width='80px' height='80px' />
 											) : (
 												<PreviewImage src={nft.imageUrl ?? []} />
 											)}
-										</PreviewImageContainer>
+										</div>
 										<div className='flex flex-1 pt-6.5'>
 											<TextInputField
 												{...register(`selectedNFTs.${index}.recipient`)}
-												placeholder={'Enter recipient address'}
+												placeholder='Enter recipient address'
 											/>
 										</div>
 									</div>
@@ -101,16 +105,16 @@ export const SendDetails = ({ goNextStep, goBackStep }: Props) => {
 					<div className='pt-2'>
 						<TextAreaField
 							style={{ height: '128px' }}
-							label={'Write a comment'}
+							label='Write a comment'
 							id='memo'
 							{...register('memo')}
 							fieldError={errors.memo && errors?.memo?.message}
 							error={!!errors.memo}
-							placeholder={''}
+							placeholder=''
 						/>
 					</div>
 				</FormWrapper>
-			</ContentCard>
+			</CompactContentCard>
 
 			{/* Footer Navigation Section */}
 			<NavigationFooter

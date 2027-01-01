@@ -12,18 +12,9 @@ import {
 } from 'components/ui'
 
 import {
-	Row,
 	RaffleHeaderActionsRow,
 	RaffleParticipantsTable,
 	RaffleListingsYouMightLike,
-	AttributeCard,
-	AttributeName,
-	AttributeValue,
-	AttributesCard,
-	OwnerName,
-	OwnerAvatarImg,
-	ParticipantsTitle,
-	AttributeDescription,
 } from 'components/raffle-listing-details'
 
 import {
@@ -63,6 +54,16 @@ import { DescriptionRow, ImageRow } from 'components/shared/trade'
 import { LayoutContainer, Page } from 'components/layout'
 import { sample } from 'utils/js/collections'
 import { fromNow, formatDate, addSeconds } from 'utils/js/date'
+import {
+	Row,
+	AttributeCard,
+	AttributeName,
+	AttributeValue,
+	AttributesCard,
+	OwnerName,
+	OwnerAvatarImg,
+	ParticipantsTitle,
+} from 'components/listing-details'
 
 export default function ListingDetails() {
 	const route = useRouter()
@@ -231,7 +232,7 @@ export default function ListingDetails() {
 	)
 
 	return (
-		<Page title={'Illiquid Labs | NFT Infrastructure'}>
+		<Page title='Illiquid Labs | NFT Infrastructure'>
 			<LayoutContainer>
 				{!isLoading ? (
 					<>
@@ -241,7 +242,7 @@ export default function ListingDetails() {
 								raffleInfo?.state as RAFFLE_STATE,
 							) && (
 								<BlueWarning className='h-12 w-full'>
-									{'This item is no longer available'}
+									This item is no longer available
 								</BlueWarning>
 							)}
 						</Row>
@@ -263,7 +264,7 @@ export default function ListingDetails() {
 													.filter(asset => asset.cw721Coin)
 													.map(({ cw721Coin }) => cw721Coin as NFT)}
 											/>
-											<div>{'View all NFTs'}</div>
+											<div>View all NFTs</div>
 										</div>
 									</Button>
 								</Row>
@@ -334,25 +335,27 @@ export default function ListingDetails() {
 								<Row>
 									<AttributesCard>
 										<AttributeCard>
-											<AttributeName>{'Raffle Start Date'}</AttributeName>
+											<AttributeName>Raffle Start Date</AttributeName>
 											<AttributeValue>
 												{formatDate(
 													raffleInfo?.raffleOptions?.raffleStartDate ?? '',
 													'L LT',
 												)}
 											</AttributeValue>
-											<AttributeDescription>
+											<AttributeName className='!text-gray800'>
 												{fromNow(raffleInfo?.raffleOptions?.raffleStartDate ?? '')}
-											</AttributeDescription>
+											</AttributeName>
 										</AttributeCard>
 										<AttributeCard>
-											<AttributeName>{'Raffle End Date'}</AttributeName>
+											<AttributeName>Raffle End Date</AttributeName>
 											<AttributeValue> {formatDate(raffleEndDate, 'L LT')}</AttributeValue>
 
-											<AttributeDescription>{fromNow(raffleEndDate)}</AttributeDescription>
+											<AttributeName className='!text-gray800'>
+												{fromNow(raffleEndDate)}
+											</AttributeName>
 										</AttributeCard>
 										<AttributeCard>
-											<AttributeName>{'Ticket cost'}</AttributeName>
+											<AttributeName>Ticket cost</AttributeName>
 											<AttributeValue>
 												{ticketPrice} {ticketCurrency}
 												<div className='ml-2'>
@@ -361,7 +364,7 @@ export default function ListingDetails() {
 											</AttributeValue>
 										</AttributeCard>
 										<AttributeCard>
-											<AttributeName>{'Tickets Remaining'}</AttributeName>
+											<AttributeName>Tickets Remaining</AttributeName>
 											<AttributeValue>
 												{ticketsRemaining}
 												{raffleOptions?.maxParticipantNumber
@@ -370,7 +373,7 @@ export default function ListingDetails() {
 											</AttributeValue>
 										</AttributeCard>
 										<AttributeCard>
-											<AttributeName>{'Volume'}</AttributeName>
+											<AttributeName>Volume</AttributeName>
 											<AttributeValue>
 												{`${Number(ticketPrice * ticketsSold).toFixed(
 													2,
@@ -378,7 +381,7 @@ export default function ListingDetails() {
 											</AttributeValue>
 										</AttributeCard>
 										<AttributeCard>
-											<AttributeName>{'Winning Odds'}</AttributeName>
+											<AttributeName>Winning Odds</AttributeName>
 											<AttributeValue>
 												{`${(Number.isNaN(myWinningOdds) ? 0 : myWinningOdds).toFixed(2)} %`}
 											</AttributeValue>
@@ -400,7 +403,7 @@ export default function ListingDetails() {
 												fullWidth
 												variant='gradient'
 											>
-												<div>{'Buy Raffle Ticket'}</div>
+												<div>Buy Raffle Ticket</div>
 											</Button>
 										</Row>
 									)}
@@ -415,7 +418,7 @@ export default function ListingDetails() {
 												fullWidth
 												variant='gradient'
 											>
-												<div>{'Draw Raffle Ticket'}</div>
+												<div>Draw Raffle Ticket</div>
 											</Button>
 										</Row>
 									)}
@@ -430,7 +433,7 @@ export default function ListingDetails() {
 												fullWidth
 												variant='gradient'
 											>
-												<div>{'Provide Randomness'}</div>
+												<div>Provide Randomness</div>
 											</Button>
 										</Row>
 									)}
@@ -440,7 +443,7 @@ export default function ListingDetails() {
 						<Row>
 							<div className='flex flex-1 flex-col'>
 								<div className='py-2'>
-									<ParticipantsTitle>{'Participants'}</ParticipantsTitle>
+									<ParticipantsTitle>Participants</ParticipantsTitle>
 								</div>
 								<RaffleParticipantsTable raffle={raffle} />
 							</div>

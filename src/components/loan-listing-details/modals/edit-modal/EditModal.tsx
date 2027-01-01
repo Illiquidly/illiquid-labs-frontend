@@ -1,5 +1,3 @@
-import React from 'react'
-
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
 import { ModalCloseIcon } from 'assets/icons/modal'
@@ -13,13 +11,13 @@ import { ModalLayoutContainer } from 'components/layout'
 
 import { LoanDetailsStepSchema } from 'constants/validation-schemas/loan'
 import {
+	ModalCloseButton,
 	ModalBody,
 	ModalContainer,
 	ModalHeader,
 	ModalContent,
 	ModalActions,
-} from './EditModal.styled'
-import { ModalCloseButton } from 'components/listing-modals'
+} from 'components/listing-modals'
 
 export interface EditModalProps {
 	initialTokenAmount: string
@@ -37,7 +35,7 @@ export interface EditModalResult {
 	comment?: string
 }
 
-export interface EditModalPropsState {
+interface EditModalPropsState {
 	tokenAmount: string
 	tokenName: string
 	interestRate: string
@@ -103,7 +101,7 @@ const EditModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{'Edit listing'}
+								Edit listing
 								<ModalCloseButton onClick={modal.remove}>
 									<ModalCloseIcon />
 								</ModalCloseButton>
@@ -112,7 +110,7 @@ const EditModal = NiceModal.create(
 								<form onSubmit={formMethods.handleSubmit(onSubmit)}>
 									<ModalBody>
 										<TokenInputField
-											label={"Tokens I'm interested in"}
+											label="Tokens I'm interested in"
 											id='tokenAmount'
 											{...register('tokenAmount')}
 											fieldError={errors.tokenAmount && errors.tokenAmount.message}
@@ -123,38 +121,38 @@ const EditModal = NiceModal.create(
 
 										<div className='flex flex-col sm:flex-row gap-0 sm:gap-4'>
 											<TextInputField
-												label={'Interest rate offered'}
+												label='Interest rate offered'
 												id='interestRate'
 												{...register('interestRate')}
 												fieldError={errors.interestRate && errors?.interestRate?.message}
 												iconRight={<div>%</div>}
 												error={!!errors.interestRate}
-												placeholder={'Enter interest rate'}
+												placeholder='Enter interest rate'
 											/>
 
 											<TextInputField
-												label={'Load period'}
+												label='Load period'
 												id='loanPeriod'
 												{...register('loanPeriod')}
 												fieldError={errors.loanPeriod && errors?.loanPeriod?.message}
 												error={!!errors.loanPeriod}
-												placeholder={'Enter loan period in days'}
+												placeholder='Enter loan period in days'
 											/>
 										</div>
 
 										<TextAreaField
-											label={'Write a comment'}
+											label='Write a comment'
 											id='comment'
 											style={{ height: '128px' }}
 											{...register('comment')}
-											placeholder={'Write a comment'}
+											placeholder='Write a comment'
 										/>
 										<ModalActions>
 											<Button variant='secondary' fullWidth onClick={modal.remove}>
-												{'Discard Changes'}
+												Discard Changes
 											</Button>
 											<Button variant='gradient' fullWidth type='submit'>
-												{'Update Listing'}
+												Update Listing
 											</Button>
 										</ModalActions>
 									</ModalBody>

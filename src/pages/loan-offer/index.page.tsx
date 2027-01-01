@@ -13,12 +13,6 @@ import {
 } from 'components/ui'
 
 import {
-	HorizontalLoanLine,
-	Row,
-	VerticalLoanLine,
-} from 'components/loan-listing-details'
-
-import {
 	ArrowLeftIcon,
 	AvatarIcon,
 	CalendarIcon,
@@ -59,6 +53,11 @@ import { LayoutContainer, Page } from 'components/layout'
 import { LinkButton } from 'components/link'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 import { fromNow } from 'utils/js/date'
+import {
+	HorizontalTradeLine,
+	Row,
+	VerticalTradeLine,
+} from 'components/listing-details'
 
 export default function LoanCounter() {
 	const route = useRouter()
@@ -172,7 +171,7 @@ export default function LoanCounter() {
 	}
 
 	return (
-		<Page title={'Illiquid Labs | NFT Infrastructure'}>
+		<Page title='Illiquid Labs | NFT Infrastructure'>
 			<LayoutContainer>
 				<FormProvider {...formMethods}>
 					<form onSubmit={formMethods.handleSubmit(onSubmit)}>
@@ -186,11 +185,11 @@ export default function LoanCounter() {
 											variant='secondary'
 											startIcon={<ArrowLeftIcon />}
 										>
-											{'Back to Listing'}
+											Back to Listing
 										</LinkButton>
 									</div>
 									<Row>
-										<ModalTitle>{'Make Offer'}</ModalTitle>
+										<ModalTitle>Make Offer</ModalTitle>
 									</Row>
 									<div className='flex flex-col md:flex-row'>
 										<div className='order-1 flex flex-1 md:order-3'>
@@ -199,11 +198,11 @@ export default function LoanCounter() {
 											</div>
 										</div>
 										<div className='order-2 my-2.5 block w-full md:hidden'>
-											<HorizontalLoanLine />
+											<HorizontalTradeLine />
 										</div>
 
 										<div className='order-2 hidden min-h-full md:block'>
-											<VerticalLoanLine />
+											<VerticalTradeLine />
 										</div>
 
 										<Card className='order-3 flex-1 flex-col p-3 md:order-1'>
@@ -223,7 +222,7 @@ export default function LoanCounter() {
 																	.filter(asset => asset.cw721Coin)
 																	.map(({ cw721Coin }) => cw721Coin as NFT)}
 															/>
-															<div>{'View all NFTs'}</div>
+															<div>View all NFTs</div>
 														</div>
 													</Button>
 												</Row>

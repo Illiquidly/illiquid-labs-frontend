@@ -2,7 +2,7 @@ import { axios } from 'services/axios'
 import { NetworkName } from 'types'
 import { buildFavoritesQuery } from './favoritesQuery'
 
-export type FavoriteLoanRequest = {
+type FavoriteLoanRequest = {
 	network: NetworkName
 	user: string
 	loanId: (string | number)[]

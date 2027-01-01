@@ -34,7 +34,7 @@ export type LoanOffer = {
 	}
 }
 
-export type LoanOffersResponse = APIGetAllResponse<LoanOffer>
+type LoanOffersResponse = APIGetAllResponse<LoanOffer>
 
 type LoanOffersFilters = {
 	loanIds?: string[]

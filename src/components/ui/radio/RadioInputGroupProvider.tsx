@@ -1,4 +1,3 @@
-import React from 'react'
 import RadioInputGroupContext, {
 	RadioInputGroupContextProps,
 } from 'components/ui/radio/context/radioInputGroupContext'

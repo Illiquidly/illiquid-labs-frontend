@@ -13,14 +13,6 @@ import {
 } from 'components/ui'
 
 import {
-	Row,
-	AttributeCard,
-	AttributeName,
-	AttributeValue,
-	AttributesCard,
-	OwnerName,
-	OwnerAvatarImg,
-	ParticipantsTitle,
 	LoanHeaderActionsRow,
 	LoanListingsYouMightLike,
 	LoanOffersTable,
@@ -67,6 +59,16 @@ import { LayoutContainer, Page } from 'components/layout'
 import { LinkButton } from 'components/link'
 import { sample } from 'utils/js/collections'
 import { fromNow } from 'utils/js/date'
+import {
+	Row,
+	AttributeCard,
+	AttributeName,
+	AttributeValue,
+	AttributesCard,
+	OwnerName,
+	OwnerAvatarImg,
+	ParticipantsTitle,
+} from 'components/listing-details'
 
 export default function LoanListingDetails() {
 	const route = useRouter()
@@ -216,7 +218,7 @@ export default function LoanListingDetails() {
 	const isMyLoan = loan?.borrower === myAddress
 
 	return (
-		<Page title={'Illiquid Labs | NFT Infrastructure'}>
+		<Page title='Illiquid Labs | NFT Infrastructure'>
 			<LayoutContainer>
 				{!isLoading ? (
 					<>
@@ -224,7 +226,7 @@ export default function LoanListingDetails() {
 						<Row>
 							{![LOAN_STATE.Published].includes(loanInfo?.state as LOAN_STATE) && (
 								<BlueWarning className='h-12 w-full'>
-									{'This item is no longer available'}
+									This item is no longer available
 								</BlueWarning>
 							)}
 						</Row>
@@ -246,7 +248,7 @@ export default function LoanListingDetails() {
 													.filter(asset => asset.cw721Coin)
 													.map(({ cw721Coin }) => cw721Coin as NFT)}
 											/>
-											<div>{'View all NFTs'}</div>
+											<div>View all NFTs</div>
 										</div>
 									</Button>
 								</Row>
@@ -313,7 +315,7 @@ export default function LoanListingDetails() {
 								<Row>
 									<AttributesCard>
 										<AttributeCard>
-											<AttributeName>{'Loan Period'}</AttributeName>
+											<AttributeName>Loan Period</AttributeName>
 											<AttributeValue>
 												{Number(
 													Math.floor(
@@ -335,7 +337,7 @@ export default function LoanListingDetails() {
 											</AttributeValue>
 										</AttributeCard>
 										<AttributeCard>
-											<AttributeName>{'Blocks Until Default'}</AttributeName>
+											<AttributeName>Blocks Until Default</AttributeName>
 											<AttributeValue>
 												{loanInfo?.startBlock
 													? `${
@@ -347,7 +349,7 @@ export default function LoanListingDetails() {
 											</AttributeValue>
 										</AttributeCard>
 										<AttributeCard>
-											<AttributeName>{'Days Until Default'}</AttributeName>
+											<AttributeName>Days Until Default</AttributeName>
 											<AttributeValue>
 												{loanInfo?.startBlock
 													? `~ ${(
@@ -360,7 +362,7 @@ export default function LoanListingDetails() {
 											</AttributeValue>
 										</AttributeCard>
 										<AttributeCard>
-											<AttributeName>{'Loan Amount'}</AttributeName>
+											<AttributeName>Loan Amount</AttributeName>
 											<AttributeValue>
 												{`${
 													acceptedLoanOffer?.offerInfo?.terms?.principle?.amount ??
@@ -376,7 +378,7 @@ export default function LoanListingDetails() {
 											</AttributeValue>
 										</AttributeCard>
 										<AttributeCard>
-											<AttributeName>{'Interest Rate (%)'}</AttributeName>
+											<AttributeName>Interest Rate (%)</AttributeName>
 											<AttributeValue>
 												{`${
 													acceptedLoanOffer?.offerInfo?.terms?.interestRate ??
@@ -386,7 +388,7 @@ export default function LoanListingDetails() {
 											</AttributeValue>
 										</AttributeCard>
 										<AttributeCard>
-											<AttributeName>{'Repayment Amount'}</AttributeName>
+											<AttributeName>Repayment Amount</AttributeName>
 											<AttributeValue>
 												{`${amountConverter.default
 													.blockchainValueToUserFacing(
@@ -419,7 +421,7 @@ export default function LoanListingDetails() {
 												variant='gradient'
 												onClick={repayLoan}
 											>
-												<div>{'Repay Loan'}</div>
+												<div>Repay Loan</div>
 											</Button>
 										</Row>
 									)}
@@ -436,7 +438,7 @@ export default function LoanListingDetails() {
 												variant='gradient'
 												onClick={withdrawDefaultedLoan}
 											>
-												<div>{'Withdraw Defaulted'}</div>
+												<div>Withdraw Defaulted</div>
 											</Button>
 										</Row>
 									)}
@@ -452,7 +454,7 @@ export default function LoanListingDetails() {
 												variant='gradient'
 												onClick={fundLoan}
 											>
-												<div>{'Fund Loan'}</div>
+												<div>Fund Loan</div>
 											</Button>
 											<LinkButton
 												href={`${ROUTES.LOAN_OFFER}?loanId=${loanId}&borrower=${borrower}`}
@@ -460,7 +462,7 @@ export default function LoanListingDetails() {
 												fullWidth
 												variant='dark'
 											>
-												<div>{'Make Offer'}</div>
+												<div>Make Offer</div>
 											</LinkButton>
 										</Row>
 									)}
@@ -470,7 +472,7 @@ export default function LoanListingDetails() {
 						<Row>
 							<div className='flex flex-1 flex-col'>
 								<div className='py-2'>
-									<ParticipantsTitle>{'Loan Offers'}</ParticipantsTitle>
+									<ParticipantsTitle>Loan Offers</ParticipantsTitle>
 								</div>
 								<LoanOffersTable refetchLoan={refetch} loan={loan} />
 							</div>

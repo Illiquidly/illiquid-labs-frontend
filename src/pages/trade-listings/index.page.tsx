@@ -30,16 +30,6 @@ import { TRADE_STATE } from 'services/api/tradesService'
 import { asyncAction } from 'utils/js/asyncAction'
 
 import {
-	AccordionContentWrapper,
-	DesktopFiltersSection,
-	FilterButton,
-	FiltersButtonContainer,
-	FiltersButtonLabel,
-	FiltersSection,
-	GridSwitchContainer,
-	ListingsNFTsContainer,
-	SearchInputContainer,
-	TabsSection,
 	TradeListingsFilterModal,
 	TradeListingsFilterModalProps,
 } from 'components/trade-listings'
@@ -50,6 +40,18 @@ import * as ROUTES from 'constants/routes'
 import { TRADE_LISTINGS_TYPE } from 'constants/listings'
 import { GRID_TYPE, TradeGridController } from 'components/shared/trade'
 import { LayoutContainer, Page } from 'components/layout'
+import {
+	AccordionContentWrapper,
+	DesktopFiltersSection,
+	FilterButton,
+	FiltersButtonContainer,
+	FiltersButtonLabel,
+	FiltersSection,
+	GridSwitchContainer,
+	ListingsNFTsContainer,
+	SearchInputContainer,
+	TabsSection,
+} from 'components/listings-filters'
 
 export default function TradeListings() {
 	useHeaderActions(<CreateListingHeader href={ROUTES.TRADE_CREATE_LISTING} />)
@@ -169,7 +171,7 @@ export default function TradeListings() {
 	}
 
 	return (
-		<Page title={'Illiquid Labs | NFT Infrastructure'}>
+		<Page title='Illiquid Labs | NFT Infrastructure'>
 			<LayoutContainer>
 				<div className='min-h-[1248px]'>
 					<TabsSection>
@@ -178,8 +180,8 @@ export default function TradeListings() {
 							value={listingsType}
 							name='listings'
 						>
-							<Tab value={TRADE_LISTINGS_TYPE.ALL_LISTINGS}>{'All Listings'}</Tab>
-							<Tab value={TRADE_LISTINGS_TYPE.MY_LISTINGS}>{'My Listings'}</Tab>
+							<Tab value={TRADE_LISTINGS_TYPE.ALL_LISTINGS}>All Listings</Tab>
+							<Tab value={TRADE_LISTINGS_TYPE.MY_LISTINGS}>My Listings</Tab>
 						</Tabs>
 					</TabsSection>
 					<FiltersSection>
@@ -187,14 +189,14 @@ export default function TradeListings() {
 							<SearchInput
 								onChange={e => setSearch(e.target.value)}
 								value={search}
-								placeholder={'Search'}
+								placeholder='Search'
 							/>
 						</SearchInputContainer>
 
 						<FiltersButtonContainer>
 							<FilterButton onClick={onFiltersClick}>
 								<FilterIcon />
-								<FiltersButtonLabel>{'Filters'}</FiltersButtonLabel>
+								<FiltersButtonLabel>Filters</FiltersButtonLabel>
 							</FilterButton>
 						</FiltersButtonContainer>
 						{/* <SortSelectContainer /> */}
@@ -212,13 +214,13 @@ export default function TradeListings() {
 								<div>
 									<Accordion
 										icon={<TargetIcon />}
-										title={<AccordionTitle>{'Status'}</AccordionTitle>}
+										title={<AccordionTitle>Status</AccordionTitle>}
 									>
 										<AccordionContentWrapper>
 											<MultiSelectAccordionInput
 												value={statuses}
 												onChange={v => setStatuses(v)}
-												accordionTitle={'Status'}
+												accordionTitle='Status'
 												options={statusOptions}
 											/>
 										</AccordionContentWrapper>
@@ -227,20 +229,20 @@ export default function TradeListings() {
 								<div>
 									<Accordion
 										icon={<CollectionsBoxesIcon />}
-										title={<AccordionTitle>{'Collections'}</AccordionTitle>}
+										title={<AccordionTitle>Collections</AccordionTitle>}
 									>
 										<AccordionContentWrapper>
 											<MultiSelectAccordionInput
 												value={collections}
 												onChange={v => setCollections(v)}
-												accordionTitle={'NFT Collection'}
+												accordionTitle='NFT Collection'
 												options={(verifiedCollections ?? [])?.map(
 													({ collectionAddress, collectionName }) => ({
 														label: collectionName,
 														value: collectionAddress,
 													}),
 												)}
-												placeholder={'Search collections...'}
+												placeholder='Search collections...'
 											/>
 										</AccordionContentWrapper>
 									</Accordion>
@@ -249,20 +251,20 @@ export default function TradeListings() {
 								<div>
 									<Accordion
 										icon={<LookingForCompassIcon />}
-										title={<AccordionTitle>{'Looking for'}</AccordionTitle>}
+										title={<AccordionTitle>Looking for</AccordionTitle>}
 									>
 										<AccordionContentWrapper>
 											<MultiSelectAccordionInput
 												value={lookingForCollections}
 												onChange={v => setLookingForCollections(v)}
-												accordionTitle={'NFT Collection'}
+												accordionTitle='NFT Collection'
 												options={(verifiedCollections ?? [])?.map(
 													({ collectionAddress, collectionName }) => ({
 														label: collectionName,
 														value: collectionAddress,
 													}),
 												)}
-												placeholder={'Search collections...'}
+												placeholder='Search collections...'
 											/>
 										</AccordionContentWrapper>
 									</Accordion>
@@ -270,7 +272,7 @@ export default function TradeListings() {
 								<div className='mb-2'>
 									<CheckboxCard
 										variant='medium'
-										title={'My favorites'}
+										title='My favorites'
 										onChange={e => setMyFavoritesChecked(e.target.checked)}
 										checked={myFavoritesChecked}
 									/>
@@ -278,7 +280,7 @@ export default function TradeListings() {
 								<div className='mb-2'>
 									<CheckboxCard
 										variant='medium'
-										title={'Countered by me'}
+										title='Countered by me'
 										onChange={e => setCounteredByMeChecked(e.target.checked)}
 										checked={counteredByMeChecked}
 									/>
@@ -286,7 +288,7 @@ export default function TradeListings() {
 								<div className='mb-2'>
 									<CheckboxCard
 										variant='medium'
-										title={'Looking for liquid assets'}
+										title='Looking for liquid assets'
 										onChange={e => setLookingForLiquidAssetsChecked(e.target.checked)}
 										checked={lookingForLiquidAssetsChecked}
 									/>
@@ -309,7 +311,7 @@ export default function TradeListings() {
 										variant='dark'
 										onClick={loadMore}
 									>
-										{'Show more'}
+										Show more
 									</Button>
 								)}
 							</div>

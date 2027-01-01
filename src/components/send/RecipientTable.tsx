@@ -9,7 +9,6 @@ import {
 	TableHeadRow,
 	TableHeadRowCell,
 } from 'components/ui'
-import React from 'react'
 import { NFT } from 'services/api/walletNFTsService'
 import getShortText from 'utils/js/getShortText'
 import useInfiniteData from 'hooks/react/useInfiniteData'
@@ -63,7 +62,7 @@ export default function RecipientTable({ nfts }: RecipientTableProps) {
 			</Table>
 			<div className='flex mt-2'>
 				<Button disabled={!hasMore} fullWidth variant='dark' onClick={loadMore}>
-					{'Show more'}
+					Show more
 				</Button>
 			</div>
 		</div>

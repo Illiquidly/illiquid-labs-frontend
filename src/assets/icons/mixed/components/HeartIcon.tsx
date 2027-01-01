@@ -1,5 +1,3 @@
-import * as React from 'react'
-
 function HeartIcon(props) {
 	return (
 		<svg

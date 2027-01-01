@@ -1,7 +1,7 @@
 import React from 'react'
 import { cn } from 'utils/cn'
 
-export type CardProps = React.HTMLAttributes<HTMLDivElement>
+type CardProps = React.HTMLAttributes<HTMLDivElement>
 
 const Card = React.forwardRef<HTMLDivElement, CardProps>(
 	({ className, style, children, ...props }, ref) => {

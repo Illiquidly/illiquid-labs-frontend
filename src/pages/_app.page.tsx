@@ -18,7 +18,7 @@ import { GoogleAnalytics } from 'components/analytics/GoogleAnalytics'
 import blockchain from 'utils/blockchain/terraUtils'
 import './styles.css'
 
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const queryClient = new QueryClient({
 	defaultOptions: {

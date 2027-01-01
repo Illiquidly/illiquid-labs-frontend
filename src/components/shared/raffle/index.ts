@@ -1,1 +1,1 @@
-export { default as RaffleGridController, GRID_TYPE } from './GridController'
+export { default as RaffleGridController } from './GridController'

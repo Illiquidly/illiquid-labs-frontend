@@ -13,10 +13,6 @@ export interface APIPagination {
 	limit?: number
 }
 
-export type Cw20Coin = {
-	address: string
-	amount: number
-}
 export interface HumanCw20Coin {
 	amount: string
 	currency: string

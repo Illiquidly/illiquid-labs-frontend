@@ -1,15 +1,7 @@
 export { SupportedCollectionsService } from './supportedCollectionsService'
-export { WalletNFTsService } from './walletNFTsService'
+
 export { TradesService } from './tradesService'
 export { CounterTradesService } from './counterTradesService'
-export { TradeNotificationsService } from './tradeNotificationsService'
+
 export { LoansService } from './loansService'
 export { LoanOffersService } from './loansOffersService'
-export { RafflesService } from './rafflesService'
-export { FavoriteTradesService } from './favoriteTradesService'
-export { FavoriteLoansService } from './favoriteLoansService'
-export { FavoriteRafflesService } from './favoriteRafflesService'
-export { SupportedCurrenciesService } from './supportedCurrenciesService'
-export { SenderService } from './senderService'
-export { LoanNotificationsService } from './loanNotificationsService'
-export { DrandService } from './drandService'

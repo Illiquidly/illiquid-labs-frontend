@@ -1,8 +1,3 @@
-export * from './styled'
-export { default as TradeOffers } from './TradeOffers'
-export { default as TradeOfferCard } from './TradeOfferCard'
-export { default as IncomingTradeOffers } from './IncomingTradeOffers'
-export { default as OutgoingTradeOffers } from './OutgoingTradeOffers'
 export { default as WatchListTrade } from './WatchListTrade'
 export { default as WatchListRaffles } from './WatchListRaffles'
 export { default as WatchListLoans } from './WatchListLoans'

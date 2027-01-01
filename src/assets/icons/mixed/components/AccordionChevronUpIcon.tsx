@@ -1,5 +1,3 @@
-import * as React from 'react'
-
 function AccordionChevronUpIcon(props) {
 	return (
 		<svg

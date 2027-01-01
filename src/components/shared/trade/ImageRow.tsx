@@ -1,15 +1,12 @@
-import React from 'react'
-
+import { HeartFilledIcon, HeartIcon } from 'assets/icons/mixed'
+import ImagePlaceholder from 'assets/images/ImagePlaceholder'
+import { NFT } from 'services/api/walletNFTsService'
 import {
 	RightTopImageArea,
 	LikeIconContainer,
 	ImageSection,
 	Image,
-} from 'components/trade-listing-details'
-
-import { HeartFilledIcon, HeartIcon } from 'assets/icons/mixed'
-import ImagePlaceholder from 'assets/images/ImagePlaceholder'
-import { NFT } from 'services/api/walletNFTsService'
+} from 'components/listing-details'
 
 interface ImageRowProps extends Partial<NFT> {
 	liked?: boolean

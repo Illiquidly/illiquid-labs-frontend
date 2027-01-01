@@ -15,15 +15,13 @@ import { TradeFormStepsProps } from 'types'
 import { NavigationFooter } from 'components/shared/navigation-footer'
 import { VISIBILITY_TYPE } from 'constants/trade'
 import {
-	ContentCard,
+	CompactContentCard,
 	ContentCardSubtitle,
 	ContentCardTitle,
 	ContentCardWrapper,
 	FormWrapper,
-	MessageBox,
-	RadioWrapper,
-	RadioWrapperSubtitle,
-} from './ChooseVisibility.styled'
+	StackedRadioWrapper,
+} from 'components/create-listing'
 
 const ChooseVisibilityCollectionSelector = () => {
 	const { register } = useFormContext<TradeFormStepsProps>()
@@ -32,15 +30,15 @@ const ChooseVisibilityCollectionSelector = () => {
 		<div className='flex gap-2'>
 			<RadioCardSelector
 				value={VISIBILITY_TYPE.PUBLIC}
-				title={'Public'}
-				subtitle={'Listing visible to all users'}
+				title='Public'
+				subtitle='Listing visible to all users'
 				Image={<PublicTradeListing />}
 				{...register('visibilityType')}
 			/>
 			<RadioCardSelector
 				value={VISIBILITY_TYPE.PRIVATE}
-				title={'Private'}
-				subtitle={'Trade privately, whitelist a wallet'}
+				title='Private'
+				subtitle='Trade privately, whitelist a wallet'
 				Image={<PrivateTradeListing />}
 				{...register('visibilityType')}
 			/>
@@ -75,14 +73,14 @@ const ChooseVisibilityForm = () => {
 					setValue('visibilityType', e.target.value as VISIBILITY_TYPE)
 				}
 			>
-				<RadioWrapper>
+				<StackedRadioWrapper>
 					<RadioCard value={VISIBILITY_TYPE.PUBLIC}>
 						<RadioCardText>
 							{'Public'}
 							{isMobile && (
-								<RadioWrapperSubtitle>
-									{'All users will be able to view the listing'}
-								</RadioWrapperSubtitle>
+								<div className='block sm:hidden text-gray700 text-[13px] leading-5 font-heebo'>
+									All users will be able to view the listing
+								</div>
 							)}
 						</RadioCardText>
 					</RadioCard>
@@ -91,29 +89,29 @@ const ChooseVisibilityForm = () => {
 						<RadioCardText>
 							{'Private'}
 							{isMobile && (
-								<RadioWrapperSubtitle>
+								<div className='block sm:hidden text-gray700 text-[13px] leading-5 font-heebo'>
 									{"Share with a specific peer's wallet address"}
-								</RadioWrapperSubtitle>
+								</div>
 							)}
 						</RadioCardText>
 					</RadioCard>
-				</RadioWrapper>
+				</StackedRadioWrapper>
 			</RadioInputGroupProvider>
 			<div className='pt-6'>
 				{getValues('visibilityType') === VISIBILITY_TYPE.PUBLIC && (
-					<MessageBox>
-						{'Whoohoo! This listing will be available for everyone :)'}
-					</MessageBox>
+					<div className='text-center font-heebo font-medium text-base leading-6 rounded-lg px-10 py-3 md:px-3 md:py-6 text-gray800 bg-dark100 sm:bg-dark400'>
+						Whoohoo! This listing will be available for everyone :)
+					</div>
 				)}
 				{getValues('visibilityType') === VISIBILITY_TYPE.PRIVATE && (
 					<TextInputField
-						label={'Enter a peer wallet address'}
+						label='Enter a peer wallet address'
 						id='walletAddress'
 						iconLeft={<WalletIcon />}
 						{...register('walletAddress')}
 						fieldError={errors.walletAddress && errors.walletAddress.message}
 						error={!!errors.walletAddress}
-						placeholder={'Enter a wallet address'}
+						placeholder='Enter a wallet address'
 					/>
 				)}
 			</div>
@@ -138,7 +136,7 @@ export const ChooseVisibility = ({ goNextStep, goBackStep }: Props) => {
 
 	return (
 		<ContentCardWrapper>
-			<ContentCard>
+			<CompactContentCard>
 				<ContentCardTitle>{"What's the listing's visibility?"}</ContentCardTitle>
 				<ContentCardSubtitle>
 					{
@@ -150,7 +148,7 @@ export const ChooseVisibility = ({ goNextStep, goBackStep }: Props) => {
 				) : (
 					<ChooseVisibilityForm />
 				)}
-			</ContentCard>
+			</CompactContentCard>
 
 			{/* Footer Navigation Section */}
 			<NavigationFooter

@@ -44,7 +44,7 @@ export const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
 						{...rest}
 						ref={inputRef}
 						className={cn(
-							'flex-1 font-[Inter] not-italic font-medium text-sm bg-dark400 border-0 text-natural50 placeholder:text-gray600 placeholder:opacity-100 disabled:cursor-not-allowed focus:outline-none',
+							'flex-1 font-body font-medium text-sm bg-dark400 border-0 text-natural50 placeholder:text-gray600 placeholder:opacity-100 disabled:cursor-not-allowed focus:outline-none',
 							className,
 						)}
 					>
@@ -56,5 +56,3 @@ export const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
 		)
 	},
 )
-
-export default TextInput

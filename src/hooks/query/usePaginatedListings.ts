@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 
-export type PaginatedResponse<T> = {
+type PaginatedResponse<T> = {
 	data: T[]
 	page: number
 	pageCount: number

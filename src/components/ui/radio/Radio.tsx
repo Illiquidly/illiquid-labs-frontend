@@ -1,8 +1,7 @@
 import React from 'react'
 import { cn } from 'utils/cn'
-import withRadioInputGroup from './hoc/withRadioInputGroup'
 
-export const Container = ({
+const Container = ({
 	disabled,
 	className,
 	...props
@@ -17,7 +16,7 @@ export const Container = ({
 	/>
 )
 
-export const Input = React.forwardRef<
+const Input = React.forwardRef<
 	HTMLInputElement,
 	React.InputHTMLAttributes<HTMLInputElement>
 >(({ className, ...props }, ref) => (
@@ -30,7 +29,7 @@ export const Input = React.forwardRef<
 
 Input.displayName = 'Input'
 
-export const Background = ({
+const Background = ({
 	checked,
 	disabled,
 	className,
@@ -51,7 +50,7 @@ export const Background = ({
 	/>
 )
 
-export const Knob = ({
+const Knob = ({
 	className,
 	...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
@@ -101,5 +100,3 @@ export const RadioInput = React.forwardRef<HTMLInputElement, RadioProps>(
 		)
 	},
 )
-
-export default withRadioInputGroup(RadioInput)

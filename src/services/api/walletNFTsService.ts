@@ -30,7 +30,7 @@ export interface Collection {
 	collectionName: string
 }
 
-export interface WalletNFTsResponse {
+interface WalletNFTsResponse {
 	ownedCollections: Collection[]
 	state: WALLET_NFT_STATE
 	ownedTokens: NFT[]

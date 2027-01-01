@@ -6,7 +6,7 @@ import {
 	FieldLabel,
 } from 'components/form/components'
 
-export interface TextInputFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
+interface TextInputFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
 	error?: boolean
 	fieldError?: string
 	iconLeft?: React.ReactNode

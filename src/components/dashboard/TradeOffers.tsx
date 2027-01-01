@@ -20,14 +20,6 @@ import { MultiSelectAccordionInputOption } from 'components/ui/multi-select-acco
 import useVerifiedCollections from 'hooks/query/useVerifiedCollections'
 import { ConnectWalletModal } from 'components/shared/modals/connect-wallet-modal/ConnectWalletModal'
 import TradeOfferCard from './TradeOfferCard'
-import {
-	AccordionContentWrapper,
-	ActivityCard,
-	ActivityCardEmptyContainer,
-	ActivityCardEmptyTitle,
-	ActivityLoadingContainer,
-	SectionTitle,
-} from './styled'
 
 interface TradeOffersProps {
 	allTrades?: TradesResponse
@@ -75,32 +67,32 @@ function TradeOffers({
 
 	return (
 		<div className='flex flex-col gap-6 pb-12'>
-			<SectionTitle>{'Trades'}</SectionTitle>
+			<div className='font-body text-[26px] font-semibold leading-6'>Trades</div>
 
 			{hasNoTrades ? (
-				<ActivityCard>
-					<ActivityCardEmptyContainer>
+				<div className='flex flex-1 flex-col rounded-panel bg-dark400 px-8 shadow-small sm:px-4.5'>
+					<div className='flex h-[448px] flex-col items-center justify-center gap-4 sm:h-[472px] sm:gap-6'>
 						<EmptyBox />
 
 						<div className='max-w-[524px]'>
-							<ActivityCardEmptyTitle>
+							<div className='flex items-center text-center font-body text-base font-normal leading-6 text-gray1000 sm:text-2xl sm:leading-8'>
 								{"You don't have any offers yet."}
 								<br />
-								{'Make an offer on a trade for it to appear here.'}
-							</ActivityCardEmptyTitle>
+								Make an offer on a trade for it to appear here.
+							</div>
 						</div>
 
 						{isWalletDisconnected ? (
 							<Button onClick={connectWallet} variant='gradient' size='large'>
-								{'Connect Wallet'}
+								Connect Wallet
 							</Button>
 						) : (
 							<LinkButton href={ROUTES.TRADE_LISTINGS} variant='gradient' size='large'>
-								{'Explore Trade Listings'}
+								Explore Trade Listings
 							</LinkButton>
 						)}
-					</ActivityCardEmptyContainer>
-				</ActivityCard>
+					</div>
+				</div>
 			) : (
 				<div className='flex min-h-[960px] flex-col items-center pb-12'>
 					<div className='flex w-full flex-col gap-3 md:flex-1 md:flex-row md:gap-6'>
@@ -108,37 +100,37 @@ function TradeOffers({
 							<div className='sm:flex-1 md:[flex:unset]'>
 								<Accordion
 									icon={<TargetIcon />}
-									title={<AccordionTitle>{'Status'}</AccordionTitle>}
+									title={<AccordionTitle>Status</AccordionTitle>}
 								>
-									<AccordionContentWrapper>
+									<div className='mb-2 flex-1'>
 										<MultiSelectAccordionInput
 											value={statuses}
 											onChange={v => setStatuses(v)}
-											accordionTitle={'Status'}
+											accordionTitle='Status'
 											options={statusOptions}
 										/>
-									</AccordionContentWrapper>
+									</div>
 								</Accordion>
 							</div>
 							<div className='sm:flex-1 md:[flex:unset]'>
 								<Accordion
 									icon={<CollectionsBoxesIcon />}
-									title={<AccordionTitle>{'Collections'}</AccordionTitle>}
+									title={<AccordionTitle>Collections</AccordionTitle>}
 								>
-									<AccordionContentWrapper>
+									<div className='mb-2 flex-1'>
 										<MultiSelectAccordionInput
 											value={collections}
 											onChange={v => setCollections(v)}
-											accordionTitle={'NFT Collection'}
+											accordionTitle='NFT Collection'
 											options={(verifiedCollections ?? [])?.map(
 												({ collectionAddress, collectionName }) => ({
 													label: collectionName,
 													value: collectionAddress,
 												}),
 											)}
-											placeholder={'Search collections...'}
+											placeholder='Search collections...'
 										/>
-									</AccordionContentWrapper>
+									</div>
 								</Accordion>
 							</div>
 						</div>
@@ -146,9 +138,9 @@ function TradeOffers({
 						<div className='flex flex-1 flex-col items-center justify-start'>
 							<div className='grid w-full grid-cols-1 gap-x-4 gap-y-2 overflow-auto sm:gap-x-6 sm:gap-y-4 md:gap-x-3.5 md:gap-y-4.5'>
 								{isLoading && (
-									<ActivityLoadingContainer>
+									<div className='flex h-[448px] min-h-[1003px] items-center justify-center gap-4 sm:h-[472px] sm:gap-6'>
 										<Loader />
-									</ActivityLoadingContainer>
+									</div>
 								)}
 								{!isLoading &&
 									(trades?.data ?? []).map(trade => {

@@ -37,6 +37,8 @@ import { AvatarIcon } from 'assets/icons/mixed'
 import { fromIPFSImageURLtoImageURL } from 'utils/blockchain/ipfs'
 import useNameService from 'hooks/useNameService'
 import ImagePlaceholder from 'assets/images/ImagePlaceholder'
+import { first, groupBy, last, omit } from 'utils/js/collections'
+import { fromNow } from 'utils/js/date'
 import {
 	NameLabel,
 	NameServiceImage,
@@ -44,12 +46,9 @@ import {
 	PreviewImage,
 	PreviewImageContainer,
 	PreviewNFTsSection,
-	TabsSection,
-} from './styled'
-import { first, groupBy, last, omit } from 'utils/js/collections'
-import { fromNow } from 'utils/js/date'
+} from 'components/listing-details'
 
-export enum SEND_TYPE_TABS {
+enum SEND_TYPE_TABS {
 	MULTISENDER = 'MULTISENDER',
 	AIRDROPPER = 'AIRDROPPER',
 	ALL = 'ALL',
@@ -138,18 +137,18 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 
 	return (
 		<div className='flex flex-col pb-11 w-full'>
-			<TabsSection>
+			<div className='flex mb-3 md:max-w-[356px]'>
 				<Tabs
 					onChange={e => setSendType(e.target.value as SEND_TYPE_TABS)}
 					value={sendType}
 					name='listings'
 				>
-					<Tab value={SEND_TYPE_TABS.ALL}>{'All'}</Tab>
+					<Tab value={SEND_TYPE_TABS.ALL}>All</Tab>
 
-					<Tab value={SEND_TYPE_TABS.MULTISENDER}>{'Multisender'}</Tab>
-					<Tab value={SEND_TYPE_TABS.AIRDROPPER}>{'Airdropper'}</Tab>
+					<Tab value={SEND_TYPE_TABS.MULTISENDER}>Multisender</Tab>
+					<Tab value={SEND_TYPE_TABS.AIRDROPPER}>Airdropper</Tab>
 				</Tabs>
-			</TabsSection>
+			</div>
 			{infiniteData.length ? (
 				<Table>
 					<TableHead>
@@ -239,7 +238,7 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 												}
 												variant='secondary'
 											>
-												{'View Transaction'}
+												View Transaction
 											</Button>
 										</div>
 									</TableBodyRowCell>
@@ -251,8 +250,8 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 			) : (
 				<div className='flex w-full h-[287px] items-center justify-center flex-col bg-dark400 rounded-panel'>
 					<EmptyBox />
-					<div className="font-['Inter'] font-medium text-2xl leading-8">
-						{'No previous transactions.'}
+					<div className='font-body font-medium text-2xl leading-8'>
+						No previous transactions.
 					</div>
 				</div>
 			)}
@@ -264,7 +263,7 @@ function SendTransactionsTable({ previewItemsLimit = 4 }) {
 						variant='dark'
 						onClick={() => setPage(prev => prev + 1)}
 					>
-						{'Show more'}
+						Show more
 					</Button>
 				)}
 			</div>

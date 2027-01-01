@@ -12,21 +12,21 @@ import { SendFormStepsProps } from 'types/send'
 import { CREATE_SEND_FORM_STEPS } from 'constants/steps'
 import { useRouter } from 'next/router'
 import { SEND_TYPE } from 'constants/sendTypes'
+import RecipientTable from './RecipientTable'
+import { noop } from 'utils/js/noop'
 import {
-	ContentCard,
+	CompactContentCard,
 	ContentCardSubtitle,
 	ContentCardTitle,
 	ContentCardWrapper,
 	EditButton,
-	NFTCardsContainer,
+	ConfirmNFTCardsContainer,
 	NoContent,
 	StepTitle,
 	SuccessLabel,
 	SuccessMessage,
 	SuccessTitle,
-} from './ConfirmSend.styled'
-import RecipientTable from './RecipientTable'
-import { noop } from 'utils/js/noop'
+} from 'components/create-listing'
 
 interface StepHeaderProps {
 	children: ReactNode
@@ -46,7 +46,7 @@ const StepHeader = ({ children, onEditClick }: StepHeaderProps) => {
 	return (
 		<div className='flex justify-between items-baseline'>
 			{children}
-			<EditButton onClick={onEditClick}>{'Edit'}</EditButton>
+			<EditButton onClick={onEditClick}>Edit</EditButton>
 		</div>
 	)
 }
@@ -56,13 +56,11 @@ const SuccessScreen = ({ setStep }: SuccessScreenProps) => {
 
 	return (
 		<div className='flex flex-col gap-4'>
-			<ContentCard className='px-3 pt-4 pb-8 sm:pt-6 sm:pb-10'>
+			<CompactContentCard className='px-3 pt-4 pb-8 sm:pt-6 sm:pb-10'>
 				<div className='m-auto flex items-center flex-col max-w-[314px]'>
 					<ConfirmListingSuccessImage />
-					<SuccessTitle>{'Congratulations!'}</SuccessTitle>
-					<SuccessMessage>
-						{'Your Send has been successfully executed!'}
-					</SuccessMessage>
+					<SuccessTitle>Congratulations!</SuccessTitle>
+					<SuccessMessage>Your Send has been successfully executed!</SuccessMessage>
 					<div className='flex justify-center gap-3'>
 						<Button
 							variant='primary'
@@ -71,17 +69,17 @@ const SuccessScreen = ({ setStep }: SuccessScreenProps) => {
 								setStep(CREATE_SEND_FORM_STEPS.SELECT_NFTS)
 							}}
 						>
-							{'Send Another'}
+							Send Another
 						</Button>
 					</div>
 				</div>
-			</ContentCard>
-			<ContentCard className='px-4 pt-4 pb-7 sm:px-6 sm:pt-6 sm:pb-9 flex flex-col gap-9'>
+			</CompactContentCard>
+			<CompactContentCard className='px-4 pt-4 pb-7 sm:px-6 sm:pt-6 sm:pb-9 flex flex-col gap-9'>
 				<div>
-					<SuccessLabel>{'Transaction ID'}</SuccessLabel>
+					<SuccessLabel>Transaction ID</SuccessLabel>
 					<CopyField data={`${watch('terraFinderUrl')}`} />
 				</div>
-			</ContentCard>
+			</CompactContentCard>
 		</div>
 	)
 }
@@ -108,10 +106,10 @@ export const ConfirmSend = ({
 					<SuccessScreen setStep={setStep} />
 				</If.Then>
 				<If.Else>
-					<ContentCard>
-						<ContentCardTitle>{'Confirm Send'}</ContentCardTitle>
+					<CompactContentCard>
+						<ContentCardTitle>Confirm Send</ContentCardTitle>
 						<ContentCardSubtitle>
-							{'Review the details below and make any adjustments'}
+							Review the details below and make any adjustments
 						</ContentCardSubtitle>
 
 						{/* WHAT YOU ARE SENDING */}
@@ -120,7 +118,7 @@ export const ConfirmSend = ({
 								onEditClick={() => setStep(CREATE_SEND_FORM_STEPS.SELECT_NFTS)}
 							>
 								<StepTitle>
-									{'What you’re sending'}
+									What you’re sending
 									<span>
 										{Number(selectedNFTs.length) === 1
 											? `${selectedNFTs.length} NFT`
@@ -130,7 +128,7 @@ export const ConfirmSend = ({
 							</StepHeader>
 
 							{sendType === SEND_TYPE.MULTI_SEND_TYPE && (
-								<NFTCardsContainer>
+								<ConfirmNFTCardsContainer>
 									{selectedNFTs.map(selectedNFT => {
 										return (
 											<NFTCard
@@ -140,7 +138,7 @@ export const ConfirmSend = ({
 											/>
 										)
 									})}
-								</NFTCardsContainer>
+								</ConfirmNFTCardsContainer>
 							)}
 
 							{sendType === SEND_TYPE.AIRDROP_TYPE && (
@@ -153,13 +151,13 @@ export const ConfirmSend = ({
 							<StepHeader
 								onEditClick={() => setStep(CREATE_SEND_FORM_STEPS.RECIPIENT_DETAILS)}
 							>
-								<StepTitle>{'Comments'}</StepTitle>
+								<StepTitle>Comments</StepTitle>
 							</StepHeader>
 							<div className='pb-6 w-fit'>
 								{memo ? (
 									<Chip isViewMode>{`"${memo}"`}</Chip>
 								) : (
-									<NoContent>{'No comments specified'}</NoContent>
+									<NoContent>No comments specified</NoContent>
 								)}
 							</div>
 						</div>
@@ -170,18 +168,18 @@ export const ConfirmSend = ({
 								<StepHeader
 									onEditClick={() => setStep(CREATE_SEND_FORM_STEPS.RECIPIENT_DETAILS)}
 								>
-									<StepTitle>{'Recipient'}</StepTitle>
+									<StepTitle>Recipient</StepTitle>
 								</StepHeader>
 								<div className='pb-6 w-fit'>
 									{recipient ? (
 										<Chip isViewMode>{`"${recipient}"`}</Chip>
 									) : (
-										<NoContent>{'No recipient specified'}</NoContent>
+										<NoContent>No recipient specified</NoContent>
 									)}
 								</div>
 							</div>
 						)}
-					</ContentCard>
+					</CompactContentCard>
 
 					{/* Footer Navigation Section */}
 					<NavigationFooter

@@ -25,8 +25,8 @@ import {
 	ContentCardTitle,
 	ContentCardWrapper,
 	FormWrapper,
-	RadioWrapper,
-} from './TradeDetails.styled'
+	StackedRadioWrapper,
+} from 'components/create-listing'
 
 const TradeDetailsCollectionSelector = () => {
 	const { register, setValue, getValues } = useFormContext<TradeFormStepsProps>()
@@ -43,15 +43,15 @@ const TradeDetailsCollectionSelector = () => {
 							setValue('lookingForType', e.target.value as LOOKING_FOR_TYPE)
 						}
 					>
-						<RadioWrapper>
+						<StackedRadioWrapper>
 							<RadioCard value={LOOKING_FOR_TYPE.SPECIFIC}>
 								<RadioCardText>{'Specify collections & tokens'}</RadioCardText>
 							</RadioCard>
 
 							<RadioCard value={LOOKING_FOR_TYPE.ANY}>
-								<RadioCardText>{'Open to any offers'}</RadioCardText>
+								<RadioCardText>Open to any offers</RadioCardText>
 							</RadioCard>
-						</RadioWrapper>
+						</StackedRadioWrapper>
 					</RadioInputGroupProvider>
 				</If.Then>
 
@@ -64,7 +64,7 @@ const TradeDetailsCollectionSelector = () => {
 					/>
 					<RadioCardSelector
 						value={LOOKING_FOR_TYPE.ANY}
-						title={'Open to any offers'}
+						title='Open to any offers'
 						Image={<TradeDetailsOpenToOffers />}
 						{...register('lookingForType')}
 					/>
@@ -100,25 +100,25 @@ const TradeDetailsForm = () => {
 					setValue('lookingForType', e.target.value as LOOKING_FOR_TYPE)
 				}
 			>
-				<RadioWrapper>
+				<StackedRadioWrapper>
 					<RadioCard value={LOOKING_FOR_TYPE.SPECIFIC}>
 						<RadioCardText>{'Specify collections & tokens'}</RadioCardText>
 					</RadioCard>
 
 					<RadioCard value={LOOKING_FOR_TYPE.ANY}>
-						<RadioCardText>{'Open to any offers'}</RadioCardText>
+						<RadioCardText>Open to any offers</RadioCardText>
 					</RadioCard>
-				</RadioWrapper>
+				</StackedRadioWrapper>
 			</RadioInputGroupProvider>
 
 			{getValues('lookingForType') === LOOKING_FOR_TYPE.ANY && (
 				<div style={{ paddingTop: '48px' }}>
 					<TextAreaField
-						label={'Write a comment'}
+						label='Write a comment'
 						id='comment'
 						style={{ height: '128px' }}
 						{...register('comment')}
-						placeholder={'Enter text'}
+						placeholder='Enter text'
 					/>
 				</div>
 			)}
@@ -135,8 +135,8 @@ const TradeDetailsForm = () => {
 							render={({ field: { value, onChange, onBlur } }) => (
 								<MultiSelectInput
 									error={!!errors.collections}
-									placeholder={'Search collections...'}
-									dropdownTitle={'NFT name'}
+									placeholder='Search collections...'
+									dropdownTitle='NFT name'
 									value={value}
 									onBlur={onBlur}
 									onChange={onChange}
@@ -162,7 +162,7 @@ const TradeDetailsForm = () => {
 
 					<div style={{ paddingTop: '8px' }}>
 						<TokenInputField
-							label={"Tokens I'm interested in"}
+							label="Tokens I'm interested in"
 							id='tokenAmount'
 							{...register('tokenAmount')}
 							fieldError={errors.tokenAmount && errors.tokenAmount.message}
@@ -172,10 +172,10 @@ const TradeDetailsForm = () => {
 						/>
 					</div>
 					<TextInputField
-						label={'Write a comment'}
+						label='Write a comment'
 						id='comment'
 						{...register('comment')}
-						placeholder={'Enter text'}
+						placeholder='Enter text'
 					/>
 				</>
 			)}
@@ -200,7 +200,7 @@ export const TradeDetails = ({ goNextStep, goBackStep }: Props) => {
 	return (
 		<ContentCardWrapper>
 			<ContentCard>
-				<ContentCardTitle>{'What are you looking for?'}</ContentCardTitle>
+				<ContentCardTitle>What are you looking for?</ContentCardTitle>
 				<ContentCardSubtitle>
 					{!watchLookingForType
 						? "Define if you'd like any specific items or if you are open to any offers"

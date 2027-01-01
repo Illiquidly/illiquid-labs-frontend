@@ -1,5 +1,3 @@
-import * as React from 'react'
-
 function ChevronLeftIcon(props) {
 	return (
 		<svg

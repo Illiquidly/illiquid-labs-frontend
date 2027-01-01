@@ -1,7 +1,7 @@
 import React, { useId, useState } from 'react'
 import { cn } from 'utils/cn'
 
-export interface TooltipProps {
+interface TooltipProps {
 	overlay: React.ReactNode
 	children: React.ReactElement
 	placement?: 'top' | 'bottom'
@@ -44,5 +44,3 @@ export const Tooltip = ({
 		</span>
 	)
 }
-
-export default Tooltip

@@ -1,6 +1,2 @@
 export { default as Button } from './Button'
-export type {
-	ButtonProps,
-	ButtonTypeVariants,
-	ButtonSizeVariants,
-} from './Button'
+export type { ButtonTypeVariants } from './Button'

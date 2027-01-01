@@ -7,11 +7,9 @@ export type {
 	APIPagination,
 	HumanCw20Coin,
 	HumanCoin,
-	Cw20Coin,
 	Coin,
 	ContractName,
 	ChainId,
 	NetworkName,
-	Cw721Coin,
 	Cw1155Coin,
 } from './common'

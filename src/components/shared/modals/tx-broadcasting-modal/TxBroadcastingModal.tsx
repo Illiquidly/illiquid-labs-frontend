@@ -18,7 +18,7 @@ import getShortText from 'utils/js/getShortText'
 import { AxiosError } from 'axios'
 import { noop } from 'utils/js/noop'
 
-export interface TxBroadcastingModalProps {
+interface TxBroadcastingModalProps {
 	transactionAction: Promise<TxReceipt>
 	closeOnFinish?: boolean
 }
@@ -48,12 +48,12 @@ const TxBroadcastingError = ({
 				</button>
 			</div>
 			<div className='mt-2 flex'>
-				<div className="font-['Inter'] text-2xl font-semibold not-italic leading-[34px] text-gray1000">
-					{'Failed'}
+				<div className='font-body text-2xl font-semibold leading-[34px] text-gray1000'>
+					Failed
 				</div>
 			</div>
 			<div className='mt-3 flex'>
-				<div className="break-words font-['Inter'] text-base font-normal not-italic leading-6 text-gray700">
+				<div className='break-words font-body text-base font-normal leading-6 text-gray700'>
 					{errorMessage}
 				</div>
 			</div>
@@ -98,7 +98,7 @@ const TxBroadcastingProcessing = ({
 						className='flex w-full cursor-pointer flex-row items-center justify-center rounded bg-dark400 px-3 py-1'
 						onClick={() => window.open(terraFinderUrl, '_blank')}
 					>
-						<div className="cursor-pointer font-['Inter'] text-xs font-normal not-italic leading-5 text-gray1000 underline">
+						<div className='cursor-pointer font-body text-xs font-normal leading-5 text-gray1000 underline'>
 							{getShortText(txHash, 6)}
 						</div>
 					</div>
@@ -132,8 +132,8 @@ const TxBroadcastingComplete = ({
 				</button>
 			</div>
 			<div className='mt-2 flex'>
-				<div className="font-['Inter'] text-2xl font-semibold not-italic leading-[34px] text-gray1000">
-					{'Complete'}
+				<div className='font-body text-2xl font-semibold leading-[34px] text-gray1000'>
+					Complete
 				</div>
 			</div>
 
@@ -142,11 +142,11 @@ const TxBroadcastingComplete = ({
 			</div>
 
 			<div className='mt-2 flex justify-between'>
-				<div className="font-['Inter'] text-base font-medium not-italic leading-6 text-dark500">
-					{'Tx Hash'}
+				<div className='font-body text-base font-medium leading-6 text-dark500'>
+					Tx Hash
 				</div>
 				<div
-					className="cursor-pointer font-['Inter'] text-base font-normal not-italic leading-6 text-primary100 underline"
+					className='cursor-pointer font-body text-base font-normal leading-6 text-primary100 underline'
 					onClick={() => window.open(terraFinderUrl, '_blank')}
 				>
 					{getShortText(txHash, 6)}
@@ -154,17 +154,17 @@ const TxBroadcastingComplete = ({
 			</div>
 
 			<div className='mt-2 flex justify-between'>
-				<div className="font-['Inter'] text-base font-medium not-italic leading-6 text-gray1000">
-					{'Fee'}
+				<div className='font-body text-base font-medium leading-6 text-gray1000'>
+					Fee
 				</div>
-				<div className="font-['Inter'] text-base font-medium not-italic leading-6 text-gray1000">
+				<div className='font-body text-base font-medium leading-6 text-gray1000'>
 					{fee}
 				</div>
 			</div>
 
 			<div className='mt-5 flex'>
 				<Button fullWidth onClick={onDone}>
-					{'Done'}
+					Done
 				</Button>
 			</div>
 		</div>

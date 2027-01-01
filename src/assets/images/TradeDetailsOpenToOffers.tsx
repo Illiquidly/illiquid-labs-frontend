@@ -1,5 +1,3 @@
-import React from 'react'
-
 function TradeDetailsOpenToOffers(props) {
 	return (
 		<svg

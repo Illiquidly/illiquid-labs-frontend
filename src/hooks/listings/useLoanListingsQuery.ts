@@ -9,7 +9,7 @@ import { getNetworkName } from 'utils/blockchain/terraUtils'
 
 const LISTINGS_PAGE_SIZE = 28
 
-export type LoanListingsQueryFilters = {
+type LoanListingsQueryFilters = {
 	listingsType: LOAN_LISTINGS_TYPE
 	statuses: MultiSelectAccordionInputOption[]
 	collections: MultiSelectAccordionInputOption[]

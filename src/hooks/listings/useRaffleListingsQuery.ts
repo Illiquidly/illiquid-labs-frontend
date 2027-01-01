@@ -9,7 +9,7 @@ import { getNetworkName } from 'utils/blockchain/terraUtils'
 
 const LISTINGS_PAGE_SIZE = 28
 
-export type RaffleListingsQueryFilters = {
+type RaffleListingsQueryFilters = {
 	listingsType: RAFFLE_LISTINGS_TYPE
 	statuses: MultiSelectAccordionInputOption[]
 	collections: MultiSelectAccordionInputOption[]

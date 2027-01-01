@@ -1,4 +1,3 @@
-import React from 'react'
 import { SupportedCollectionGetResponse } from 'services/api/supportedCollectionsService'
 import * as ROUTES from 'constants/routes'
 

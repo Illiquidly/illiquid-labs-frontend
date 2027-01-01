@@ -45,14 +45,10 @@ const Pagination: React.FC<PaginationProps> = ({
 								setPage(1)
 							}}
 						>
-							<div className='font-[Inter] not-italic font-semibold text-xs leading-4'>
-								1
-							</div>
+							<div className='font-body font-semibold text-xs leading-4'>1</div>
 						</div>
 						<div className='flex items-center justify-center w-6 h-6 rounded-full text-dark500 bg-transparent pointer-events-none opacity-100'>
-							<div className='font-[Inter] not-italic font-semibold text-xs leading-4'>
-								...
-							</div>
+							<div className='font-body font-semibold text-xs leading-4'>...</div>
 						</div>
 					</>
 				)}
@@ -70,18 +66,14 @@ const Pagination: React.FC<PaginationProps> = ({
 								setPage(page)
 							}}
 						>
-							<div className='font-[Inter] not-italic font-semibold text-xs leading-4'>
-								{page}
-							</div>
+							<div className='font-body font-semibold text-xs leading-4'>{page}</div>
 						</div>
 					)
 				})}
 				{!pageArray.includes(pageCount) && (
 					<>
 						<div className='flex items-center justify-center w-6 h-6 rounded-full text-dark500 bg-transparent pointer-events-none opacity-100'>
-							<div className='font-[Inter] not-italic font-semibold text-xs leading-4'>
-								...
-							</div>
+							<div className='font-body font-semibold text-xs leading-4'>...</div>
 						</div>
 						<div
 							className={cn(
@@ -94,7 +86,7 @@ const Pagination: React.FC<PaginationProps> = ({
 								setPage(pageCount)
 							}}
 						>
-							<div className='font-[Inter] not-italic font-semibold text-xs leading-4'>
+							<div className='font-body font-semibold text-xs leading-4'>
 								{pageCount}
 							</div>
 						</div>

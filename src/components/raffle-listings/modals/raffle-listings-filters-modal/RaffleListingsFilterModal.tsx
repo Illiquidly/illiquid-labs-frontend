@@ -8,14 +8,14 @@ import MultiSelectAccordionInput, {
 } from 'components/ui/multi-select-accordion-input/MultiSelectAccordionInput'
 import React from 'react'
 import { SupportedCollectionGetResponse } from 'services/api/supportedCollectionsService'
-import { FilterIconButton } from 'components/listings-filters'
-import MainView from './components/main-view/MainView'
 import {
+	FilterIconButton,
 	FiltersContainer,
 	ModalBody,
 	ModalContainer,
 	ModalHeader,
-} from './RaffleListingsFilterModal.styled'
+} from 'components/listings-filters'
+import MainView from './components/main-view/MainView'
 
 export type RaffleListingsFilterModalProps = {
 	verifiedCollections?: SupportedCollectionGetResponse[]
@@ -99,9 +99,9 @@ const RaffleListingsFilterModal = NiceModal.create(
 									dropdownStyle={{ flex: 1, maxHeight: '400px' }}
 									value={statuses}
 									onChange={v => setStatuses(v)}
-									accordionTitle={'Status'}
+									accordionTitle='Status'
 									options={statusOptions}
-									placeholder={'Search status...'}
+									placeholder='Search status...'
 								/>
 							</FiltersContainer>
 						)}
@@ -112,14 +112,14 @@ const RaffleListingsFilterModal = NiceModal.create(
 									dropdownStyle={{ flex: 1, maxHeight: '400px' }}
 									value={collections}
 									onChange={v => setCollections(v)}
-									accordionTitle={'Collections'}
+									accordionTitle='Collections'
 									options={(verifiedCollections ?? [])?.map(
 										({ collectionAddress, collectionName }) => ({
 											label: collectionName,
 											value: collectionAddress,
 										}),
 									)}
-									placeholder={'Search collections...'}
+									placeholder='Search collections...'
 								/>
 							</FiltersContainer>
 						)}
@@ -137,7 +137,7 @@ const RaffleListingsFilterModal = NiceModal.create(
 								modal.hide()
 							}}
 						>
-							{'Apply'}
+							Apply
 						</Button>
 					</ModalBody>
 				</ModalContainer>

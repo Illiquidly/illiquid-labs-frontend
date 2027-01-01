@@ -12,7 +12,7 @@ import { withForwardRef } from 'hoc'
 import React from 'react'
 import { DateTimePickerHandle as TimePickerRef } from 'react-flatpickr'
 
-export interface TimePickerFieldProps extends TimePickerProps {
+interface TimePickerFieldProps extends TimePickerProps {
 	error?: boolean
 	fieldError?: string
 	iconLeft?: React.ReactNode

@@ -8,7 +8,7 @@ import {
 import { TokenInputProps } from 'components/ui/token-input/TokenInput'
 import { withForwardRef } from 'hoc'
 
-export interface TokenInputFieldProps extends TokenInputProps {
+interface TokenInputFieldProps extends TokenInputProps {
 	error?: boolean
 	fieldError?: string
 	iconLeft?: React.ReactNode

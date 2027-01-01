@@ -3,9 +3,9 @@ import React from 'react'
 import { cn } from 'utils/cn'
 import { TextInput, TextInputProps } from '../text-input'
 
-export type SearchInputProps = TextInputProps
+type SearchInputProps = TextInputProps
 
-export const IconContainer = ({
+const IconContainer = ({
 	className,
 	...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
@@ -15,7 +15,7 @@ export const IconContainer = ({
 	/>
 )
 
-export const SearchIconContainer = ({
+const SearchIconContainer = ({
 	className,
 	...props
 }: React.HTMLAttributes<HTMLDivElement>) => (

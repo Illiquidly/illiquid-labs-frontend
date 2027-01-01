@@ -9,7 +9,7 @@ import { LoansService } from 'services/api'
 import { Loan, LOAN_STATE } from 'services/api/loansService'
 import { getNetworkName } from 'utils/blockchain/terraUtils'
 
-export interface LoanListingsYouMightLikeProps {
+interface LoanListingsYouMightLikeProps {
 	search: string
 	loan?: Loan
 }
@@ -43,7 +43,7 @@ function LoanListingsYouMightLike({
 	})
 
 	return (
-		<ListingsYouMightLike title={'Loan Listings You Might Like'}>
+		<ListingsYouMightLike title='Loan Listings You Might Like'>
 			<LoansGridController
 				loans={loans?.data ?? []}
 				isLoading={isLoading}

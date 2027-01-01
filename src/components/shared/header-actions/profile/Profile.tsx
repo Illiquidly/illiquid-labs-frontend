@@ -23,7 +23,7 @@ import { MyNFTsModal } from 'components/shared/modals'
 import { ConnectWalletModal } from 'components/shared/modals/connect-wallet-modal/ConnectWalletModal'
 
 const dropdownItemClassName =
-	"flex h-10 cursor-pointer items-center justify-start rounded-none border border-dark500 px-4 font-['Inter'] text-sm font-semibold not-italic leading-[17px] first:rounded-t-md last:rounded-b-md hover:bg-dark100 active:bg-dark300"
+	'flex h-10 cursor-pointer items-center justify-start rounded-none border border-dark500 px-4 font-body text-sm font-semibold leading-[17px] first:rounded-t-md last:rounded-b-md hover:bg-dark100 active:bg-dark300'
 
 export default function Profile() {
 	const [expanded, setExpanded] = React.useState(false)
@@ -90,11 +90,11 @@ export default function Profile() {
 
 					<div className='hidden flex-col items-start gap-0.5 overflow-hidden sm:flex sm:w-[107px]'>
 						<OverflowTip>
-							<div className="font-['Inter'] text-xs font-bold not-italic leading-3 text-gray1000">
+							<div className='font-body text-xs font-bold leading-3 text-gray1000'>
 								{publicName ?? 'Unnamed'}
 							</div>
 						</OverflowTip>
-						<div className="font-['Inter'] text-xs font-bold not-italic leading-3 text-[#b8bac1]">
+						<div className='font-body text-xs font-bold leading-3 text-[#b8bac1]'>
 							{myAddress === NO_WALLET ? 'No Wallet' : getShortText(myAddress, 6)}
 						</div>
 					</div>
@@ -118,19 +118,19 @@ export default function Profile() {
 							{wallet.status === WalletStatus.CONNECTED ? (
 								<>
 									<div className={dropdownItemClassName} onClick={viewMyProfile}>
-										{'View Profile'}
+										View Profile
 									</div>
 									<div className={dropdownItemClassName} onClick={viewMyCollections}>
-										{'My NFT Collections'}
+										My NFT Collections
 									</div>
 									<div className={dropdownItemClassName} onClick={disconnectWallet}>
-										{'Disconnect'}
+										Disconnect
 									</div>
 								</>
 							) : (
 								<>
 									<div className={dropdownItemClassName} onClick={connectWallet}>
-										{'Connect'}
+										Connect
 									</div>
 								</>
 							)}

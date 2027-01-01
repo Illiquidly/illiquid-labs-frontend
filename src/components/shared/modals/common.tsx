@@ -10,7 +10,7 @@ export function ModalTitle({ children, className, ...props }: ModalTitleProps) {
 	return (
 		<div
 			className={cn(
-				"font-['Inter'] text-[26px] font-bold not-italic leading-9 md:text-[34px] md:leading-[48px]",
+				'font-body text-[26px] font-bold leading-9 md:text-[34px] md:leading-[48px]',
 				className,
 			)}
 			{...props}

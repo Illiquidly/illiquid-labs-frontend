@@ -1,14 +1,12 @@
-import React from 'react'
-
 import { OverflowTip, Tooltip } from 'components/ui'
+
+import { VerifiedIcon } from 'assets/icons/16pt'
+import TradeIcon from 'assets/icons/mixed/components/TradeIcon'
 import {
 	StatusIconContainer,
 	Title,
 	Subtitle,
-} from 'components/trade-listing-details'
-
-import { VerifiedIcon } from 'assets/icons/16pt'
-import TradeIcon from 'assets/icons/mixed/components/TradeIcon'
+} from 'components/listing-details'
 
 function DescriptionRow({ name, isPrivate, collectionName, verified }) {
 	return (
@@ -21,7 +19,7 @@ function DescriptionRow({ name, isPrivate, collectionName, verified }) {
 				</div>
 				<div className='flex items-center gap-1'>
 					{isPrivate && (
-						<Tooltip overlay={<div>{'Private trade'}</div>}>
+						<Tooltip overlay={<div>Private trade</div>}>
 							<StatusIconContainer>
 								<TradeIcon />
 							</StatusIconContainer>

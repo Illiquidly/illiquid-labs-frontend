@@ -20,24 +20,19 @@ import { LunaIcon } from 'assets/icons/mixed'
 
 import { Loan } from 'services/api/loansService'
 import {
-	HorizontalLoanLine,
-	VerticalLoanLine,
-} from 'components/loan-listing-details'
-import {
-	ModalBody,
+	ModalCloseButton,
+	ModalBodySpaced,
 	ModalContainer,
 	ModalHeader,
 	ModalContent,
-	Title,
-	Subtitle,
 	Grid,
 	PreviewImageContainer,
 	PreviewImage,
-	OfferCard,
-	OfferCardTitle,
-	OfferCardSubtitle,
-} from './SubmitLoanOfferModal.styled'
-import { ModalCloseButton } from 'components/listing-modals'
+} from 'components/listing-modals'
+import {
+	HorizontalTradeLine,
+	VerticalTradeLine,
+} from 'components/listing-details'
 
 export interface SubmitLoanOfferModalProps {
 	loan: Loan
@@ -72,62 +67,73 @@ const SubmitLoanOfferModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{'Send Loan Offer'}
+								Send Loan Offer
 								<ModalCloseButton onClick={modal.remove}>
 									<ModalCloseIcon />
 								</ModalCloseButton>
 							</ModalHeader>
-							<ModalBody>
+							<ModalBodySpaced>
 								<div>
-									<Title>{'Are you sure you’d like to offer the items below?'}</Title>
-									<Subtitle>
-										{
-											'You’ll be able to remove your offer but only if its not accepted by the listing owner.'
-										}
-									</Subtitle>
+									<p className='font-body font-semibold text-base leading-5 m-0 mb-1 text-gray1000'>
+										Are you sure you’d like to offer the items below?
+									</p>
+									<p className='font-heebo font-normal text-sm leading-5 m-0 text-gray700'>
+										You’ll be able to remove your offer but only if its not accepted by
+										the listing owner.
+									</p>
 								</div>
 
 								<div className='flex flex-col sm:flex-col md:flex-row'>
 									<div className='flex-1'>
-										<Title>{'Counter Offer'}</Title>
+										<p className='font-body font-semibold text-base leading-5 m-0 mb-1 text-gray1000'>
+											Counter Offer
+										</p>
 										<div className='flex flex-col gap-2'>
-											<OfferCard>
-												<OfferCardTitle>{'Loan Period'}</OfferCardTitle>
-												<OfferCardSubtitle>
+											<div className='flex flex-col py-4 px-3 w-full bg-dark300 rounded-lg'>
+												<div className='font-body font-semibold text-base leading-[19px] text-gray600'>
+													Loan Period
+												</div>
+												<div className='font-body font-semibold text-sm leading-[17px] text-gray1000'>
 													{Number(+loanPeriod) === 1
 														? `${+loanPeriod} day`
 														: `${+loanPeriod} days`}
-												</OfferCardSubtitle>
-											</OfferCard>
+												</div>
+											</div>
 
-											<OfferCard>
-												<OfferCardTitle>{'Loan Amount'}</OfferCardTitle>
-												<OfferCardSubtitle>
+											<div className='flex flex-col py-4 px-3 w-full bg-dark300 rounded-lg'>
+												<div className='font-body font-semibold text-base leading-[19px] text-gray600'>
+													Loan Amount
+												</div>
+												<div className='font-body font-semibold text-sm leading-[17px] text-gray1000'>
 													<div className='flex'>
 														{`${Number(tokenAmount).toFixed(3)} ${tokenName}`}
 														<div className='ml-2'>
 															<LunaIcon />
 														</div>
 													</div>
-												</OfferCardSubtitle>
-											</OfferCard>
+												</div>
+											</div>
 
-											<OfferCard>
-												<OfferCardTitle>{'Interest'}</OfferCardTitle>
-												<OfferCardSubtitle>
+											<div className='flex flex-col py-4 px-3 w-full bg-dark300 rounded-lg'>
+												<div className='font-body font-semibold text-base leading-[19px] text-gray600'>
+													Interest
+												</div>
+												<div className='font-body font-semibold text-sm leading-[17px] text-gray1000'>
 													{`${interestRate}% (${(+interestRate / 100) * +tokenAmount} ${tokenName})`}
-												</OfferCardSubtitle>
-											</OfferCard>
+												</div>
+											</div>
 										</div>
 									</div>
 									<OnlyMobileAndTablet>
-										<HorizontalLoanLine />
+										<HorizontalTradeLine />
 									</OnlyMobileAndTablet>
 									<OnlyOnDesktop>
-										<VerticalLoanLine />
+										<VerticalTradeLine />
 									</OnlyOnDesktop>
 									<div className='flex flex-col flex-1'>
-										<Title>{'NFT Collateral'}</Title>
+										<p className='font-body font-semibold text-base leading-5 m-0 mb-1 text-gray1000'>
+											NFT Collateral
+										</p>
 										<Grid>
 											{loanNFTs.map(nft => (
 												<PreviewImageContainer
@@ -158,14 +164,14 @@ const SubmitLoanOfferModal = NiceModal.create(
 												modal.remove()
 											}}
 										>
-											{'Back to Listing'}
+											Back to Listing
 										</Button>
 									</div>
 
 									<div className='flex justify-between gap-3 mt-3 sm:mt-3 md:mt-0'>
 										<div className='flex flex-1 sm:flex-1 md:flex-[unset] sm:flex md:block'>
 											<Button variant='secondary' fullWidth onClick={modal.remove}>
-												{'Edit Offer'}
+												Edit Offer
 											</Button>
 										</div>
 										<div className='flex flex-1 sm:flex-1 md:flex-[unset] sm:flex md:block'>
@@ -177,12 +183,12 @@ const SubmitLoanOfferModal = NiceModal.create(
 													modal.remove()
 												}}
 											>
-												{'Submit Offer'}
+												Submit Offer
 											</Button>
 										</div>
 									</div>
 								</div>
-							</ModalBody>
+							</ModalBodySpaced>
 						</ModalContent>
 					</ModalLayoutContainer>
 				</ModalContainer>

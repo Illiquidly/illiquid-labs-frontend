@@ -76,5 +76,3 @@ export const useBroadcastingTx = (
 		setBroadcasted,
 	}
 }
-
-export default useBroadcastingTx

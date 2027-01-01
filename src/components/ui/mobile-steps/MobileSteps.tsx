@@ -7,7 +7,7 @@ type Step = {
 	id: number
 	label: string
 }
-export interface MobileStepsProps {
+interface MobileStepsProps {
 	steps: Step[]
 	currentStep: number
 }

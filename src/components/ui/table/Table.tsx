@@ -1,11 +1,11 @@
 import React from 'react'
 
-export interface TableProps {
+interface TableProps {
 	caption?: string
 	children?: React.ReactNode
 	style?: React.CSSProperties
 }
-export const Table = ({ style, caption, children }: TableProps) => (
+const Table = ({ style, caption, children }: TableProps) => (
 	<div
 		style={style}
 		className='w-full overflow-hidden overflow-x-scroll relative rounded-button border border-dark500'

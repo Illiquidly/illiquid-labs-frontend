@@ -1,5 +1,3 @@
-import React from 'react'
-
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
 import { ModalCloseIcon, ModalErrorCircleIcon } from 'assets/icons/modal'
@@ -13,15 +11,15 @@ import { Trade } from 'services/api/tradesService'
 
 import { TextAreaField } from 'components/form'
 import {
-	ModalBody,
+	ModalBodySpaced,
 	ModalContainer,
 	ModalHeader,
 	ModalContent,
 	Title,
 	Subtitle,
-} from './WithdrawCancelledCounterModal.styled'
+} from 'components/listing-modals'
 
-export interface WithdrawCancelledCounterModalProps {
+interface WithdrawCancelledCounterModalProps {
 	trade: Trade
 	counterTrade: CounterTrade
 }
@@ -35,7 +33,7 @@ const WithdrawCancelledCounterModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{'Offer Denied'}
+								Offer Denied
 								<button
 									type='button'
 									className='inline-flex items-center justify-center rounded-full bg-dark500 p-1'
@@ -44,7 +42,7 @@ const WithdrawCancelledCounterModal = NiceModal.create(
 									<ModalCloseIcon />
 								</button>
 							</ModalHeader>
-							<ModalBody>
+							<ModalBodySpaced>
 								<div className='flex gap-2'>
 									<div className='min-h-8 min-w-8'>
 										<ModalErrorCircleIcon />
@@ -53,7 +51,7 @@ const WithdrawCancelledCounterModal = NiceModal.create(
 										<Title>
 											{`${getShortText(trade.tradeInfo.owner ?? '', 8)} denied your offer!`}
 										</Title>
-										<Subtitle>{'You can withdraw your offer.'}</Subtitle>
+										<Subtitle>You can withdraw your offer.</Subtitle>
 									</div>
 								</div>
 
@@ -66,7 +64,7 @@ const WithdrawCancelledCounterModal = NiceModal.create(
 											counterTrade?.tradeInfo?.additionalInfo?.traderComment?.comment ?? ''
 										}
 										style={{ height: '128px' }}
-										placeholder={'Enter text'}
+										placeholder='Enter text'
 									/>
 								</div>
 
@@ -78,7 +76,7 @@ const WithdrawCancelledCounterModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{'Back to Listing'}
+										Back to Listing
 									</Button>
 									<Button
 										variant='gradient'
@@ -88,10 +86,10 @@ const WithdrawCancelledCounterModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{'Withdraw offer'}
+										Withdraw offer
 									</Button>
 								</div>
-							</ModalBody>
+							</ModalBodySpaced>
 						</ModalContent>
 					</ModalLayoutContainer>
 				</ModalContainer>

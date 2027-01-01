@@ -2,17 +2,16 @@
 import { TxReceipt } from 'services/blockchain/blockchain.interface'
 import terraUtils, {
 	amountConverter as converter,
-	NativeCurrency,
 } from 'utils/blockchain/terraUtils'
 import { NFT } from 'services/api/walletNFTsService'
 import { keysToSnake } from 'utils/js/keysToSnake'
-import { Coin, ContractName } from 'types'
+import { Coin } from 'types'
 import { CONTRACT_NAME } from 'constants/addresses'
 import { Contract } from '../shared'
 
 const amountConverter = converter.default
 
-export type Asset = {
+type Asset = {
 	[asset: string]: {
 		address: string
 		amount?: number
@@ -175,26 +174,6 @@ class P2PTradingContract extends Contract {
 		return terraUtils.postManyTransactions(txs.flat())
 	}
 
-	static async setTradeComment(
-		tradeId: number,
-		comment: string,
-	): Promise<TxReceipt> {
-		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade,
-		)
-
-		// Post transactions for setting comment
-		return terraUtils.postTransaction({
-			contractAddress: p2pContractAddress,
-			message: {
-				set_comment: {
-					trade_id: tradeId,
-					comment,
-				},
-			},
-		})
-	}
-
 	static async updateTrade(
 		tradeId: number,
 		comment: string,
@@ -239,193 +218,6 @@ class P2PTradingContract extends Contract {
 				},
 			},
 		])
-	}
-
-	static async createTrade(whitelistedUsers: string[]): Promise<TxReceipt> {
-		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade,
-		)
-
-		// Post transactions for creating trade
-		return terraUtils.postTransaction({
-			contractAddress: p2pContractAddress,
-			message: {
-				create_trade: {
-					whitelisted_users: whitelistedUsers,
-				},
-			},
-		})
-	}
-
-	static async addFundsToTrade(
-		tradeId: number,
-		amount: number,
-		currency: NativeCurrency,
-	): Promise<TxReceipt> {
-		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade,
-		)
-
-		const requiredAmount = amountConverter.userFacingToBlockchainValue(amount)
-
-		// TODO add more than 1 in future? Depends on UI
-		const txs = [
-			{
-				contractAddress: p2pContractAddress,
-				message: {
-					add_asset: {
-						asset: {
-							coin: {
-								amount: requiredAmount,
-								denom: terraUtils.getDenomForCurrency(currency.toLowerCase()),
-							},
-						},
-						trade_id: tradeId,
-					},
-				},
-				coins: {
-					[currency.toLowerCase()]: requiredAmount,
-				},
-			},
-		]
-
-		return terraUtils.postManyTransactions(txs)
-	}
-
-	static async addCw20(
-		tradeId: number,
-		amount: number,
-		token: ContractName,
-		counterId?: number,
-	): Promise<TxReceipt> {
-		const cw20ContractAddress = terraUtils.getContractAddress(token)
-		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade,
-		)
-		const requiredAmount = amountConverter.userFacingToBlockchainValue(amount)
-
-		const txs = [
-			{
-				contractAddress: cw20ContractAddress,
-				message: {
-					increase_allowance: {
-						spender: p2pContractAddress,
-						amount: requiredAmount,
-					},
-				},
-			},
-			{
-				contractAddress: p2pContractAddress,
-				message: {
-					add_asset: {
-						asset: {
-							cw20_coin: {
-								amount: requiredAmount,
-								address: cw20ContractAddress,
-							},
-						},
-						...(Number.isInteger(counterId) ? { counter_id: counterId } : {}),
-						trade_id: tradeId,
-					},
-				},
-			},
-		]
-
-		return terraUtils.postManyTransactions(txs)
-	}
-
-	static async addCw721(
-		tradeId: number,
-		token: ContractName,
-		tokenId: string,
-		counterId?: number,
-	): Promise<TxReceipt> {
-		const cw721ContractAddress = terraUtils.getContractAddress(token)
-		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade,
-		)
-
-		const txs = [
-			{
-				contractAddress: cw721ContractAddress,
-				message: {
-					approve: {
-						spender: p2pContractAddress,
-						token_id: tokenId,
-					},
-				},
-			},
-			{
-				contractAddress: p2pContractAddress,
-				message: {
-					add_asset: {
-						asset: {
-							cw_721: {
-								address: cw721ContractAddress,
-								token_id: tokenId,
-							},
-						},
-						trade_id: tradeId,
-						counter_id: counterId,
-					},
-				},
-			},
-		]
-
-		return terraUtils.postManyTransactions(txs)
-	}
-
-	static async addWhitelistedUsers(
-		tradeId: number,
-		whitelistedUsers: string[],
-	): Promise<TxReceipt> {
-		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade,
-		)
-
-		return terraUtils.postTransaction({
-			contractAddress: p2pContractAddress,
-			message: {
-				add_whitelisted_users: {
-					trade_id: tradeId,
-					whitelisted_users: whitelistedUsers,
-				},
-			},
-		})
-	}
-
-	static async removeWhitelistedUsers(
-		tradeId: number,
-		whitelistedUsers: string[],
-	): Promise<TxReceipt> {
-		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade,
-		)
-
-		return terraUtils.postTransaction({
-			contractAddress: p2pContractAddress,
-			message: {
-				remove_whitelisted_users: {
-					trade_id: tradeId,
-					whitelisted_users: whitelistedUsers,
-				},
-			},
-		})
-	}
-
-	static async confirmTrade(tradeId: number): Promise<TxReceipt> {
-		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade,
-		)
-
-		return terraUtils.postTransaction({
-			contractAddress: p2pContractAddress,
-			message: {
-				confirm_trade: {
-					trade_id: tradeId,
-				},
-			},
-		})
 	}
 
 	static async listCounterTradeOffer({
@@ -519,81 +311,7 @@ class P2PTradingContract extends Contract {
 		return terraUtils.postManyTransactions(txs)
 	}
 
-	static async suggestCounterTrade(tradeId: number): Promise<TxReceipt> {
-		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade,
-		)
-
-		return terraUtils.postTransaction({
-			contractAddress: p2pContractAddress,
-			message: {
-				suggest_counter_trade: {
-					trade_id: tradeId,
-				},
-			},
-		})
-	}
-
-	static async addFundsToCounterTrade(
-		counterTradeId: number,
-		tradeId: number,
-		amount: number,
-		currency: NativeCurrency,
-	): Promise<TxReceipt> {
-		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade,
-		)
-
-		const requiredAmount = amountConverter.userFacingToBlockchainValue(amount)
-
-		const txs = [
-			{
-				contractAddress: p2pContractAddress,
-				message: {
-					add_asset: {
-						trade_id: tradeId,
-						counter_id: counterTradeId,
-						asset: {
-							coin: {
-								amount: requiredAmount,
-								denom: terraUtils.getDenomForCurrency(currency.toLowerCase()),
-							},
-						},
-					},
-				},
-				coins: {
-					[currency.toLowerCase()]: requiredAmount,
-				},
-			},
-		]
-
-		// Post transactions for adding funds
-		return terraUtils.postManyTransactions(txs)
-	}
-
 	// This is a bit "hacky" way to withdraw funds.
-	static async removeAllFromCreatedCounterTrade(
-		counterId: number,
-		tradeId: number,
-	) {
-		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade,
-		)
-
-		const txs = [
-			{
-				contractAddress: p2pContractAddress,
-				message: {
-					withdraw_all_from_counter: {
-						trade_id: tradeId,
-						counter_id: counterId,
-					},
-				},
-			},
-		]
-
-		return terraUtils.postManyTransactions(txs)
-	}
 
 	static async confirmCounterTrade(
 		counterId: number,
@@ -757,21 +475,6 @@ class P2PTradingContract extends Contract {
 		return terraUtils.postManyTransactions(txs)
 	}
 
-	static async cancelTrade(tradeId: number): Promise<TxReceipt> {
-		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade,
-		)
-
-		return terraUtils.postTransaction({
-			contractAddress: p2pContractAddress,
-			message: {
-				cancel_trade: {
-					trade_id: tradeId,
-				},
-			},
-		})
-	}
-
 	static async withdrawAllFromCounter(
 		tradeId: number,
 		counterId: number,
@@ -784,25 +487,6 @@ class P2PTradingContract extends Contract {
 			contractAddress: p2pContractAddress,
 			message: {
 				withdraw_all_from_counter: {
-					trade_id: tradeId,
-					counter_id: counterId,
-				},
-			},
-		})
-	}
-
-	static async cancelCounterTrade(
-		tradeId: number,
-		counterId: number,
-	): Promise<TxReceipt> {
-		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade,
-		)
-
-		return terraUtils.postTransaction({
-			contractAddress: p2pContractAddress,
-			message: {
-				cancel_counter_trade: {
 					trade_id: tradeId,
 					counter_id: counterId,
 				},
@@ -880,27 +564,6 @@ class P2PTradingContract extends Contract {
 		return terraUtils.postManyTransactions(txs)
 	}
 
-	static async reviewCounterTrade(
-		tradeId: number,
-		counterId: number,
-		comment?: string,
-	): Promise<TxReceipt> {
-		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade,
-		)
-
-		return terraUtils.postTransaction({
-			contractAddress: p2pContractAddress,
-			message: {
-				review_counter_trade: {
-					trade_id: tradeId,
-					counter_id: counterId,
-					...(comment ? { comment } : {}),
-				},
-			},
-		})
-	}
-
 	static async withdrawPendingAssets(tradeId: number): Promise<TxReceipt> {
 		const feeContractAddress = terraUtils.getContractAddress(
 			CONTRACT_NAME.feeCollector,
@@ -925,23 +588,6 @@ class P2PTradingContract extends Contract {
 								feeResponse.amount,
 						}
 					: {}),
-			},
-		})
-	}
-
-	static async withdrawCancelledTradeAssets(
-		tradeId: number,
-	): Promise<TxReceipt> {
-		const p2pContractAddress = terraUtils.getContractAddress(
-			CONTRACT_NAME.p2pTrade,
-		)
-
-		return terraUtils.postTransaction({
-			contractAddress: p2pContractAddress,
-			message: {
-				withdraw_all_from_trade: {
-					trade_id: tradeId,
-				},
 			},
 		})
 	}

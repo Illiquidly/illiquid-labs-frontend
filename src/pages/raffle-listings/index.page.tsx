@@ -7,18 +7,7 @@ import * as ROUTES from 'constants/routes'
 
 import { RAFFLE_STATE } from 'services/api/rafflesService'
 import { GRID_TYPE } from 'components/shared/raffle/GridController'
-import {
-	AccordionContentWrapper,
-	DesktopFiltersSection,
-	FilterButton,
-	FiltersButtonContainer,
-	FiltersButtonLabel,
-	FiltersSection,
-	GridSwitchContainer,
-	ListingsNFTsContainer,
-	SearchInputContainer,
-	TabsSection,
-} from 'components/raffle-listings'
+import { TabsSection } from 'components/listings-filters'
 import {
 	CollectionsBoxesIcon,
 	FilterIcon,
@@ -48,6 +37,17 @@ import {
 	Tab,
 	Tabs,
 } from 'components/ui'
+import {
+	AccordionContentWrapper,
+	DesktopFiltersSection,
+	FilterButton,
+	FiltersButtonContainer,
+	FiltersButtonLabel,
+	FiltersSection,
+	GridSwitchContainer,
+	ListingsNFTsContainer,
+	SearchInputContainer,
+} from 'components/listings-filters'
 
 export default function RaffleListings() {
 	useHeaderActions(<CreateListingHeader href={ROUTES.RAFFLE_CREATE_LISTING} />)
@@ -202,18 +202,18 @@ export default function RaffleListings() {
 	}
 
 	return (
-		<Page title={'Illiquid Labs | NFT Infrastructure'}>
+		<Page title='Illiquid Labs | NFT Infrastructure'>
 			<LayoutContainer>
 				<div className='min-h-[1248px]'>
-					<TabsSection>
+					<TabsSection maxWidthClassName='md:max-w-[356px]'>
 						<Tabs
 							onChange={e => setListingsType(e.target.value as RAFFLE_LISTINGS_TYPE)}
 							value={listingsType}
 							name='listings'
 						>
-							<Tab value={RAFFLE_LISTINGS_TYPE.ALL_LISTINGS}>{'All Raffles'}</Tab>
-							<Tab value={RAFFLE_LISTINGS_TYPE.MY_LISTINGS}>{'My Raffles'}</Tab>
-							<Tab value={RAFFLE_LISTINGS_TYPE.PAST_LISTINGS}>{'Past Raffles'}</Tab>
+							<Tab value={RAFFLE_LISTINGS_TYPE.ALL_LISTINGS}>All Raffles</Tab>
+							<Tab value={RAFFLE_LISTINGS_TYPE.MY_LISTINGS}>My Raffles</Tab>
+							<Tab value={RAFFLE_LISTINGS_TYPE.PAST_LISTINGS}>Past Raffles</Tab>
 						</Tabs>
 					</TabsSection>
 					<FiltersSection>
@@ -221,14 +221,14 @@ export default function RaffleListings() {
 							<SearchInput
 								onChange={e => setSearch(e.target.value)}
 								value={search}
-								placeholder={'Search'}
+								placeholder='Search'
 							/>
 						</SearchInputContainer>
 
 						<FiltersButtonContainer>
 							<FilterButton onClick={onFiltersClick}>
 								<FilterIcon />
-								<FiltersButtonLabel>{'Filters'}</FiltersButtonLabel>
+								<FiltersButtonLabel>Filters</FiltersButtonLabel>
 							</FilterButton>
 						</FiltersButtonContainer>
 
@@ -245,13 +245,13 @@ export default function RaffleListings() {
 								<div>
 									<Accordion
 										icon={<TargetIcon />}
-										title={<AccordionTitle>{'Status'}</AccordionTitle>}
+										title={<AccordionTitle>Status</AccordionTitle>}
 									>
 										<AccordionContentWrapper>
 											<MultiSelectAccordionInput
 												value={statuses}
 												onChange={v => setStatuses(v)}
-												accordionTitle={'Status'}
+												accordionTitle='Status'
 												options={statusOptions}
 											/>
 										</AccordionContentWrapper>
@@ -260,20 +260,20 @@ export default function RaffleListings() {
 								<div>
 									<Accordion
 										icon={<CollectionsBoxesIcon />}
-										title={<AccordionTitle>{'Collections'}</AccordionTitle>}
+										title={<AccordionTitle>Collections</AccordionTitle>}
 									>
 										<AccordionContentWrapper>
 											<MultiSelectAccordionInput
 												value={collections}
 												onChange={v => setCollections(v)}
-												accordionTitle={'NFT Collection'}
+												accordionTitle='NFT Collection'
 												options={(verifiedCollections ?? [])?.map(
 													({ collectionAddress, collectionName }) => ({
 														label: collectionName,
 														value: collectionAddress,
 													}),
 												)}
-												placeholder={'Search collections...'}
+												placeholder='Search collections...'
 											/>
 										</AccordionContentWrapper>
 									</Accordion>
@@ -282,7 +282,7 @@ export default function RaffleListings() {
 								<div className='mb-2'>
 									<CheckboxCard
 										variant='medium'
-										title={'My favorites'}
+										title='My favorites'
 										onChange={e => setMyFavoritesChecked(e.target.checked)}
 										checked={myFavoritesChecked}
 									/>
@@ -290,7 +290,7 @@ export default function RaffleListings() {
 								<div className='mb-2'>
 									<CheckboxCard
 										variant='medium'
-										title={'Purchased tickets'}
+										title='Purchased tickets'
 										onChange={e => setParticipatedByMeChecked(e.target.checked)}
 										checked={participatedByMeChecked}
 									/>
@@ -299,7 +299,7 @@ export default function RaffleListings() {
 								<div className='mb-2'>
 									<CheckboxCard
 										variant='medium'
-										title={'Won by me'}
+										title='Won by me'
 										onChange={e => setWonByMeChecked(e.target.checked)}
 										checked={wonByMeChecked}
 									/>
@@ -322,7 +322,7 @@ export default function RaffleListings() {
 										variant='dark'
 										onClick={loadMore}
 									>
-										{'Show more'}
+										Show more
 									</Button>
 								)}
 							</div>

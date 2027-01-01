@@ -1,7 +1,7 @@
 import React from 'react'
 import { cn } from 'utils/cn'
 
-export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
+interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
 	bg?: string
 }
 
@@ -22,7 +22,7 @@ export const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
 			<div
 				ref={ref}
 				className={cn(
-					'flex flex-row justify-center items-center px-2 py-0.5 rounded-2xl font-[Inter] not-italic font-medium text-xs leading-[18px]',
+					'flex flex-row justify-center items-center px-2 py-0.5 rounded-2xl font-body font-medium text-xs leading-[18px]',
 					tokenBgClass,
 					className,
 				)}

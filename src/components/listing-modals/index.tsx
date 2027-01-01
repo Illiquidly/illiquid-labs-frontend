@@ -1,9 +1,4 @@
-import {
-	ButtonHTMLAttributes,
-	ComponentProps,
-	HTMLAttributes,
-	LabelHTMLAttributes,
-} from 'react'
+import { ButtonHTMLAttributes, ComponentProps, HTMLAttributes } from 'react'
 import { FallbackImage as Img } from 'components/ui/fallback-image'
 import { RadioCardText } from 'components/ui/radio/RadioCardInput'
 import { cn } from 'utils/cn'
@@ -84,28 +79,6 @@ export const ModalBodySpaced = ({
 	<ModalBody className={cn('gap-6', className)} {...props} />
 )
 
-/** Modal field label. */
-export const Label = ({
-	className,
-	...props
-}: LabelHTMLAttributes<HTMLLabelElement>) => (
-	<label
-		className={cn('text-base leading-5 m-0 mb-1.5', className)}
-		{...props}
-	/>
-)
-
-/** Modal helper text. */
-export const Text = ({
-	className,
-	...props
-}: HTMLAttributes<HTMLParagraphElement>) => (
-	<p
-		className={cn('text-sm leading-5 m-0 text-gray700', className)}
-		{...props}
-	/>
-)
-
 /** Modal action row. */
 export const ModalActions = ({
 	className,
@@ -135,7 +108,7 @@ export const Subtitle = ({
 }: HTMLAttributes<HTMLParagraphElement>) => (
 	<p
 		className={cn(
-			"font-['Heebo'] not-italic font-normal text-sm leading-5 m-0 text-gray700",
+			'font-heebo font-normal text-sm leading-5 m-0 text-gray700',
 			className,
 		)}
 		{...props}
@@ -157,7 +130,7 @@ export const OfferTitle = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			"font-['Inter'] not-italic font-semibold text-base leading-5 mb-1 text-gray1000",
+			'font-body font-semibold text-base leading-5 mb-1 text-gray1000',
 			className,
 		)}
 		{...props}
@@ -171,7 +144,7 @@ export const OfferSubtitle = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			"font-['Heebo'] not-italic font-normal text-sm leading-5 text-gray700",
+			'font-heebo font-normal text-sm leading-5 text-gray700',
 			className,
 		)}
 		{...props}
@@ -199,7 +172,7 @@ export const CoinCard = ({
 }: HTMLAttributes<HTMLDivElement>) => (
 	<div
 		className={cn(
-			"flex flex-row items-center py-1 pr-1.5 pl-1 gap-2 w-full bg-dark500 rounded-md font-['Heebo'] not-italic font-medium text-sm",
+			'flex flex-row items-center py-1 pr-1.5 pl-1 gap-2 w-full bg-dark500 rounded-md font-heebo font-medium text-sm',
 			className,
 		)}
 		{...props}
@@ -221,7 +194,7 @@ export const PreviewImageContainer = ({
 )
 
 /** NFT image with hover scale. */
-export const Image = ({ className, ...props }: ComponentProps<typeof Img>) => (
+const Image = ({ className, ...props }: ComponentProps<typeof Img>) => (
 	<Img
 		className={cn(
 			'max-w-full max-h-full overflow-hidden z-listing-img absolute transition-transform duration-200 hover:scale-[1.02]',

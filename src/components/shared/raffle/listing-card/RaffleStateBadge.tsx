@@ -1,5 +1,4 @@
 import { Badge, OverflowTip } from 'components/ui'
-import React from 'react'
 import { RAFFLE_STATE } from 'services/api/rafflesService'
 
 export default function RaffleStateBadge({

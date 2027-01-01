@@ -1,7 +1,4 @@
-import React from 'react'
-
 import NiceModal from '@ebay/nice-modal-react'
-import { IconButton } from 'components/trade-listing-details'
 import { XShareButton } from 'react-share'
 import {
 	DeleteOutlineIcon,
@@ -31,14 +28,13 @@ import { Button } from 'components/ui'
 
 import * as ROUTES from 'constants/routes'
 import { noop } from 'utils/js/noop'
+import { IconButton } from 'components/listing-details'
 
 interface TradeHeaderActionsRowProps {
 	trade?: Trade
 }
 
-export const TradeHeaderActionsRow = ({
-	trade,
-}: TradeHeaderActionsRowProps) => {
+const TradeHeaderActionsRow = ({ trade }: TradeHeaderActionsRowProps) => {
 	const { tradeInfo } = trade ?? {}
 
 	const router = useRouter()
@@ -139,26 +135,26 @@ export const TradeHeaderActionsRow = ({
 					variant='secondary'
 					startIcon={<ArrowLeftIcon />}
 				>
-					{'Back to Listings'}
+					Back to Listings
 				</Button>
 			</div>
 			{isMyTradeListing && (
 				<div className='flex gap-1.5 justify-end'>
 					<IconButton disabled={editDisabled} onClick={handleEditClick}>
 						<PenOutlineIcon />
-						<div className='ml-2 hidden md:block'>{'Edit'}</div>
+						<div className='ml-2 hidden md:block'>Edit</div>
 					</IconButton>
 					<IconButton disabled={removeDisabled} onClick={handleRemoveClick}>
 						<DeleteOutlineIcon />
-						<div className='ml-2 hidden md:block'>{'Remove'}</div>
+						<div className='ml-2 hidden md:block'>Remove</div>
 					</IconButton>
 					<XShareButton
-						text={'Checkout my trade on Illiquid Labs'}
+						text='Checkout my trade on Illiquid Labs'
 						url={`${origin}${router.asPath}`}
 					>
 						<IconButton onClick={noop}>
 							<ShareOutlineIcon />
-							<div className='ml-2 hidden md:block'>{'Share'}</div>
+							<div className='ml-2 hidden md:block'>Share</div>
 						</IconButton>
 					</XShareButton>
 				</div>

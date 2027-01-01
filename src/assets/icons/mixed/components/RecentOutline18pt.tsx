@@ -1,5 +1,3 @@
-import * as React from 'react'
-
 function RecentOutline18pt(props) {
 	return (
 		<svg

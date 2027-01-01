@@ -1,5 +1,3 @@
-import React from 'react'
-
 import NiceModal, { useModal } from '@ebay/nice-modal-react'
 
 import { ModalCloseIcon, ModalSuccessCircleIcon } from 'assets/icons/modal'
@@ -14,14 +12,14 @@ import { ModalLayoutContainer } from 'components/layout'
 import { Trade } from 'services/api/tradesService'
 
 import {
-	ModalBody,
+	ModalBodySpaced,
 	ModalContainer,
 	ModalHeader,
 	ModalContent,
 	Title,
-} from './OfferAcceptedModal.styled'
+} from 'components/listing-modals'
 
-export interface OfferAcceptedModalProps {
+interface OfferAcceptedModalProps {
 	trade: Trade
 	counterTrade: CounterTrade
 }
@@ -37,7 +35,7 @@ const OfferAcceptedModal = NiceModal.create(
 					<ModalLayoutContainer>
 						<ModalContent>
 							<ModalHeader>
-								{'Offer Accepted'}
+								Offer Accepted
 								<button
 									type='button'
 									className='inline-flex items-center justify-center rounded-full bg-dark500 p-1'
@@ -46,7 +44,7 @@ const OfferAcceptedModal = NiceModal.create(
 									<ModalCloseIcon />
 								</button>
 							</ModalHeader>
-							<ModalBody>
+							<ModalBodySpaced>
 								<div className='flex gap-2'>
 									<div className='min-h-8 min-w-8'>
 										<ModalSuccessCircleIcon />
@@ -66,7 +64,7 @@ const OfferAcceptedModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{'Back to Listing'}
+										Back to Listing
 									</Button>
 									<Button
 										variant='gradient'
@@ -76,10 +74,10 @@ const OfferAcceptedModal = NiceModal.create(
 											modal.remove()
 										}}
 									>
-										{'Go to Dashboard'}
+										Go to Dashboard
 									</Button>
 								</div>
-							</ModalBody>
+							</ModalBodySpaced>
 						</ModalContent>
 					</ModalLayoutContainer>
 				</ModalContainer>

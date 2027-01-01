@@ -1,4 +1,4 @@
-export type DateInput = string | number | Date | null | undefined
+type DateInput = string | number | Date | null | undefined
 
 const RELATIVE_TIME = new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
 

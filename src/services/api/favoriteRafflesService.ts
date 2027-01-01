@@ -2,7 +2,7 @@ import { axios } from 'services/axios'
 import { NetworkName } from 'types'
 import { buildFavoritesQuery } from './favoritesQuery'
 
-export type FavoriteRaffleRequest = {
+type FavoriteRaffleRequest = {
 	network: NetworkName
 	user: string
 	raffleId: (string | number)[]

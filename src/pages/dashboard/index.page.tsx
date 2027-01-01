@@ -1,8 +1,5 @@
-import React from 'react'
 import { parseAsStringEnum, useQueryState } from 'nuqs'
 import {
-	Title,
-	SectionTitle,
 	WatchListTrade,
 	WatchListRaffles,
 	OutgoingRaffleOffers,
@@ -44,10 +41,12 @@ export default function Dashboard() {
 	)
 
 	return (
-		<Page title={'Illiquid Labs | NFT Infrastructure'}>
+		<Page title='Illiquid Labs | NFT Infrastructure'>
 			<LayoutContainer>
 				<div className='flex flex-col pt-3 sm:pt-8'>
-					<Title>{'Your Watch List'}</Title>
+					<div className='font-body text-[34px] font-bold leading-[48px]'>
+						Your Watch List
+					</div>
 					<div className='flex justify-between md:max-w-[410px] my-3 mb-6'>
 						<Tabs
 							onChange={e => setFeature(e.target.value as FEATURE_TYPE)}
@@ -73,7 +72,9 @@ export default function Dashboard() {
 						</If>
 					</div>
 
-					<Title>{'Activity'}</Title>
+					<div className='font-body text-[34px] font-bold leading-[48px]'>
+						Activity
+					</div>
 					<div className='flex justify-between md:max-w-[410px] my-6'>
 						<Tabs
 							onChange={e => setActivityType(e.target.value as ACTIVITY_TYPE)}
@@ -88,7 +89,7 @@ export default function Dashboard() {
 							</Tab>
 						</Tabs>
 					</div>
-					<SectionTitle />
+					<div className='font-body text-[26px] font-semibold leading-6' />
 					<If condition={feature === FEATURE_TYPE.trade}>
 						<>
 							{activityType === ACTIVITY_TYPE.incomingActivity && (

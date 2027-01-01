@@ -31,7 +31,7 @@ const pickerContainerClass = (error?: boolean, disabled?: boolean) =>
 		error ? 'active:border-error100' : 'active:border-primary100',
 	)
 
-export const TimePicker = React.forwardRef<
+const TimePicker = React.forwardRef<
 	DateTimePickerHandle | null,
 	TimePickerProps
 >((props, ref) => {
@@ -52,7 +52,7 @@ export const TimePicker = React.forwardRef<
 				{...rest}
 				ref={inputRef}
 				disabled={props.disabled}
-				className='flex-1 font-[Inter] not-italic font-medium text-sm py-2.5 bg-dark400 border-0 text-natural50 placeholder:text-gray600 placeholder:opacity-100 disabled:cursor-not-allowed focus:outline-none'
+				className='flex-1 font-body font-medium text-sm py-2.5 bg-dark400 border-0 text-natural50 placeholder:text-gray600 placeholder:opacity-100 disabled:cursor-not-allowed focus:outline-none'
 				options={{
 					enableTime: true,
 					noCalendar: true,

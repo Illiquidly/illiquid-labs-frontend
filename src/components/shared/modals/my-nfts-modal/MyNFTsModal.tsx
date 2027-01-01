@@ -149,7 +149,7 @@ export const MyNFTsModal = NiceModal.create(
 									<div className='flex min-h-[50px] gap-3 md:pr-2.5'>
 										<PickerSearchContainer>
 											<SearchInput
-												placeholder={'Search'}
+												placeholder='Search'
 												onChange={e => setSearchName(e.target.value)}
 												value={searchName}
 											/>
@@ -169,7 +169,7 @@ export const MyNFTsModal = NiceModal.create(
 												<DropdownMultiselect
 													dropdownReferenceElement={dropdownRefElement}
 													label='Collections'
-													placeholder={'Type here to search...'}
+													placeholder='Type here to search...'
 													value={selectedCollections}
 													onChange={collections => setSelectedCollections(collections)}
 													options={ownedCollections.map(
@@ -214,7 +214,7 @@ export const MyNFTsModal = NiceModal.create(
 
 									{partiallyLoading || (fullyLoading && !ownedNFTs?.length) ? (
 										<div className='flex flex-1 items-center justify-center'>
-											<Loader loadingText={'loading...'} />
+											<Loader loadingText='loading...' />
 										</div>
 									) : (
 										<div className='flex gap-8.5 overflow-[initial] md:mt-9 md:overflow-auto'>

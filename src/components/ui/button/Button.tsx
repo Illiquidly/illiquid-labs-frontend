@@ -16,9 +16,9 @@ export type ButtonTypeVariants =
 	| 'gradient'
 	| 'select'
 
-export type ButtonSizeVariants = 'small' | 'medium' | 'large' | 'extraLarge'
+type ButtonSizeVariants = 'small' | 'medium' | 'large' | 'extraLarge'
 
-export interface ButtonProps extends Omit<
+interface ButtonProps extends Omit<
 	React.ButtonHTMLAttributes<HTMLButtonElement>,
 	'children'
 > {
@@ -38,7 +38,7 @@ export interface ButtonProps extends Omit<
 }
 
 /** Horizontal offset wrapper for a button start icon. */
-export const StartIconContainer = ({
+const StartIconContainer = ({
 	children,
 	className,
 	...props
@@ -49,7 +49,7 @@ export const StartIconContainer = ({
 )
 
 /** Horizontal offset wrapper for a button end icon. */
-export const EndIconContainer = ({
+const EndIconContainer = ({
 	children,
 	className,
 	...props
